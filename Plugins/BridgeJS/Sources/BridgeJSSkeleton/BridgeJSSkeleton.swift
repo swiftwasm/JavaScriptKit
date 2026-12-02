@@ -286,8 +286,9 @@ public struct BridgeIntegerType: Codable, Equatable, Hashable, Sendable {
 public enum BridgeType: Codable, Equatable, Hashable, Sendable {
     case integer(BridgeIntegerType), float, double, string, bool, jsObject(String?), jsValue, swiftHeapObject(String),
         void
-    /// `JSUniqueRef`. JavaScript sees the same thing as for `jsObject(nil)`.
-    case jsUniqueRef
+    /// A `~Copyable` `@JSClass` struct, or `JSUniqueRef` when the name is `nil`.
+    /// JavaScript sees the same thing as for `jsObject`.
+    case jsUniqueRef(String?)
     case unsafePointer(UnsafePointerType)
     indirect case nullable(BridgeType, JSOptionalKind)
     indirect case array(BridgeType)
@@ -1688,6 +1689,8 @@ public struct ImportedTypeSkeleton: Codable {
     public let documentation: String?
     /// Source access level of the originating Swift `@JSClass` declaration.
     public let accessLevel: BridgeJSAccessLevel
+    /// `true` if the Swift struct is `~Copyable`, `nil` otherwise.
+    public let isNoncopyable: Bool?
 
     public var resolvedJSName: String { jsName ?? name }
 
@@ -1695,6 +1698,7 @@ public struct ImportedTypeSkeleton: Codable {
         name: String,
         jsName: String? = nil,
         from: JSImportFrom? = nil,
+        isNoncopyable: Bool,
         constructor: ImportedConstructorSkeleton? = nil,
         methods: [ImportedFunctionSkeleton] = [],
         staticMethods: [ImportedFunctionSkeleton] = [],
@@ -1713,10 +1717,12 @@ public struct ImportedTypeSkeleton: Codable {
         self.setters = setters
         self.documentation = documentation
         self.accessLevel = accessLevel
+        self.isNoncopyable = isNoncopyable ? true : nil
     }
 
     private enum CodingKeys: String, CodingKey {
-        case name, jsName, from, constructor, methods, staticMethods, getters, setters, documentation, accessLevel
+        case name, jsName, from, constructor, methods, staticMethods, getters, setters, documentation, accessLevel,
+            isNoncopyable
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1731,6 +1737,7 @@ public struct ImportedTypeSkeleton: Codable {
         self.setters = try container.decode([ImportedSetterSkeleton].self, forKey: .setters)
         self.documentation = try container.decodeIfPresent(String.self, forKey: .documentation)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
+        self.isNoncopyable = try container.decodeIfPresent(Bool.self, forKey: .isNoncopyable)
     }
 }
 
@@ -1972,7 +1979,7 @@ extension BridgeType {
         case "JSObject":
             self = .jsObject(nil)
         case "JSUniqueRef":
-            self = .jsUniqueRef
+            self = .jsUniqueRef(nil)
         case "UnsafeRawPointer":
             self = .unsafePointer(.init(kind: .unsafeRawPointer))
         case "UnsafeMutableRawPointer":
@@ -2063,7 +2070,7 @@ extension BridgeType {
     /// Whether a value of this type can be passed to a generated `Promise_resolve_<mangled>`
     /// settlement helper, i.e. lowered through the imported-parameter ABI. Every `async`
     /// exported return settles through `_bjs_makePromise`; the few types that cannot be lowered
-    /// (protocols, namespace enums, `JSUniqueRef`, and their compositions) are diagnosed.
+    /// (protocols, namespace enums, noncopyable references, and their compositions) are diagnosed.
     public var isAsyncResolvable: Bool {
         switch self {
         case .swiftProtocol, .namespaceEnum, .jsUniqueRef:
@@ -2092,8 +2099,8 @@ extension BridgeType {
         case .jsObject(let name):
             let typeName = name ?? "JSObject"
             return "\(Self.mangleQualifiedName(typeName))C"
-        case .jsUniqueRef:
-            return "11JSUniqueRefV"
+        case .jsUniqueRef(let name):
+            return "\(Self.mangleQualifiedName(name ?? "JSUniqueRef"))V"
         case .jsValue:
             return "7JSValueV"
         case .swiftHeapObject(let name):

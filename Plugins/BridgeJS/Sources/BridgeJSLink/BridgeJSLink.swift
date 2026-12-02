@@ -4515,8 +4515,8 @@ extension BridgeType {
                 return tsName
             }
             return name ?? "any"
-        case .jsUniqueRef:
-            return "any"
+        case .jsUniqueRef(let name):
+            return name ?? "any"
         case .jsValue:
             return "any"
         case .swiftHeapObject(let name):

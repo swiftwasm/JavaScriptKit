@@ -12,6 +12,31 @@ export class JSUniqueRefHolder {
     }
 }
 
+export class NoncopyableNode {
+    constructor(value) {
+        this.value = value;
+        this.next = null;
+    }
+    static make(value) {
+        return new NoncopyableNode(value);
+    }
+    takeNext() {
+        return this.exchangeNext(null);
+    }
+    exchangeNext(next) {
+        const old = this.next;
+        this.next = next;
+        return old;
+    }
+    async sumAsync(other) {
+        await Promise.resolve();
+        return this.value + other.value;
+    }
+    fail() {
+        throw new Error("TestError");
+    }
+}
+
 /**
  * @returns {import('../../../.build/plugins/PackageToJS/outputs/PackageTests/bridge-js.d.ts').Imports["JSUniqueRefSupportImports"]}
  */
@@ -68,4 +93,13 @@ function runExportTests(exports) {
     assert.equal(owner.replace(null), other);
     assert.equal(owner.replace(object), null);
     owner.release();
+
+    const node = new NoncopyableNode(7);
+    assert.equal(exports.readNoncopyableNode(node), 7);
+    assert.equal(exports.roundTripNoncopyableNode(node), node);
+    assert.equal(exports.roundTripOptionalNoncopyableNode(node), node);
+    assert.equal(exports.roundTripOptionalNoncopyableNode(null), null);
+    const made = exports.makeNoncopyableNode(8);
+    assert.ok(made instanceof NoncopyableNode);
+    assert.equal(made.value, 8);
 }

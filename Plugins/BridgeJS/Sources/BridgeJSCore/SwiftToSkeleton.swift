@@ -696,8 +696,8 @@ public final class SwiftToSkeleton {
         } else {
             typeName = type.trimmedDescription
         }
-        if let primitiveType = BridgeType(swiftType: typeName) {
-            if primitiveType.isNoncopyable, !allowsNoncopyable {
+        func noncopyableType(_ bridgeType: BridgeType) -> BridgeType? {
+            guard allowsNoncopyable else {
                 errors.append(
                     DiagnosticError(
                         node: type,
@@ -709,7 +709,10 @@ public final class SwiftToSkeleton {
                 )
                 return nil
             }
-            return primitiveType
+            return bridgeType
+        }
+        if let primitiveType = BridgeType(swiftType: typeName) {
+            return primitiveType.isNoncopyable ? noncopyableType(primitiveType) : primitiveType
         }
 
         if let typeDecl = typeDeclResolver.resolve(type) {
@@ -763,6 +766,9 @@ public final class SwiftToSkeleton {
                     itemName: structDecl.name.text
                 )
                 if structDecl.attributes.hasAttribute(name: "JSClass") {
+                    if structDecl.isNoncopyable {
+                        return noncopyableType(.jsUniqueRef(swiftCallName))
+                    }
                     return .jsObject(swiftCallName)
                 }
                 if let jsAttribute = structDecl.attributes.firstJSAttribute,
@@ -3034,6 +3040,7 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
         let jsName: String?
         let from: JSImportFrom?
         let accessLevel: BridgeJSAccessLevel
+        let isNoncopyable: Bool
         var constructor: ImportedConstructorSkeleton?
         var methods: [ImportedFunctionSkeleton]
         var staticMethods: [ImportedFunctionSkeleton]
@@ -3414,26 +3421,12 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
         return body(&errs)
     }
 
-    private func enterJSClass(_ typeName: String) {
-        stateStack.append(.jsClassBody(name: typeName))
-        currentType = CurrentType(
-            name: typeName,
-            jsName: nil,
-            from: nil,
-            accessLevel: .internal,
-            constructor: nil,
-            methods: [],
-            staticMethods: [],
-            getters: [],
-            setters: []
-        )
-    }
-
     private func enterJSClass(
         _ typeName: String,
         jsName: String?,
         from: JSImportFrom?,
-        accessLevel: BridgeJSAccessLevel
+        accessLevel: BridgeJSAccessLevel,
+        isNoncopyable: Bool
     ) {
         stateStack.append(.jsClassBody(name: typeName))
         currentType = CurrentType(
@@ -3441,6 +3434,7 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
             jsName: jsName,
             from: from,
             accessLevel: accessLevel,
+            isNoncopyable: isNoncopyable,
             constructor: nil,
             methods: [],
             staticMethods: [],
@@ -3456,6 +3450,7 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
                     name: type.name,
                     jsName: type.jsName,
                     from: type.from,
+                    isNoncopyable: type.isNoncopyable,
                     constructor: type.constructor,
                     methods: type.methods,
                     staticMethods: type.staticMethods,
@@ -3481,7 +3476,8 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
                 node.name.text,
                 jsName: extractedJSName?.memberName,
                 from: from,
-                accessLevel: accessLevel
+                accessLevel: accessLevel,
+                isNoncopyable: node.isNoncopyable
             )
         }
         return .visitChildren
@@ -3504,7 +3500,8 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
                 node.name.text,
                 jsName: extractedJSName?.memberName,
                 from: from,
-                accessLevel: accessLevel
+                accessLevel: accessLevel,
+                isNoncopyable: false
             )
         }
         return .visitChildren
@@ -4028,6 +4025,15 @@ extension BridgeType {
             return wrapped.isSupportedAsAssociatedValue(allowNullable: false)
         default:
             return false
+        }
+    }
+}
+
+extension StructDeclSyntax {
+    fileprivate var isNoncopyable: Bool {
+        (inheritanceClause?.inheritedTypes ?? []).contains { inherited in
+            let suppressed = inherited.type.as(SuppressedTypeSyntax.self)?.type.trimmedDescription
+            return suppressed == "Copyable" || suppressed == "Swift.Copyable"
         }
     }
 }
