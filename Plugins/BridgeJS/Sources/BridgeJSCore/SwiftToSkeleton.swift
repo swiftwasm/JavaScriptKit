@@ -1291,7 +1291,7 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
         from memberExpr: MemberAccessExprSyntax,
         type: BridgeType
     ) -> DefaultValue? {
-        let caseName = memberExpr.declName.baseName.text
+        let caseName = SwiftToSkeleton.normalizeIdentifier(memberExpr.declName.baseName.text)
 
         let enumName: String?
         switch type {
@@ -2783,7 +2783,7 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
         }
 
         for element in node.elements {
-            let caseName = element.name.text
+            let caseName = SwiftToSkeleton.normalizeIdentifier(element.name.text)
             let rawValue: String?
             var associatedValues: [AssociatedValue] = []
 

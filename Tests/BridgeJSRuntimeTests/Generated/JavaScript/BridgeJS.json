@@ -8733,6 +8733,239 @@
             "associatedValues" : [
 
             ],
+            "name" : "default"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "class"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "plain"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "KeywordMode",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "KeywordMode",
+        "tsFullPath" : "KeywordMode"
+      },
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "default"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "return"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "plain"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "KeywordTheme",
+        "rawType" : "String",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "KeywordTheme",
+        "tsFullPath" : "KeywordTheme"
+      },
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ],
+            "name" : "default"
+          },
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              }
+            ],
+            "name" : "case"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "KeywordPayload",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "KeywordPayload",
+        "tsFullPath" : "KeywordPayload"
+      },
+      {
+        "cases" : [
+
+        ],
+        "emitStyle" : "const",
+        "name" : "EnumBacktickedCaseExports",
+        "staticMethods" : [
+          {
+            "abiName" : "bjs_EnumBacktickedCaseExports_static_roundTripKeywordMode",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : true,
+              "isThrows" : false
+            },
+            "name" : "roundTripKeywordMode",
+            "namespace" : [
+              "EnumBacktickedCaseExports"
+            ],
+            "parameters" : [
+              {
+                "defaultValue" : {
+                  "enumCase" : {
+                    "_0" : "KeywordMode",
+                    "_1" : "default"
+                  }
+                },
+                "label" : "_",
+                "name" : "value",
+                "type" : {
+                  "caseEnum" : {
+                    "_0" : "KeywordMode"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "caseEnum" : {
+                "_0" : "KeywordMode"
+              }
+            },
+            "staticContext" : {
+              "namespaceEnum" : {
+                "_0" : "EnumBacktickedCaseExports"
+              }
+            }
+          },
+          {
+            "abiName" : "bjs_EnumBacktickedCaseExports_static_roundTripKeywordTheme",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : true,
+              "isThrows" : false
+            },
+            "name" : "roundTripKeywordTheme",
+            "namespace" : [
+              "EnumBacktickedCaseExports"
+            ],
+            "parameters" : [
+              {
+                "defaultValue" : {
+                  "enumCase" : {
+                    "_0" : "KeywordTheme",
+                    "_1" : "default"
+                  }
+                },
+                "label" : "_",
+                "name" : "value",
+                "type" : {
+                  "rawValueEnum" : {
+                    "_0" : "KeywordTheme",
+                    "_1" : "String"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "rawValueEnum" : {
+                "_0" : "KeywordTheme",
+                "_1" : "String"
+              }
+            },
+            "staticContext" : {
+              "namespaceEnum" : {
+                "_0" : "EnumBacktickedCaseExports"
+              }
+            }
+          },
+          {
+            "abiName" : "bjs_EnumBacktickedCaseExports_static_roundTripKeywordPayload",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : true,
+              "isThrows" : false
+            },
+            "name" : "roundTripKeywordPayload",
+            "namespace" : [
+              "EnumBacktickedCaseExports"
+            ],
+            "parameters" : [
+              {
+                "label" : "_",
+                "name" : "value",
+                "type" : {
+                  "associatedValueEnum" : {
+                    "_0" : "KeywordPayload"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "associatedValueEnum" : {
+                "_0" : "KeywordPayload"
+              }
+            },
+            "staticContext" : {
+              "namespaceEnum" : {
+                "_0" : "EnumBacktickedCaseExports"
+              }
+            }
+          }
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "EnumBacktickedCaseExports",
+        "tsFullPath" : "EnumBacktickedCaseExports"
+      },
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+
+            ],
             "name" : "north"
           },
           {
@@ -25446,6 +25679,120 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+
+            ],
+            "methods" : [
+
+            ],
+            "name" : "EnumBacktickedCaseImports",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsRoundTripKeywordMode",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "caseEnum" : {
+                        "_0" : "KeywordMode"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "caseEnum" : {
+                    "_0" : "KeywordMode"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsRoundTripKeywordTheme",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "rawValueEnum" : {
+                        "_0" : "KeywordTheme",
+                        "_1" : "String"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "rawValueEnum" : {
+                    "_0" : "KeywordTheme",
+                    "_1" : "String"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsKeywordThemeRawValue",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "rawValueEnum" : {
+                        "_0" : "KeywordTheme",
+                        "_1" : "String"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "string" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "runJsEnumBacktickedCaseTests",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "void" : {
+
                   }
                 }
               }

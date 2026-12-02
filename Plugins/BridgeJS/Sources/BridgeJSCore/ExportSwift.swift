@@ -1143,7 +1143,7 @@ struct EnumCodegen {
                 for (index, enumCase) in enumDef.cases.enumerated() {
                     printer.write("case \(index):")
                     printer.indent {
-                        printer.write("self = .\(enumCase.name)")
+                        printer.write("self = .\(enumCase.name.backtickIfNeeded())")
                     }
                 }
                 printer.write("default:")
@@ -1159,7 +1159,7 @@ struct EnumCodegen {
             printer.indent {
                 printer.write("switch self {")
                 for (index, enumCase) in enumDef.cases.enumerated() {
-                    printer.write("case .\(enumCase.name):")
+                    printer.write("case .\(enumCase.name.backtickIfNeeded()):")
                     printer.indent {
                         printer.write("return \(index)")
                     }
@@ -1225,7 +1225,7 @@ struct EnumCodegen {
             if enumCase.associatedValues.isEmpty {
                 printer.write("case \(caseIndex):")
                 printer.indent {
-                    printer.write("return .\(enumCase.name)")
+                    printer.write("return .\(enumCase.name.backtickIfNeeded())")
                 }
             } else {
                 printer.write("case \(caseIndex):")
@@ -1240,7 +1240,7 @@ struct EnumCodegen {
                     return "\(labelPrefix)\(liftExpr)"
                 }
                 printer.indent {
-                    printer.write("return .\(enumCase.name)(\(argList.joined(separator: ", ")))")
+                    printer.write("return .\(enumCase.name.backtickIfNeeded())(\(argList.joined(separator: ", ")))")
                 }
             }
         }
@@ -1266,7 +1266,7 @@ struct EnumCodegen {
     private func generateReturnSwitchCases(printer: CodeFragmentPrinter, enumDef: ExportedEnum) {
         for (caseIndex, enumCase) in enumDef.cases.enumerated() {
             if enumCase.associatedValues.isEmpty {
-                printer.write("case .\(enumCase.name):")
+                printer.write("case .\(enumCase.name.backtickIfNeeded()):")
                 printer.indent {
                     printer.write("return Int32(\(caseIndex))")
                 }
@@ -1274,7 +1274,7 @@ struct EnumCodegen {
                 let pattern = enumCase.associatedValues.enumerated()
                     .map { index, associatedValue in "let \(associatedValue.label ?? "param\(index)")" }
                     .joined(separator: ", ")
-                printer.write("case .\(enumCase.name)(\(pattern)):")
+                printer.write("case .\(enumCase.name.backtickIfNeeded())(\(pattern)):")
                 printer.indent {
                     generatePayloadPushingCode(printer: printer, associatedValues: enumCase.associatedValues)
                     // Push tag AFTER payloads so it's popped first (LIFO) by the JS lift function.
