@@ -459,6 +459,35 @@
         ],
         "swiftCallName" : "Ratio",
         "tsFullPath" : "Ratio"
+      },
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "foo",
+            "rawValue" : "foo"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "bar",
+            "rawValue" : "bar"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "ImportedFlag",
+        "rawType" : "String",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "ImportedFlag",
+        "tsFullPath" : "ImportedFlag"
       }
     ],
     "exposeToGlobal" : false,
@@ -640,7 +669,7 @@
             "type" : {
               "rawValueEnum" : {
                 "_0" : "FeatureFlag",
-                "_1" : "String"
+                "_1" : "Bool"
               }
             }
           }
@@ -665,7 +694,7 @@
         "returnType" : {
           "rawValueEnum" : {
             "_0" : "FeatureFlag",
-            "_1" : "String"
+            "_1" : "Bool"
           }
         }
       },
@@ -686,7 +715,7 @@
                 "_0" : {
                   "rawValueEnum" : {
                     "_0" : "FeatureFlag",
-                    "_1" : "String"
+                    "_1" : "Bool"
                   }
                 },
                 "_1" : "null"
@@ -699,7 +728,7 @@
             "_0" : {
               "rawValueEnum" : {
                 "_0" : "FeatureFlag",
-                "_1" : "String"
+                "_1" : "Bool"
               }
             },
             "_1" : "null"
@@ -1541,7 +1570,7 @@
                 "name" : "flag",
                 "type" : {
                   "rawValueEnum" : {
-                    "_0" : "FeatureFlag",
+                    "_0" : "ImportedFlag",
                     "_1" : "String"
                   }
                 }
@@ -1566,7 +1595,7 @@
             ],
             "returnType" : {
               "rawValueEnum" : {
-                "_0" : "FeatureFlag",
+                "_0" : "ImportedFlag",
                 "_1" : "String"
               }
             }

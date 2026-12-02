@@ -89,6 +89,12 @@ export const RatioValues: {
 };
 export type RatioTag = typeof RatioValues[keyof typeof RatioValues];
 
+export const ImportedFlagValues: {
+    readonly Foo: "foo";
+    readonly Bar: "bar";
+};
+export type ImportedFlagTag = typeof ImportedFlagValues[keyof typeof ImportedFlagValues];
+
 export type ThemeObject = typeof ThemeValues;
 
 export type FeatureFlagObject = typeof FeatureFlagValues;
@@ -108,6 +114,8 @@ export type SessionIdObject = typeof SessionIdValues;
 export type PrecisionObject = typeof PrecisionValues;
 
 export type RatioObject = typeof RatioValues;
+
+export type ImportedFlagObject = typeof ImportedFlagValues;
 
 export type Exports = {
     setTheme(theme: ThemeTag): void;
@@ -159,10 +167,11 @@ export type Exports = {
     SessionId: SessionIdObject
     Precision: PrecisionObject
     Ratio: RatioObject
+    ImportedFlag: ImportedFlagObject
 }
 export type Imports = {
-    takesFeatureFlag(flag: FeatureFlagTag): void;
-    returnsFeatureFlag(): FeatureFlagTag;
+    takesFeatureFlag(flag: ImportedFlagTag): void;
+    returnsFeatureFlag(): ImportedFlagTag;
 }
 export function createInstantiator(options: {
     imports: Imports;
