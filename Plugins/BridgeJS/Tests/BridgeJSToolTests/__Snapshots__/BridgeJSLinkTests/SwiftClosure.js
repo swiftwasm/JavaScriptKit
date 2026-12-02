@@ -1286,7 +1286,7 @@ export async function createInstantiator(options, swift) {
                     const callback = swift.memory.getObject(callbackId);
                     let ret = callback(param0IsSome ? param0WrappedValue !== 0 : null);
                     const isSome = ret != null;
-                    bjs["swift_js_return_optional_bool"](isSome ? 1 : 0, isSome ? (ret ? 1 : 0) : 0);
+                    return isSome ? (ret ? 1 : 0) : -1;
                 } catch (error) {
                     setException(error);
                 }

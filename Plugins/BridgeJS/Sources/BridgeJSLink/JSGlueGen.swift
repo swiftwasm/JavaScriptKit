@@ -1450,6 +1450,19 @@ struct IntrinsicJSFragment: Sendable {
         default: break
         }
 
+        if wrappedType.optionalScalarKind == .bool {
+            return IntrinsicJSFragment(
+                parameters: ["value"],
+                printCode: { arguments, context in
+                    let (scope, printer) = (context.scope, context.printer)
+                    let value = arguments[0]
+                    let isSomeVar = scope.variable("isSome")
+                    printer.write("const \(isSomeVar) = \(kind.presenceCheck(value: value));")
+                    return ["\(isSomeVar) ? (\(value) ? 1 : 0) : -1"]
+                }
+            )
+        }
+
         if let scalarKind = wrappedType.optionalScalarKind,
             !wrappedType.nilSentinel.hasSentinel, wrappedType.wasmParams.count == 1
         {

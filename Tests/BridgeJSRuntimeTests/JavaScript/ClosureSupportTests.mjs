@@ -48,6 +48,9 @@ export function getImports(importsContext) {
         jsMakeStringToString: (prefix) => {
             return (name) => `${prefix}${name}`;
         },
+        jsMakeOptionalBoolNegate: () => {
+            return (v) => v == null ? null : !v;
+        },
         jsCallTwice: (v, fn) => {
             fn(v);
             fn(v);
