@@ -2250,8 +2250,14 @@ extension _BridgedAsOptional where Wrapped: _JSBridgedClass {
     // (`isSome`, object id) ABI while returns travel through the bridge stack.
     //
     // Stack push/pop is provided by the generic `Wrapped: _BridgedSwiftStackType`
-    // extension; only the direct parameter lift and the export return lowering need
-    // dedicated implementations here.
+    // extension; only the direct parameter lift/lower and the export return lowering
+    // need dedicated implementations here.
+    @_spi(BridgeJS) @_transparent public consuming func bridgeJSLowerParameter() -> (
+        isSome: Int32, value: Int32
+    ) {
+        asOptional._bridgeJSLowerParameter(noneValue: 0, lowerWrapped: { $0.bridgeJSLowerParameter() })
+    }
+
     @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ isSome: Int32, _ objectId: Int32) -> Self {
         Self(
             optional: Optional<Wrapped>._bridgeJSLiftParameter(

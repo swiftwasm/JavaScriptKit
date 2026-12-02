@@ -20920,6 +20920,18 @@ fileprivate func bjs_JSClassWithArrayMembers_labels_get_extern(_ self: Int32) ->
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSClassWithArrayMembers_peer_get")
+fileprivate func bjs_JSClassWithArrayMembers_peer_get_extern(_ self: Int32) -> Void
+#else
+fileprivate func bjs_JSClassWithArrayMembers_peer_get_extern(_ self: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSClassWithArrayMembers_peer_get(_ self: Int32) -> Void {
+    return bjs_JSClassWithArrayMembers_peer_get_extern(self)
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSClassWithArrayMembers_numbers_set")
 fileprivate func bjs_JSClassWithArrayMembers_numbers_set_extern(_ self: Int32) -> Void
 #else
@@ -20941,6 +20953,18 @@ fileprivate func bjs_JSClassWithArrayMembers_labels_set_extern(_ self: Int32) ->
 #endif
 @inline(never) fileprivate func bjs_JSClassWithArrayMembers_labels_set(_ self: Int32) -> Void {
     return bjs_JSClassWithArrayMembers_labels_set_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSClassWithArrayMembers_peer_set")
+fileprivate func bjs_JSClassWithArrayMembers_peer_set_extern(_ self: Int32, _ newValueIsSome: Int32, _ newValueValue: Int32) -> Void
+#else
+fileprivate func bjs_JSClassWithArrayMembers_peer_set_extern(_ self: Int32, _ newValueIsSome: Int32, _ newValueValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSClassWithArrayMembers_peer_set(_ self: Int32, _ newValueIsSome: Int32, _ newValueValue: Int32) -> Void {
+    return bjs_JSClassWithArrayMembers_peer_set_extern(self, newValueIsSome, newValueValue)
 }
 
 #if arch(wasm32)
@@ -20979,6 +21003,18 @@ fileprivate func bjs_JSClassWithArrayMembers_firstLabel_extern(_ self: Int32) ->
     return bjs_JSClassWithArrayMembers_firstLabel_extern(self)
 }
 
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSClassWithArrayMembers_isPeer")
+fileprivate func bjs_JSClassWithArrayMembers_isPeer_extern(_ self: Int32, _ otherIsSome: Int32, _ otherValue: Int32) -> Int32
+#else
+fileprivate func bjs_JSClassWithArrayMembers_isPeer_extern(_ self: Int32, _ otherIsSome: Int32, _ otherValue: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSClassWithArrayMembers_isPeer(_ self: Int32, _ otherIsSome: Int32, _ otherValue: Int32) -> Int32 {
+    return bjs_JSClassWithArrayMembers_isPeer_extern(self, otherIsSome, otherValue)
+}
+
 func _$JSClassWithArrayMembers_init(_ numbers: [Int], _ labels: [String]) throws(JSException) -> JSObject {
     let _ = labels.bridgeJSLowerParameter()
     let _ = numbers.bridgeJSLowerParameter()
@@ -21007,6 +21043,15 @@ func _$JSClassWithArrayMembers_labels_get(_ self: JSObject) throws(JSException) 
     return [String].bridgeJSLiftReturn()
 }
 
+func _$JSClassWithArrayMembers_peer_get(_ self: JSObject) throws(JSException) -> Optional<JSClassWithArrayMembers> {
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSClassWithArrayMembers_peer_get(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Optional<JSClassWithArrayMembers>.bridgeJSLiftReturn()
+}
+
 func _$JSClassWithArrayMembers_numbers_set(_ self: JSObject, _ newValue: [Int]) throws(JSException) -> Void {
     let _ = newValue.bridgeJSLowerParameter()
     let selfValue = self.bridgeJSLowerParameter()
@@ -21020,6 +21065,15 @@ func _$JSClassWithArrayMembers_labels_set(_ self: JSObject, _ newValue: [String]
     let _ = newValue.bridgeJSLowerParameter()
     let selfValue = self.bridgeJSLowerParameter()
     bjs_JSClassWithArrayMembers_labels_set(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSClassWithArrayMembers_peer_set(_ self: JSObject, _ newValue: Optional<JSClassWithArrayMembers>) throws(JSException) -> Void {
+    let (newValueIsSome, newValueValue) = newValue.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSClassWithArrayMembers_peer_set(selfValue, newValueIsSome, newValueValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
@@ -21055,6 +21109,16 @@ func _$JSClassWithArrayMembers_firstLabel(_ self: JSObject, _ values: [String]) 
     return String.bridgeJSLiftReturn(ret)
 }
 
+func _$JSClassWithArrayMembers_isPeer(_ self: JSObject, _ other: Optional<JSClassWithArrayMembers>) throws(JSException) -> Bool {
+    let (otherIsSome, otherValue) = other.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSClassWithArrayMembers_isPeer(selfValue, otherIsSome, otherValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Bool.bridgeJSLiftReturn(ret)
+}
+
 #if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSClassSupportImports_makeJSClassWithArrayMembers_static")
 fileprivate func bjs_JSClassSupportImports_makeJSClassWithArrayMembers_static_extern() -> Int32
@@ -21067,6 +21131,30 @@ fileprivate func bjs_JSClassSupportImports_makeJSClassWithArrayMembers_static_ex
     return bjs_JSClassSupportImports_makeJSClassWithArrayMembers_static_extern()
 }
 
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSClassSupportImports_roundTripOptionalJSClass_static")
+fileprivate func bjs_JSClassSupportImports_roundTripOptionalJSClass_static_extern(_ valueIsSome: Int32, _ valueValue: Int32) -> Void
+#else
+fileprivate func bjs_JSClassSupportImports_roundTripOptionalJSClass_static_extern(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSClassSupportImports_roundTripOptionalJSClass_static(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+    return bjs_JSClassSupportImports_roundTripOptionalJSClass_static_extern(valueIsSome, valueValue)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSClassSupportImports_roundTripUndefinedOrJSClass_static")
+fileprivate func bjs_JSClassSupportImports_roundTripUndefinedOrJSClass_static_extern(_ valueIsSome: Int32, _ valueValue: Int32) -> Void
+#else
+fileprivate func bjs_JSClassSupportImports_roundTripUndefinedOrJSClass_static_extern(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSClassSupportImports_roundTripUndefinedOrJSClass_static(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+    return bjs_JSClassSupportImports_roundTripUndefinedOrJSClass_static_extern(valueIsSome, valueValue)
+}
+
 func _$JSClassSupportImports_makeJSClassWithArrayMembers(_ numbers: [Int], _ labels: [String]) throws(JSException) -> JSClassWithArrayMembers {
     let _ = labels.bridgeJSLowerParameter()
     let _ = numbers.bridgeJSLowerParameter()
@@ -21075,6 +21163,24 @@ func _$JSClassSupportImports_makeJSClassWithArrayMembers(_ numbers: [Int], _ lab
         throw error
     }
     return JSClassWithArrayMembers.bridgeJSLiftReturn(ret)
+}
+
+func _$JSClassSupportImports_roundTripOptionalJSClass(_ value: Optional<JSClassWithArrayMembers>) throws(JSException) -> Optional<JSClassWithArrayMembers> {
+    let (valueIsSome, valueValue) = value.bridgeJSLowerParameter()
+    bjs_JSClassSupportImports_roundTripOptionalJSClass_static(valueIsSome, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Optional<JSClassWithArrayMembers>.bridgeJSLiftReturn()
+}
+
+func _$JSClassSupportImports_roundTripUndefinedOrJSClass(_ value: JSUndefinedOr<JSClassWithArrayMembers>) throws(JSException) -> JSUndefinedOr<JSClassWithArrayMembers> {
+    let (valueIsSome, valueValue) = value.bridgeJSLowerParameter()
+    bjs_JSClassSupportImports_roundTripUndefinedOrJSClass_static(valueIsSome, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSUndefinedOr<JSClassWithArrayMembers>.bridgeJSLiftReturn()
 }
 
 #if arch(wasm32)
