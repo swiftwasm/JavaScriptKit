@@ -3,12 +3,14 @@ extension Listener where Self: _BridgedSwiftProtocolWrapper {
         let idValue = id.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         bjs_Listener_onEvent(jsObjectValue, idValue)
+        _swift_js_trap_on_exception()
     }
 
     var name: String {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_Listener_name_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
         }
     }

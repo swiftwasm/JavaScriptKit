@@ -30,6 +30,7 @@ private enum _BJS_Closure_10TestModules7JSValueV_y {
             let (param0Kind, param0Payload1, param0Payload2) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModules7JSValueV_y(callbackValue, param0Kind, param0Payload1, param0Payload2)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -93,6 +94,7 @@ private enum _BJS_Closure_10TestModulesSS_y {
                 let callbackValue = callback.bridgeJSLowerParameter()
                 invoke_js_callback_TestModule_10TestModulesSS_y(callbackValue, param0Word0, param0Word1, param0Word2)
             }
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -155,6 +157,7 @@ private enum _BJS_Closure_10TestModulesSi_y {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModulesSi_y(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -216,6 +219,7 @@ private enum _BJS_Closure_10TestModuley_y {
             #if arch(wasm32)
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModuley_y(callbackValue)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -249,6 +253,7 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
     func onSomethingHappened() -> Void {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         bjs_MyViewControllerDelegate_onSomethingHappened(jsObjectValue)
+        _swift_js_trap_on_exception()
     }
 
     func onValueChanged(_ value: String) -> Void {
@@ -256,12 +261,14 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_onValueChanged(jsObjectValue, valueWord0, valueWord1, valueWord2)
         }
+        _swift_js_trap_on_exception()
     }
 
     func onCountUpdated(count: Int) -> Bool {
         let countValue = count.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_MyViewControllerDelegate_onCountUpdated(jsObjectValue, countValue)
+        _swift_js_trap_on_exception()
         return Bool.bridgeJSLiftReturn(ret)
     }
 
@@ -272,11 +279,13 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
                 bjs_MyViewControllerDelegate_onLabelUpdated(jsObjectValue, prefixWord0, prefixWord1, prefixWord2, suffixWord0, suffixWord1, suffixWord2)
             }
         }
+        _swift_js_trap_on_exception()
     }
 
     func isCountEven() -> Bool {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_MyViewControllerDelegate_isCountEven(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Bool.bridgeJSLiftReturn(ret)
     }
 
@@ -284,11 +293,13 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         let helperPointer = helper.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         bjs_MyViewControllerDelegate_onHelperUpdated(jsObjectValue, helperPointer)
+        _swift_js_trap_on_exception()
     }
 
     func createHelper() -> Helper {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_MyViewControllerDelegate_createHelper(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Helper.bridgeJSLiftReturn(ret)
     }
 
@@ -296,17 +307,20 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         let (helperIsSome, helperPointer) = helper.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         bjs_MyViewControllerDelegate_onOptionalHelperUpdated(jsObjectValue, helperIsSome, helperPointer)
+        _swift_js_trap_on_exception()
     }
 
     func createOptionalHelper() -> Optional<Helper> {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_MyViewControllerDelegate_createOptionalHelper(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Optional<Helper>.bridgeJSLiftReturn(ret)
     }
 
     func createEnum() -> ExampleEnum {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_MyViewControllerDelegate_createEnum(jsObjectValue)
+        _swift_js_trap_on_exception()
         return ExampleEnum.bridgeJSLiftReturn(ret)
     }
 
@@ -314,11 +328,13 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         let resultCaseId = result.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         bjs_MyViewControllerDelegate_handleResult(jsObjectValue, resultCaseId)
+        _swift_js_trap_on_exception()
     }
 
     func getResult() -> Result {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_MyViewControllerDelegate_getResult(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Result.bridgeJSLiftReturn(ret)
     }
 
@@ -359,12 +375,14 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_MyViewControllerDelegate_eventCount_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
         }
         set {
             let newValueValue = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_eventCount_set(jsObjectValue, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -372,6 +390,7 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_MyViewControllerDelegate_delegateName_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
         }
     }
@@ -380,6 +399,7 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_optionalName_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<String>.bridgeJSLiftReturnFromSideChannel()
         }
         set {
@@ -387,6 +407,7 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
                 let jsObjectValue = jsObject.bridgeJSLowerParameter()
                 bjs_MyViewControllerDelegate_optionalName_set(jsObjectValue, newValueIsSome, newValueWord0, newValueWord1, newValueWord2)
             }
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -394,6 +415,7 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_optionalRawEnum_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<ExampleEnum>.bridgeJSLiftReturnFromSideChannel()
         }
         set {
@@ -401,6 +423,7 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
                 let jsObjectValue = jsObject.bridgeJSLowerParameter()
                 bjs_MyViewControllerDelegate_optionalRawEnum_set(jsObjectValue, newValueIsSome, newValueWord0, newValueWord1, newValueWord2)
             }
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -408,6 +431,7 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_MyViewControllerDelegate_rawStringEnum_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return ExampleEnum.bridgeJSLiftReturn(ret)
         }
         set {
@@ -415,6 +439,7 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
                 let jsObjectValue = jsObject.bridgeJSLowerParameter()
                 bjs_MyViewControllerDelegate_rawStringEnum_set(jsObjectValue, newValueWord0, newValueWord1, newValueWord2)
             }
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -422,12 +447,14 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_MyViewControllerDelegate_result_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Result.bridgeJSLiftReturn(ret)
         }
         set {
             let newValueCaseId = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_result_set(jsObjectValue, newValueCaseId)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -435,12 +462,14 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_MyViewControllerDelegate_optionalResult_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<Result>.bridgeJSLiftReturn(ret)
         }
         set {
             let (newValueIsSome, newValueCaseId) = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_optionalResult_set(jsObjectValue, newValueIsSome, newValueCaseId)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -448,12 +477,14 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_MyViewControllerDelegate_direction_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Direction.bridgeJSLiftReturn(ret)
         }
         set {
             let newValueValue = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_direction_set(jsObjectValue, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -461,12 +492,14 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_MyViewControllerDelegate_directionOptional_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<Direction>.bridgeJSLiftReturn(ret)
         }
         set {
             let (newValueIsSome, newValueValue) = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_directionOptional_set(jsObjectValue, newValueIsSome, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -474,12 +507,14 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_MyViewControllerDelegate_priority_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Priority.bridgeJSLiftReturn(ret)
         }
         set {
             let newValueValue = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_priority_set(jsObjectValue, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -487,12 +522,14 @@ extension MyViewControllerDelegate where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_priorityOptional_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<Priority>.bridgeJSLiftReturnFromSideChannel()
         }
         set {
             let (newValueIsSome, newValueValue) = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_MyViewControllerDelegate_priorityOptional_set(jsObjectValue, newValueIsSome, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 }

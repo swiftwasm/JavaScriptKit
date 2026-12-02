@@ -54,6 +54,22 @@ private func _swift_js_throw_extern(_ id: Int32) {
     #endif
 }
 
+/// Traps if a JavaScript function called through a non-throwing signature threw.
+///
+/// Non-throwing callbacks and protocol members implemented in JavaScript have no way
+/// to report an error to Swift. Trapping prevents returning a placeholder value and
+/// leaving the exception pending for an unrelated later call.
+@_spi(BridgeJS) @_transparent public func _swift_js_trap_on_exception() {
+    if let error = _swift_js_take_exception() {
+        _swift_js_trap_unhandled_exception(error)
+    }
+}
+
+@usableFromInline @inline(never)
+func _swift_js_trap_unhandled_exception(_ error: JSException) -> Never {
+    fatalError("JavaScript exception thrown through a non-throwing signature: \(error.description)")
+}
+
 /// Releases a Swift closure from the FinalizationRegistry
 ///
 /// This function is called by the BridgeJS code generator when a Swift closure is released.

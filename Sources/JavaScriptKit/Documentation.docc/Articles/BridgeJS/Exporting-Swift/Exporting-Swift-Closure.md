@@ -154,6 +154,7 @@ exports.runValidator("ok", (value) => {
 Notes:
 - Only `throws(JSException)` is supported. Plain `throws` is rejected at build time with a diagnostic.
 - Thrown values are surfaced to JS as normal JS exceptions, and JS exceptions thrown by callbacks are surfaced into Swift as a `JSException`.
+- A JS callback or `@JS protocol` member called through a non-throwing signature has no way to report an error to Swift. If it throws, the program traps with the JS error in the message. Declare the signature `throws(JSException)` when the JavaScript side can throw.
 
 ## Async closures
 
