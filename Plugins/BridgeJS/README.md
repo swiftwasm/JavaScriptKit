@@ -93,6 +93,7 @@ graph LR
 | `Optional<T>` | `T \| null` | Depends on T | ✅ |
 | `(T) -> U` | `(arg: T) => U` | Reference (boxed) | ✅ |
 | `JSObject` | `any` / `object` | Reference | ✅ |
+| `JSUniqueRef` | `any` | Reference (uniquely owned) | ✅ parameters and synchronous returns only |
 | `Array<T>` | `T[]` | Copy | ✅ |
 | `Array<Array<T>>` | `T[][]` | Copy | ✅ |
 | `Dictionary<K, V>` | `Record<K, V>` | - | [#495](https://github.com/swiftwasm/JavaScriptKit/issues/495) |

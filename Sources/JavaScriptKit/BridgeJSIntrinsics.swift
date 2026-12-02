@@ -945,6 +945,69 @@ extension JSObject: _BridgedSwiftStackType {
     }
 }
 
+extension JSUniqueRef {
+    // MARK: ImportTS
+
+    /// Lends the reference to JavaScript. `self` keeps owning it.
+    @_spi(BridgeJS) @_transparent public borrowing func bridgeJSLowerParameter() -> Int32 {
+        Int32(bitPattern: self.id)
+    }
+    @_spi(BridgeJS) public static func bridgeJSLiftReturn(_ id: Int32) -> JSUniqueRef {
+        JSUniqueRef(adopting: JavaScriptObjectRef(bitPattern: id))
+    }
+
+    // MARK: ExportSwift
+
+    @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ id: Int32) -> JSUniqueRef {
+        JSUniqueRef(adopting: JavaScriptObjectRef(bitPattern: id))
+    }
+
+    /// Hands the reference over to JavaScript, which releases it.
+    @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() -> Int32 {
+        Int32(bitPattern: unsafeTake())
+    }
+}
+
+extension Optional where Wrapped == JSUniqueRef {
+    // Same ABI as `Optional<JSObject>`: parameters are passed directly and returns go through the bridge stack.
+
+    // MARK: ImportTS
+
+    @_spi(BridgeJS) public borrowing func bridgeJSLowerParameter() -> (isSome: Int32, value: Int32) {
+        switch self {
+        case .none:
+            return (isSome: 0, value: 0)
+        case .some(let ref):
+            return (isSome: 1, value: ref.bridgeJSLowerParameter())
+        }
+    }
+    @_spi(BridgeJS) public static func bridgeJSLiftReturn() -> JSUniqueRef? {
+        let isSome = _swift_js_pop_i32()
+        if isSome == 0 {
+            return nil
+        }
+        return JSUniqueRef.bridgeJSLiftReturn(_swift_js_pop_i32())
+    }
+
+    // MARK: ExportSwift
+
+    @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ isSome: Int32, _ id: Int32) -> JSUniqueRef? {
+        if isSome == 0 {
+            return nil
+        }
+        return JSUniqueRef.bridgeJSLiftParameter(id)
+    }
+    @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() {
+        switch consume self {
+        case .none:
+            _swift_js_push_i32(0)
+        case .some(let ref):
+            _swift_js_push_i32(ref.bridgeJSLowerReturn())
+            _swift_js_push_i32(1)
+        }
+    }
+}
+
 extension JSValue: _BridgedSwiftStackType {
     public typealias StackLiftResult = JSValue
 

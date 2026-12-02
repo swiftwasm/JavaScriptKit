@@ -431,16 +431,26 @@ public final class SwiftToSkeleton {
         "Float64": "JSFloat64Array",
     ]
 
-    func lookupType(for type: TypeSyntax, errors: inout [DiagnosticError]) -> BridgeType? {
+    /// - Parameter allowsNoncopyable: Whether the position `type` appears in can hold a noncopyable type.
+    ///   Optionals inherit it from where they appear. Any other enclosing type is copyable and turns it off.
+    func lookupType(
+        for type: TypeSyntax,
+        allowsNoncopyable: Bool,
+        errors: inout [DiagnosticError]
+    ) -> BridgeType? {
         if let attributedType = type.as(AttributedTypeSyntax.self) {
-            return lookupType(for: attributedType.baseType, errors: &errors)
+            return lookupType(
+                for: attributedType.baseType,
+                allowsNoncopyable: allowsNoncopyable,
+                errors: &errors
+            )
         }
 
         // any P
         if let existentialType = type.as(SomeOrAnyTypeSyntax.self),
             existentialType.someOrAnySpecifier.tokenKind == .keyword(.any)
         {
-            return lookupType(for: existentialType.constraint, errors: &errors)
+            return lookupType(for: existentialType.constraint, allowsNoncopyable: false, errors: &errors)
         }
 
         // (T)
@@ -448,7 +458,7 @@ public final class SwiftToSkeleton {
             tupleType.elements.count == 1,
             let element = tupleType.elements.first
         {
-            return lookupType(for: element.type, errors: &errors)
+            return lookupType(for: element.type, allowsNoncopyable: allowsNoncopyable, errors: &errors)
         }
 
         // JSTypedArray<T>
@@ -467,7 +477,7 @@ public final class SwiftToSkeleton {
             let genericArgs = identifierType.genericArgumentClause?.arguments,
             genericArgs.count == 1,
             let argument = genericArgs.firstAsTypeSyntax,
-            let signatureType = lookupType(for: argument, errors: &errors),
+            let signatureType = lookupType(for: argument, allowsNoncopyable: false, errors: &errors),
             case .closure(let signature, false) = signatureType
         {
             return .closure(signature, useJSTypedClosure: true)
@@ -477,13 +487,19 @@ public final class SwiftToSkeleton {
         if let functionType = type.as(FunctionTypeSyntax.self) {
             var parameters: [BridgeType] = []
             for param in functionType.parameters {
-                guard let paramType = lookupType(for: param.type, errors: &errors) else {
+                guard let paramType = lookupType(for: param.type, allowsNoncopyable: false, errors: &errors) else {
                     return nil
                 }
                 parameters.append(paramType)
             }
 
-            guard let returnType = lookupType(for: functionType.returnClause.type, errors: &errors) else {
+            guard
+                let returnType = lookupType(
+                    for: functionType.returnClause.type,
+                    allowsNoncopyable: false,
+                    errors: &errors
+                )
+            else {
                 return nil
             }
 
@@ -538,7 +554,7 @@ public final class SwiftToSkeleton {
         // T?
         if let optionalType = type.as(OptionalTypeSyntax.self) {
             let wrappedType = optionalType.wrappedType
-            if let baseType = lookupType(for: wrappedType, errors: &errors) {
+            if let baseType = lookupType(for: wrappedType, allowsNoncopyable: allowsNoncopyable, errors: &errors) {
                 return .nullable(baseType, .null)
             }
         }
@@ -549,7 +565,7 @@ public final class SwiftToSkeleton {
             genericArgs.count == 1,
             let argType = TypeSyntax(genericArgs.first?.argument)
         {
-            if let baseType = lookupType(for: argType, errors: &errors) {
+            if let baseType = lookupType(for: argType, allowsNoncopyable: false, errors: &errors) {
                 return .nullable(baseType, .undefined)
             }
         }
@@ -562,7 +578,7 @@ public final class SwiftToSkeleton {
             genericArgs.count == 1,
             let argType = TypeSyntax(genericArgs.first?.argument)
         {
-            if let wrappedType = lookupType(for: argType, errors: &errors) {
+            if let wrappedType = lookupType(for: argType, allowsNoncopyable: false, errors: &errors) {
                 return .nullable(wrappedType, .undefined)
             }
         }
@@ -573,7 +589,7 @@ public final class SwiftToSkeleton {
             genericArgs.count == 1,
             let argType = TypeSyntax(genericArgs.first?.argument)
         {
-            if let baseType = lookupType(for: argType, errors: &errors) {
+            if let baseType = lookupType(for: argType, allowsNoncopyable: allowsNoncopyable, errors: &errors) {
                 return .nullable(baseType, .null)
             }
         }
@@ -586,13 +602,13 @@ public final class SwiftToSkeleton {
             genericArgs.count == 1,
             let argType = TypeSyntax(genericArgs.first?.argument)
         {
-            if let wrappedType = lookupType(for: argType, errors: &errors) {
+            if let wrappedType = lookupType(for: argType, allowsNoncopyable: allowsNoncopyable, errors: &errors) {
                 return .nullable(wrappedType, .null)
             }
         }
         // [T]
         if let arrayType = type.as(ArrayTypeSyntax.self) {
-            if let elementType = lookupType(for: arrayType.element, errors: &errors) {
+            if let elementType = lookupType(for: arrayType.element, allowsNoncopyable: false, errors: &errors) {
                 return .array(elementType)
             }
         }
@@ -603,7 +619,7 @@ public final class SwiftToSkeleton {
             genericArgs.count == 1,
             let argType = TypeSyntax(genericArgs.first?.argument)
         {
-            if let elementType = lookupType(for: argType, errors: &errors) {
+            if let elementType = lookupType(for: argType, allowsNoncopyable: false, errors: &errors) {
                 return .array(elementType)
             }
         }
@@ -616,15 +632,15 @@ public final class SwiftToSkeleton {
             genericArgs.count == 1,
             let argType = TypeSyntax(genericArgs.first?.argument)
         {
-            if let elementType = lookupType(for: argType, errors: &errors) {
+            if let elementType = lookupType(for: argType, allowsNoncopyable: false, errors: &errors) {
                 return .array(elementType)
             }
         }
         // [String: T]
         if let dictType = type.as(DictionaryTypeSyntax.self) {
-            if let keyType = lookupType(for: dictType.key, errors: &errors),
+            if let keyType = lookupType(for: dictType.key, allowsNoncopyable: false, errors: &errors),
                 keyType == .string,
-                let valueType = lookupType(for: dictType.value, errors: &errors)
+                let valueType = lookupType(for: dictType.value, allowsNoncopyable: false, errors: &errors)
             {
                 return .dictionary(valueType)
             }
@@ -636,10 +652,10 @@ public final class SwiftToSkeleton {
             genericArgs.count == 2,
             let keyArg = TypeSyntax(genericArgs.first?.argument),
             let valueArg = TypeSyntax(genericArgs.last?.argument),
-            let keyType = lookupType(for: keyArg, errors: &errors),
+            let keyType = lookupType(for: keyArg, allowsNoncopyable: false, errors: &errors),
             keyType == .string
         {
-            if let valueType = lookupType(for: valueArg, errors: &errors) {
+            if let valueType = lookupType(for: valueArg, allowsNoncopyable: false, errors: &errors) {
                 return .dictionary(valueType)
             }
         }
@@ -652,15 +668,19 @@ public final class SwiftToSkeleton {
             genericArgs.count == 2,
             let keyArg = TypeSyntax(genericArgs.first?.argument),
             let valueArg = TypeSyntax(genericArgs.last?.argument),
-            let keyType = lookupType(for: keyArg, errors: &errors),
+            let keyType = lookupType(for: keyArg, allowsNoncopyable: false, errors: &errors),
             keyType == .string
         {
-            if let valueType = lookupType(for: valueArg, errors: &errors) {
+            if let valueType = lookupType(for: valueArg, allowsNoncopyable: false, errors: &errors) {
                 return .dictionary(valueType)
             }
         }
         if let aliasDecl = typeDeclResolver.resolveTypeAlias(type) {
-            if let resolvedType = lookupType(for: aliasDecl.initializer.value, errors: &errors) {
+            if let resolvedType = lookupType(
+                for: aliasDecl.initializer.value,
+                allowsNoncopyable: allowsNoncopyable,
+                errors: &errors
+            ) {
                 return resolvedType
             }
         }
@@ -677,6 +697,18 @@ public final class SwiftToSkeleton {
             typeName = type.trimmedDescription
         }
         if let primitiveType = BridgeType(swiftType: typeName) {
+            if primitiveType.isNoncopyable, !allowsNoncopyable {
+                errors.append(
+                    DiagnosticError(
+                        node: type,
+                        message: "Noncopyable type '\(typeName)' is not supported in this position.",
+                        hint:
+                            "Use '\(typeName)' or '\(typeName)?' as a parameter or return type of a synchronous "
+                            + "function, or use 'JSObject' instead"
+                    )
+                )
+                return nil
+            }
             return primitiveType
         }
 
@@ -864,7 +896,9 @@ public final class SwiftToSkeleton {
         {
             return diagnoseChainedAlias()
         }
-        guard let targetType = lookupType(for: aliasTarget, errors: &errors) else { return nil }
+        guard let targetType = lookupType(for: aliasTarget, allowsNoncopyable: false, errors: &errors) else {
+            return nil
+        }
         if case .alias = targetType {
             // Alias declared in another module.
             return diagnoseChainedAlias()
@@ -1573,12 +1607,15 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
     /// Shared parameter parsing logic used by functions, initializers, and protocol methods
     private func parseParameters(
         from parameterClause: FunctionParameterClauseSyntax,
-        allowDefaults: Bool = true
+        allowDefaults: Bool = true,
+        allowsNoncopyable: Bool
     ) -> [Parameter] {
         var parameters: [Parameter] = []
 
         for param in parameterClause.parameters {
-            let resolvedType = withLookupErrors { self.parent.lookupType(for: param.type, errors: &$0) }
+            let resolvedType = withLookupErrors {
+                self.parent.lookupType(for: param.type, allowsNoncopyable: allowsNoncopyable, errors: &$0)
+            }
             guard let type = resolvedType else {
                 continue  // Skip unsupported types
             }
@@ -1709,10 +1746,18 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
             )
         }
 
-        let parameters = parseParameters(from: node.signature.parameterClause, allowDefaults: true)
+        // An async thunk captures its parameters in an escaping closure, which cannot consume them.
+        let allowsNoncopyable = node.signature.effectSpecifiers?.asyncSpecifier == nil
+        let parameters = parseParameters(
+            from: node.signature.parameterClause,
+            allowDefaults: true,
+            allowsNoncopyable: allowsNoncopyable
+        )
         let returnType: BridgeType
         if let returnClause = node.signature.returnClause {
-            let resolvedType = withLookupErrors { self.parent.lookupType(for: returnClause.type, errors: &$0) }
+            let resolvedType = withLookupErrors {
+                self.parent.lookupType(for: returnClause.type, allowsNoncopyable: allowsNoncopyable, errors: &$0)
+            }
 
             if let type = resolvedType, case .nullable(let wrappedType, _) = type, wrappedType.isOptional {
                 diagnoseNestedOptional(node: returnClause.type, type: returnClause.type.trimmedDescription)
@@ -1957,7 +2002,11 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
                 )
             }
 
-            let parameters = parseParameters(from: node.signature.parameterClause, allowDefaults: true)
+            let parameters = parseParameters(
+                from: node.signature.parameterClause,
+                allowDefaults: true,
+                allowsNoncopyable: node.signature.effectSpecifiers?.asyncSpecifier == nil
+            )
 
             guard let effects = collectEffects(signature: node.signature) else {
                 return .skipChildren
@@ -1981,7 +2030,11 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
                 )
             }
 
-            let parameters = parseParameters(from: node.signature.parameterClause, allowDefaults: true)
+            let parameters = parseParameters(
+                from: node.signature.parameterClause,
+                allowDefaults: true,
+                allowsNoncopyable: false
+            )
 
             guard let effects = collectEffects(signature: node.signature) else {
                 return .skipChildren
@@ -2099,7 +2152,10 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
                 continue
             }
 
-            guard let propertyType = withLookupErrors({ self.parent.lookupType(for: typeAnnotation.type, errors: &$0) })
+            guard
+                let propertyType = withLookupErrors({
+                    self.parent.lookupType(for: typeAnnotation.type, allowsNoncopyable: false, errors: &$0)
+                })
             else {
                 continue
             }
@@ -2562,7 +2618,7 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
 
                     guard
                         let fieldType = withLookupErrors({
-                            self.parent.lookupType(for: typeAnnotation.type, errors: &$0)
+                            self.parent.lookupType(for: typeAnnotation.type, allowsNoncopyable: false, errors: &$0)
                         })
                     else {
                         continue
@@ -2655,11 +2711,17 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
 
         let name = node.name.text
 
-        let parameters = parseParameters(from: node.signature.parameterClause, allowDefaults: false)
+        let parameters = parseParameters(
+            from: node.signature.parameterClause,
+            allowDefaults: false,
+            allowsNoncopyable: false
+        )
 
         let returnType: BridgeType
         if let returnClause = node.signature.returnClause {
-            let resolvedType = withLookupErrors { self.parent.lookupType(for: returnClause.type, errors: &$0) }
+            let resolvedType = withLookupErrors {
+                self.parent.lookupType(for: returnClause.type, allowsNoncopyable: false, errors: &$0)
+            }
 
             if let type = resolvedType, case .nullable(let wrappedType, _) = type, wrappedType.isOptional {
                 diagnoseNestedOptional(node: returnClause.type, type: returnClause.type.trimmedDescription)
@@ -2716,7 +2778,10 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
                 continue
             }
 
-            guard let propertyType = withLookupErrors({ self.parent.lookupType(for: typeAnnotation.type, errors: &$0) })
+            guard
+                let propertyType = withLookupErrors({
+                    self.parent.lookupType(for: typeAnnotation.type, allowsNoncopyable: false, errors: &$0)
+                })
             else {
                 continue
             }
@@ -2817,7 +2882,11 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
             }
             if let parameterClause = element.parameterClause {
                 for param in parameterClause.parameters {
-                    guard let bridgeType = withLookupErrors({ parent.lookupType(for: param.type, errors: &$0) }) else {
+                    guard
+                        let bridgeType = withLookupErrors({
+                            parent.lookupType(for: param.type, allowsNoncopyable: false, errors: &$0)
+                        })
+                    else {
                         continue
                     }
 
@@ -3289,7 +3358,11 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
             return nil
         }
 
-        guard let valueType = withLookupErrors({ parent.lookupType(for: firstParam.type, errors: &$0) }) else {
+        guard
+            let valueType = withLookupErrors({
+                parent.lookupType(for: firstParam.type, allowsNoncopyable: true, errors: &$0)
+            })
+        else {
             return nil
         }
 
@@ -3722,7 +3795,8 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
             guard
                 let resolved = lookupTypeWithGenerics(
                     for: returnTypeSyntax,
-                    genericParameterNames: genericParameterNames
+                    genericParameterNames: genericParameterNames,
+                    allowsNoncopyable: !effects.isAsync
                 )
             else {
                 return nil
@@ -3794,7 +3868,9 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
         guard let (identifier, type) = extractPropertyInfo(node) else {
             return nil
         }
-        guard let propertyType = withLookupErrors({ parent.lookupType(for: type, errors: &$0) }) else {
+        guard
+            let propertyType = withLookupErrors({ parent.lookupType(for: type, allowsNoncopyable: false, errors: &$0) })
+        else {
             return nil
         }
         let propertyName = SwiftToSkeleton.normalizeIdentifier(identifier.identifier.text)
@@ -3847,7 +3923,8 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
 
     private func lookupTypeWithGenerics(
         for type: TypeSyntax,
-        genericParameterNames: [String]
+        genericParameterNames: [String],
+        allowsNoncopyable: Bool
     ) -> BridgeType? {
         switch resolveGenericTypeReference(for: type, genericParameterNames: genericParameterNames) {
         case .resolved(let bridgeType):
@@ -3857,7 +3934,9 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
                 errors.append(DiagnosticError(node: Syntax(type), message: message))
                 return nil
             }
-            return withLookupErrors { parent.lookupType(for: type, errors: &$0) }
+            return withLookupErrors {
+                parent.lookupType(for: type, allowsNoncopyable: allowsNoncopyable, errors: &$0)
+            }
         }
     }
 
@@ -3876,7 +3955,12 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
                 )
                 return nil
             }
-            guard let bridgeType = lookupTypeWithGenerics(for: type, genericParameterNames: genericParameterNames)
+            guard
+                let bridgeType = lookupTypeWithGenerics(
+                    for: type,
+                    genericParameterNames: genericParameterNames,
+                    allowsNoncopyable: true
+                )
             else {
                 return nil
             }

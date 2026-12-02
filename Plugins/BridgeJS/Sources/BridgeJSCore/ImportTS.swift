@@ -800,6 +800,8 @@ struct SwiftSignatureBuilder {
         switch type {
         case .closure(_, useJSTypedClosure: false):
             return "@escaping \(type.swiftType)"
+        case _ where type.isNoncopyable:
+            return "borrowing \(type.swiftType)"
         default:
             return buildTypeSyntax(from: type)
         }
@@ -948,7 +950,7 @@ extension BridgeType {
         case .float: return .float
         case .double: return .double
         case .string: return .string
-        case .jsObject: return .jsObject
+        case .jsObject, .jsUniqueRef: return .jsObject
         case .jsValue: return .jsValue
         case .void: return .void
         case .closure:
@@ -1017,7 +1019,7 @@ extension BridgeType {
         case .float: return .float
         case .double: return .double
         case .string: return .string
-        case .jsObject: return .jsObject
+        case .jsObject, .jsUniqueRef: return .jsObject
         case .jsValue: return .jsValue
         case .void: return .void
         case .closure:
@@ -1046,8 +1048,9 @@ extension BridgeType {
         case .nullable(let wrappedType, _):
             // jsObject uses the stack ABI for optionals — the thunk returns void and the
             // value (plus isSome discriminator) flows through the stacks.
-            if case .jsObject = wrappedType {
-                return LiftingReturnInfo(valueToLift: nil)
+            switch wrappedType {
+            case .jsObject, .jsUniqueRef: return LiftingReturnInfo(valueToLift: nil)
+            default: break
             }
             let wrappedInfo = try wrappedType.liftingReturnInfo(context: context)
             return LiftingReturnInfo(valueToLift: wrappedInfo.valueToLift)
