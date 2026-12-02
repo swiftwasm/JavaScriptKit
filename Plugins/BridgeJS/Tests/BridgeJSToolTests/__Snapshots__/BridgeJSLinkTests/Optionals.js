@@ -640,7 +640,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     let ret = swift.memory.getObject(self).boolOrNull;
                     const isSome = ret != null;
-                    bjs["swift_js_return_optional_bool"](isSome ? 1 : 0, isSome ? (ret ? 1 : 0) : 0);
+                    return isSome ? (ret ? 1 : 0) : -1;
                 } catch (error) {
                     setException(error);
                 }
@@ -649,7 +649,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     let ret = swift.memory.getObject(self).boolOrUndefined;
                     const isSome = ret !== undefined;
-                    bjs["swift_js_return_optional_bool"](isSome ? 1 : 0, isSome ? (ret ? 1 : 0) : 0);
+                    return isSome ? (ret ? 1 : 0) : -1;
                 } catch (error) {
                     setException(error);
                 }
@@ -811,7 +811,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     let ret = swift.memory.getObject(self).roundTripBoolOrNull(valueIsSome ? valueWrappedValue !== 0 : null);
                     const isSome = ret != null;
-                    bjs["swift_js_return_optional_bool"](isSome ? 1 : 0, isSome ? (ret ? 1 : 0) : 0);
+                    return isSome ? (ret ? 1 : 0) : -1;
                 } catch (error) {
                     setException(error);
                 }
@@ -820,7 +820,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     let ret = swift.memory.getObject(self).roundTripBoolOrUndefined(valueIsSome ? valueWrappedValue !== 0 : undefined);
                     const isSome = ret !== undefined;
-                    bjs["swift_js_return_optional_bool"](isSome ? 1 : 0, isSome ? (ret ? 1 : 0) : 0);
+                    return isSome ? (ret ? 1 : 0) : -1;
                 } catch (error) {
                     setException(error);
                 }

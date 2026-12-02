@@ -49,6 +49,7 @@ import JavaScriptKit
     @JSFunction static func jsMakeIntToInt(_ base: Int) throws(JSException) -> (Int) -> Int
     @JSFunction static func jsMakeDoubleToDouble(_ base: Double) throws(JSException) -> (Double) -> Double
     @JSFunction static func jsMakeStringToString(_ `prefix`: String) throws(JSException) -> (String) -> String
+    @JSFunction static func jsMakeOptionalBoolNegate() throws(JSException) -> (Bool?) -> Bool?
 
     @JSFunction static func jsCallTwice(
         _ value: Int,
@@ -205,6 +206,13 @@ final class ClosureSupportTests: XCTestCase {
     func testClosureReturnStringToString() throws {
         let c = try ClosureSupportImports.jsMakeStringToString("Hello, ")
         XCTAssertEqual(c("world!"), "Hello, world!")
+    }
+
+    func testClosureReturnOptionalBoolToOptionalBool() throws {
+        let c = try ClosureSupportImports.jsMakeOptionalBoolNegate()
+        XCTAssertNil(c(nil))
+        XCTAssertEqual(c(true), false)
+        XCTAssertEqual(c(false), true)
     }
 
     func testClosureParameterIntToVoid() throws {
