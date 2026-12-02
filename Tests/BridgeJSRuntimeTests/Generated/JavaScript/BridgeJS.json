@@ -28071,6 +28071,20 @@
                     }
                   }
                 }
+              },
+              {
+                "accessLevel" : "internal",
+                "name" : "peer",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSClassWithArrayMembers"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
               }
             ],
             "methods" : [
@@ -28171,6 +28185,35 @@
 
                   }
                 }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "isPeer",
+                "parameters" : [
+                  {
+                    "name" : "other",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsObject" : {
+                            "_0" : "JSClassWithArrayMembers"
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "bool" : {
+
+                  }
+                }
               }
             ],
             "name" : "JSClassWithArrayMembers",
@@ -28203,6 +28246,21 @@
 
                       }
                     }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "functionName" : "peer_set",
+                "name" : "peer",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSClassWithArrayMembers"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               }
@@ -28264,6 +28322,74 @@
                 "returnType" : {
                   "jsObject" : {
                     "_0" : "JSClassWithArrayMembers"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "roundTripOptionalJSClass",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsObject" : {
+                            "_0" : "JSClassWithArrayMembers"
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSClassWithArrayMembers"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "roundTripUndefinedOrJSClass",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsObject" : {
+                            "_0" : "JSClassWithArrayMembers"
+                          }
+                        },
+                        "_1" : "undefined"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSClassWithArrayMembers"
+                      }
+                    },
+                    "_1" : "undefined"
                   }
                 }
               }
