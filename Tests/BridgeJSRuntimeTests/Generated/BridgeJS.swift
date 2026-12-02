@@ -18191,6 +18191,18 @@ fileprivate func bjs_AsyncImportImports_jsAsyncReturnNonPromise_static_extern(_ 
     return bjs_AsyncImportImports_jsAsyncReturnNonPromise_static_extern(resolveRef, rejectRef, v)
 }
 
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_AsyncImportImports_jsAsyncResolveUnloweredStringArray_static")
+fileprivate func bjs_AsyncImportImports_jsAsyncResolveUnloweredStringArray_static_extern(_ resolveRef: Int32, _ rejectRef: Int32) -> Void
+#else
+fileprivate func bjs_AsyncImportImports_jsAsyncResolveUnloweredStringArray_static_extern(_ resolveRef: Int32, _ rejectRef: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_AsyncImportImports_jsAsyncResolveUnloweredStringArray_static(_ resolveRef: Int32, _ rejectRef: Int32) -> Void {
+    return bjs_AsyncImportImports_jsAsyncResolveUnloweredStringArray_static_extern(resolveRef, rejectRef)
+}
+
 func _$AsyncImportImports_jsAsyncRoundTripVoid() async throws(JSException) -> Void {
     try await _bjs_awaitPromise(makeResolveClosure: {
             JSTypedClosure<() -> Void>($0)
@@ -18357,6 +18369,17 @@ func _$AsyncImportImports_jsAsyncReturnNonPromise(_ v: Double) async throws(JSEx
         }) { resolveRef, rejectRef in
         let vValue = v.bridgeJSLowerParameter()
         bjs_AsyncImportImports_jsAsyncReturnNonPromise_static(resolveRef, rejectRef, vValue)
+    }
+    return resolved
+}
+
+func _$AsyncImportImports_jsAsyncResolveUnloweredStringArray() async throws(JSException) -> [String] {
+    let resolved = try await _bjs_awaitPromise(makeResolveClosure: {
+            JSTypedClosure<(sending [String]) -> Void>.sending($0)
+        }, makeRejectClosure: {
+            JSTypedClosure<(sending JSValue) -> Void>.sending($0)
+        }) { resolveRef, rejectRef in
+        bjs_AsyncImportImports_jsAsyncResolveUnloweredStringArray_static(resolveRef, rejectRef)
     }
     return resolved
 }
