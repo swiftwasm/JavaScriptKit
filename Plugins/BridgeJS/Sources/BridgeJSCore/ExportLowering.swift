@@ -24,11 +24,17 @@ final class ExportLowering {
 
     private func bridgeType(
         for type: SwiftType,
+        allowsNoncopyable: Bool,
         anchor: some SyntaxProtocol,
         file: String
     ) -> BridgeType? {
         var lookupErrors: [DiagnosticError] = []
-        let result = context.bridgeType(for: type, anchor: anchor, errors: &lookupErrors)
+        let result = context.bridgeType(
+            for: type,
+            allowsNoncopyable: allowsNoncopyable,
+            anchor: anchor,
+            errors: &lookupErrors
+        )
         errors.append(contentsOf: lookupErrors.map { (file: file, diagnostic: $0) })
         return result
     }
@@ -43,7 +49,7 @@ final class ExportLowering {
             errors.append(contentsOf: lookupErrors.map { (file: file, diagnostic: $0) })
             return nil
         }
-        return bridgeType(for: swiftType, anchor: syntax, file: file)
+        return bridgeType(for: swiftType, allowsNoncopyable: false, anchor: syntax, file: file)
     }
 
     private func diagnoseNestedOptional(node: some SyntaxProtocol, file: String, type: String) {
@@ -58,7 +64,7 @@ final class ExportLowering {
     // MARK: Contexts
 
     /// Where an exported member lives; drives namespace inheritance, static
-    /// context, and ABI names — the equivalent of the old walker's state.
+    /// context, and ABI names.
     private enum MemberContext {
         case topLevel
         case classBody(ExportedClass)
@@ -99,20 +105,7 @@ final class ExportLowering {
         // `@JSClass` types belong to the imported skeleton.
         guard !attributes.hasAttribute(name: "JSClass") else { return }
 
-        guard let jsAttribute = attributes.firstJSAttribute else {
-            // Members reached this type through an extension of a type that
-            // isn't `@JS` — the old collector diagnosed the extension itself.
-            for member in type.methods + type.initializers + type.variables
-            where member.declAttributeList?.hasJSFamilyAttribute() == true {
-                diagnose(
-                    node: member.swiftDecl,
-                    file: member.sourceFilePath ?? file,
-                    message: "Unsupported type '\(nominal.name)'.",
-                    hint: "You can only extend `@JS` annotated types defined in the same module"
-                )
-            }
-            return
-        }
+        guard let jsAttribute = attributes.firstJSAttribute else { return }
 
         if let aliasTarget = SwiftToSkeleton.extractAliasTarget(from: jsAttribute) {
             recordAlias(type: type, jsAttribute: jsAttribute, aliasTarget: aliasTarget, into: &skeleton)
@@ -120,7 +113,14 @@ final class ExportLowering {
         }
 
         switch nominal.kind {
-        case .class, .actor:
+        case .actor:
+            diagnose(
+                node: jsAttribute,
+                file: file,
+                message: "@JS is not supported on actors",
+                hint: "Use a @JS class instead"
+            )
+        case .class:
             lowerClass(type, jsAttribute: jsAttribute, into: &skeleton)
         case .struct:
             lowerStruct(type, jsAttribute: jsAttribute, into: &skeleton)
@@ -135,6 +135,7 @@ final class ExportLowering {
 
     private struct NamespaceResolution {
         let namespace: [String]?
+        var jsNamespace: [String]? = nil
         let isValid: Bool
     }
 
@@ -145,7 +146,7 @@ final class ExportLowering {
         declarationType: String
     ) -> NamespaceResolution {
         let attributeNamespace = SwiftToSkeleton.extractNamespace(from: jsAttribute)
-        let computedNamespace = context.namespaceFromEnclosingNamespaceEnums(of: nominal.parent)
+        let computedNamespace = context.namespace(from: nominal.parent, includeParentTypes: true)
 
         if computedNamespace != nil && attributeNamespace != nil {
             diagnose(
@@ -158,15 +159,12 @@ final class ExportLowering {
             return NamespaceResolution(namespace: nil, isValid: false)
         }
 
-        return NamespaceResolution(namespace: computedNamespace ?? attributeNamespace, isValid: true)
-    }
-
-    private func effectiveNamespace(
-        resolvedNamespace: [String]?,
-        parentTypeNamespace: [String]?
-    ) -> [String]? {
-        let combined = (parentTypeNamespace ?? []) + (resolvedNamespace ?? [])
-        return combined.isEmpty ? nil : combined
+        let jsNamespace = context.namespace(from: nominal.parent, includeParentTypes: true, useJSNames: true)
+        return NamespaceResolution(
+            namespace: computedNamespace ?? attributeNamespace,
+            jsNamespace: jsNamespace != computedNamespace ? jsNamespace : nil,
+            isValid: true
+        )
     }
 
     /// Requires the node to have at least internal access control.
@@ -223,14 +221,11 @@ final class ExportLowering {
         let file = nominal.sourceFilePath
         let node = nominal.syntax
 
-        diagnoseUnsupportedJSName(from: jsAttribute, file: file)
+        let jsName = extractValidatedJSName(from: jsAttribute, file: file)
 
         let namespaceResult = resolveNamespace(from: jsAttribute, for: nominal, file: file, declarationType: "class")
         guard namespaceResult.isValid else { return }
-        let namespace = effectiveNamespace(
-            resolvedNamespace: namespaceResult.namespace,
-            parentTypeNamespace: context.namespaceFromEnclosingTypes(of: nominal.parent)
-        )
+        let namespace = namespaceResult.namespace
         let swiftCallName = context.swiftCallName(for: nominal)
         let explicitAccessControl = explicitAtLeastInternalAccessControl(
             for: node,
@@ -243,12 +238,14 @@ final class ExportLowering {
 
         var klass = ExportedClass(
             name: nominal.name,
+            jsName: jsName,
             swiftCallName: swiftCallName,
             explicitAccessControl: explicitAccessControl,
             constructor: nil,
             methods: [],
             properties: [],
             namespace: namespace,
+            jsNamespace: namespaceResult.jsNamespace,
             identityMode: identityMode,
             documentation: SwiftToSkeleton.extractDocumentation(from: node),
             isFinal: isFinal
@@ -256,7 +253,7 @@ final class ExportLowering {
 
         let memberContext = MemberContext.classBody(klass)
 
-        for initializer in type.initializers {
+        for initializer in context.sourceOrdered(type.initializers) {
             guard let initNode = initializer.swiftDecl.as(InitializerDeclSyntax.self),
                 let initJSAttribute = initNode.attributes.firstJSAttribute
             else { continue }
@@ -274,7 +271,8 @@ final class ExportLowering {
                 semantic: initializer.functionSignature.parameters,
                 syntax: initNode.signature.parameterClause,
                 file: initFile,
-                allowDefaults: true
+                allowDefaults: true,
+                allowsNoncopyable: initNode.signature.effectSpecifiers?.asyncSpecifier == nil
             )
             guard let effects = collectEffects(signature: initNode.signature, file: initFile) else {
                 continue
@@ -287,7 +285,7 @@ final class ExportLowering {
             )
         }
 
-        for method in type.methods {
+        for method in context.sourceOrdered(type.methods) {
             guard let methodNode = method.swiftDecl.as(FunctionDeclSyntax.self),
                 methodNode.attributes.firstJSAttribute != nil
             else { continue }
@@ -319,14 +317,11 @@ final class ExportLowering {
         let file = nominal.sourceFilePath
         let node = nominal.syntax
 
-        diagnoseUnsupportedJSName(from: jsAttribute, file: file)
+        let jsName = extractValidatedJSName(from: jsAttribute, file: file)
 
         let namespaceResult = resolveNamespace(from: jsAttribute, for: nominal, file: file, declarationType: "struct")
         guard namespaceResult.isValid else { return }
-        let namespace = effectiveNamespace(
-            resolvedNamespace: namespaceResult.namespace,
-            parentTypeNamespace: context.namespaceFromEnclosingTypes(of: nominal.parent)
-        )
+        let namespace = namespaceResult.namespace
         let swiftCallName = context.swiftCallName(for: nominal)
         let explicitAccessControl = explicitAtLeastInternalAccessControl(
             for: node,
@@ -370,18 +365,20 @@ final class ExportLowering {
 
         var exportedStruct = ExportedStruct(
             name: nominal.name,
+            jsName: jsName,
             swiftCallName: swiftCallName,
             explicitAccessControl: explicitAccessControl,
             properties: properties,
             constructor: nil,
             methods: [],
             namespace: namespace,
+            jsNamespace: namespaceResult.jsNamespace,
             documentation: SwiftToSkeleton.extractDocumentation(from: node)
         )
 
         let memberContext = MemberContext.structBody(exportedStruct)
 
-        for initializer in type.initializers {
+        for initializer in context.sourceOrdered(type.initializers) {
             guard let initNode = initializer.swiftDecl.as(InitializerDeclSyntax.self),
                 let initJSAttribute = initNode.attributes.firstJSAttribute
             else { continue }
@@ -399,9 +396,19 @@ final class ExportLowering {
                 semantic: initializer.functionSignature.parameters,
                 syntax: initNode.signature.parameterClause,
                 file: initFile,
-                allowDefaults: true
+                allowDefaults: true,
+                allowsNoncopyable: false
             )
             guard let effects = collectEffects(signature: initNode.signature, file: initFile) else {
+                continue
+            }
+            if effects.isAsync || effects.isThrows {
+                diagnose(
+                    node: initNode,
+                    file: initFile,
+                    message: "@JS struct initializer cannot be async or throw",
+                    hint: "BridgeJS calls this initializer to rebuild struct values passed from JavaScript"
+                )
                 continue
             }
             exportedStruct.constructor = ExportedConstructor(
@@ -412,7 +419,7 @@ final class ExportLowering {
             )
         }
 
-        for method in type.methods {
+        for method in context.sourceOrdered(type.methods) {
             guard let methodNode = method.swiftDecl.as(FunctionDeclSyntax.self),
                 methodNode.attributes.firstJSAttribute != nil
             else { continue }
@@ -440,7 +447,7 @@ final class ExportLowering {
         file: String
     ) {
         guard let constructor = exportedStruct.constructor else {
-            // No explicit @JS init — synthesized memberwise init is assumed,
+            // No explicit @JS init - synthesized memberwise init is assumed,
             // which always matches declaration order.
             return
         }
@@ -482,7 +489,7 @@ final class ExportLowering {
         let file = nominal.sourceFilePath
         guard let node = nominal.syntax.as(EnumDeclSyntax.self) else { return }
 
-        diagnoseUnsupportedJSName(from: jsAttribute, file: file)
+        let jsName = extractValidatedJSName(from: jsAttribute, file: file)
 
         let rawTypeString = node.inheritanceClause?.inheritedTypes.first { inheritedType in
             SwiftEnumRawType.supportedTypeNames.contains(inheritedType.type.trimmedDescription)
@@ -490,10 +497,7 @@ final class ExportLowering {
 
         let namespaceResult = resolveNamespace(from: jsAttribute, for: nominal, file: file, declarationType: "enum")
         guard namespaceResult.isValid else { return }
-        let namespace = effectiveNamespace(
-            resolvedNamespace: namespaceResult.namespace,
-            parentTypeNamespace: context.namespaceFromEnclosingTypes(of: nominal.parent)
-        )
+        let namespace = namespaceResult.namespace
         let emitStyle = SwiftToSkeleton.extractEnumStyle(from: jsAttribute) ?? .const
         let swiftCallName = context.swiftCallName(for: nominal)
         let explicitAccessControl = explicitAtLeastInternalAccessControl(
@@ -502,21 +506,15 @@ final class ExportLowering {
             message: "Enum visibility must be at least internal"
         )
 
-        let tsFullPath: String
-        if let namespace, !namespace.isEmpty {
-            tsFullPath = namespace.joined(separator: ".") + "." + nominal.name
-        } else {
-            tsFullPath = nominal.name
-        }
-
         var exportedEnum = ExportedEnum(
             name: nominal.name,
+            jsName: jsName,
             swiftCallName: swiftCallName,
-            tsFullPath: tsFullPath,
             explicitAccessControl: explicitAccessControl,
             cases: [],
             rawType: SwiftEnumRawType(rawTypeString),
             namespace: namespace,
+            jsNamespace: namespaceResult.jsNamespace,
             emitStyle: emitStyle,
             staticMethods: [],
             staticProperties: [],
@@ -525,8 +523,9 @@ final class ExportLowering {
 
         for enumCase in type.cases {
             guard let caseDecl = enumCase.swiftDecl.as(EnumCaseDeclSyntax.self) else { continue }
+            let caseName = SwiftToSkeleton.normalizeIdentifier(enumCase.name)
             let element = caseDecl.elements.first {
-                SwiftToSkeleton.normalizeIdentifier($0.name.text) == enumCase.name
+                SwiftToSkeleton.normalizeIdentifier($0.name.text) == caseName
             }
             let rawValue: String?
             if exportedEnum.rawType != nil {
@@ -542,14 +541,21 @@ final class ExportLowering {
                 } else {
                     anchor = Syntax(caseDecl)
                 }
-                guard let valueType = bridgeType(for: parameter.type, anchor: anchor, file: file) else {
+                guard
+                    let valueType = bridgeType(
+                        for: parameter.type,
+                        allowsNoncopyable: false,
+                        anchor: anchor,
+                        file: file
+                    )
+                else {
                     continue
                 }
                 associatedValues.append(AssociatedValue(label: parameter.name, type: valueType))
             }
             exportedEnum.cases.append(
                 EnumCase(
-                    name: enumCase.name,
+                    name: caseName,
                     rawValue: rawValue,
                     associatedValues: associatedValues
                 )
@@ -558,7 +564,7 @@ final class ExportLowering {
 
         let memberContext = MemberContext.enumBody(exportedEnum)
 
-        for initializer in type.initializers
+        for initializer in context.sourceOrdered(type.initializers)
         where initializer.swiftDecl.asProtocol((any WithAttributesSyntax).self)?.attributes.hasJSAttribute() == true {
             diagnose(
                 node: initializer.swiftDecl,
@@ -567,7 +573,7 @@ final class ExportLowering {
             )
         }
 
-        for method in type.methods {
+        for method in context.sourceOrdered(type.methods) {
             guard let methodNode = method.swiftDecl.as(FunctionDeclSyntax.self),
                 methodNode.attributes.firstJSAttribute != nil
             else { continue }
@@ -585,7 +591,6 @@ final class ExportLowering {
             exportedEnum.staticProperties.append(property)
         }
 
-        // Post-processing checks that the old walker performed in visitPost.
         if case .tsEnum = emitStyle {
             if exportedEnum.rawType == .bool {
                 diagnose(
@@ -668,7 +673,7 @@ final class ExportLowering {
         let file = nominal.sourceFilePath
         let node = nominal.syntax
 
-        diagnoseUnsupportedJSName(from: jsAttribute, file: file)
+        let jsName = extractValidatedJSName(from: jsAttribute, file: file)
 
         let namespaceResult = resolveNamespace(
             from: jsAttribute,
@@ -677,18 +682,36 @@ final class ExportLowering {
             declarationType: "protocol"
         )
         guard namespaceResult.isValid else { return }
-        let namespace = effectiveNamespace(
-            resolvedNamespace: namespaceResult.namespace,
-            parentTypeNamespace: context.namespaceFromEnclosingTypes(of: nominal.parent)
-        )
+        let namespace = namespaceResult.namespace
         _ = explicitAtLeastInternalAccessControl(
             for: node,
             file: file,
             message: "Protocol visibility must be at least internal"
         )
 
+        var inheritedJSProtocols: [String] = []
+        for inherited in node.inheritanceClause?.inheritedTypes ?? [] {
+            guard let baseName = context.resolveJSProtocolConstraint(for: inherited.type) else { continue }
+            guard context.resolveNominal(inherited.type)?.moduleName == context.moduleName else {
+                diagnose(
+                    node: inherited,
+                    file: file,
+                    message: "Refining @JS protocol '\(baseName)' from another module is not supported yet.",
+                    hint:
+                        "Declare the inherited requirements on '\(nominal.name)' directly, or move the base protocol into this module."
+                )
+                return
+            }
+            if !inheritedJSProtocols.contains(baseName) {
+                inheritedJSProtocols.append(baseName)
+            }
+        }
+        let isGenericBridgeable = (node.inheritanceClause?.inheritedTypes ?? []).contains {
+            context.inheritsGenericBridgeability(for: $0.type)
+        }
+
         var methods: [ExportedFunction] = []
-        for method in type.methods {
+        for method in context.sourceOrdered(type.methods) {
             guard let methodNode = method.swiftDecl.as(FunctionDeclSyntax.self) else { continue }
             if let methodJSAttribute = methodNode.attributes.firstJSAttribute {
                 diagnoseUnsupportedJSName(from: methodJSAttribute, file: file)
@@ -698,13 +721,15 @@ final class ExportLowering {
                 semantic: method.functionSignature.parameters,
                 syntax: methodNode.signature.parameterClause,
                 file: file,
-                allowDefaults: false
+                allowDefaults: false,
+                allowsNoncopyable: false
             )
             guard
                 let returnType = lowerReturnType(
                     semantic: method.functionSignature.result.type,
                     syntax: methodNode.signature.returnClause,
-                    file: file
+                    file: file,
+                    allowsNoncopyable: false
                 )
             else { continue }
             guard let effects = collectEffects(signature: methodNode.signature, file: file) else {
@@ -730,7 +755,7 @@ final class ExportLowering {
 
         var properties: [ExportedProtocolProperty] = []
         var seenPropertyDecls = Set<SyntaxIdentifier>()
-        for variable in type.variables {
+        for variable in context.sourceOrdered(type.variables) {
             guard let varDecl = variable.swiftDecl.as(VariableDeclSyntax.self),
                 seenPropertyDecls.insert(varDecl.id).inserted
             else { continue }
@@ -776,15 +801,19 @@ final class ExportLowering {
         skeleton.protocols.append(
             ExportedProtocol(
                 name: nominal.name,
+                jsName: jsName,
                 methods: methods,
                 properties: properties,
                 namespace: namespace,
-                documentation: SwiftToSkeleton.extractDocumentation(from: node)
+                jsNamespace: namespaceResult.jsNamespace,
+                documentation: SwiftToSkeleton.extractDocumentation(from: node),
+                inheritedJSProtocols: inheritedJSProtocols.isEmpty ? nil : inheritedJSProtocols,
+                isGenericBridgeable: isGenericBridgeable ? true : nil
             )
         )
     }
 
-    static func hasOnlyGetter(_ accessorBlock: AccessorBlockSyntax?) -> Bool {
+    private static func hasOnlyGetter(_ accessorBlock: AccessorBlockSyntax?) -> Bool {
         switch accessorBlock?.accessors {
         case .accessors(let accessors):
             return !accessors.contains(where: { accessor in
@@ -810,6 +839,15 @@ final class ExportLowering {
         let nominal = type.swiftNominal
         let file = nominal.sourceFilePath
         let swiftCallName = context.swiftCallName(for: nominal)
+        if SwiftToSkeleton.extractJSNameArgument(from: jsAttribute) != nil {
+            diagnose(
+                node: jsAttribute,
+                file: file,
+                message: "A separate name for JavaScript is not supported on `@JS(as:)` types",
+                hint: "Remove the name argument; an alias adopts its target's representation"
+            )
+            return
+        }
         if SwiftToSkeleton.extractNamespace(from: jsAttribute) != nil {
             diagnose(
                 node: nominal.syntax,
@@ -877,7 +915,7 @@ final class ExportLowering {
         case .topLevel:
             computedNamespace = nil
         case .classBody, .structBody, .enumBody:
-            computedNamespace = context.namespaceFromEnclosingNamespaceEnums(of: function.enclosingNominal)
+            computedNamespace = context.namespace(from: function.enclosingNominal)
         }
 
         let finalNamespace: [String]?
@@ -905,17 +943,21 @@ final class ExportLowering {
             )
         }
 
+        // An async thunk captures its parameters in an escaping closure, which cannot consume them.
+        let allowsNoncopyable = node.signature.effectSpecifiers?.asyncSpecifier == nil
         let parameters = lowerParameters(
             semantic: function.functionSignature.parameters,
             syntax: node.signature.parameterClause,
             file: file,
-            allowDefaults: true
+            allowDefaults: true,
+            allowsNoncopyable: allowsNoncopyable
         )
         guard
             let returnType = lowerReturnType(
                 semantic: function.functionSignature.result.type,
                 syntax: node.signature.returnClause,
-                file: file
+                file: file,
+                allowsNoncopyable: allowsNoncopyable
             )
         else { return nil }
 
@@ -979,7 +1021,7 @@ final class ExportLowering {
         var properties: [ExportedProperty] = []
         var seenDecls = Set<SyntaxIdentifier>()
 
-        for variable in type.variables {
+        for variable in context.sourceOrdered(type.variables) {
             guard let varDecl = variable.swiftDecl.as(VariableDeclSyntax.self),
                 let jsAttribute = varDecl.attributes.firstJSAttribute,
                 seenDecls.insert(varDecl.id).inserted
@@ -998,7 +1040,7 @@ final class ExportLowering {
                 )
             }
 
-            let computedNamespace = context.namespaceFromEnclosingNamespaceEnums(of: variable.enclosingNominal)
+            let computedNamespace = context.namespace(from: variable.enclosingNominal)
             let finalNamespace: [String]?
             if let computed = computedNamespace, !computed.isEmpty {
                 finalNamespace = computed
@@ -1089,14 +1131,22 @@ final class ExportLowering {
         semantic: [SwiftParameter],
         syntax: FunctionParameterClauseSyntax,
         file: String,
-        allowDefaults: Bool
+        allowDefaults: Bool,
+        allowsNoncopyable: Bool
     ) -> [Parameter] {
         var parameters: [Parameter] = []
         for (index, syntaxParam) in syntax.parameters.enumerated() {
             guard index < semantic.count else { break }
             let semanticParam = semantic[index]
 
-            guard let type = bridgeType(for: semanticParam.type, anchor: syntaxParam.type, file: file) else {
+            guard
+                let type = bridgeType(
+                    for: semanticParam.type,
+                    allowsNoncopyable: allowsNoncopyable,
+                    anchor: syntaxParam.type,
+                    file: file
+                )
+            else {
                 continue  // Skip unsupported types
             }
             if case .nullable(let wrappedType, _) = type, wrappedType.isOptional {
@@ -1104,7 +1154,7 @@ final class ExportLowering {
                 continue
             }
 
-            let name = syntaxParam.secondName?.text ?? syntaxParam.firstName.text
+            let name = SwiftToSkeleton.normalizeIdentifier(syntaxParam.secondName?.text ?? syntaxParam.firstName.text)
             let label = syntaxParam.firstName.text
 
             let defaultValue: DefaultValue?
@@ -1122,12 +1172,20 @@ final class ExportLowering {
     private func lowerReturnType(
         semantic: SwiftType,
         syntax: ReturnClauseSyntax?,
-        file: String
+        file: String,
+        allowsNoncopyable: Bool
     ) -> BridgeType? {
         guard let returnClause = syntax else {
             return .void
         }
-        guard let type = bridgeType(for: semantic, anchor: returnClause.type, file: file) else {
+        guard
+            let type = bridgeType(
+                for: semantic,
+                allowsNoncopyable: allowsNoncopyable,
+                anchor: returnClause.type,
+                file: file
+            )
+        else {
             return nil
         }
         if case .nullable(let wrappedType, _) = type, wrappedType.isOptional {
@@ -1194,7 +1252,7 @@ final class ExportLowering {
         from memberExpr: MemberAccessExprSyntax,
         type: BridgeType
     ) -> DefaultValue? {
-        let caseName = memberExpr.declName.baseName.text
+        let caseName = SwiftToSkeleton.normalizeIdentifier(memberExpr.declName.baseName.text)
 
         let enumName: String?
         switch type {
@@ -1313,10 +1371,10 @@ final class ExportLowering {
         switch type {
         case .swiftStruct(let name), .nullable(.swiftStruct(let name), _):
             isStructType = true
-            expectedTypeName = name.split(separator: ".").last.map(String.init)
+            expectedTypeName = name
         case .swiftHeapObject(let name), .nullable(.swiftHeapObject(let name), _):
             isStructType = false
-            expectedTypeName = name.split(separator: ".").last.map(String.init)
+            expectedTypeName = name
         default:
             diagnose(
                 node: funcCall,
@@ -1327,7 +1385,9 @@ final class ExportLowering {
             return nil
         }
 
-        guard let expectedTypeName = expectedTypeName, typeName == expectedTypeName else {
+        guard let expectedTypeName = expectedTypeName,
+            typeName == expectedTypeName.split(separator: ".").last.map(String.init)
+        else {
             diagnose(
                 node: funcCall,
                 file: file,
@@ -1364,7 +1424,7 @@ final class ExportLowering {
             return .structLiteral(typeName, fields)
         } else {
             if funcCall.arguments.isEmpty {
-                return .object(typeName)
+                return .object(expectedTypeName)
             }
 
             var constructorArgs: [DefaultValue] = []
@@ -1380,7 +1440,7 @@ final class ExportLowering {
                 }
                 constructorArgs.append(argValue)
             }
-            return .objectWithArguments(typeName, constructorArgs)
+            return .objectWithArguments(expectedTypeName, constructorArgs)
         }
     }
 
