@@ -34,6 +34,9 @@ extension Precision: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
 extension Ratio: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
 }
 
+extension ImportedFlag: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
+}
+
 @_expose(wasm, "bjs_setTheme")
 @_cdecl("bjs_setTheme")
 public func _bjs_setTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
@@ -104,9 +107,9 @@ public func _bjs_roundTripOptionalTSTheme(_ inputIsSome: Int32, _ inputBytes: In
 
 @_expose(wasm, "bjs_setFeatureFlag")
 @_cdecl("bjs_setFeatureFlag")
-public func _bjs_setFeatureFlag(_ flagBytes: Int32, _ flagLength: Int32) -> Void {
+public func _bjs_setFeatureFlag(_ flag: Int32) -> Void {
     #if arch(wasm32)
-    let flag = FeatureFlag.bridgeJSLiftParameter(flagBytes, flagLength)
+    let flag = FeatureFlag.bridgeJSLiftParameter(flag)
     setFeatureFlag(_: flag)
     #else
     fatalError("Only available on WebAssembly")
@@ -115,7 +118,7 @@ public func _bjs_setFeatureFlag(_ flagBytes: Int32, _ flagLength: Int32) -> Void
 
 @_expose(wasm, "bjs_getFeatureFlag")
 @_cdecl("bjs_getFeatureFlag")
-public func _bjs_getFeatureFlag() -> Void {
+public func _bjs_getFeatureFlag() -> Int32 {
     #if arch(wasm32)
     let ret = getFeatureFlag()
     return ret.bridgeJSLowerReturn()
@@ -126,9 +129,9 @@ public func _bjs_getFeatureFlag() -> Void {
 
 @_expose(wasm, "bjs_roundTripOptionalFeatureFlag")
 @_cdecl("bjs_roundTripOptionalFeatureFlag")
-public func _bjs_roundTripOptionalFeatureFlag(_ inputIsSome: Int32, _ inputBytes: Int32, _ inputLength: Int32) -> Void {
+public func _bjs_roundTripOptionalFeatureFlag(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
     #if arch(wasm32)
-    let input = Optional<FeatureFlag>.bridgeJSLiftParameter(inputIsSome, inputBytes, inputLength)
+    let input = Optional<FeatureFlag>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalFeatureFlag(_: input)
     return ret.bridgeJSLowerReturn()
     #else
@@ -526,6 +529,10 @@ extension Ratio: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = Ratio.bridgeJSMakeTypeHandle()
 }
 
+extension ImportedFlag: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = ImportedFlag.bridgeJSMakeTypeHandle()
+}
+
 #if arch(wasm32)
 @_extern(wasm, module: "TestModule", name: "bjs_takesFeatureFlag")
 fileprivate func bjs_takesFeatureFlag_extern(_ flagWord0: Int32, _ flagWord1: Int32, _ flagWord2: Int32) -> Void
@@ -538,7 +545,7 @@ fileprivate func bjs_takesFeatureFlag_extern(_ flagWord0: Int32, _ flagWord1: In
     return bjs_takesFeatureFlag_extern(flagWord0, flagWord1, flagWord2)
 }
 
-func _$takesFeatureFlag(_ flag: FeatureFlag) throws(JSException) -> Void {
+func _$takesFeatureFlag(_ flag: ImportedFlag) throws(JSException) -> Void {
     flag.bridgeJSWithLoweredParameter { (flagWord0, flagWord1, flagWord2) in
         bjs_takesFeatureFlag(flagWord0, flagWord1, flagWord2)
     }
@@ -559,12 +566,12 @@ fileprivate func bjs_returnsFeatureFlag_extern() -> Int32 {
     return bjs_returnsFeatureFlag_extern()
 }
 
-func _$returnsFeatureFlag() throws(JSException) -> FeatureFlag {
+func _$returnsFeatureFlag() throws(JSException) -> ImportedFlag {
     let ret = bjs_returnsFeatureFlag()
     if let error = _swift_js_take_exception() {
         throw error
     }
-    return FeatureFlag.bridgeJSLiftReturn(ret)
+    return ImportedFlag.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
@@ -586,6 +593,7 @@ public func _bjs_TestModule_register_type_handles() {
         SessionId.bridgeJSTypeID,
         Precision.bridgeJSTypeID,
         Ratio.bridgeJSTypeID,
+        ImportedFlag.bridgeJSTypeID,
     ]
     typeIds.withUnsafeBufferPointer { buffer in
         _bjs_TestModule_register_type_handles_extern(buffer.baseAddress, Int32(buffer.count))
