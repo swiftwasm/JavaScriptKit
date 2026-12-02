@@ -961,19 +961,13 @@ extension JSObject: _BridgedSwiftStackType {
     }
 }
 
-/// A protocol for noncopyable types that own one reference to a JavaScript object.
-///
-/// Parameters are lent to JavaScript, and everything else transfers ownership of the reference.
-public protocol _BridgedSwiftUniqueReference: ~Copyable {
-    // MARK: ImportTS
-    borrowing func bridgeJSLowerParameter() -> Int32
-    static func bridgeJSLiftReturn(_ id: Int32) -> Self
-    // MARK: ExportSwift
-    static func bridgeJSLiftParameter(_ id: Int32) -> Self
-    consuming func bridgeJSLowerReturn() -> Int32
-}
+extension JSUniqueRef: _JSUniqueBridgedClass {
+    public var jsRef: JSUniqueRef {
+        @_transparent _read { yield self }
+    }
+    public init(unsafelyWrapping jsRef: consuming JSUniqueRef) { self = jsRef }
+    public consuming func takeJSRef() -> JSUniqueRef { self }
 
-extension JSUniqueRef: _BridgedSwiftUniqueReference {
     // MARK: ImportTS
 
     /// Lends the reference to JavaScript. `self` keeps owning it.
@@ -997,29 +991,26 @@ extension JSUniqueRef: _BridgedSwiftUniqueReference {
 }
 
 extension _JSUniqueBridgedClass where Self: ~Copyable {
-    // These witness the conformance `@JSClass` adds in files that do not import the BridgeJS SPI,
-    // so they cannot be SPI themselves.
-
     // MARK: ImportTS
 
-    public borrowing func bridgeJSLowerParameter() -> Int32 {
+    @_spi(BridgeJS) public borrowing func bridgeJSLowerParameter() -> Int32 {
         jsRef.bridgeJSLowerParameter()
     }
-    public static func bridgeJSLiftReturn(_ id: Int32) -> Self {
+    @_spi(BridgeJS) public static func bridgeJSLiftReturn(_ id: Int32) -> Self {
         Self(unsafelyWrapping: JSUniqueRef.bridgeJSLiftReturn(id))
     }
 
     // MARK: ExportSwift
 
-    public static func bridgeJSLiftParameter(_ id: Int32) -> Self {
+    @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ id: Int32) -> Self {
         Self(unsafelyWrapping: JSUniqueRef.bridgeJSLiftParameter(id))
     }
-    public consuming func bridgeJSLowerReturn() -> Int32 {
+    @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() -> Int32 {
         takeJSRef().bridgeJSLowerReturn()
     }
 }
 
-extension Optional where Wrapped: _BridgedSwiftUniqueReference & ~Copyable {
+extension Optional where Wrapped: _JSUniqueBridgedClass & ~Copyable {
     // Same ABI as `Optional<JSObject>`: parameters are passed directly and returns go through the bridge stack.
 
     // MARK: ImportTS

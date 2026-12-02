@@ -34,8 +34,11 @@ extension _JSBridgedClass {
 
 /// A protocol that `~Copyable` `@JSClass` structs conform to.
 ///
-/// The conformance is automatically synthesized by `@JSClass`.
-public protocol _JSUniqueBridgedClass: _BridgedSwiftUniqueReference, ~Copyable {
+/// The conformance is automatically synthesized by `@JSClass`. `JSUniqueRef` conforms too, as a wrapper of itself.
+///
+/// The bridging methods must not be requirements of this protocol. Requirements are public, which would let
+/// code without the BridgeJS SPI create a second owner of a reference.
+public protocol _JSUniqueBridgedClass: ~Copyable {
     /// The reference to the wrapped JavaScript object, owned by this instance.
     var jsRef: JSUniqueRef { get }
 
