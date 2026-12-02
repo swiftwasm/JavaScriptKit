@@ -21,6 +21,7 @@ import { getImports as getAsyncImportImports, runAsyncWorksTests } from './Bridg
 import { getImports as getJSTypedArrayImports } from './BridgeJSRuntimeTests/JavaScript/JSTypedArrayTests.mjs';
 import { getImports as getIdentityModeTestImports } from './BridgeJSIdentityTests/JavaScript/IdentityModeTests.mjs';
 import { runJSNameTests } from './BridgeJSRuntimeTests/JavaScript/JSNameTests.mjs';
+import { getImports as getEnumBacktickedCaseImports } from './BridgeJSRuntimeTests/JavaScript/EnumBacktickedCaseTests.mjs';
 
 /** @type {import('../.build/plugins/PackageToJS/outputs/PackageTests/test.d.ts').SetupOptionsFn} */
 export async function setupOptions(options, context) {
@@ -224,6 +225,7 @@ export async function setupOptions(options, context) {
                 JSTypedArrayImports: getJSTypedArrayImports(importsContext),
                 IdentityModeTestImports: getIdentityModeTestImports(importsContext),
                 AliasImports: getAliasImports(importsContext),
+                EnumBacktickedCaseImports: getEnumBacktickedCaseImports(importsContext),
             };
         },
         addToCoreImports(importObject, importsContext) {

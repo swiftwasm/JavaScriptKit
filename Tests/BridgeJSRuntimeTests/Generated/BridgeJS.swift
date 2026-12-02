@@ -6145,6 +6145,108 @@ public func _bjs_DefaultArgumentExports_static_arrayMixedDefaults(_ prefixBytes:
     #endif
 }
 
+extension KeywordMode: _BridgedSwiftCaseEnum {
+    @_spi(BridgeJS) @_transparent public consuming func bridgeJSLowerParameter() -> Int32 {
+        return bridgeJSRawValue
+    }
+    @_spi(BridgeJS) @_transparent public static func bridgeJSLiftReturn(_ value: Int32) -> KeywordMode {
+        return bridgeJSLiftParameter(value)
+    }
+    @_spi(BridgeJS) @_transparent public static func bridgeJSLiftParameter(_ value: Int32) -> KeywordMode {
+        return KeywordMode(bridgeJSRawValue: value)!
+    }
+    @_spi(BridgeJS) @_transparent public consuming func bridgeJSLowerReturn() -> Int32 {
+        return bridgeJSLowerParameter()
+    }
+
+    @_spi(BridgeJS) @usableFromInline init?(bridgeJSRawValue: Int32) {
+        switch bridgeJSRawValue {
+        case 0:
+            self = .`default`
+        case 1:
+            self = .`class`
+        case 2:
+            self = .plain
+        default:
+            return nil
+        }
+    }
+
+    @_spi(BridgeJS) @usableFromInline var bridgeJSRawValue: Int32 {
+        switch self {
+        case .`default`:
+            return 0
+        case .`class`:
+            return 1
+        case .plain:
+            return 2
+        }
+    }
+}
+
+extension KeywordTheme: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
+}
+
+extension KeywordPayload: _BridgedSwiftAssociatedValueEnum {
+    @_spi(BridgeJS) @_transparent public static func bridgeJSStackPopPayload(_ caseId: Int32) -> KeywordPayload {
+        switch caseId {
+        case 0:
+            return .`default`(Int.bridgeJSStackPop())
+        case 1:
+            return .`case`(String.bridgeJSStackPop())
+        default:
+            fatalError("Unknown KeywordPayload case ID: \(caseId)")
+        }
+    }
+
+    @_spi(BridgeJS) @_transparent public consuming func bridgeJSStackPushPayload() -> Int32 {
+        switch self {
+        case .`default`(let param0):
+            param0.bridgeJSStackPush()
+            return Int32(0)
+        case .`case`(let param0):
+            param0.bridgeJSStackPush()
+            return Int32(1)
+        }
+    }
+}
+
+@_expose(wasm, "bjs_EnumBacktickedCaseExports_static_roundTripKeywordMode")
+@_cdecl("bjs_EnumBacktickedCaseExports_static_roundTripKeywordMode")
+public func _bjs_EnumBacktickedCaseExports_static_roundTripKeywordMode(_ value: Int32) -> Int32 {
+    #if arch(wasm32)
+    let value = KeywordMode.bridgeJSLiftParameter(value)
+    let ret = EnumBacktickedCaseExports.roundTripKeywordMode(_: value)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_EnumBacktickedCaseExports_static_roundTripKeywordTheme")
+@_cdecl("bjs_EnumBacktickedCaseExports_static_roundTripKeywordTheme")
+public func _bjs_EnumBacktickedCaseExports_static_roundTripKeywordTheme(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+    #if arch(wasm32)
+    let value = KeywordTheme.bridgeJSLiftParameter(valueBytes, valueLength)
+    let ret = EnumBacktickedCaseExports.roundTripKeywordTheme(_: value)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_EnumBacktickedCaseExports_static_roundTripKeywordPayload")
+@_cdecl("bjs_EnumBacktickedCaseExports_static_roundTripKeywordPayload")
+public func _bjs_EnumBacktickedCaseExports_static_roundTripKeywordPayload(_ value: Int32) -> Void {
+    #if arch(wasm32)
+    let value = KeywordPayload.bridgeJSLiftParameter(value)
+    let ret = EnumBacktickedCaseExports.roundTripKeywordPayload(_: value)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
 extension Direction: _BridgedSwiftCaseEnum {
     @_spi(BridgeJS) @_transparent public consuming func bridgeJSLowerParameter() -> Int32 {
         return bridgeJSRawValue
@@ -16667,6 +16769,18 @@ extension Workspace.Kind: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = Workspace.Kind.bridgeJSMakeTypeHandle()
 }
 
+extension KeywordMode: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = KeywordMode.bridgeJSMakeTypeHandle()
+}
+
+extension KeywordTheme: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = KeywordTheme.bridgeJSMakeTypeHandle()
+}
+
+extension KeywordPayload: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = KeywordPayload.bridgeJSMakeTypeHandle()
+}
+
 extension Direction: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = Direction.bridgeJSMakeTypeHandle()
 }
@@ -19080,6 +19194,94 @@ func _$DictionarySupportImports_jsRoundTripDictionaryDoubleArray(_ values: [Stri
         throw error
     }
     return [String: [Double]].bridgeJSLiftReturn()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_EnumBacktickedCaseImports_jsRoundTripKeywordMode_static")
+fileprivate func bjs_EnumBacktickedCaseImports_jsRoundTripKeywordMode_static_extern(_ value: Int32) -> Int32
+#else
+fileprivate func bjs_EnumBacktickedCaseImports_jsRoundTripKeywordMode_static_extern(_ value: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_EnumBacktickedCaseImports_jsRoundTripKeywordMode_static(_ value: Int32) -> Int32 {
+    return bjs_EnumBacktickedCaseImports_jsRoundTripKeywordMode_static_extern(value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_EnumBacktickedCaseImports_jsRoundTripKeywordTheme_static")
+fileprivate func bjs_EnumBacktickedCaseImports_jsRoundTripKeywordTheme_static_extern(_ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Int32
+#else
+fileprivate func bjs_EnumBacktickedCaseImports_jsRoundTripKeywordTheme_static_extern(_ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_EnumBacktickedCaseImports_jsRoundTripKeywordTheme_static(_ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Int32 {
+    return bjs_EnumBacktickedCaseImports_jsRoundTripKeywordTheme_static_extern(valueWord0, valueWord1, valueWord2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_EnumBacktickedCaseImports_jsKeywordThemeRawValue_static")
+fileprivate func bjs_EnumBacktickedCaseImports_jsKeywordThemeRawValue_static_extern(_ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Int32
+#else
+fileprivate func bjs_EnumBacktickedCaseImports_jsKeywordThemeRawValue_static_extern(_ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_EnumBacktickedCaseImports_jsKeywordThemeRawValue_static(_ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Int32 {
+    return bjs_EnumBacktickedCaseImports_jsKeywordThemeRawValue_static_extern(valueWord0, valueWord1, valueWord2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_EnumBacktickedCaseImports_runJsEnumBacktickedCaseTests_static")
+fileprivate func bjs_EnumBacktickedCaseImports_runJsEnumBacktickedCaseTests_static_extern() -> Void
+#else
+fileprivate func bjs_EnumBacktickedCaseImports_runJsEnumBacktickedCaseTests_static_extern() -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_EnumBacktickedCaseImports_runJsEnumBacktickedCaseTests_static() -> Void {
+    return bjs_EnumBacktickedCaseImports_runJsEnumBacktickedCaseTests_static_extern()
+}
+
+func _$EnumBacktickedCaseImports_jsRoundTripKeywordMode(_ value: KeywordMode) throws(JSException) -> KeywordMode {
+    let valueValue = value.bridgeJSLowerParameter()
+    let ret = bjs_EnumBacktickedCaseImports_jsRoundTripKeywordMode_static(valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return KeywordMode.bridgeJSLiftReturn(ret)
+}
+
+func _$EnumBacktickedCaseImports_jsRoundTripKeywordTheme(_ value: KeywordTheme) throws(JSException) -> KeywordTheme {
+    let ret0 = value.bridgeJSWithLoweredParameter { (valueWord0, valueWord1, valueWord2) in
+        let ret = bjs_EnumBacktickedCaseImports_jsRoundTripKeywordTheme_static(valueWord0, valueWord1, valueWord2)
+        return ret
+    }
+    let ret = ret0
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return KeywordTheme.bridgeJSLiftReturn(ret)
+}
+
+func _$EnumBacktickedCaseImports_jsKeywordThemeRawValue(_ value: KeywordTheme) throws(JSException) -> String {
+    let ret0 = value.bridgeJSWithLoweredParameter { (valueWord0, valueWord1, valueWord2) in
+        let ret = bjs_EnumBacktickedCaseImports_jsKeywordThemeRawValue_static(valueWord0, valueWord1, valueWord2)
+        return ret
+    }
+    let ret = ret0
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$EnumBacktickedCaseImports_runJsEnumBacktickedCaseTests() throws(JSException) -> Void {
+    bjs_EnumBacktickedCaseImports_runJsEnumBacktickedCaseTests_static()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
 }
 
 #if arch(wasm32)
@@ -22246,6 +22448,9 @@ public func _bjs_BridgeJSRuntimeTests_register_type_handles() {
         InnerTag.bridgeJSTypeID,
         AsyncImportedPayloadResult.bridgeJSTypeID,
         Workspace.Kind.bridgeJSTypeID,
+        KeywordMode.bridgeJSTypeID,
+        KeywordTheme.bridgeJSTypeID,
+        KeywordPayload.bridgeJSTypeID,
         Direction.bridgeJSTypeID,
         Status.bridgeJSTypeID,
         Theme.bridgeJSTypeID,
