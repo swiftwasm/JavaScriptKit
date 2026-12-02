@@ -2928,7 +2928,7 @@ extension BridgeJSLink {
 
         private func call(callExpr: String) throws {
             if effects.isAsync {
-                body.write("Promise.resolve(\(callExpr)).then(resolve, reject);")
+                body.write("Promise.resolve(\(callExpr)).then(resolve).catch(reject);")
                 return
             }
             if let name = returnType.referencedGenericName {

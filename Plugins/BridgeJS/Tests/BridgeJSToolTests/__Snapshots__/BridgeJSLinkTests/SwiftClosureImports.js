@@ -404,7 +404,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     const callback = swift.memory.getObject(callbackId);
                     const string = decodeString(param0Word0, param0Word1, param0Word2);
-                    Promise.resolve(callback(string)).then(resolve, reject);
+                    Promise.resolve(callback(string)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
