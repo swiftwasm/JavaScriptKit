@@ -2,10 +2,13 @@
 #define _CJavaScriptKit_WasmGlobalMacros_h
 
 // Define an inline getter for a Wasm global
+//
+// `volatile` is required because JavaScript can write to the global during an imported call.
+// Without it, the compiler may reuse a value read before the call.
 #define WASM_GLOBAL_DEFINE_INLINE_GETTER(name, core_type, c_type) \
     static inline c_type name##_get(void) { \
         c_type val; \
-        __asm__( \
+        __asm__ __volatile__( \
             ".globaltype " #name ", " #core_type "\n" \
             "global.get " #name "\n" \
             "local.set %0\n" \

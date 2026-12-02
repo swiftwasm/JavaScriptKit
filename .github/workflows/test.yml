@@ -18,6 +18,7 @@ jobs:
             wasi-backend: Node
             target: "wasm32-unknown-wasip1"
             build-system: swiftbuild
+            test-release: true
             env: |
               JAVASCRIPTKIT_DISABLE_TRACING_TRAIT=1
           - os: ubuntu-24.04
@@ -62,6 +63,9 @@ jobs:
         # Skip unit tests with uwasi because its proc_exit throws
         # unhandled promise rejection.
         if: ${{ matrix.entry.wasi-backend != 'MicroWASI' }}
+      - name: Run unit tests in release configuration
+        if: ${{ matrix.entry.test-release }}
+        run: make unittest BUILD_SYSTEM=${{ matrix.entry.build-system }} CONFIGURATION=release
       - name: Check if SwiftPM resources are stale
         run: |
           make regenerate_swiftpm_resources
