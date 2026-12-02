@@ -15,6 +15,7 @@ Swift types and their JavaScript/TypeScript equivalents at the BridgeJS boundary
 | `Optional<T>` | `null` or `T` | `T \| null` |
 | ``JSUndefinedOr`` `<T>` | `undefined` or `T` | `T \| undefined` |
 | ``JSObject`` | object | `object` |
+| ``JSUniqueRef`` | object | `any` |
 | ``JSValue`` | any | `any` |
 | ``JSTypedArray`` `<T>` | TypedArray | `Uint8Array`, `Float32Array`, etc. |
 
@@ -30,6 +31,24 @@ When using `JSTypedArray<T>` (or convenience typealiases) in `@JS` signatures, t
 | `JSTypedArray<Double>` / `JSFloat64Array` | `Float64Array` |
 
 See <doc:Exporting-Swift-Array> for usage details.
+
+### Noncopyable references
+
+``JSUniqueRef`` is the `~Copyable` counterpart of ``JSObject``. It avoids the Swift heap allocation and reference counting of a `JSObject`. Swift requires its parameters to be marked `borrowing` or `consuming`:
+
+```swift
+@JSFunction func makeNode() throws(JSException) -> JSUniqueRef
+@JSFunction func appendNode(_ node: borrowing JSUniqueRef) throws(JSException)
+
+@JS func identity(_ node: consuming JSUniqueRef) -> JSUniqueRef { node }
+```
+
+`JSUniqueRef` and `JSUniqueRef?` are supported as:
+
+- parameters of `@JSFunction` and `@JSSetter` declarations, and of synchronous `@JS` functions, methods, and class initializers
+- return types of synchronous `@JSFunction` and `@JS` functions and methods
+
+They are not supported elsewhere, such as in properties, struct fields, enum payloads, arrays, dictionaries, closures, protocols, and `async` returns. Use `JSObject` there; `JSObject(ref)` converts a `JSUniqueRef` by taking over its reference.
 
 ## Generic type parameters
 

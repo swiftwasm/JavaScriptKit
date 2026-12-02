@@ -12257,6 +12257,94 @@ public func _bjs_greetCount(_ count: Int32) -> Void {
     #endif
 }
 
+@_expose(wasm, "bjs_readJSUniqueRef")
+@_cdecl("bjs_readJSUniqueRef")
+public func _bjs_readJSUniqueRef(_ ref: Int32) -> Int32 {
+    #if arch(wasm32)
+    let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
+    do {
+        let ret = try readJSUniqueRef(_: ref)
+        return ret.bridgeJSLowerReturn()
+    } catch let error {
+        if let error = error.thrownValue.object {
+            withExtendedLifetime(error) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        } else {
+            let jsError = JSError(message: error.description)
+            withExtendedLifetime(jsError.jsObject) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        }
+        return 0
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_dropJSUniqueRef")
+@_cdecl("bjs_dropJSUniqueRef")
+public func _bjs_dropJSUniqueRef(_ ref: Int32) -> Void {
+    #if arch(wasm32)
+    let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
+    dropJSUniqueRef(_: ref)
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_roundTripJSUniqueRef")
+@_cdecl("bjs_roundTripJSUniqueRef")
+public func _bjs_roundTripJSUniqueRef(_ ref: Int32) -> Int32 {
+    #if arch(wasm32)
+    let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
+    let ret = roundTripJSUniqueRef(_: ref)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_roundTripOptionalJSUniqueRef")
+@_cdecl("bjs_roundTripOptionalJSUniqueRef")
+public func _bjs_roundTripOptionalJSUniqueRef(_ refIsSome: Int32, _ refValue: Int32) -> Void {
+    #if arch(wasm32)
+    let ref = Optional<JSUniqueRef>.bridgeJSLiftParameter(refIsSome, refValue)
+    let ret = roundTripOptionalJSUniqueRef(_: ref)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_throwOrRoundTripJSUniqueRef")
+@_cdecl("bjs_throwOrRoundTripJSUniqueRef")
+public func _bjs_throwOrRoundTripJSUniqueRef(_ ref: Int32, _ shouldThrow: Int32) -> Int32 {
+    #if arch(wasm32)
+    let shouldThrow = Bool.bridgeJSLiftParameter(shouldThrow)
+    let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
+    do {
+        let ret = try throwOrRoundTripJSUniqueRef(_: ref, shouldThrow: shouldThrow)
+        return ret.bridgeJSLowerReturn()
+    } catch let error {
+        if let error = error.thrownValue.object {
+            withExtendedLifetime(error) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        } else {
+            let jsError = JSError(message: error.description)
+            withExtendedLifetime(jsError.jsObject) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        }
+        return 0
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
 @_expose(wasm, "bjs_roundTripPointerFields")
 @_cdecl("bjs_roundTripPointerFields")
 public func _bjs_roundTripPointerFields() -> Void {
@@ -16372,6 +16460,62 @@ fileprivate func _bjs_JSNameRenamedClass_wrap_extern(_ pointer: UnsafeMutableRaw
 #endif
 @inline(never) fileprivate func _bjs_JSNameRenamedClass_wrap(_ pointer: UnsafeMutableRawPointer) -> Int32 {
     return _bjs_JSNameRenamedClass_wrap_extern(pointer)
+}
+
+@_expose(wasm, "bjs_JSUniqueRefOwner_init")
+@_cdecl("bjs_JSUniqueRefOwner_init")
+public func _bjs_JSUniqueRefOwner_init(_ ref: Int32) -> UnsafeMutableRawPointer {
+    #if arch(wasm32)
+    let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
+    let ret = JSUniqueRefOwner(_: ref)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_JSUniqueRefOwner_replace")
+@_cdecl("bjs_JSUniqueRefOwner_replace")
+public func _bjs_JSUniqueRefOwner_replace(_ _self: UnsafeMutableRawPointer, _ refIsSome: Int32, _ refValue: Int32) -> Void {
+    #if arch(wasm32)
+    let ref = Optional<JSUniqueRef>.bridgeJSLiftParameter(refIsSome, refValue)
+    let _self = JSUniqueRefOwner.bridgeJSLiftParameter(_self)
+    let ret = _self.replace(with: ref)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_JSUniqueRefOwner_deinit")
+@_cdecl("bjs_JSUniqueRefOwner_deinit")
+public func _bjs_JSUniqueRefOwner_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+    #if arch(wasm32)
+    Unmanaged<JSUniqueRefOwner>.fromOpaque(pointer).release()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+extension JSUniqueRefOwner: ConvertibleToJSValue, _BridgedSwiftHeapObject, _BridgedSwiftProtocolExportable {
+    var jsValue: JSValue {
+        return .object(JSObject(id: UInt32(bitPattern: _bjs_JSUniqueRefOwner_wrap(Unmanaged.passRetained(self).toOpaque()))))
+    }
+    consuming func bridgeJSLowerAsProtocolReturn() -> Int32 {
+        _bjs_JSUniqueRefOwner_wrap(Unmanaged.passRetained(self).toOpaque())
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefOwner_wrap")
+fileprivate func _bjs_JSUniqueRefOwner_wrap_extern(_ pointer: UnsafeMutableRawPointer) -> Int32
+#else
+fileprivate func _bjs_JSUniqueRefOwner_wrap_extern(_ pointer: UnsafeMutableRawPointer) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func _bjs_JSUniqueRefOwner_wrap(_ pointer: UnsafeMutableRawPointer) -> Int32 {
+    return _bjs_JSUniqueRefOwner_wrap_extern(pointer)
 }
 
 @_expose(wasm, "bjs_OptionalHolder_init")
@@ -21927,6 +22071,260 @@ func _$JSTypedArrayImports_jsRoundTripInt32Array(_ v: JSInt32Array) throws(JSExc
 
 func _$JSTypedArrayImports_runJsTypedArrayTests() throws(JSException) -> Void {
     bjs_JSTypedArrayImports_runJsTypedArrayTests_static()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefHolder_init")
+fileprivate func bjs_JSUniqueRefHolder_init_extern(_ ref: Int32) -> Int32
+#else
+fileprivate func bjs_JSUniqueRefHolder_init_extern(_ ref: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefHolder_init(_ ref: Int32) -> Int32 {
+    return bjs_JSUniqueRefHolder_init_extern(ref)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefHolder_ref_get")
+fileprivate func bjs_JSUniqueRefHolder_ref_get_extern(_ self: Int32) -> Int32
+#else
+fileprivate func bjs_JSUniqueRefHolder_ref_get_extern(_ self: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefHolder_ref_get(_ self: Int32) -> Int32 {
+    return bjs_JSUniqueRefHolder_ref_get_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefHolder_ref_set")
+fileprivate func bjs_JSUniqueRefHolder_ref_set_extern(_ self: Int32, _ newValue: Int32) -> Void
+#else
+fileprivate func bjs_JSUniqueRefHolder_ref_set_extern(_ self: Int32, _ newValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefHolder_ref_set(_ self: Int32, _ newValue: Int32) -> Void {
+    return bjs_JSUniqueRefHolder_ref_set_extern(self, newValue)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefHolder_exchange")
+fileprivate func bjs_JSUniqueRefHolder_exchange_extern(_ self: Int32, _ ref: Int32) -> Int32
+#else
+fileprivate func bjs_JSUniqueRefHolder_exchange_extern(_ self: Int32, _ ref: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefHolder_exchange(_ self: Int32, _ ref: Int32) -> Int32 {
+    return bjs_JSUniqueRefHolder_exchange_extern(self, ref)
+}
+
+func _$JSUniqueRefHolder_init(_ ref: borrowing JSUniqueRef) throws(JSException) -> JSObject {
+    let refValue = ref.bridgeJSLowerParameter()
+    let ret = bjs_JSUniqueRefHolder_init(refValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+func _$JSUniqueRefHolder_ref_get(_ self: JSObject) throws(JSException) -> JSObject {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSUniqueRefHolder_ref_get(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+func _$JSUniqueRefHolder_ref_set(_ self: JSObject, _ newValue: borrowing JSUniqueRef) throws(JSException) -> Void {
+    let newValueValue = newValue.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSUniqueRefHolder_ref_set(selfValue, newValueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSUniqueRefHolder_exchange(_ self: JSObject, _ ref: borrowing JSUniqueRef) throws(JSException) -> JSUniqueRef {
+    let refValue = ref.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSUniqueRefHolder_exchange(selfValue, refValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefSupportImports_makeObject_static")
+fileprivate func bjs_JSUniqueRefSupportImports_makeObject_static_extern(_ value: Int32) -> Int32
+#else
+fileprivate func bjs_JSUniqueRefSupportImports_makeObject_static_extern(_ value: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefSupportImports_makeObject_static(_ value: Int32) -> Int32 {
+    return bjs_JSUniqueRefSupportImports_makeObject_static_extern(value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefSupportImports_readValue_static")
+fileprivate func bjs_JSUniqueRefSupportImports_readValue_static_extern(_ ref: Int32) -> Int32
+#else
+fileprivate func bjs_JSUniqueRefSupportImports_readValue_static_extern(_ ref: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefSupportImports_readValue_static(_ ref: Int32) -> Int32 {
+    return bjs_JSUniqueRefSupportImports_readValue_static_extern(ref)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefSupportImports_consumeValue_static")
+fileprivate func bjs_JSUniqueRefSupportImports_consumeValue_static_extern(_ ref: Int32) -> Int32
+#else
+fileprivate func bjs_JSUniqueRefSupportImports_consumeValue_static_extern(_ ref: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefSupportImports_consumeValue_static(_ ref: Int32) -> Int32 {
+    return bjs_JSUniqueRefSupportImports_consumeValue_static_extern(ref)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefSupportImports_roundTripOptional_static")
+fileprivate func bjs_JSUniqueRefSupportImports_roundTripOptional_static_extern(_ refIsSome: Int32, _ refValue: Int32) -> Void
+#else
+fileprivate func bjs_JSUniqueRefSupportImports_roundTripOptional_static_extern(_ refIsSome: Int32, _ refValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefSupportImports_roundTripOptional_static(_ refIsSome: Int32, _ refValue: Int32) -> Void {
+    return bjs_JSUniqueRefSupportImports_roundTripOptional_static_extern(refIsSome, refValue)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefSupportImports_throwInsteadOfReturning_static")
+fileprivate func bjs_JSUniqueRefSupportImports_throwInsteadOfReturning_static_extern(_ ref: Int32) -> Int32
+#else
+fileprivate func bjs_JSUniqueRefSupportImports_throwInsteadOfReturning_static_extern(_ ref: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefSupportImports_throwInsteadOfReturning_static(_ ref: Int32) -> Int32 {
+    return bjs_JSUniqueRefSupportImports_throwInsteadOfReturning_static_extern(ref)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefSupportImports_readValuesAsync_static")
+fileprivate func bjs_JSUniqueRefSupportImports_readValuesAsync_static_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ ref: Int32, _ optionalIsSome: Int32, _ optionalValue: Int32) -> Void
+#else
+fileprivate func bjs_JSUniqueRefSupportImports_readValuesAsync_static_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ ref: Int32, _ optionalIsSome: Int32, _ optionalValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefSupportImports_readValuesAsync_static(_ resolveRef: Int32, _ rejectRef: Int32, _ ref: Int32, _ optionalIsSome: Int32, _ optionalValue: Int32) -> Void {
+    return bjs_JSUniqueRefSupportImports_readValuesAsync_static_extern(resolveRef, rejectRef, ref, optionalIsSome, optionalValue)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefSupportImports_liveReferenceCount_static")
+fileprivate func bjs_JSUniqueRefSupportImports_liveReferenceCount_static_extern() -> Int32
+#else
+fileprivate func bjs_JSUniqueRefSupportImports_liveReferenceCount_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefSupportImports_liveReferenceCount_static() -> Int32 {
+    return bjs_JSUniqueRefSupportImports_liveReferenceCount_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_JSUniqueRefSupportImports_runJSUniqueRefExportTests_static")
+fileprivate func bjs_JSUniqueRefSupportImports_runJSUniqueRefExportTests_static_extern() -> Void
+#else
+fileprivate func bjs_JSUniqueRefSupportImports_runJSUniqueRefExportTests_static_extern() -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSUniqueRefSupportImports_runJSUniqueRefExportTests_static() -> Void {
+    return bjs_JSUniqueRefSupportImports_runJSUniqueRefExportTests_static_extern()
+}
+
+func _$JSUniqueRefSupportImports_makeObject(_ value: Int) throws(JSException) -> JSUniqueRef {
+    let valueValue = value.bridgeJSLowerParameter()
+    let ret = bjs_JSUniqueRefSupportImports_makeObject_static(valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
+}
+
+func _$JSUniqueRefSupportImports_readValue(_ ref: borrowing JSUniqueRef) throws(JSException) -> Int {
+    let refValue = ref.bridgeJSLowerParameter()
+    let ret = bjs_JSUniqueRefSupportImports_readValue_static(refValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Int.bridgeJSLiftReturn(ret)
+}
+
+func _$JSUniqueRefSupportImports_consumeValue(_ ref: borrowing JSUniqueRef) throws(JSException) -> Int {
+    let refValue = ref.bridgeJSLowerParameter()
+    let ret = bjs_JSUniqueRefSupportImports_consumeValue_static(refValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Int.bridgeJSLiftReturn(ret)
+}
+
+func _$JSUniqueRefSupportImports_roundTripOptional(_ ref: borrowing Optional<JSUniqueRef>) throws(JSException) -> Optional<JSUniqueRef> {
+    let (refIsSome, refValue) = ref.bridgeJSLowerParameter()
+    bjs_JSUniqueRefSupportImports_roundTripOptional_static(refIsSome, refValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Optional<JSUniqueRef>.bridgeJSLiftReturn()
+}
+
+func _$JSUniqueRefSupportImports_throwInsteadOfReturning(_ ref: borrowing JSUniqueRef) throws(JSException) -> JSUniqueRef {
+    let refValue = ref.bridgeJSLowerParameter()
+    let ret = bjs_JSUniqueRefSupportImports_throwInsteadOfReturning_static(refValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
+}
+
+func _$JSUniqueRefSupportImports_readValuesAsync(_ ref: borrowing JSUniqueRef, _ optional: borrowing Optional<JSUniqueRef>) async throws(JSException) -> Int {
+    let resolved = try await _bjs_awaitPromise(makeResolveClosure: {
+            JSTypedClosure<(sending Int) -> Void>.sending($0)
+        }, makeRejectClosure: {
+            JSTypedClosure<(sending JSValue) -> Void>.sending($0)
+        }) { resolveRef, rejectRef in
+        let (optionalIsSome, optionalValue) = optional.bridgeJSLowerParameter()
+        let refValue = ref.bridgeJSLowerParameter()
+        bjs_JSUniqueRefSupportImports_readValuesAsync_static(resolveRef, rejectRef, refValue, optionalIsSome, optionalValue)
+    }
+    return resolved
+}
+
+func _$JSUniqueRefSupportImports_liveReferenceCount() throws(JSException) -> Int {
+    let ret = bjs_JSUniqueRefSupportImports_liveReferenceCount_static()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Int.bridgeJSLiftReturn(ret)
+}
+
+func _$JSUniqueRefSupportImports_runJSUniqueRefExportTests() throws(JSException) -> Void {
+    bjs_JSUniqueRefSupportImports_runJSUniqueRefExportTests_static()
     if let error = _swift_js_take_exception() {
         throw error
     }

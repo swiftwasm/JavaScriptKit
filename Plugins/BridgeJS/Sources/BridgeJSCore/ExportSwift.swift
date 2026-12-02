@@ -921,6 +921,8 @@ struct StackCodegen {
             return "JSObject.bridgeJSStackPop()"
         case .void, .namespaceEnum:
             return "()"
+        case .jsUniqueRef:
+            fatalError("JSUniqueRef is only supported as a direct parameter or return value")
         case .generic:
             fatalError(
                 "Generic parameters are only supported on imported declarations, not exported concrete-type codegen"
@@ -937,7 +939,7 @@ struct StackCodegen {
             return "\(raw: typeName)<\(raw: wrappedType.swiftType)>.bridgeJSStackPop()"
         case .jsObject(let className?):
             return "\(raw: typeName)<JSObject>.bridgeJSStackPop().map { \(raw: className)(unsafelyWrapping: $0) }"
-        case .nullable, .void, .namespaceEnum, .closure, .unsafePointer, .swiftProtocol, .generic:
+        case .nullable, .void, .namespaceEnum, .closure, .unsafePointer, .swiftProtocol, .generic, .jsUniqueRef:
             fatalError("Invalid nullable wrapped type: \(wrappedType)")
         }
     }
@@ -970,6 +972,8 @@ struct StackCodegen {
             return lowerArrayStatements(elementType: elementType, accessor: accessor, varPrefix: varPrefix)
         case .dictionary(let valueType):
             return lowerDictionaryStatements(valueType: valueType, accessor: accessor, varPrefix: varPrefix)
+        case .jsUniqueRef:
+            fatalError("JSUniqueRef is only supported as a direct parameter or return value")
         case .generic:
             fatalError(
                 "Generic parameters are only supported on imported declarations, not exported concrete-type codegen"
@@ -1637,7 +1641,7 @@ extension BridgeType {
         case .associatedValueEnum:
             return ["_BridgedSwiftAssociatedValueEnum"]
         case .rawValueEnum, .void, .unsafePointer, .namespaceEnum,
-            .swiftProtocol, .closure, .nullable, .array, .dictionary, .alias, .generic:
+            .swiftProtocol, .closure, .nullable, .array, .dictionary, .alias, .generic, .jsUniqueRef:
             // Not supported yet.
             return nil
         }
@@ -1675,6 +1679,7 @@ extension BridgeType {
         case .jsValue: return "JSValue"
         case .jsObject(nil): return "JSObject"
         case .jsObject(let name?): return name
+        case .jsUniqueRef: return "JSUniqueRef"
         case .swiftHeapObject(let name): return name
         case .unsafePointer(let ptr): return ptr.swiftType
         case .swiftProtocol(let name): return "Any\(name)"
@@ -1739,7 +1744,7 @@ extension BridgeType {
         case .float: return .float
         case .double: return .double
         case .string: return .string
-        case .jsObject: return .jsObject
+        case .jsObject, .jsUniqueRef: return .jsObject
         case .jsValue: return .jsValue
         case .swiftHeapObject: return .swiftHeapObject
         case .unsafePointer: return .unsafePointer
@@ -1803,7 +1808,7 @@ extension BridgeType {
         case .float: return .float
         case .double: return .double
         case .string: return .string
-        case .jsObject: return .jsObject
+        case .jsObject, .jsUniqueRef: return .jsObject
         case .jsValue: return .jsValue
         case .swiftHeapObject: return .swiftHeapObject
         case .unsafePointer: return .unsafePointer

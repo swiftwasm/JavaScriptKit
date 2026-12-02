@@ -286,6 +286,8 @@ public struct BridgeIntegerType: Codable, Equatable, Hashable, Sendable {
 public enum BridgeType: Codable, Equatable, Hashable, Sendable {
     case integer(BridgeIntegerType), float, double, string, bool, jsObject(String?), jsValue, swiftHeapObject(String),
         void
+    /// `JSUniqueRef`. JavaScript sees the same thing as for `jsObject(nil)`.
+    case jsUniqueRef
     case unsafePointer(UnsafePointerType)
     indirect case nullable(BridgeType, JSOptionalKind)
     indirect case array(BridgeType)
@@ -1969,6 +1971,8 @@ extension BridgeType {
             self = .void
         case "JSObject":
             self = .jsObject(nil)
+        case "JSUniqueRef":
+            self = .jsUniqueRef
         case "UnsafeRawPointer":
             self = .unsafePointer(.init(kind: .unsafeRawPointer))
         case "UnsafeMutableRawPointer":
@@ -1986,7 +1990,7 @@ extension BridgeType {
         case .nullable(let wrapped, let kind): return .nullable(wrapped.unaliased, kind)
         case .array(let element): return .array(element.unaliased)
         case .dictionary(let value): return .dictionary(value.unaliased)
-        case .bool, .integer, .float, .double, .string, .jsValue, .jsObject,
+        case .bool, .integer, .float, .double, .string, .jsValue, .jsObject, .jsUniqueRef,
             .swiftHeapObject, .unsafePointer, .swiftProtocol, .void,
             .caseEnum, .rawValueEnum, .associatedValueEnum, .swiftStruct,
             .namespaceEnum, .closure, .generic:
@@ -2002,7 +2006,7 @@ extension BridgeType {
         case .float: return .f32
         case .double: return .f64
         case .string: return nil
-        case .jsObject: return .i32
+        case .jsObject, .jsUniqueRef: return .i32
         case .jsValue: return nil
         case .swiftHeapObject:
             // UnsafeMutableRawPointer is returned as an i32 pointer
@@ -2047,13 +2051,22 @@ extension BridgeType {
         return false
     }
 
+    /// Whether the Swift type is `~Copyable`.
+    public var isNoncopyable: Bool {
+        switch self {
+        case .jsUniqueRef: return true
+        case .nullable(let wrapped, _): return wrapped.isNoncopyable
+        default: return false
+        }
+    }
+
     /// Whether a value of this type can be passed to a generated `Promise_resolve_<mangled>`
     /// settlement helper, i.e. lowered through the imported-parameter ABI. Every `async`
     /// exported return settles through `_bjs_makePromise`; the few types that cannot be lowered
-    /// (protocols, namespace enums, and their compositions) are diagnosed.
+    /// (protocols, namespace enums, `JSUniqueRef`, and their compositions) are diagnosed.
     public var isAsyncResolvable: Bool {
         switch self {
-        case .swiftProtocol, .namespaceEnum:
+        case .swiftProtocol, .namespaceEnum, .jsUniqueRef:
             return false
         case .nullable(let wrapped, _):
             return wrapped.isAsyncResolvable
@@ -2079,6 +2092,8 @@ extension BridgeType {
         case .jsObject(let name):
             let typeName = name ?? "JSObject"
             return "\(Self.mangleQualifiedName(typeName))C"
+        case .jsUniqueRef:
+            return "11JSUniqueRefV"
         case .jsValue:
             return "7JSValueV"
         case .swiftHeapObject(let name):
@@ -2164,7 +2179,7 @@ extension BridgeType {
             default:
                 return false
             }
-        case .bool, .caseEnum, .swiftHeapObject, .associatedValueEnum, .jsObject:
+        case .bool, .caseEnum, .swiftHeapObject, .associatedValueEnum, .jsObject, .jsUniqueRef:
             return false
         case .alias(_, let underlying):
             return underlying.requiresSideChannelForOptionalReturnIfWrapped
