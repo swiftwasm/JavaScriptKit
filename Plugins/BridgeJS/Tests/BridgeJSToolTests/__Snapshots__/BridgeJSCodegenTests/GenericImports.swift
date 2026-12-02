@@ -2,6 +2,7 @@ extension GenericReadable where Self: _BridgedSwiftProtocolWrapper {
     func read() -> Int {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_GenericReadable_read(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Int.bridgeJSLiftReturn(ret)
     }
 }
@@ -31,12 +32,14 @@ extension GenericWritable where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_GenericWritable_value_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
         }
         set {
             let newValueValue = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_GenericWritable_value_set(jsObjectValue, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 }

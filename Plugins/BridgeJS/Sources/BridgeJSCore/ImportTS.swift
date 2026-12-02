@@ -286,8 +286,12 @@ public struct ImportTS {
                 }
             }
 
-            if !effects.isAsync && (context == .importTS || effects.isThrows) {
-                body.write("if let error = _swift_js_take_exception() { throw error }")
+            if !effects.isAsync {
+                if context == .importTS || effects.isThrows {
+                    body.write("if let error = _swift_js_take_exception() { throw error }")
+                } else {
+                    body.write("_swift_js_trap_on_exception()")
+                }
             }
         }
 

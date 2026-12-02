@@ -40,6 +40,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests10HttpStatusO_Si {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests10HttpStatusO_Si(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -104,6 +105,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests13DataProcessorP_13DataProcessor
             let param0ObjectId = _bridgeJSUnwrapProtocolExportable(param0, "DataProcessor").bridgeJSLowerAsProtocolReturn()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests13DataProcessorP_13DataProcessorP(callbackValue, param0ObjectId)
+            _swift_js_trap_on_exception()
             return AnyDataProcessor.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -168,6 +170,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests13DataProcessorP_SS {
             let param0ObjectId = _bridgeJSUnwrapProtocolExportable(param0, "DataProcessor").bridgeJSLowerAsProtocolReturn()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests13DataProcessorP_SS(callbackValue, param0ObjectId)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -235,6 +238,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests5ThemeO_SS {
                 return ret
             }
             let ret = ret0
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -302,6 +306,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests5ThemeO_Sb {
                 return ret
             }
             let ret = ret0
+            _swift_js_trap_on_exception()
             return Bool.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -366,6 +371,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests7GreeterC_SS {
             let param0Pointer = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests7GreeterC_SS(callbackValue, param0Pointer)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -430,6 +436,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests8JSObjectC_8JSObjectC {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests8JSObjectC_8JSObjectC(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return JSObject.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -494,6 +501,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests8Vector2DV_8Vector2DV {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests8Vector2DV_8Vector2DV(callbackValue)
+            _swift_js_trap_on_exception()
             return Vector2D.bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
@@ -558,6 +566,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests8Vector2DV_y {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests8Vector2DV_y(callbackValue)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -620,6 +629,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests9APIResultO_SS {
             let param0CaseId = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests9APIResultO_SS(callbackValue, param0CaseId)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -684,6 +694,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests9DirectionO_SS {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests9DirectionO_SS(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -748,6 +759,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTests9DirectionO_Sb {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests9DirectionO_Sb(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Bool.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -812,6 +824,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsAl7Polygon_Si {
             let param0Pointer = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsAl7Polygon_Si(callbackValue, param0Pointer)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1047,6 +1060,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSS_7GreeterC {
                 return ret
             }
             let ret = ret0
+            _swift_js_trap_on_exception()
             return Greeter.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1114,6 +1128,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSS_SS {
                 return ret
             }
             let ret = ret0
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1178,6 +1193,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV(callbackValue)
+            _swift_js_trap_on_exception()
             return [JSValue].bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
@@ -1242,6 +1258,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSa8JSObjectC_Sa8JSObjectC {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa8JSObjectC_Sa8JSObjectC(callbackValue)
+            _swift_js_trap_on_exception()
             return [JSObject].bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
@@ -1306,6 +1323,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSaSS_SaSS {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSaSS_SaSS(callbackValue)
+            _swift_js_trap_on_exception()
             return [String].bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
@@ -1370,6 +1388,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSaSd_SaSd {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSaSd_SaSd(callbackValue)
+            _swift_js_trap_on_exception()
             return [Double].bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
@@ -1435,6 +1454,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSaSiSaSi_Si {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSaSiSaSi_Si(callbackValue)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1500,6 +1520,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSaSi_SaSi {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSaSi_SaSi(callbackValue)
+            _swift_js_trap_on_exception()
             return [Int].bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
@@ -1564,6 +1585,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSd_8Vector2DV {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSd_8Vector2DV(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Vector2D.bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
@@ -1628,6 +1650,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSd_Sd {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSd_Sd(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Double.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1692,6 +1715,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSd_Sq8Vector2DV {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSd_Sq8Vector2DV(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Optional<Vector2D>.bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
@@ -1761,6 +1785,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSiSSSd_SS {
                 return ret
             }
             let ret = ret0
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1829,6 +1854,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSiSiSi_Si {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSiSiSi_Si(callbackValue, param0Value, param1Value, param2Value)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1896,6 +1922,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSiSi_Si {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSiSi_Si(callbackValue, param0Value, param1Value)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1961,6 +1988,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSi_Si {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSi_Si(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -2025,6 +2053,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSi_y {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSi_y(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -2092,6 +2121,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSq13DataProcessorP_SS {
             }
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq13DataProcessorP_SS(callbackValue, param0IsSome, param0ObjectId)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -2159,6 +2189,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSq5ThemeO_SS {
                 return ret
             }
             let ret = ret0
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -2223,6 +2254,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSq7GreeterC_SS {
             let (param0IsSome, param0Pointer) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq7GreeterC_SS(callbackValue, param0IsSome, param0Pointer)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -2287,6 +2319,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSq7GreeterC_Sq7GreeterC {
             let (param0IsSome, param0Pointer) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq7GreeterC_Sq7GreeterC(callbackValue, param0IsSome, param0Pointer)
+            _swift_js_trap_on_exception()
             return Optional<Greeter>.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -2351,6 +2384,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSq9APIResultO_SS {
             let (param0IsSome, param0CaseId) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq9APIResultO_SS(callbackValue, param0IsSome, param0CaseId)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -2415,6 +2449,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSq9DirectionO_SS {
             let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq9DirectionO_SS(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -2482,6 +2517,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSqSS_SS {
                 return ret
             }
             let ret = ret0
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -2546,6 +2582,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSqSb_SqSb {
             let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqSb_SqSb(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
             return Optional<Bool>.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -2610,6 +2647,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSqSi_SS {
             let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqSi_SS(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -3103,6 +3141,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestss11FeatureFlagO_y {
                 let callbackValue = callback.bridgeJSLowerParameter()
                 invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11FeatureFlagO_y(callbackValue, param0Word0, param0Word1, param0Word2)
             }
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3165,6 +3204,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestss11WeatherDataC_y {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11WeatherDataC_y(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3227,6 +3267,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestss18AsyncPayloadResultO_y {
             let param0CaseId = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss18AsyncPayloadResultO_y(callbackValue, param0CaseId)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3289,6 +3330,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestss26AsyncImportedPayloadResultO_y
             let param0CaseId = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss26AsyncImportedPayloadResultO_y(callbackValue, param0CaseId)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3351,6 +3393,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestss7JSValueV_y {
             let (param0Kind, param0Payload1, param0Payload2) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y(callbackValue, param0Kind, param0Payload1, param0Payload2)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3413,6 +3456,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestss9DataPointV_y {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss9DataPointV_y(callbackValue)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3476,6 +3520,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestssSS_y {
                 let callbackValue = callback.bridgeJSLowerParameter()
                 invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSS_y(callbackValue, param0Word0, param0Word1, param0Word2)
             }
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3538,6 +3583,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestssSaSS_y {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSaSS_y(callbackValue)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3600,6 +3646,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestssSaSb_y {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSaSb_y(callbackValue)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3662,6 +3709,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestssSaSd_y {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSaSd_y(callbackValue)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3724,6 +3772,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestssSb_y {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSb_y(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3786,6 +3835,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestssSd_y {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSd_y(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3848,6 +3898,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestssSi_y {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSi_y(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3910,6 +3961,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestssSq26AsyncImportedPayloadResultO
             let (param0IsSome, param0CaseId) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq26AsyncImportedPayloadResultO_y(callbackValue, param0IsSome, param0CaseId)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -3973,6 +4025,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestssSqSS_y {
                 let callbackValue = callback.bridgeJSLowerParameter()
                 invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSqSS_y(callbackValue, param0IsSome, param0Word0, param0Word1, param0Word2)
             }
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -4035,6 +4088,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestssSqSd_y {
             let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSqSd_y(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -4096,6 +4150,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsy_13DataProcessorP {
             #if arch(wasm32)
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsy_13DataProcessorP(callbackValue)
+            _swift_js_trap_on_exception()
             return AnyDataProcessor.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -4158,6 +4213,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsy_Sb {
             #if arch(wasm32)
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsy_Sb(callbackValue)
+            _swift_js_trap_on_exception()
             return Bool.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -4220,6 +4276,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsy_Sq7GreeterC {
             #if arch(wasm32)
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsy_Sq7GreeterC(callbackValue)
+            _swift_js_trap_on_exception()
             return Optional<Greeter>.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -4282,6 +4339,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsy_y {
             #if arch(wasm32)
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsy_y(callbackValue)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -4316,12 +4374,14 @@ extension ArrayElementProtocol where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_ArrayElementProtocol_value_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
         }
         set {
             let newValueValue = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_ArrayElementProtocol_value_set(jsObjectValue, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 }
@@ -4367,6 +4427,7 @@ extension ReservedWordDescriber where Self: _BridgedSwiftProtocolWrapper {
             return ret
         }
         let ret = ret0
+        _swift_js_trap_on_exception()
         return String.bridgeJSLiftReturn(ret)
     }
 }
@@ -4396,11 +4457,13 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         let amountValue = amount.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         bjs_DataProcessor_increment(jsObjectValue, amountValue)
+        _swift_js_trap_on_exception()
     }
 
     func getValue() -> Int {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_DataProcessor_getValue(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Int.bridgeJSLiftReturn(ret)
     }
 
@@ -4411,17 +4474,20 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
                 bjs_DataProcessor_setLabelElements(jsObjectValue, labelPrefixWord0, labelPrefixWord1, labelPrefixWord2, labelSuffixWord0, labelSuffixWord1, labelSuffixWord2)
             }
         }
+        _swift_js_trap_on_exception()
     }
 
     func getLabel() -> String {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_DataProcessor_getLabel(jsObjectValue)
+        _swift_js_trap_on_exception()
         return String.bridgeJSLiftReturn(ret)
     }
 
     func isEven() -> Bool {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_DataProcessor_isEven(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Bool.bridgeJSLiftReturn(ret)
     }
 
@@ -4429,12 +4495,14 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         let greeterPointer = greeter.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_DataProcessor_processGreeter(jsObjectValue, greeterPointer)
+        _swift_js_trap_on_exception()
         return String.bridgeJSLiftReturn(ret)
     }
 
     func createGreeter() -> Greeter {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_DataProcessor_createGreeter(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Greeter.bridgeJSLiftReturn(ret)
     }
 
@@ -4442,12 +4510,14 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         let (greeterIsSome, greeterPointer) = greeter.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_DataProcessor_processOptionalGreeter(jsObjectValue, greeterIsSome, greeterPointer)
+        _swift_js_trap_on_exception()
         return String.bridgeJSLiftReturn(ret)
     }
 
     func createOptionalGreeter() -> Optional<Greeter> {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_DataProcessor_createOptionalGreeter(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Optional<Greeter>.bridgeJSLiftReturn(ret)
     }
 
@@ -4455,11 +4525,13 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         let (resultIsSome, resultCaseId) = result.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         bjs_DataProcessor_handleAPIResult(jsObjectValue, resultIsSome, resultCaseId)
+        _swift_js_trap_on_exception()
     }
 
     func getAPIResult() -> Optional<APIResult> {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_DataProcessor_getAPIResult(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Optional<APIResult>.bridgeJSLiftReturn(ret)
     }
 
@@ -4500,12 +4572,14 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_DataProcessor_count_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
         }
         set {
             let newValueValue = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_count_set(jsObjectValue, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -4513,6 +4587,7 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_DataProcessor_name_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
         }
     }
@@ -4521,6 +4596,7 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_optionalTag_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<String>.bridgeJSLiftReturnFromSideChannel()
         }
         set {
@@ -4528,6 +4604,7 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
                 let jsObjectValue = jsObject.bridgeJSLowerParameter()
                 bjs_DataProcessor_optionalTag_set(jsObjectValue, newValueIsSome, newValueWord0, newValueWord1, newValueWord2)
             }
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -4535,12 +4612,14 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_optionalCount_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<Int>.bridgeJSLiftReturnFromSideChannel()
         }
         set {
             let (newValueIsSome, newValueValue) = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_optionalCount_set(jsObjectValue, newValueIsSome, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -4548,12 +4627,14 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_DataProcessor_direction_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<Direction>.bridgeJSLiftReturn(ret)
         }
         set {
             let (newValueIsSome, newValueValue) = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_direction_set(jsObjectValue, newValueIsSome, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -4561,6 +4642,7 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_optionalTheme_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<Theme>.bridgeJSLiftReturnFromSideChannel()
         }
         set {
@@ -4568,6 +4650,7 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
                 let jsObjectValue = jsObject.bridgeJSLowerParameter()
                 bjs_DataProcessor_optionalTheme_set(jsObjectValue, newValueIsSome, newValueWord0, newValueWord1, newValueWord2)
             }
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -4575,12 +4658,14 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_httpStatus_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<HttpStatus>.bridgeJSLiftReturnFromSideChannel()
         }
         set {
             let (newValueIsSome, newValueValue) = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_httpStatus_set(jsObjectValue, newValueIsSome, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -4588,12 +4673,14 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_DataProcessor_apiResult_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<APIResult>.bridgeJSLiftReturn(ret)
         }
         set {
             let (newValueIsSome, newValueCaseId) = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_apiResult_set(jsObjectValue, newValueIsSome, newValueCaseId)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -4601,12 +4688,14 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_DataProcessor_helper_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Greeter.bridgeJSLiftReturn(ret)
         }
         set {
             let newValuePointer = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_helper_set(jsObjectValue, newValuePointer)
+            _swift_js_trap_on_exception()
         }
     }
 
@@ -4614,12 +4703,14 @@ extension DataProcessor where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_DataProcessor_optionalHelper_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<Greeter>.bridgeJSLiftReturn(ret)
         }
         set {
             let (newValueIsSome, newValuePointer) = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_DataProcessor_optionalHelper_set(jsObjectValue, newValueIsSome, newValuePointer)
+            _swift_js_trap_on_exception()
         }
     }
 }
@@ -5044,6 +5135,7 @@ extension GenericRTPosition where Self: _BridgedSwiftProtocolWrapper {
     func sum() -> Int {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_GenericRTPosition_sum(jsObjectValue)
+        _swift_js_trap_on_exception()
         return Int.bridgeJSLiftReturn(ret)
     }
 
@@ -5051,6 +5143,7 @@ extension GenericRTPosition where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_GenericRTPosition_x_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
         }
     }
@@ -5093,6 +5186,7 @@ extension GenericRTNode where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_GenericRTNode_y_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
         }
     }
@@ -5123,6 +5217,7 @@ extension RefineIdentified where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_RefineIdentified_id_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
         }
     }
@@ -5131,12 +5226,14 @@ extension RefineIdentified where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_RefineIdentified_score_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
         }
         set {
             let newValueValue = newValue.bridgeJSLowerParameter()
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_RefineIdentified_score_set(jsObjectValue, newValueValue)
+            _swift_js_trap_on_exception()
         }
     }
 }
@@ -5189,6 +5286,7 @@ extension RefineNamed where Self: _BridgedSwiftProtocolWrapper {
     func label() -> String {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_RefineNamed_label(jsObjectValue)
+        _swift_js_trap_on_exception()
         return String.bridgeJSLiftReturn(ret)
     }
 
@@ -5196,6 +5294,7 @@ extension RefineNamed where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_RefineNamed_name_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
         }
     }
@@ -5237,6 +5336,7 @@ extension RefineEntity where Self: _BridgedSwiftProtocolWrapper {
     func label() -> String {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_RefineEntity_label(jsObjectValue)
+        _swift_js_trap_on_exception()
         return String.bridgeJSLiftReturn(ret)
     }
 
@@ -5244,6 +5344,7 @@ extension RefineEntity where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             let ret = bjs_RefineEntity_id_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
         }
     }
@@ -5294,6 +5395,7 @@ extension JSNameTransformer where Self: _BridgedSwiftProtocolWrapper {
         let valueValue = value.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_JSNameTransformer_apply(jsObjectValue, valueValue)
+        _swift_js_trap_on_exception()
         return Int.bridgeJSLiftReturn(ret)
     }
 }

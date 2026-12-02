@@ -30,6 +30,7 @@ private enum _BJS_Closure_10TestModuleAl7Polygon_Si {
             let param0Pointer = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuleAl7Polygon_Si(callbackValue, param0Pointer)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -93,6 +94,7 @@ private enum _BJS_Closure_10TestModuley_Al7Polygon {
             #if arch(wasm32)
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuley_Al7Polygon(callbackValue)
+            _swift_js_trap_on_exception()
             return Polygon.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")

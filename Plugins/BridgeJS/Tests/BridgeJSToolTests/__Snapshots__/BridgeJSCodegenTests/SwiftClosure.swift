@@ -30,6 +30,7 @@ private enum _BJS_Closure_10TestModule10HttpStatusO_10HttpStatusO {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModule10HttpStatusO_10HttpStatusO(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return HttpStatus.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -97,6 +98,7 @@ private enum _BJS_Closure_10TestModule5ThemeO_5ThemeO {
                 return ret
             }
             let ret = ret0
+            _swift_js_trap_on_exception()
             return Theme.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -161,6 +163,7 @@ private enum _BJS_Closure_10TestModule6AnimalV_6AnimalV {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModule6AnimalV_6AnimalV(callbackValue)
+            _swift_js_trap_on_exception()
             return Animal.bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
@@ -225,6 +228,7 @@ private enum _BJS_Closure_10TestModule6PersonC_6PersonC {
             let param0Pointer = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModule6PersonC_6PersonC(callbackValue, param0Pointer)
+            _swift_js_trap_on_exception()
             return Person.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -289,6 +293,7 @@ private enum _BJS_Closure_10TestModule9APIResultO_9APIResultO {
             let param0CaseId = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModule9APIResultO_9APIResultO(callbackValue, param0CaseId)
+            _swift_js_trap_on_exception()
             return APIResult.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -353,6 +358,7 @@ private enum _BJS_Closure_10TestModule9DirectionO_9DirectionO {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModule9DirectionO_9DirectionO(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Direction.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -588,6 +594,7 @@ private enum _BJS_Closure_10TestModuleSS_SS {
                 return ret
             }
             let ret = ret0
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -652,6 +659,7 @@ private enum _BJS_Closure_10TestModuleSb_Sb {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuleSb_Sb(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Bool.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -716,6 +724,7 @@ private enum _BJS_Closure_10TestModuleSd_Sd {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuleSd_Sd(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Double.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -780,6 +789,7 @@ private enum _BJS_Closure_10TestModuleSf_Sf {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuleSf_Sf(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Float.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -844,6 +854,7 @@ private enum _BJS_Closure_10TestModuleSi_Si {
             let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuleSi_Si(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
             return Int.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -908,6 +919,7 @@ private enum _BJS_Closure_10TestModuleSq10HttpStatusO_Sq10HttpStatusO {
             let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModuleSq10HttpStatusO_Sq10HttpStatusO(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
             return Optional<HttpStatus>.bridgeJSLiftReturnFromSideChannel()
             #else
             fatalError("Only available on WebAssembly")
@@ -973,6 +985,7 @@ private enum _BJS_Closure_10TestModuleSq5ThemeO_Sq5ThemeO {
                 let callbackValue = callback.bridgeJSLowerParameter()
                 invoke_js_callback_TestModule_10TestModuleSq5ThemeO_Sq5ThemeO(callbackValue, param0IsSome, param0Word0, param0Word1, param0Word2)
             }
+            _swift_js_trap_on_exception()
             return Optional<Theme>.bridgeJSLiftReturnFromSideChannel()
             #else
             fatalError("Only available on WebAssembly")
@@ -1037,6 +1050,7 @@ private enum _BJS_Closure_10TestModuleSq6AnimalV_Sq6AnimalV {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModuleSq6AnimalV_Sq6AnimalV(callbackValue)
+            _swift_js_trap_on_exception()
             return Optional<Animal>.bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
@@ -1101,6 +1115,7 @@ private enum _BJS_Closure_10TestModuleSq6PersonC_Sq6PersonC {
             let (param0IsSome, param0Pointer) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuleSq6PersonC_Sq6PersonC(callbackValue, param0IsSome, param0Pointer)
+            _swift_js_trap_on_exception()
             return Optional<Person>.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1165,6 +1180,7 @@ private enum _BJS_Closure_10TestModuleSq9APIResultO_Sq9APIResultO {
             let (param0IsSome, param0CaseId) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuleSq9APIResultO_Sq9APIResultO(callbackValue, param0IsSome, param0CaseId)
+            _swift_js_trap_on_exception()
             return Optional<APIResult>.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1229,6 +1245,7 @@ private enum _BJS_Closure_10TestModuleSq9DirectionO_Sq9DirectionO {
             let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuleSq9DirectionO_Sq9DirectionO(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
             return Optional<Direction>.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1294,6 +1311,7 @@ private enum _BJS_Closure_10TestModuleSqSS_SqSS {
                 let callbackValue = callback.bridgeJSLowerParameter()
                 invoke_js_callback_TestModule_10TestModuleSqSS_SqSS(callbackValue, param0IsSome, param0Word0, param0Word1, param0Word2)
             }
+            _swift_js_trap_on_exception()
             return Optional<String>.bridgeJSLiftReturnFromSideChannel()
             #else
             fatalError("Only available on WebAssembly")
@@ -1358,6 +1376,7 @@ private enum _BJS_Closure_10TestModuleSqSb_SqSb {
             let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuleSqSb_SqSb(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
             return Optional<Bool>.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -1422,6 +1441,7 @@ private enum _BJS_Closure_10TestModuleSqSd_SqSd {
             let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModuleSqSd_SqSd(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
             return Optional<Double>.bridgeJSLiftReturnFromSideChannel()
             #else
             fatalError("Only available on WebAssembly")
@@ -1486,6 +1506,7 @@ private enum _BJS_Closure_10TestModuleSqSf_SqSf {
             let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModuleSqSf_SqSf(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
             return Optional<Float>.bridgeJSLiftReturnFromSideChannel()
             #else
             fatalError("Only available on WebAssembly")
@@ -1550,6 +1571,7 @@ private enum _BJS_Closure_10TestModuleSqSi_SqSi {
             let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModuleSqSi_SqSi(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
             return Optional<Int>.bridgeJSLiftReturnFromSideChannel()
             #else
             fatalError("Only available on WebAssembly")
@@ -1901,6 +1923,7 @@ private enum _BJS_Closure_10TestModules6AnimalV_y {
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModules6AnimalV_y(callbackValue)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -1963,6 +1986,7 @@ private enum _BJS_Closure_10TestModules7JSValueV_y {
             let (param0Kind, param0Payload1, param0Payload2) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModules7JSValueV_y(callbackValue, param0Kind, param0Payload1, param0Payload2)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -2025,6 +2049,7 @@ private enum _BJS_Closure_10TestModules9APIResultO_y {
             let param0CaseId = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModules9APIResultO_y(callbackValue, param0CaseId)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -2088,6 +2113,7 @@ private enum _BJS_Closure_10TestModulesSS_y {
                 let callbackValue = callback.bridgeJSLowerParameter()
                 invoke_js_callback_TestModule_10TestModulesSS_y(callbackValue, param0Word0, param0Word1, param0Word2)
             }
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif

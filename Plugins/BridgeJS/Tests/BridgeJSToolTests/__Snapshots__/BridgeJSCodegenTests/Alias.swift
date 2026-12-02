@@ -3,6 +3,7 @@ extension HasOptionalUserId where Self: _BridgedSwiftProtocolWrapper {
         get {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_HasOptionalUserId_userId_get(jsObjectValue)
+            _swift_js_trap_on_exception()
             return Optional<UserId>.bridgeJSLiftReturnFromSideChannel()
         }
     }
