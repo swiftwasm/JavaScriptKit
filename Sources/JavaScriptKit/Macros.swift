@@ -269,7 +269,9 @@ public macro JSFunction(jsName: JSName? = nil, from: JSImportFrom? = nil) =
 ///   Use `.snippet("/path/to/module.js")` to construct a named class export from a file rooted at the Swift target,
 ///   or `.module("@scope/package")` to construct a named class export from an external module.
 ///   Pass `jsName: .default` to construct the module's default export.
-@attached(member, names: named(jsObject), named(init(unsafelyWrapping:)))
-@attached(extension, conformances: _JSBridgedClass)
+///
+/// On a `~Copyable` struct, the wrapper owns a ``JSUniqueRef`` named `jsRef` instead of a ``JSObject`` named `jsObject`.
+@attached(member, names: named(jsObject), named(jsRef), named(init(unsafelyWrapping:)), named(takeJSRef))
+@attached(extension, conformances: _JSBridgedClass, _JSUniqueBridgedClass)
 public macro JSClass(jsName: JSName? = nil, from: JSImportFrom? = nil) =
     #externalMacro(module: "BridgeJSMacros", type: "JSClassMacro")

@@ -513,9 +513,9 @@ enum ContainerCodecJS {
             scope.helperKey(forTypeNamed: name)
         }
         switch type {
-        case .jsObject(nil), .jsUniqueRef:
+        case .jsObject(nil), .jsUniqueRef(nil):
             return "JSObject"
-        case .jsObject(let name?):
+        case .jsObject(let name?), .jsUniqueRef(let name?):
             return identifierComponent(name)
         case .swiftStruct(let name),
             .swiftHeapObject(let name),

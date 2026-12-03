@@ -8,6 +8,18 @@ import Testing
     @JSFunction func exchange(_ ref: consuming JSUniqueRef) throws(JSException) -> JSUniqueRef
 }
 
+@JSClass struct NoncopyableNode: ~Copyable {
+    @JSGetter var value: Int
+    @JSSetter func setValue(_ value: Int) throws(JSException)
+    @JSSetter func setNext(_ value: borrowing NoncopyableNode) throws(JSException)
+    @JSFunction init(_ value: Int) throws(JSException)
+    @JSFunction static func make(_ value: Int) throws(JSException) -> NoncopyableNode
+    @JSFunction func takeNext() throws(JSException) -> NoncopyableNode?
+    @JSFunction func exchangeNext(_ next: consuming NoncopyableNode?) throws(JSException) -> NoncopyableNode?
+    @JSFunction func sumAsync(_ other: borrowing NoncopyableNode) async throws(JSException) -> Int
+    @JSFunction func fail() throws(JSException) -> NoncopyableNode
+}
+
 @JSClass struct JSUniqueRefSupportImports {
     @JSFunction static func makeObject(_ value: Int) throws(JSException) -> JSUniqueRef
     @JSFunction static func readValue(_ ref: borrowing JSUniqueRef) throws(JSException) -> Int
@@ -55,6 +67,18 @@ import Testing
         return old
     }
 }
+
+@JS func readNoncopyableNode(_ node: borrowing NoncopyableNode) throws(JSException) -> Int {
+    try node.value
+}
+
+@JS func makeNoncopyableNode(_ value: Int) throws(JSException) -> NoncopyableNode {
+    try NoncopyableNode(value)
+}
+
+@JS func roundTripNoncopyableNode(_ node: consuming NoncopyableNode) -> NoncopyableNode { node }
+
+@JS func roundTripOptionalNoncopyableNode(_ node: consuming NoncopyableNode?) -> NoncopyableNode? { node }
 
 @Suite struct JSUniqueRefSupportTests {
     private typealias Imports = JSUniqueRefSupportImports
@@ -118,6 +142,62 @@ import Testing
         #expect(try await Imports.readValuesAsync(ref, Imports.makeObject(2)) == 3)
         #expect(try await Imports.readValuesAsync(ref, nil) == 1)
         #expect(try Imports.readValue(ref) == 1)
+    }
+
+    @Test func noncopyableClassMembers() throws {
+        try expectBalancedReferences { () throws(JSException) in
+            let node = try NoncopyableNode(1)
+            #expect(try node.value == 1)
+            try node.setValue(2)
+            #expect(try node.value == 2)
+
+            try node.setNext(NoncopyableNode.make(3))
+            let next = try node.takeNext()
+            switch consume next {
+            case .some(let next): #expect(try next.value == 3)
+            case .none: Issue.record("Expected a node")
+            }
+            if try node.takeNext() != nil {
+                Issue.record("Expected nil")
+            }
+
+            if try node.exchangeNext(NoncopyableNode(4)) != nil {
+                Issue.record("Expected nil")
+            }
+            switch try node.exchangeNext(nil) {
+            case .some(let next): #expect(try next.value == 4)
+            case .none: Issue.record("Expected a node")
+            }
+        }
+    }
+
+    @Test func noncopyableClassThrowingMethod() throws {
+        try expectBalancedReferences { () throws(JSException) in
+            let node = try NoncopyableNode(1)
+            do throws(JSException) {
+                _ = try node.fail()
+                Issue.record("Expected an exception")
+            } catch {
+                #expect(error.thrownValue.object?.message.string == "TestError")
+            }
+            #expect(try node.value == 1)
+        }
+    }
+
+    @Test func noncopyableClassReferenceConversion() throws {
+        try expectBalancedReferences { () throws(JSException) in
+            let node = try NoncopyableNode(1)
+            let object = JSObject(node.takeJSRef())
+            #expect(object.value.number == 1)
+            let wrapped = try NoncopyableNode(unsafelyWrapping: Imports.makeObject(5))
+            #expect(try wrapped.value == 5)
+        }
+    }
+
+    @Test func noncopyableClassAsyncMethod() async throws {
+        let node = try NoncopyableNode(1)
+        #expect(try await node.sumAsync(NoncopyableNode(2)) == 3)
+        #expect(try node.value == 1)
     }
 
     @Test func exports() throws {

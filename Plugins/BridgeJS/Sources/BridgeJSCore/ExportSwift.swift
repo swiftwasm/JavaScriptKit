@@ -922,7 +922,7 @@ struct StackCodegen {
         case .void, .namespaceEnum:
             return "()"
         case .jsUniqueRef:
-            fatalError("JSUniqueRef is only supported as a direct parameter or return value")
+            fatalError("Noncopyable references are only supported as a direct parameter or return value")
         case .generic:
             fatalError(
                 "Generic parameters are only supported on imported declarations, not exported concrete-type codegen"
@@ -973,7 +973,7 @@ struct StackCodegen {
         case .dictionary(let valueType):
             return lowerDictionaryStatements(valueType: valueType, accessor: accessor, varPrefix: varPrefix)
         case .jsUniqueRef:
-            fatalError("JSUniqueRef is only supported as a direct parameter or return value")
+            fatalError("Noncopyable references are only supported as a direct parameter or return value")
         case .generic:
             fatalError(
                 "Generic parameters are only supported on imported declarations, not exported concrete-type codegen"
@@ -1679,7 +1679,7 @@ extension BridgeType {
         case .jsValue: return "JSValue"
         case .jsObject(nil): return "JSObject"
         case .jsObject(let name?): return name
-        case .jsUniqueRef: return "JSUniqueRef"
+        case .jsUniqueRef(let name): return name ?? "JSUniqueRef"
         case .swiftHeapObject(let name): return name
         case .unsafePointer(let ptr): return ptr.swiftType
         case .swiftProtocol(let name): return "Any\(name)"

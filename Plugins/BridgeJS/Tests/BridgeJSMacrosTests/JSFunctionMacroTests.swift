@@ -540,4 +540,30 @@ import BridgeJSMacros
             indentationWidth: indentationWidth,
         )
     }
+
+    @Test func noncopyableStructMembers() {
+        TestSupport.assertMacroExpansion(
+            """
+            @JSClass
+            struct MyClass: ~Copyable {
+                @JSFunction init(_ name: String) throws(JSException)
+                @JSFunction func adopt(_ other: consuming MyClass) throws(JSException) -> MyClass
+            }
+            """,
+            expandedSource: """
+                @JSClass
+                struct MyClass: ~Copyable {
+                    init(_ name: String) throws(JSException) {
+                        let jsRef = try _$MyClass_init(name)
+                        self.init(unsafelyWrapping: jsRef)
+                    }
+                    func adopt(_ other: consuming MyClass) throws(JSException) -> MyClass {
+                        return try _$MyClass_adopt(self.jsRef, other)
+                    }
+                }
+                """,
+            macroSpecs: macroSpecs,
+            indentationWidth: indentationWidth
+        )
+    }
 }

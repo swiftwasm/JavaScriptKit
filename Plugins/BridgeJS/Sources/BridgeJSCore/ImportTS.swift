@@ -483,7 +483,8 @@ public struct ImportTS {
     }
 
     func renderSwiftType(_ type: ImportedTypeSkeleton, topLevelDecls: inout [DeclSyntax]) throws -> [DeclSyntax] {
-        let selfParameter = Parameter(label: nil, name: "self", type: .jsObject(nil))
+        let referenceType: BridgeType = type.isNoncopyable == true ? .jsUniqueRef(nil) : .jsObject(nil)
+        let selfParameter = Parameter(label: nil, name: "self", type: referenceType)
         var decls: [DeclSyntax] = []
 
         func renderMethod(method: ImportedFunctionSkeleton) throws -> [DeclSyntax] {
@@ -544,7 +545,7 @@ public struct ImportTS {
                 moduleName: moduleName,
                 abiName: constructor.abiName(context: type),
                 effects: effects,
-                returnType: .jsObject(nil)
+                returnType: referenceType
             )
             for param in constructor.parameters {
                 try builder.lowerParameter(param: param)
@@ -557,7 +558,7 @@ public struct ImportTS {
                 builder.renderThunkDecl(
                     name: Self.thunkName(type: type),
                     parameters: constructor.parameters,
-                    returnType: .jsObject(nil),
+                    returnType: referenceType,
                     effects: effects,
                     genericParameters: constructor.genericParameters ?? []
                 )

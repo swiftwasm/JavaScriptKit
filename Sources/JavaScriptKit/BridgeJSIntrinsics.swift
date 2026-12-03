@@ -961,7 +961,13 @@ extension JSObject: _BridgedSwiftStackType {
     }
 }
 
-extension JSUniqueRef {
+extension JSUniqueRef: _JSUniqueBridgedClass {
+    public var jsRef: JSUniqueRef {
+        @_transparent _read { yield self }
+    }
+    public init(unsafelyWrapping jsRef: consuming JSUniqueRef) { self = jsRef }
+    public consuming func takeJSRef() -> JSUniqueRef { self }
+
     // MARK: ImportTS
 
     /// Lends the reference to JavaScript. `self` keeps owning it.
@@ -984,7 +990,27 @@ extension JSUniqueRef {
     }
 }
 
-extension Optional where Wrapped == JSUniqueRef {
+extension _JSUniqueBridgedClass where Self: ~Copyable {
+    // MARK: ImportTS
+
+    @_spi(BridgeJS) public borrowing func bridgeJSLowerParameter() -> Int32 {
+        jsRef.bridgeJSLowerParameter()
+    }
+    @_spi(BridgeJS) public static func bridgeJSLiftReturn(_ id: Int32) -> Self {
+        Self(unsafelyWrapping: JSUniqueRef.bridgeJSLiftReturn(id))
+    }
+
+    // MARK: ExportSwift
+
+    @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ id: Int32) -> Self {
+        Self(unsafelyWrapping: JSUniqueRef.bridgeJSLiftParameter(id))
+    }
+    @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() -> Int32 {
+        takeJSRef().bridgeJSLowerReturn()
+    }
+}
+
+extension Optional where Wrapped: _JSUniqueBridgedClass & ~Copyable {
     // Same ABI as `Optional<JSObject>`: parameters are passed directly and returns go through the bridge stack.
 
     // MARK: ImportTS
@@ -997,21 +1023,21 @@ extension Optional where Wrapped == JSUniqueRef {
             return (isSome: 1, value: ref.bridgeJSLowerParameter())
         }
     }
-    @_spi(BridgeJS) public static func bridgeJSLiftReturn() -> JSUniqueRef? {
+    @_spi(BridgeJS) public static func bridgeJSLiftReturn() -> Wrapped? {
         let isSome = _swift_js_pop_i32()
         if isSome == 0 {
             return nil
         }
-        return JSUniqueRef.bridgeJSLiftReturn(_swift_js_pop_i32())
+        return Wrapped.bridgeJSLiftReturn(_swift_js_pop_i32())
     }
 
     // MARK: ExportSwift
 
-    @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ isSome: Int32, _ id: Int32) -> JSUniqueRef? {
+    @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ isSome: Int32, _ id: Int32) -> Wrapped? {
         if isSome == 0 {
             return nil
         }
-        return JSUniqueRef.bridgeJSLiftParameter(id)
+        return Wrapped.bridgeJSLiftParameter(id)
     }
     @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() {
         switch consume self {

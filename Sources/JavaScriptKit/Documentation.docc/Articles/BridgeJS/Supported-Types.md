@@ -16,6 +16,7 @@ Swift types and their JavaScript/TypeScript equivalents at the BridgeJS boundary
 | ``JSUndefinedOr`` `<T>` | `undefined` or `T` | `T \| undefined` |
 | ``JSObject`` | object | `object` |
 | ``JSUniqueRef`` | object | `any` |
+| `~Copyable` `@JSClass` struct | object | the struct's name |
 | ``JSValue`` | any | `any` |
 | ``JSTypedArray`` `<T>` | TypedArray | `Uint8Array`, `Float32Array`, etc. |
 
@@ -43,7 +44,7 @@ See <doc:Exporting-Swift-Array> for usage details.
 @JS func identity(_ node: consuming JSUniqueRef) -> JSUniqueRef { node }
 ```
 
-`JSUniqueRef` and `JSUniqueRef?` are supported as:
+`JSUniqueRef`, `~Copyable` `@JSClass` structs (see <doc:Importing-JS-Class>), and optionals of them are supported as:
 
 - parameters of `@JSFunction` and `@JSSetter` declarations, and of synchronous `@JS` functions, methods, and class initializers
 - return types of synchronous `@JSFunction` and `@JS` functions and methods

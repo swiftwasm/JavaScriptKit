@@ -880,10 +880,22 @@ import Testing
         "@JSGetter var ref: JSUniqueRef",
         "@JSClass struct C { @JSGetter var ref: JSUniqueRef? }",
     ])
-    func unsupportedJSUniqueRefPosition(declaration: String) throws {
+    func unsupportedNoncopyablePosition(declaration: String) throws {
         let diagnostics = try #require(moduleDiagnostics(source: declaration))
         #expect(
             diagnostics.description.contains("Noncopyable type 'JSUniqueRef' is not supported in this position.")
+        )
+
+        let wrapperDiagnostics = try #require(
+            moduleDiagnostics(
+                source: """
+                    @JSClass struct Wrapper: ~Copyable {}
+                    \(declaration.replacingOccurrences(of: "JSUniqueRef", with: "Wrapper"))
+                    """
+            )
+        )
+        #expect(
+            wrapperDiagnostics.description.contains("Noncopyable type 'Wrapper' is not supported in this position.")
         )
     }
 }

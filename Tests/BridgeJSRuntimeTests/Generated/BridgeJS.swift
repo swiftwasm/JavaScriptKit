@@ -12345,6 +12345,82 @@ public func _bjs_throwOrRoundTripJSUniqueRef(_ ref: Int32, _ shouldThrow: Int32)
     #endif
 }
 
+@_expose(wasm, "bjs_readNoncopyableNode")
+@_cdecl("bjs_readNoncopyableNode")
+public func _bjs_readNoncopyableNode(_ node: Int32) -> Int32 {
+    #if arch(wasm32)
+    let node = NoncopyableNode.bridgeJSLiftParameter(node)
+    do {
+        let ret = try readNoncopyableNode(_: node)
+        return ret.bridgeJSLowerReturn()
+    } catch let error {
+        if let error = error.thrownValue.object {
+            withExtendedLifetime(error) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        } else {
+            let jsError = JSError(message: error.description)
+            withExtendedLifetime(jsError.jsObject) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        }
+        return 0
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_makeNoncopyableNode")
+@_cdecl("bjs_makeNoncopyableNode")
+public func _bjs_makeNoncopyableNode(_ value: Int32) -> Int32 {
+    #if arch(wasm32)
+    let value = Int.bridgeJSLiftParameter(value)
+    do {
+        let ret = try makeNoncopyableNode(_: value)
+        return ret.bridgeJSLowerReturn()
+    } catch let error {
+        if let error = error.thrownValue.object {
+            withExtendedLifetime(error) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        } else {
+            let jsError = JSError(message: error.description)
+            withExtendedLifetime(jsError.jsObject) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        }
+        return 0
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_roundTripNoncopyableNode")
+@_cdecl("bjs_roundTripNoncopyableNode")
+public func _bjs_roundTripNoncopyableNode(_ node: Int32) -> Int32 {
+    #if arch(wasm32)
+    let node = NoncopyableNode.bridgeJSLiftParameter(node)
+    let ret = roundTripNoncopyableNode(_: node)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_roundTripOptionalNoncopyableNode")
+@_cdecl("bjs_roundTripOptionalNoncopyableNode")
+public func _bjs_roundTripOptionalNoncopyableNode(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Void {
+    #if arch(wasm32)
+    let node = Optional<NoncopyableNode>.bridgeJSLiftParameter(nodeIsSome, nodeValue)
+    let ret = roundTripOptionalNoncopyableNode(_: node)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
 @_expose(wasm, "bjs_roundTripPointerFields")
 @_cdecl("bjs_roundTripPointerFields")
 public func _bjs_roundTripPointerFields() -> Void {
@@ -22159,6 +22235,200 @@ func _$JSUniqueRefHolder_exchange(_ self: JSObject, _ ref: borrowing JSUniqueRef
         throw error
     }
     return JSUniqueRef.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableNode_init")
+fileprivate func bjs_NoncopyableNode_init_extern(_ value: Int32) -> Int32
+#else
+fileprivate func bjs_NoncopyableNode_init_extern(_ value: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableNode_init(_ value: Int32) -> Int32 {
+    return bjs_NoncopyableNode_init_extern(value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableNode_make_static")
+fileprivate func bjs_NoncopyableNode_make_static_extern(_ value: Int32) -> Int32
+#else
+fileprivate func bjs_NoncopyableNode_make_static_extern(_ value: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableNode_make_static(_ value: Int32) -> Int32 {
+    return bjs_NoncopyableNode_make_static_extern(value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableNode_value_get")
+fileprivate func bjs_NoncopyableNode_value_get_extern(_ self: Int32) -> Int32
+#else
+fileprivate func bjs_NoncopyableNode_value_get_extern(_ self: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableNode_value_get(_ self: Int32) -> Int32 {
+    return bjs_NoncopyableNode_value_get_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableNode_value_set")
+fileprivate func bjs_NoncopyableNode_value_set_extern(_ self: Int32, _ newValue: Int32) -> Void
+#else
+fileprivate func bjs_NoncopyableNode_value_set_extern(_ self: Int32, _ newValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableNode_value_set(_ self: Int32, _ newValue: Int32) -> Void {
+    return bjs_NoncopyableNode_value_set_extern(self, newValue)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableNode_next_set")
+fileprivate func bjs_NoncopyableNode_next_set_extern(_ self: Int32, _ newValue: Int32) -> Void
+#else
+fileprivate func bjs_NoncopyableNode_next_set_extern(_ self: Int32, _ newValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableNode_next_set(_ self: Int32, _ newValue: Int32) -> Void {
+    return bjs_NoncopyableNode_next_set_extern(self, newValue)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableNode_takeNext")
+fileprivate func bjs_NoncopyableNode_takeNext_extern(_ self: Int32) -> Void
+#else
+fileprivate func bjs_NoncopyableNode_takeNext_extern(_ self: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableNode_takeNext(_ self: Int32) -> Void {
+    return bjs_NoncopyableNode_takeNext_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableNode_exchangeNext")
+fileprivate func bjs_NoncopyableNode_exchangeNext_extern(_ self: Int32, _ nextIsSome: Int32, _ nextValue: Int32) -> Void
+#else
+fileprivate func bjs_NoncopyableNode_exchangeNext_extern(_ self: Int32, _ nextIsSome: Int32, _ nextValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableNode_exchangeNext(_ self: Int32, _ nextIsSome: Int32, _ nextValue: Int32) -> Void {
+    return bjs_NoncopyableNode_exchangeNext_extern(self, nextIsSome, nextValue)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableNode_sumAsync")
+fileprivate func bjs_NoncopyableNode_sumAsync_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ self: Int32, _ other: Int32) -> Void
+#else
+fileprivate func bjs_NoncopyableNode_sumAsync_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ self: Int32, _ other: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableNode_sumAsync(_ resolveRef: Int32, _ rejectRef: Int32, _ self: Int32, _ other: Int32) -> Void {
+    return bjs_NoncopyableNode_sumAsync_extern(resolveRef, rejectRef, self, other)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableNode_fail")
+fileprivate func bjs_NoncopyableNode_fail_extern(_ self: Int32) -> Int32
+#else
+fileprivate func bjs_NoncopyableNode_fail_extern(_ self: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableNode_fail(_ self: Int32) -> Int32 {
+    return bjs_NoncopyableNode_fail_extern(self)
+}
+
+func _$NoncopyableNode_init(_ value: Int) throws(JSException) -> JSUniqueRef {
+    let valueValue = value.bridgeJSLowerParameter()
+    let ret = bjs_NoncopyableNode_init(valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
+}
+
+func _$NoncopyableNode_make(_ value: Int) throws(JSException) -> NoncopyableNode {
+    let valueValue = value.bridgeJSLowerParameter()
+    let ret = bjs_NoncopyableNode_make_static(valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return NoncopyableNode.bridgeJSLiftReturn(ret)
+}
+
+func _$NoncopyableNode_value_get(_ self: borrowing JSUniqueRef) throws(JSException) -> Int {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_NoncopyableNode_value_get(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Int.bridgeJSLiftReturn(ret)
+}
+
+func _$NoncopyableNode_value_set(_ self: borrowing JSUniqueRef, _ newValue: Int) throws(JSException) -> Void {
+    let newValueValue = newValue.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_NoncopyableNode_value_set(selfValue, newValueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$NoncopyableNode_next_set(_ self: borrowing JSUniqueRef, _ newValue: borrowing NoncopyableNode) throws(JSException) -> Void {
+    let newValueValue = newValue.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_NoncopyableNode_next_set(selfValue, newValueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$NoncopyableNode_takeNext(_ self: borrowing JSUniqueRef) throws(JSException) -> Optional<NoncopyableNode> {
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_NoncopyableNode_takeNext(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Optional<NoncopyableNode>.bridgeJSLiftReturn()
+}
+
+func _$NoncopyableNode_exchangeNext(_ self: borrowing JSUniqueRef, _ next: borrowing Optional<NoncopyableNode>) throws(JSException) -> Optional<NoncopyableNode> {
+    let (nextIsSome, nextValue) = next.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_NoncopyableNode_exchangeNext(selfValue, nextIsSome, nextValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Optional<NoncopyableNode>.bridgeJSLiftReturn()
+}
+
+func _$NoncopyableNode_sumAsync(_ self: borrowing JSUniqueRef, _ other: borrowing NoncopyableNode) async throws(JSException) -> Int {
+    let resolved = try await _bjs_awaitPromise(makeResolveClosure: {
+            JSTypedClosure<(sending Int) -> Void>.sending($0)
+        }, makeRejectClosure: {
+            JSTypedClosure<(sending JSValue) -> Void>.sending($0)
+        }) { resolveRef, rejectRef in
+        let otherValue = other.bridgeJSLowerParameter()
+        let selfValue = self.bridgeJSLowerParameter()
+        bjs_NoncopyableNode_sumAsync(resolveRef, rejectRef, selfValue, otherValue)
+    }
+    return resolved
+}
+
+func _$NoncopyableNode_fail(_ self: borrowing JSUniqueRef) throws(JSException) -> NoncopyableNode {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_NoncopyableNode_fail(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return NoncopyableNode.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)

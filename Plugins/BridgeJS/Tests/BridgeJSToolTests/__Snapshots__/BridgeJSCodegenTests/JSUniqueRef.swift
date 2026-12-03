@@ -30,6 +30,7 @@ private enum _BJS_Closure_10TestModules7JSValueV_y {
             let (param0Kind, param0Payload1, param0Payload2) = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModules7JSValueV_y(callbackValue, param0Kind, param0Payload1, param0Payload2)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -91,6 +92,7 @@ private enum _BJS_Closure_10TestModuley_y {
             #if arch(wasm32)
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModuley_y(callbackValue)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
