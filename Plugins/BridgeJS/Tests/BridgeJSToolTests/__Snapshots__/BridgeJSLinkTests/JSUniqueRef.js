@@ -667,7 +667,7 @@ export async function createInstantiator(options, swift) {
                 const resolve = swift.memory.getObject(resolveRef);
                 const reject = swift.memory.getObject(rejectRef);
                 try {
-                    Promise.resolve(imports.importAsync(swift.memory.getObject(ref), optionalIsSome ? swift.memory.getObject(optionalObjectId) : null)).then(resolve, reject);
+                    Promise.resolve(imports.importAsync(swift.memory.getObject(ref), optionalIsSome ? swift.memory.getObject(optionalObjectId) : null)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
