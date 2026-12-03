@@ -19223,6 +19223,237 @@
         }
       },
       {
+        "abiName" : "bjs_callNoncopyableCallback",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "callNoncopyableCallback",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "body",
+            "type" : {
+              "closure" : {
+                "_0" : {
+                  "isAsync" : false,
+                  "isThrows" : true,
+                  "mangleName" : "20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV",
+                  "moduleName" : "BridgeJSRuntimeTests",
+                  "parameters" : [
+                    {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  ],
+                  "returnType" : {
+                    "jsUniqueRef" : {
+
+                    }
+                  },
+                  "sendingParameters" : false
+                },
+                "useJSTypedClosure" : false
+              }
+            }
+          },
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_callNoncopyableAsyncCallback",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "callNoncopyableAsyncCallback",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "body",
+            "type" : {
+              "closure" : {
+                "_0" : {
+                  "consumingParameterIndices" : [
+                    0
+                  ],
+                  "isAsync" : true,
+                  "isThrows" : true,
+                  "mangleName" : "20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV",
+                  "moduleName" : "BridgeJSRuntimeTests",
+                  "parameters" : [
+                    {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  ],
+                  "returnType" : {
+                    "jsUniqueRef" : {
+
+                    }
+                  },
+                  "sendingParameters" : false
+                },
+                "useJSTypedClosure" : false
+              }
+            }
+          },
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripJSUniqueRefAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripJSUniqueRefAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripOptionalNodeAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "roundTripOptionalNodeAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "node",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsUniqueRef" : {
+                    "_0" : "NoncopyableNode"
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "nullable" : {
+            "_0" : {
+              "jsUniqueRef" : {
+                "_0" : "NoncopyableNode"
+              }
+            },
+            "_1" : "null"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_readNoncopyableNodesAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "readNoncopyableNodesAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "first",
+            "type" : {
+              "jsUniqueRef" : {
+                "_0" : "NoncopyableNode"
+              }
+            }
+          },
+          {
+            "label" : "_",
+            "name" : "second",
+            "type" : {
+              "jsUniqueRef" : {
+                "_0" : "NoncopyableNode"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "integer" : {
+            "_0" : {
+              "isSigned" : true,
+              "width" : "word"
+            }
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_dropAndThrowAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "dropAndThrowAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
         "abiName" : "bjs_roundTripPointerFields",
         "effects" : {
           "isAsync" : false,
@@ -29886,6 +30117,398 @@
         ],
         "types" : [
 
+        ]
+      },
+      {
+        "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+
+            ],
+            "methods" : [
+
+            ],
+            "name" : "NoncopyableClosureAsyncImports",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "callBorrowing",
+                "parameters" : [
+                  {
+                    "name" : "body",
+                    "type" : {
+                      "closure" : {
+                        "_0" : {
+                          "isAsync" : false,
+                          "isThrows" : false,
+                          "mangleName" : "20BridgeJSRuntimeTests11JSUniqueRefV_Si",
+                          "moduleName" : "BridgeJSRuntimeTests",
+                          "parameters" : [
+                            {
+                              "jsUniqueRef" : {
+
+                              }
+                            }
+                          ],
+                          "returnType" : {
+                            "integer" : {
+                              "_0" : {
+                                "isSigned" : true,
+                                "width" : "word"
+                              }
+                            }
+                          },
+                          "sendingParameters" : false
+                        },
+                        "useJSTypedClosure" : true
+                      }
+                    }
+                  },
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "callConsuming",
+                "parameters" : [
+                  {
+                    "name" : "body",
+                    "type" : {
+                      "closure" : {
+                        "_0" : {
+                          "consumingParameterIndices" : [
+                            0
+                          ],
+                          "isAsync" : false,
+                          "isThrows" : false,
+                          "mangleName" : "20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV",
+                          "moduleName" : "BridgeJSRuntimeTests",
+                          "parameters" : [
+                            {
+                              "nullable" : {
+                                "_0" : {
+                                  "jsUniqueRef" : {
+                                    "_0" : "NoncopyableNode"
+                                  }
+                                },
+                                "_1" : "null"
+                              }
+                            }
+                          ],
+                          "returnType" : {
+                            "nullable" : {
+                              "_0" : {
+                                "jsUniqueRef" : {
+                                  "_0" : "NoncopyableNode"
+                                }
+                              },
+                              "_1" : "null"
+                            }
+                          },
+                          "sendingParameters" : false
+                        },
+                        "useJSTypedClosure" : true
+                      }
+                    }
+                  },
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "makeBorrowingCallback",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "closure" : {
+                    "_0" : {
+                      "isAsync" : false,
+                      "isThrows" : false,
+                      "mangleName" : "20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV",
+                      "moduleName" : "BridgeJSRuntimeTests",
+                      "parameters" : [
+                        {
+                          "jsUniqueRef" : {
+                            "_0" : "NoncopyableNode"
+                          }
+                        }
+                      ],
+                      "returnType" : {
+                        "jsUniqueRef" : {
+
+                        }
+                      },
+                      "sendingParameters" : false
+                    },
+                    "useJSTypedClosure" : false
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "makeConsumingCallback",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "closure" : {
+                    "_0" : {
+                      "consumingParameterIndices" : [
+                        0
+                      ],
+                      "isAsync" : false,
+                      "isThrows" : false,
+                      "mangleName" : "20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV",
+                      "moduleName" : "BridgeJSRuntimeTests",
+                      "parameters" : [
+                        {
+                          "nullable" : {
+                            "_0" : {
+                              "jsUniqueRef" : {
+
+                              }
+                            },
+                            "_1" : "null"
+                          }
+                        }
+                      ],
+                      "returnType" : {
+                        "nullable" : {
+                          "_0" : {
+                            "jsUniqueRef" : {
+
+                            }
+                          },
+                          "_1" : "null"
+                        }
+                      },
+                      "sendingParameters" : false
+                    },
+                    "useJSTypedClosure" : false
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "callAsyncClosure",
+                "parameters" : [
+                  {
+                    "name" : "body",
+                    "type" : {
+                      "closure" : {
+                        "_0" : {
+                          "consumingParameterIndices" : [
+                            0
+                          ],
+                          "isAsync" : true,
+                          "isThrows" : false,
+                          "mangleName" : "20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV",
+                          "moduleName" : "BridgeJSRuntimeTests",
+                          "parameters" : [
+                            {
+                              "jsUniqueRef" : {
+
+                              }
+                            }
+                          ],
+                          "returnType" : {
+                            "jsUniqueRef" : {
+
+                            }
+                          },
+                          "sendingParameters" : false
+                        },
+                        "useJSTypedClosure" : true
+                      }
+                    }
+                  },
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "makeObjectAsync",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "roundTripNodeAsync",
+                "parameters" : [
+                  {
+                    "name" : "node",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsUniqueRef" : {
+                            "_0" : "NoncopyableNode"
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsUniqueRef" : {
+                        "_0" : "NoncopyableNode"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "rejectAsync",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "runExportTests",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "void" : {
+
+                  }
+                }
+              }
+            ]
+          }
         ]
       },
       {

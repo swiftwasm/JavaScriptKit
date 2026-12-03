@@ -34,12 +34,14 @@ import Testing
 
         let reject = ClosureSignature(
             parameters: [.jsValue],
+            consumingParameterIndices: [],
             returnType: .void,
             moduleName: "App",
             sendingParameters: true
         )
         let resolve = ClosureSignature(
             parameters: [.string],
+            consumingParameterIndices: [],
             returnType: .void,
             moduleName: "App",
             sendingParameters: true
@@ -60,12 +62,14 @@ import Testing
 
         let reject = ClosureSignature(
             parameters: [.jsValue],
+            consumingParameterIndices: [],
             returnType: .void,
             moduleName: "App",
             sendingParameters: true
         )
         let voidResolve = ClosureSignature(
             parameters: [],
+            consumingParameterIndices: [],
             returnType: .void,
             moduleName: "App"
         )
