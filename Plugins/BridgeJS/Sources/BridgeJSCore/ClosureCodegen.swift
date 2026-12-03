@@ -8,14 +8,24 @@ import BridgeJSSkeleton
 import BridgeJSUtilities
 #endif
 
+extension ClosureSignature {
+    /// The ownership specifier Swift requires for a noncopyable parameter, followed by a space.
+    func ownershipSpecifier(at index: Int) -> String {
+        guard parameters[index].isNoncopyable else { return "" }
+        let isConsumed = sendingParameters || (consumingParameterIndices ?? []).contains(index)
+        return isConsumed ? "consuming " : "borrowing "
+    }
+
+    fileprivate func swiftParameterType(at index: Int) -> String {
+        ownershipSpecifier(at: index) + (sendingParameters ? "sending " : "") + parameters[index].closureSwiftType
+    }
+}
+
 public struct ClosureCodegen {
     public init() {}
 
     private func swiftClosureType(for signature: ClosureSignature) -> String {
-        let sendingPrefix = signature.sendingParameters ? "sending " : ""
-        let closureParams = signature.parameters.map { "\(sendingPrefix)\($0.closureSwiftType)" }.joined(
-            separator: ", "
-        )
+        let closureParams = signature.parameters.indices.map(signature.swiftParameterType(at:)).joined(separator: ", ")
         let swiftEffects = (signature.isAsync ? " async" : "") + (signature.isThrows ? " throws(JSException)" : "")
         let swiftReturnType = signature.returnType.closureSwiftType
         return "(\(closureParams))\(swiftEffects) -> \(swiftReturnType)"
@@ -74,10 +84,9 @@ public struct ClosureCodegen {
                 helperEnumDeclPrinter.write("let callback = JSObject.bridgeJSLiftParameter(callbackId)")
                 let parameters: String
                 if signature.isThrows || signature.isAsync {
-                    let sendingPrefix = signature.sendingParameters ? "sending " : ""
                     let typedParams =
-                        signature.parameters.enumerated().map { index, paramType in
-                            "param\(index): \(sendingPrefix)\(paramType.closureSwiftType)"
+                        signature.parameters.indices.map { index in
+                            "param\(index): \(signature.swiftParameterType(at: index))"
                         }.joined(separator: ", ")
                     let returnType = signature.returnType.closureSwiftType
                     let effects =

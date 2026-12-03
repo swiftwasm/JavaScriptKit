@@ -486,9 +486,13 @@ public final class SwiftToSkeleton {
         // (T1, T2, ...) -> R
         if let functionType = type.as(FunctionTypeSyntax.self) {
             var parameters: [BridgeType] = []
-            for param in functionType.parameters {
-                guard let paramType = lookupType(for: param.type, allowsNoncopyable: false, errors: &errors) else {
+            var consumingParameterIndices: [Int] = []
+            for (index, param) in functionType.parameters.enumerated() {
+                guard let paramType = lookupType(for: param.type, allowsNoncopyable: true, errors: &errors) else {
                     return nil
+                }
+                if paramType.isNoncopyable, param.type.isConsuming {
+                    consumingParameterIndices.append(index)
                 }
                 parameters.append(paramType)
             }
@@ -496,7 +500,7 @@ public final class SwiftToSkeleton {
             guard
                 let returnType = lookupType(
                     for: functionType.returnClause.type,
-                    allowsNoncopyable: false,
+                    allowsNoncopyable: true,
                     errors: &errors
                 )
             else {
@@ -542,6 +546,7 @@ public final class SwiftToSkeleton {
             return .closure(
                 ClosureSignature(
                     parameters: parameters,
+                    consumingParameterIndices: consumingParameterIndices,
                     returnType: returnType,
                     moduleName: moduleName,
                     isAsync: isAsync,
@@ -703,8 +708,8 @@ public final class SwiftToSkeleton {
                         node: type,
                         message: "Noncopyable type '\(typeName)' is not supported in this position.",
                         hint:
-                            "Use '\(typeName)' or '\(typeName)?' as a parameter or return type of a synchronous "
-                            + "function, or use 'JSObject' instead"
+                            "Use '\(typeName)' or '\(typeName)?' as a parameter or return type of a function or closure, "
+                            + "or use 'JSObject' instead"
                     )
                 )
                 return nil
@@ -1752,17 +1757,15 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
             )
         }
 
-        // An async thunk captures its parameters in an escaping closure, which cannot consume them.
-        let allowsNoncopyable = node.signature.effectSpecifiers?.asyncSpecifier == nil
         let parameters = parseParameters(
             from: node.signature.parameterClause,
             allowDefaults: true,
-            allowsNoncopyable: allowsNoncopyable
+            allowsNoncopyable: true
         )
         let returnType: BridgeType
         if let returnClause = node.signature.returnClause {
             let resolvedType = withLookupErrors {
-                self.parent.lookupType(for: returnClause.type, allowsNoncopyable: allowsNoncopyable, errors: &$0)
+                self.parent.lookupType(for: returnClause.type, allowsNoncopyable: true, errors: &$0)
             }
 
             if let type = resolvedType, case .nullable(let wrappedType, _) = type, wrappedType.isOptional {
@@ -2011,7 +2014,7 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
             let parameters = parseParameters(
                 from: node.signature.parameterClause,
                 allowDefaults: true,
-                allowsNoncopyable: node.signature.effectSpecifiers?.asyncSpecifier == nil
+                allowsNoncopyable: true
             )
 
             guard let effects = collectEffects(signature: node.signature) else {
@@ -3793,7 +3796,7 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
                 let resolved = lookupTypeWithGenerics(
                     for: returnTypeSyntax,
                     genericParameterNames: genericParameterNames,
-                    allowsNoncopyable: !effects.isAsync
+                    allowsNoncopyable: true
                 )
             else {
                 return nil
@@ -4025,6 +4028,14 @@ extension BridgeType {
             return wrapped.isSupportedAsAssociatedValue(allowNullable: false)
         default:
             return false
+        }
+    }
+}
+
+extension TypeSyntax {
+    fileprivate var isConsuming: Bool {
+        (self.as(AttributedTypeSyntax.self)?.specifiers ?? []).contains { specifier in
+            specifier.as(SimpleTypeSpecifierSyntax.self)?.specifier.tokenKind == .keyword(.consuming)
         }
     }
 }

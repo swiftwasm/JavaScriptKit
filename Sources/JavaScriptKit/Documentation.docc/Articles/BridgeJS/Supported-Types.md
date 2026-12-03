@@ -46,10 +46,24 @@ See <doc:Exporting-Swift-Array> for usage details.
 
 `JSUniqueRef`, `~Copyable` `@JSClass` structs (see <doc:Importing-JS-Class>), and optionals of them are supported as:
 
-- parameters of `@JSFunction` and `@JSSetter` declarations, and of synchronous `@JS` functions, methods, and class initializers
-- return types of synchronous `@JSFunction` and `@JS` functions and methods
+- parameters of `@JSFunction` and `@JSSetter` declarations, and of `@JS` functions, methods, and class initializers
+- return types of `@JSFunction` and `@JS` functions and methods, including `async` ones
+- parameters and return types of closures, including `async` ones
 
-They are not supported elsewhere, such as in properties, struct fields, enum payloads, arrays, dictionaries, closures, protocols, and `async` returns. Use `JSObject` there; `JSObject(ref)` converts a `JSUniqueRef` by taking over its reference.
+They are not supported elsewhere, such as in properties, struct fields, enum payloads, arrays, dictionaries, and protocols. Use `JSObject` there; `JSObject(ref)` converts a `JSUniqueRef` by taking over its reference.
+
+A closure parameter is also `borrowing` or `consuming`, and the two make different closure types. Use `consuming` to keep the reference after the closure returns:
+
+```swift
+@JSFunction func onNode(_ body: JSTypedClosure<(consuming JSUniqueRef) -> Void>) throws(JSException)
+```
+
+With Swift 6.3, creating a `JSTypedClosure` from a closure literal is ambiguous if the module uses closure types that differ only in `borrowing` and `consuming`. Store the closure in a variable with an explicit type first:
+
+```swift
+let body: (consuming JSUniqueRef) -> Void = { ref in ... }
+let closure = JSTypedClosure<(consuming JSUniqueRef) -> Void>(body)
+```
 
 ## Generic type parameters
 

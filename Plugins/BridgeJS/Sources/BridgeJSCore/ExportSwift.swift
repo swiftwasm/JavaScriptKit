@@ -165,7 +165,8 @@ public class ExportSwift {
         try builder.call()
         try builder.liftReturnValue()
 
-        let valueParam = valueType == .void ? "" : ", _ value: \(valueType.swiftType)"
+        let ownership = valueType.isNoncopyable ? "borrowing " : ""
+        let valueParam = valueType == .void ? "" : ", _ value: \(ownership)\(valueType.swiftType)"
         let macroDecl: DeclSyntax =
             "@JSFunction func \(raw: functionName)(_ promise: JSObject\(raw: valueParam)) throws(JSException)"
         let glueDecl = builder.renderThunkDecl(
@@ -255,10 +256,17 @@ public class ExportSwift {
                 )
             }
 
-            parameterBindings.insert("let \(raw: param.escapedSwiftBindingIdentifier) = \(liftingExpr)", at: 0)
+            let boundExpr: ExprSyntax =
+                needsNoncopyableBox(param) ? "_BridgeJSNoncopyableBox(\(liftingExpr))" : liftingExpr
+            parameterBindings.insert("let \(raw: param.escapedSwiftBindingIdentifier) = \(boundExpr)", at: 0)
             for (name, type) in zip(argumentsToLift, liftingInfo.parameters.map { $0.type }) {
                 abiParameterSignatures.append((name, type))
             }
+        }
+
+        /// The body of an async thunk is an escaping closure, which cannot consume the values it captures.
+        private func needsNoncopyableBox(_ param: Parameter) -> Bool {
+            effects.isAsync && param.type.isNoncopyable
         }
 
         private func protocolCastSuffix(for returnType: BridgeType) -> (prefix: String, suffix: String) {
@@ -276,9 +284,10 @@ public class ExportSwift {
 
         private func renderCallStatement(callee: ExprSyntax, returnType: BridgeType) -> CodeBlockItemSyntax {
             let labeledParams = parameters.map { param in
-                LabeledExprSyntax(
+                let argument = param.escapedSwiftIdentifier + (needsNoncopyableBox(param) ? ".take()" : "")
+                return LabeledExprSyntax(
                     label: param.label,
-                    expression: DeclReferenceExprSyntax(baseName: .identifier(param.escapedSwiftIdentifier))
+                    expression: DeclReferenceExprSyntax(baseName: .identifier(argument))
                 )
             }
             var callExpr: ExprSyntax =
@@ -430,6 +439,7 @@ public class ExportSwift {
             let body: CodeBlockItemListSyntax
             if effects.isAsync, let resolveType = asyncResolveReturnType {
                 let resolveName = "Promise_resolve_\(resolveType.mangleTypeName)"
+                let makePromise = resolveType.isNoncopyable ? "_bjs_makeNoncopyablePromise" : "_bjs_makePromise"
                 let forcesCapture = asyncThrowsBodyForcesCapture
                 let closureHead = asyncThrowsClosureHead(
                     returnSpelling: resolveType.swiftType,
@@ -444,7 +454,7 @@ public class ExportSwift {
                     bodyItems.insert("_ = __bjs_capture", at: 0)
                 }
                 body = """
-                    return _bjs_makePromise(resolve: \(raw: resolveName), reject: Promise_reject) {\(raw: closureHead)
+                    return \(raw: makePromise)(resolve: \(raw: resolveName), reject: Promise_reject) {\(raw: closureHead)
                         \(CodeBlockItemListSyntax(bodyItems))
                     }
                     """
@@ -1694,7 +1704,9 @@ extension BridgeType {
         case .swiftStruct(let name): return name
         case .namespaceEnum(let name): return name
         case .closure(let signature, let useJSTypedClosure):
-            let paramTypes = signature.parameters.map { $0.swiftType }.joined(separator: ", ")
+            let paramTypes = signature.parameters.enumerated().map { index, type in
+                signature.ownershipSpecifier(at: index) + type.swiftType
+            }.joined(separator: ", ")
             let effectsStr = (signature.isAsync ? " async" : "") + (signature.isThrows ? " throws" : "")
             let closureType = "(\(paramTypes))\(effectsStr) -> \(signature.returnType.swiftType)"
             return useJSTypedClosure ? "JSTypedClosure<\(closureType)>" : closureType
