@@ -27,6 +27,10 @@ Both origins apply to top-level `@JSFunction`, top-level `@JSGetter`, and an ent
 
 The TypeScript-definition workflow (`bridge-js.d.ts`) always imports from `globalThis` and cannot yet target a snippet or module origin. To import from either, declare the API with the macros instead.
 
+## Actors
+
+`@JS` is not supported on actors. Use a `@JS class` instead.
+
 ## Type usage crossing module boundary
 
 ### Exporting Swift: extending types from another Swift module

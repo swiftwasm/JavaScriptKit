@@ -9,7 +9,11 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "JavaScriptKit", path: "../../"),
-        .package(url: "https://github.com/swiftlang/swift-syntax", from: "600.0.1"),
+        .package(url: "https://github.com/swiftlang/swift-syntax", from: "603.0.0"),
+        .package(
+            url: "https://github.com/swiftlang/swift-binding-generator-core",
+            .upToNextMinor(from: "0.1.0")
+        ),
     ],
     targets: [
         .executableTarget(
@@ -17,6 +21,8 @@ let package = Package(
             dependencies: [
                 "JavaScriptKit",
                 .product(name: "JavaScriptEventLoop", package: "JavaScriptKit"),
+                .product(name: "SwiftExtract", package: "swift-binding-generator-core"),
+                .product(name: "SwiftIfConfig", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftBasicFormat", package: "swift-syntax"),
