@@ -132,6 +132,22 @@ import Testing
         #expect(resolveTypes.contains { $0.mangleTypeName == "5ShapeO" })
     }
 
+    @Test
+    func asyncClosureReturnOwnershipGetsDistinctPromiseResolvers() throws {
+        let app = try resolveApp(
+            source: """
+                @JS func makeBorrowing() async -> JSTypedClosure<(borrowing JSUniqueRef) -> Void> {
+                    fatalError()
+                }
+                @JS func makeConsuming() async -> JSTypedClosure<(consuming JSUniqueRef) -> Void> {
+                    fatalError()
+                }
+                """
+        )
+        let resolveTypes = try #require(app.exported?.asyncPromiseResolveReturnTypes)
+        #expect(resolveTypes.count == 2)
+    }
+
     // MARK: - Utilities
 
     private func collectSignatures(from skeleton: BridgeJSSkeleton) -> Set<ClosureSignature> {

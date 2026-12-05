@@ -27,6 +27,18 @@ import Testing
     }
 
     @Test
+    func rejectsInoutNoncopyableClosureParameter() throws {
+        let diagnostics = try #require(
+            moduleDiagnostics(
+                source: """
+                    @JS func call(_ callback: (inout JSUniqueRef) -> Void) {}
+                    """
+            )
+        )
+        #expect(diagnostics.description.contains("Noncopyable closure parameters cannot be 'inout'."))
+    }
+
+    @Test
     func extensionOfUnknownTypeWithJSMemberProducesDiagnostic() throws {
         let source = """
             extension Unknown {
