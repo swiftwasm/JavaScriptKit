@@ -74,6 +74,71 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests10H
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si_extern(_ callback: Int32, _ param0: Int32) -> Int32
+#else
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si_extern(_ callback: Int32, _ param0: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si(_ callback: Int32, _ param0: Int32) -> Int32 {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si_extern(callback, param0)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_20BridgeJSRuntimeTests11JSUniqueRefV_Si {
+    static func bridgeJSLift(_ callbackId: Int32) -> (borrowing JSUniqueRef) -> Int {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] param0 in
+            #if arch(wasm32)
+            let param0Value = param0.bridgeJSLowerParameter()
+            let callbackValue = callback.bridgeJSLowerParameter()
+            let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
+            return Int.bridgeJSLiftReturn(ret)
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == (borrowing JSUniqueRef) -> Int {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (borrowing JSUniqueRef) -> Int) {
+        self.init(
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests11JSUniqueRefV_Si(_ boxPtr: UnsafeMutableRawPointer, _ param0: Int32) -> Int32 {
+    #if arch(wasm32)
+    let param0 = JSUniqueRef.bridgeJSLiftParameter(param0)
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<(borrowing JSUniqueRef) -> Int>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    let ret = closure(param0)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests13DataProcessorP_13DataProcessorP")
 fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests13DataProcessorP_13DataProcessorP_extern(_ callback: Int32, _ param0: Int32) -> Int32
 #else
@@ -196,6 +261,71 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests13D
     #if arch(wasm32)
     let param0 = AnyDataProcessor.bridgeJSLiftParameter(param0)
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(any DataProcessor) -> String>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    let ret = closure(param0)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV_extern(_ callback: Int32, _ param0: Int32) -> Int32
+#else
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV_extern(_ callback: Int32, _ param0: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV(_ callback: Int32, _ param0: Int32) -> Int32 {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV_extern(callback, param0)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV {
+    static func bridgeJSLift(_ callbackId: Int32) -> (borrowing NoncopyableNode) -> JSUniqueRef {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] param0 in
+            #if arch(wasm32)
+            let param0Value = param0.bridgeJSLowerParameter()
+            let callbackValue = callback.bridgeJSLowerParameter()
+            let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
+            return JSUniqueRef.bridgeJSLiftReturn(ret)
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == (borrowing NoncopyableNode) -> JSUniqueRef {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (borrowing NoncopyableNode) -> JSUniqueRef) {
+        self.init(
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV(_ boxPtr: UnsafeMutableRawPointer, _ param0: Int32) -> Int32 {
+    #if arch(wasm32)
+    let param0 = NoncopyableNode.bridgeJSLiftParameter(param0)
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<(borrowing NoncopyableNode) -> JSUniqueRef>>.fromOpaque(boxPtr).takeUnretainedValue().closure
     let ret = closure(param0)
     return ret.bridgeJSLowerReturn()
     #else
@@ -852,6 +982,87 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsAl7
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(Polygon) -> Int>>.fromOpaque(boxPtr).takeUnretainedValue().closure
     let ret = closure(param0)
     return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV_extern(_ callback: Int32, _ param0: Int32) -> Int32
+#else
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV_extern(_ callback: Int32, _ param0: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV(_ callback: Int32, _ param0: Int32) -> Int32 {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV_extern(callback, param0)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV {
+    static func bridgeJSLift(_ callbackId: Int32) -> (borrowing JSUniqueRef) throws(JSException) -> JSUniqueRef {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] (param0: borrowing JSUniqueRef) throws(JSException) -> JSUniqueRef in
+            #if arch(wasm32)
+            let param0Value = param0.bridgeJSLowerParameter()
+            let callbackValue = callback.bridgeJSLowerParameter()
+            let ret = invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV(callbackValue, param0Value)
+            if let error = _swift_js_take_exception() {
+                throw error
+            }
+            return JSUniqueRef.bridgeJSLiftReturn(ret)
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == (borrowing JSUniqueRef) throws(JSException) -> JSUniqueRef {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (borrowing JSUniqueRef) throws(JSException) -> JSUniqueRef) {
+        self.init(
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV(_ boxPtr: UnsafeMutableRawPointer, _ param0: Int32) -> Int32 {
+    #if arch(wasm32)
+    let param0 = JSUniqueRef.bridgeJSLiftParameter(param0)
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<(borrowing JSUniqueRef) throws(JSException) -> JSUniqueRef>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    do {
+        let ret = try closure(param0)
+        return ret.bridgeJSLowerReturn()
+    } catch let error {
+        if let error = error.thrownValue.object {
+            withExtendedLifetime(error) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        } else {
+            let jsError = JSError(message: error.description)
+            withExtendedLifetime(jsError.jsObject) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        }
+        return 0
+    }
     #else
     fatalError("Only available on WebAssembly")
     #endif
@@ -2085,6 +2296,71 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSi_
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV_extern(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int32) -> Void
+#else
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV_extern(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int32) -> Void {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV_extern(callback, param0IsSome, param0Value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV {
+    static func bridgeJSLift(_ callbackId: Int32) -> (consuming Optional<JSUniqueRef>) -> Optional<JSUniqueRef> {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] param0 in
+            #if arch(wasm32)
+            let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
+            let callbackValue = callback.bridgeJSLowerParameter()
+            invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
+            return Optional<JSUniqueRef>.bridgeJSLiftReturn()
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == (consuming Optional<JSUniqueRef>) -> Optional<JSUniqueRef> {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (consuming Optional<JSUniqueRef>) -> Optional<JSUniqueRef>) {
+        self.init(
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV(_ boxPtr: UnsafeMutableRawPointer, _ param0IsSome: Int32, _ param0Value: Int32) -> Void {
+    #if arch(wasm32)
+    let param0 = Optional<JSUniqueRef>.bridgeJSLiftParameter(param0IsSome, param0Value)
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<(consuming Optional<JSUniqueRef>) -> Optional<JSUniqueRef>>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    let ret = closure(param0)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq13DataProcessorP_SS")
 fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq13DataProcessorP_SS_extern(_ callback: Int32, _ param0IsSome: Int32, _ param0ObjectId: Int32) -> Int32
 #else
@@ -2147,6 +2423,71 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq1
     #if arch(wasm32)
     let param0 = Optional<AnyDataProcessor>.bridgeJSLiftParameter(param0IsSome, param0Value)
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(Optional<any DataProcessor>) -> String>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    let ret = closure(param0)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV_extern(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int32) -> Void
+#else
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV_extern(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int32) -> Void {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV_extern(callback, param0IsSome, param0Value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV {
+    static func bridgeJSLift(_ callbackId: Int32) -> (consuming Optional<NoncopyableNode>) -> Optional<NoncopyableNode> {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] param0 in
+            #if arch(wasm32)
+            let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
+            let callbackValue = callback.bridgeJSLowerParameter()
+            invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
+            return Optional<NoncopyableNode>.bridgeJSLiftReturn()
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == (consuming Optional<NoncopyableNode>) -> Optional<NoncopyableNode> {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (consuming Optional<NoncopyableNode>) -> Optional<NoncopyableNode>) {
+        self.init(
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV(_ boxPtr: UnsafeMutableRawPointer, _ param0IsSome: Int32, _ param0Value: Int32) -> Void {
+    #if arch(wasm32)
+    let param0 = Optional<NoncopyableNode>.bridgeJSLiftParameter(param0IsSome, param0Value)
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<(consuming Optional<NoncopyableNode>) -> Optional<NoncopyableNode>>>.fromOpaque(boxPtr).takeUnretainedValue().closure
     let ret = closure(param0)
     return ret.bridgeJSLowerReturn()
     #else
@@ -2681,6 +3022,148 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqS
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ callback: Int32, _ param0: Int32) -> Void
+#else
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ callback: Int32, _ param0: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV(_ resolveRef: Int32, _ rejectRef: Int32, _ callback: Int32, _ param0: Int32) -> Void {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV_extern(resolveRef, rejectRef, callback, param0)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV {
+    static func bridgeJSLift(_ callbackId: Int32) -> (consuming JSUniqueRef) async -> JSUniqueRef {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] (param0: consuming JSUniqueRef) async -> JSUniqueRef in
+            #if arch(wasm32)
+            let resolved = try! await _bjs_awaitNoncopyablePromise(makeResolveClosure: {
+                    JSTypedClosure<(consuming sending JSUniqueRef) -> Void>.sending($0)
+                }, makeRejectClosure: {
+                    JSTypedClosure<(sending JSValue) -> Void>.sending($0)
+                }) { resolveRef, rejectRef in
+                let param0Value = param0.bridgeJSLowerParameter()
+                let callbackValue = callback.bridgeJSLowerParameter()
+                invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV(resolveRef, rejectRef, callbackValue, param0Value)
+            }
+            return resolved
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == (consuming JSUniqueRef) async -> JSUniqueRef {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (consuming JSUniqueRef) async -> JSUniqueRef) {
+        self.init(
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV(_ boxPtr: UnsafeMutableRawPointer, _ param0: Int32) -> Int32 {
+    #if arch(wasm32)
+    let param0 = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(param0))
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<(consuming JSUniqueRef) async -> JSUniqueRef>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) {
+        return await closure(param0.take())
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ callback: Int32, _ param0: Int32) -> Void
+#else
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ callback: Int32, _ param0: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV(_ resolveRef: Int32, _ rejectRef: Int32, _ callback: Int32, _ param0: Int32) -> Void {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV_extern(resolveRef, rejectRef, callback, param0)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV {
+    static func bridgeJSLift(_ callbackId: Int32) -> (consuming JSUniqueRef) async throws(JSException) -> JSUniqueRef {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] (param0: consuming JSUniqueRef) async throws(JSException) -> JSUniqueRef in
+            #if arch(wasm32)
+            let resolved = try await _bjs_awaitNoncopyablePromise(makeResolveClosure: {
+                    JSTypedClosure<(consuming sending JSUniqueRef) -> Void>.sending($0)
+                }, makeRejectClosure: {
+                    JSTypedClosure<(sending JSValue) -> Void>.sending($0)
+                }) { resolveRef, rejectRef in
+                let param0Value = param0.bridgeJSLowerParameter()
+                let callbackValue = callback.bridgeJSLowerParameter()
+                invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV(resolveRef, rejectRef, callbackValue, param0Value)
+            }
+            return resolved
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == (consuming JSUniqueRef) async throws(JSException) -> JSUniqueRef {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (consuming JSUniqueRef) async throws(JSException) -> JSUniqueRef) {
+        self.init(
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV(_ boxPtr: UnsafeMutableRawPointer, _ param0: Int32) -> Int32 {
+    #if arch(wasm32)
+    let param0 = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(param0))
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<(consuming JSUniqueRef) async throws(JSException) -> JSUniqueRef>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
+        return try await closure(param0.take())
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaKSS_SS")
 fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaKSS_SS_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ callback: Int32, _ param0Word0: Int32, _ param0Word1: Int32, _ param0Word2: Int32) -> Void
 #else
@@ -3166,6 +3649,69 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11
     #if arch(wasm32)
     let param0 = FeatureFlag.bridgeJSLiftParameter(param0Bytes, param0Length)
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(sending FeatureFlag) -> Void>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    closure(param0)
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y_extern(_ callback: Int32, _ param0: Int32) -> Void
+#else
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y_extern(_ callback: Int32, _ param0: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y(_ callback: Int32, _ param0: Int32) -> Void {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y_extern(callback, param0)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_20BridgeJSRuntimeTestss11JSUniqueRefV_y {
+    static func bridgeJSLift(_ callbackId: Int32) -> (consuming sending JSUniqueRef) -> Void {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] param0 in
+            #if arch(wasm32)
+            let param0Value = param0.bridgeJSLowerParameter()
+            let callbackValue = callback.bridgeJSLowerParameter()
+            invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y(callbackValue, param0Value)
+            _swift_js_trap_on_exception()
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == (consuming sending JSUniqueRef) -> Void {
+    static func sending(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (consuming sending JSUniqueRef) -> Void) -> Self {
+        Self(
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss11JSUniqueRefV_y(_ boxPtr: UnsafeMutableRawPointer, _ param0: Int32) -> Void {
+    #if arch(wasm32)
+    let param0 = JSUniqueRef.bridgeJSLiftParameter(param0)
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<(consuming sending JSUniqueRef) -> Void>>.fromOpaque(boxPtr).takeUnretainedValue().closure
     closure(param0)
     #else
     fatalError("Only available on WebAssembly")
@@ -3923,6 +4469,69 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSi
     #if arch(wasm32)
     let param0 = Int.bridgeJSLiftParameter(param0)
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(sending Int) -> Void>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    closure(param0)
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y_extern(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int32) -> Void
+#else
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y_extern(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int32) -> Void {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y_extern(callback, param0IsSome, param0Value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y {
+    static func bridgeJSLift(_ callbackId: Int32) -> (consuming sending Optional<NoncopyableNode>) -> Void {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] param0 in
+            #if arch(wasm32)
+            let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
+            let callbackValue = callback.bridgeJSLowerParameter()
+            invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == (consuming sending Optional<NoncopyableNode>) -> Void {
+    static func sending(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (consuming sending Optional<NoncopyableNode>) -> Void) -> Self {
+        Self(
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestssSq15NoncopyableNodeV_y(_ boxPtr: UnsafeMutableRawPointer, _ param0IsSome: Int32, _ param0Value: Int32) -> Void {
+    #if arch(wasm32)
+    let param0 = Optional<NoncopyableNode>.bridgeJSLiftParameter(param0IsSome, param0Value)
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<(consuming sending Optional<NoncopyableNode>) -> Void>>.fromOpaque(boxPtr).takeUnretainedValue().closure
     closure(param0)
     #else
     fatalError("Only available on WebAssembly")
@@ -12421,6 +13030,100 @@ public func _bjs_roundTripOptionalNoncopyableNode(_ nodeIsSome: Int32, _ nodeVal
     #endif
 }
 
+@_expose(wasm, "bjs_callNoncopyableCallback")
+@_cdecl("bjs_callNoncopyableCallback")
+public func _bjs_callNoncopyableCallback(_ body: Int32, _ ref: Int32) -> Int32 {
+    #if arch(wasm32)
+    let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
+    let body = _BJS_Closure_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV.bridgeJSLift(body)
+    do {
+        let ret = try callNoncopyableCallback(_: body, _: ref)
+        return ret.bridgeJSLowerReturn()
+    } catch let error {
+        if let error = error.thrownValue.object {
+            withExtendedLifetime(error) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        } else {
+            let jsError = JSError(message: error.description)
+            withExtendedLifetime(jsError.jsObject) {
+                _swift_js_throw(Int32(bitPattern: $0.id))
+            }
+        }
+        return 0
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_callNoncopyableAsyncCallback")
+@_cdecl("bjs_callNoncopyableAsyncCallback")
+public func _bjs_callNoncopyableAsyncCallback(_ body: Int32, _ ref: Int32) -> Int32 {
+    #if arch(wasm32)
+    let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
+    let body = _BJS_Closure_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV.bridgeJSLift(body)
+    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
+        return try await callNoncopyableAsyncCallback(_: body, _: ref.take())
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_roundTripJSUniqueRefAsync")
+@_cdecl("bjs_roundTripJSUniqueRefAsync")
+public func _bjs_roundTripJSUniqueRefAsync(_ ref: Int32) -> Int32 {
+    #if arch(wasm32)
+    let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
+    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) {
+        return await roundTripJSUniqueRefAsync(_: ref.take())
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_roundTripOptionalNodeAsync")
+@_cdecl("bjs_roundTripOptionalNodeAsync")
+public func _bjs_roundTripOptionalNodeAsync(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Int32 {
+    #if arch(wasm32)
+    let node = _BridgeJSNoncopyableBox(Optional<NoncopyableNode>.bridgeJSLiftParameter(nodeIsSome, nodeValue))
+    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_Sq15NoncopyableNodeV, reject: Promise_reject) { () async throws(JSException) -> Optional<NoncopyableNode> in
+        return try await roundTripOptionalNodeAsync(_: node.take())
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_readNoncopyableNodesAsync")
+@_cdecl("bjs_readNoncopyableNodesAsync")
+public func _bjs_readNoncopyableNodesAsync(_ first: Int32, _ second: Int32) -> Int32 {
+    #if arch(wasm32)
+    let second = _BridgeJSNoncopyableBox(NoncopyableNode.bridgeJSLiftParameter(second))
+    let first = _BridgeJSNoncopyableBox(NoncopyableNode.bridgeJSLiftParameter(first))
+    return _bjs_makePromise(resolve: Promise_resolve_Si, reject: Promise_reject) { () async throws(JSException) -> Int in
+        return try await readNoncopyableNodesAsync(_: first.take(), _: second.take())
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_dropAndThrowAsync")
+@_cdecl("bjs_dropAndThrowAsync")
+public func _bjs_dropAndThrowAsync(_ ref: Int32) -> Int32 {
+    #if arch(wasm32)
+    let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
+    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
+        return try await dropAndThrowAsync(_: ref.take())
+    }
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
 @_expose(wasm, "bjs_roundTripPointerFields")
 @_cdecl("bjs_roundTripPointerFields")
 public func _bjs_roundTripPointerFields() -> Void {
@@ -17694,6 +18397,48 @@ func _$Promise_resolve_Sq18AsyncPayloadResultO(_ promise: JSObject, _ value: Opt
     if let error = _swift_js_take_exception() { throw error }
 }
 
+@JSFunction func Promise_resolve_11JSUniqueRefV(_ promise: JSObject, _ value: borrowing JSUniqueRef) throws(JSException)
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV")
+fileprivate func promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV_extern(_ promise: Int32, _ value: Int32) -> Void
+#else
+fileprivate func promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV_extern(_ promise: Int32, _ value: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV_extern(promise, value)
+}
+
+func _$Promise_resolve_11JSUniqueRefV(_ promise: JSObject, _ value: borrowing JSUniqueRef) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let promiseValue = promise.bridgeJSLowerParameter()
+    promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV(promiseValue, valueValue)
+    if let error = _swift_js_take_exception() { throw error }
+}
+
+@JSFunction func Promise_resolve_Sq15NoncopyableNodeV(_ promise: JSObject, _ value: borrowing Optional<NoncopyableNode>) throws(JSException)
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV")
+fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void
+#else
+fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+    return promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV_extern(promise, valueIsSome, valueValue)
+}
+
+func _$Promise_resolve_Sq15NoncopyableNodeV(_ promise: JSObject, _ value: borrowing Optional<NoncopyableNode>) throws(JSException) -> Void {
+    let (valueIsSome, valueValue) = value.bridgeJSLowerParameter()
+    let promiseValue = promise.bridgeJSLowerParameter()
+    promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV(promiseValue, valueIsSome, valueValue)
+    if let error = _swift_js_take_exception() { throw error }
+}
+
 @JSFunction func Promise_resolve_11PublicPointV(_ promise: JSObject, _ value: PublicPoint) throws(JSException)
 
 #if arch(wasm32)
@@ -22752,6 +23497,208 @@ func _$jsFunctionWithPrivateAccess() throws(JSException) -> Void {
     bjs_jsFunctionWithPrivateAccess()
     if let error = _swift_js_take_exception() {
         throw error
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableClosureAsyncImports_callBorrowing_static")
+fileprivate func bjs_NoncopyableClosureAsyncImports_callBorrowing_static_extern(_ body: Int32, _ value: Int32) -> Int32
+#else
+fileprivate func bjs_NoncopyableClosureAsyncImports_callBorrowing_static_extern(_ body: Int32, _ value: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableClosureAsyncImports_callBorrowing_static(_ body: Int32, _ value: Int32) -> Int32 {
+    return bjs_NoncopyableClosureAsyncImports_callBorrowing_static_extern(body, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableClosureAsyncImports_callConsuming_static")
+fileprivate func bjs_NoncopyableClosureAsyncImports_callConsuming_static_extern(_ body: Int32, _ value: Int32) -> Int32
+#else
+fileprivate func bjs_NoncopyableClosureAsyncImports_callConsuming_static_extern(_ body: Int32, _ value: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableClosureAsyncImports_callConsuming_static(_ body: Int32, _ value: Int32) -> Int32 {
+    return bjs_NoncopyableClosureAsyncImports_callConsuming_static_extern(body, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableClosureAsyncImports_makeBorrowingCallback_static")
+fileprivate func bjs_NoncopyableClosureAsyncImports_makeBorrowingCallback_static_extern() -> Int32
+#else
+fileprivate func bjs_NoncopyableClosureAsyncImports_makeBorrowingCallback_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableClosureAsyncImports_makeBorrowingCallback_static() -> Int32 {
+    return bjs_NoncopyableClosureAsyncImports_makeBorrowingCallback_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableClosureAsyncImports_makeConsumingCallback_static")
+fileprivate func bjs_NoncopyableClosureAsyncImports_makeConsumingCallback_static_extern() -> Int32
+#else
+fileprivate func bjs_NoncopyableClosureAsyncImports_makeConsumingCallback_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableClosureAsyncImports_makeConsumingCallback_static() -> Int32 {
+    return bjs_NoncopyableClosureAsyncImports_makeConsumingCallback_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableClosureAsyncImports_callAsyncClosure_static")
+fileprivate func bjs_NoncopyableClosureAsyncImports_callAsyncClosure_static_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ body: Int32, _ value: Int32) -> Void
+#else
+fileprivate func bjs_NoncopyableClosureAsyncImports_callAsyncClosure_static_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ body: Int32, _ value: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableClosureAsyncImports_callAsyncClosure_static(_ resolveRef: Int32, _ rejectRef: Int32, _ body: Int32, _ value: Int32) -> Void {
+    return bjs_NoncopyableClosureAsyncImports_callAsyncClosure_static_extern(resolveRef, rejectRef, body, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableClosureAsyncImports_makeObjectAsync_static")
+fileprivate func bjs_NoncopyableClosureAsyncImports_makeObjectAsync_static_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ value: Int32) -> Void
+#else
+fileprivate func bjs_NoncopyableClosureAsyncImports_makeObjectAsync_static_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ value: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableClosureAsyncImports_makeObjectAsync_static(_ resolveRef: Int32, _ rejectRef: Int32, _ value: Int32) -> Void {
+    return bjs_NoncopyableClosureAsyncImports_makeObjectAsync_static_extern(resolveRef, rejectRef, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableClosureAsyncImports_roundTripNodeAsync_static")
+fileprivate func bjs_NoncopyableClosureAsyncImports_roundTripNodeAsync_static_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ nodeIsSome: Int32, _ nodeValue: Int32) -> Void
+#else
+fileprivate func bjs_NoncopyableClosureAsyncImports_roundTripNodeAsync_static_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ nodeIsSome: Int32, _ nodeValue: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableClosureAsyncImports_roundTripNodeAsync_static(_ resolveRef: Int32, _ rejectRef: Int32, _ nodeIsSome: Int32, _ nodeValue: Int32) -> Void {
+    return bjs_NoncopyableClosureAsyncImports_roundTripNodeAsync_static_extern(resolveRef, rejectRef, nodeIsSome, nodeValue)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableClosureAsyncImports_rejectAsync_static")
+fileprivate func bjs_NoncopyableClosureAsyncImports_rejectAsync_static_extern(_ resolveRef: Int32, _ rejectRef: Int32) -> Void
+#else
+fileprivate func bjs_NoncopyableClosureAsyncImports_rejectAsync_static_extern(_ resolveRef: Int32, _ rejectRef: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableClosureAsyncImports_rejectAsync_static(_ resolveRef: Int32, _ rejectRef: Int32) -> Void {
+    return bjs_NoncopyableClosureAsyncImports_rejectAsync_static_extern(resolveRef, rejectRef)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_NoncopyableClosureAsyncImports_runExportTests_static")
+fileprivate func bjs_NoncopyableClosureAsyncImports_runExportTests_static_extern(_ resolveRef: Int32, _ rejectRef: Int32) -> Void
+#else
+fileprivate func bjs_NoncopyableClosureAsyncImports_runExportTests_static_extern(_ resolveRef: Int32, _ rejectRef: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_NoncopyableClosureAsyncImports_runExportTests_static(_ resolveRef: Int32, _ rejectRef: Int32) -> Void {
+    return bjs_NoncopyableClosureAsyncImports_runExportTests_static_extern(resolveRef, rejectRef)
+}
+
+func _$NoncopyableClosureAsyncImports_callBorrowing(_ body: JSTypedClosure<(borrowing JSUniqueRef) -> Int>, _ value: Int) throws(JSException) -> Int {
+    let valueValue = value.bridgeJSLowerParameter()
+    let bodyFuncRef = body.bridgeJSLowerParameter()
+    let ret = bjs_NoncopyableClosureAsyncImports_callBorrowing_static(bodyFuncRef, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Int.bridgeJSLiftReturn(ret)
+}
+
+func _$NoncopyableClosureAsyncImports_callConsuming(_ body: JSTypedClosure<(consuming Optional<NoncopyableNode>) -> Optional<NoncopyableNode>>, _ value: Int) throws(JSException) -> Int {
+    let valueValue = value.bridgeJSLowerParameter()
+    let bodyFuncRef = body.bridgeJSLowerParameter()
+    let ret = bjs_NoncopyableClosureAsyncImports_callConsuming_static(bodyFuncRef, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Int.bridgeJSLiftReturn(ret)
+}
+
+func _$NoncopyableClosureAsyncImports_makeBorrowingCallback() throws(JSException) -> (borrowing NoncopyableNode) -> JSUniqueRef {
+    let ret = bjs_NoncopyableClosureAsyncImports_makeBorrowingCallback_static()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return _BJS_Closure_20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV.bridgeJSLift(ret)
+}
+
+func _$NoncopyableClosureAsyncImports_makeConsumingCallback() throws(JSException) -> (consuming Optional<JSUniqueRef>) -> Optional<JSUniqueRef> {
+    let ret = bjs_NoncopyableClosureAsyncImports_makeConsumingCallback_static()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return _BJS_Closure_20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV.bridgeJSLift(ret)
+}
+
+func _$NoncopyableClosureAsyncImports_callAsyncClosure(_ body: JSTypedClosure<(consuming JSUniqueRef) async -> JSUniqueRef>, _ value: Int) async throws(JSException) -> Int {
+    let resolved = try await _bjs_awaitPromise(makeResolveClosure: {
+            JSTypedClosure<(sending Int) -> Void>.sending($0)
+        }, makeRejectClosure: {
+            JSTypedClosure<(sending JSValue) -> Void>.sending($0)
+        }) { resolveRef, rejectRef in
+        let valueValue = value.bridgeJSLowerParameter()
+        let bodyFuncRef = body.bridgeJSLowerParameter()
+        bjs_NoncopyableClosureAsyncImports_callAsyncClosure_static(resolveRef, rejectRef, bodyFuncRef, valueValue)
+    }
+    return resolved
+}
+
+func _$NoncopyableClosureAsyncImports_makeObjectAsync(_ value: Int) async throws(JSException) -> JSUniqueRef {
+    let resolved = try await _bjs_awaitNoncopyablePromise(makeResolveClosure: {
+            JSTypedClosure<(consuming sending JSUniqueRef) -> Void>.sending($0)
+        }, makeRejectClosure: {
+            JSTypedClosure<(sending JSValue) -> Void>.sending($0)
+        }) { resolveRef, rejectRef in
+        let valueValue = value.bridgeJSLowerParameter()
+        bjs_NoncopyableClosureAsyncImports_makeObjectAsync_static(resolveRef, rejectRef, valueValue)
+    }
+    return resolved
+}
+
+func _$NoncopyableClosureAsyncImports_roundTripNodeAsync(_ node: borrowing Optional<NoncopyableNode>) async throws(JSException) -> Optional<NoncopyableNode> {
+    let resolved = try await _bjs_awaitNoncopyablePromise(makeResolveClosure: {
+            JSTypedClosure<(consuming sending Optional<NoncopyableNode>) -> Void>.sending($0)
+        }, makeRejectClosure: {
+            JSTypedClosure<(sending JSValue) -> Void>.sending($0)
+        }) { resolveRef, rejectRef in
+        let (nodeIsSome, nodeValue) = node.bridgeJSLowerParameter()
+        bjs_NoncopyableClosureAsyncImports_roundTripNodeAsync_static(resolveRef, rejectRef, nodeIsSome, nodeValue)
+    }
+    return resolved
+}
+
+func _$NoncopyableClosureAsyncImports_rejectAsync() async throws(JSException) -> JSUniqueRef {
+    let resolved = try await _bjs_awaitNoncopyablePromise(makeResolveClosure: {
+            JSTypedClosure<(consuming sending JSUniqueRef) -> Void>.sending($0)
+        }, makeRejectClosure: {
+            JSTypedClosure<(sending JSValue) -> Void>.sending($0)
+        }) { resolveRef, rejectRef in
+        bjs_NoncopyableClosureAsyncImports_rejectAsync_static(resolveRef, rejectRef)
+    }
+    return resolved
+}
+
+func _$NoncopyableClosureAsyncImports_runExportTests() async throws(JSException) -> Void {
+    try await _bjs_awaitPromise(makeResolveClosure: {
+            JSTypedClosure<() -> Void>($0)
+        }, makeRejectClosure: {
+            JSTypedClosure<(sending JSValue) -> Void>.sending($0)
+        }) { resolveRef, rejectRef in
+        bjs_NoncopyableClosureAsyncImports_runExportTests_static(resolveRef, rejectRef)
     }
 }
 
