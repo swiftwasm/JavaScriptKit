@@ -491,7 +491,17 @@ public final class SwiftToSkeleton {
                 guard let paramType = lookupType(for: param.type, allowsNoncopyable: true, errors: &errors) else {
                     return nil
                 }
-                if paramType.isNoncopyable, param.type.isConsuming {
+                if paramType.isNoncopyable, param.type.hasSpecifier(.inout) {
+                    errors.append(
+                        DiagnosticError(
+                            node: param.type,
+                            message: "Noncopyable closure parameters cannot be 'inout'.",
+                            hint: "Use 'borrowing' or 'consuming' instead"
+                        )
+                    )
+                    return nil
+                }
+                if paramType.isNoncopyable, param.type.hasSpecifier(.consuming) {
                     consumingParameterIndices.append(index)
                 }
                 parameters.append(paramType)
@@ -4033,9 +4043,9 @@ extension BridgeType {
 }
 
 extension TypeSyntax {
-    fileprivate var isConsuming: Bool {
+    fileprivate func hasSpecifier(_ keyword: Keyword) -> Bool {
         (self.as(AttributedTypeSyntax.self)?.specifiers ?? []).contains { specifier in
-            specifier.as(SimpleTypeSpecifierSyntax.self)?.specifier.tokenKind == .keyword(.consuming)
+            specifier.as(SimpleTypeSpecifierSyntax.self)?.specifier.tokenKind == .keyword(keyword)
         }
     }
 }

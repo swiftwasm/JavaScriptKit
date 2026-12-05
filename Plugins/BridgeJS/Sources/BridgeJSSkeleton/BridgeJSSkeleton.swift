@@ -180,6 +180,25 @@ public struct ClosureSignature: Codable, Equatable, Hashable, Sendable {
         self.isThrows = isThrows
         self.sendingParameters = sendingParameters
         self.consumingParameterIndices = consumingParameterIndices.isEmpty ? nil : consumingParameterIndices
+        let signaturePart = Self.mangleSignature(
+            parameters: parameters,
+            consumingParameterIndices: consumingParameterIndices,
+            returnType: returnType,
+            isAsync: isAsync,
+            isThrows: isThrows,
+            sendingParameters: sendingParameters
+        )
+        self.mangleName = "\(moduleName.count)\(moduleName)\(signaturePart)"
+    }
+
+    fileprivate static func mangleSignature(
+        parameters: [BridgeType],
+        consumingParameterIndices: [Int],
+        returnType: BridgeType,
+        isAsync: Bool,
+        isThrows: Bool,
+        sendingParameters: Bool
+    ) -> String {
         let paramPart =
             parameters.isEmpty
             ? "y"
@@ -188,8 +207,7 @@ public struct ClosureSignature: Codable, Equatable, Hashable, Sendable {
             }.joined()
         let sendingPart = sendingParameters ? "s" : ""
         let effects = (isAsync ? "Ya" : "") + (isThrows ? "K" : "")
-        let signaturePart = "\(sendingPart)\(effects)\(paramPart)_\(returnType.mangleTypeName)"
-        self.mangleName = "\(moduleName.count)\(moduleName)\(signaturePart)"
+        return "\(sendingPart)\(effects)\(paramPart)_\(returnType.mangleTypeName)"
     }
 }
 
@@ -2145,12 +2163,15 @@ extension BridgeType {
         case .swiftStruct(let name):
             return "\(Self.mangleQualifiedName(name))V"
         case .closure(let signature, let useJSTypedClosure):
-            let params =
-                signature.parameters.isEmpty
-                ? "y"
-                : signature.parameters.map { $0.mangleTypeName }.joined()
-            let effects = (signature.isAsync ? "Ya" : "") + (signature.isThrows ? "K" : "")
-            return "K\(effects)\(params)_\(signature.returnType.mangleTypeName)\(useJSTypedClosure ? "J" : "")"
+            let signaturePart = ClosureSignature.mangleSignature(
+                parameters: signature.parameters,
+                consumingParameterIndices: signature.consumingParameterIndices ?? [],
+                returnType: signature.returnType,
+                isAsync: signature.isAsync,
+                isThrows: signature.isThrows,
+                sendingParameters: signature.sendingParameters
+            )
+            return "K\(signaturePart)\(useJSTypedClosure ? "J" : "")"
         case .array(let elementType):
             // Array mangling: "Sa" prefix followed by element type
             return "Sa\(elementType.mangleTypeName)"
