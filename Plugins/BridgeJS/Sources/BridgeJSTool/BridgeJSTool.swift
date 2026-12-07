@@ -14,6 +14,10 @@
 @preconcurrency import class Foundation.FileManager
 @preconcurrency import class Foundation.JSONDecoder
 @preconcurrency import class Foundation.ProcessInfo
+@preconcurrency import class Foundation.NSLock
+#if canImport(Dispatch)
+import Dispatch
+#endif
 
 #if canImport(Darwin)
 @preconcurrency import var Darwin.stderr
@@ -65,6 +69,41 @@ import BridgeJSUtilities
                 Generate bridge code for both exporting Swift APIs and importing TypeScript APIs.
                 Input files can be Swift source files (for export) or macro-annotated Swift files (for import).
             """
+    }
+
+    /// Reads and parses the input files, returning `nil` for each file that is skipped.
+    ///
+    /// Files are independent, so they are parsed concurrently: parsing dominates generation
+    /// time for large modules, above all when the tool is built without optimization. The
+    /// results stay in input order, so the generated output does not depend on scheduling.
+    /// If files cannot be read, throws the error of the first one in input order.
+    static func parseInputFiles(_ inputFiles: [String]) throws -> [SourceFileSyntax?] {
+        let results = ParseResults(inputFiles: inputFiles)
+        #if canImport(Dispatch)
+        DispatchQueue.concurrentPerform(iterations: inputFiles.count) { index in
+            results.set(index, Result { try parseInputFile(inputFiles[index]) })
+        }
+        #else
+        for index in inputFiles.indices {
+            results.set(index, Result { try parseInputFile(inputFiles[index]) })
+        }
+        #endif
+        return try results.values()
+    }
+
+    private static func parseInputFile(_ inputFile: String) throws -> SourceFileSyntax? {
+        // Skip directories (e.g. .docc catalogs included in target.sourceFiles)
+        var isDirectory: ObjCBool = false
+        if FileManager.default.fileExists(atPath: inputFile, isDirectory: &isDirectory),
+            isDirectory.boolValue
+        {
+            return nil
+        }
+        let content = try String(contentsOf: URL(fileURLWithPath: inputFile), encoding: .utf8)
+        if hasBridgeJSSkipComment(content) {
+            return nil
+        }
+        return Parser.parse(source: content)
     }
 
     static func main() throws {
@@ -196,22 +235,13 @@ import BridgeJSUtilities
                     return JavaScriptModulePath.isRegularFile(at: file)
                 }
             )
-            for inputFile in inputFiles.sorted() {
-                try withSpan("Parsing \(inputFile)") {
-                    let inputURL = URL(fileURLWithPath: inputFile)
-                    // Skip directories (e.g. .docc catalogs included in target.sourceFiles)
-                    var isDirectory: ObjCBool = false
-                    if FileManager.default.fileExists(atPath: inputFile, isDirectory: &isDirectory),
-                        isDirectory.boolValue
-                    {
-                        return
-                    }
-                    let content = try String(contentsOf: inputURL, encoding: .utf8)
-                    if hasBridgeJSSkipComment(content) {
-                        return
-                    }
-
-                    let sourceFile = Parser.parse(source: content)
+            let sortedInputFiles = inputFiles.sorted()
+            let parsedInputFiles = try withSpan("Parsing Swift files") {
+                try parseInputFiles(sortedInputFiles)
+            }
+            for (inputFile, sourceFile) in zip(sortedInputFiles, parsedInputFiles) {
+                guard let sourceFile else { continue }
+                withSpan("Processing \(inputFile)") {
                     swiftToSkeleton.addSourceFile(sourceFile, inputFilePath: inputFile)
                 }
             }
@@ -518,5 +548,36 @@ struct ArgumentParser {
             doubleDashOptions: doubleDashOptions,
             repeatedDoubleDashOptions: repeatedDoubleDashOptions
         )
+    }
+}
+
+/// One slot per input file, written once each from `DispatchQueue.concurrentPerform`.
+private final class ParseResults: @unchecked Sendable {
+    private let lock = NSLock()
+    private let inputFiles: [String]
+    private var slots: [Result<SourceFileSyntax?, any Error>?]
+
+    init(inputFiles: [String]) {
+        self.inputFiles = inputFiles
+        self.slots = Array(repeating: nil, count: inputFiles.count)
+    }
+
+    func set(_ index: Int, _ result: Result<SourceFileSyntax?, any Error>) {
+        lock.lock()
+        defer { lock.unlock() }
+        slots[index] = result
+    }
+
+    /// The parsed files in input order, or the first error in input order.
+    func values() throws -> [SourceFileSyntax?] {
+        lock.lock()
+        defer { lock.unlock() }
+        return try zip(inputFiles, slots).map { inputFile, slot in
+            // Every slot is set, since `concurrentPerform` returns only after every iteration.
+            guard let slot else {
+                throw BridgeJSToolError("Input file was not parsed: \(inputFile)")
+            }
+            return try slot.get()
+        }
     }
 }
