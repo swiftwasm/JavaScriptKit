@@ -144,7 +144,7 @@ public struct ClosureCodegen {
         )
         builder.abiParameterSignatures.append(("boxPtr", .pointer))
         builder.parameterBindings.append(
-            "let closure = Unmanaged<\(raw: boxType)>.fromOpaque(boxPtr).takeUnretainedValue().closure"
+            "let closure = Unmanaged<\(boxType)>.fromOpaque(boxPtr).takeUnretainedValue().closure"
         )
         for (index, paramType) in signature.parameters.enumerated() {
             try builder.liftParameter(
@@ -153,7 +153,8 @@ public struct ClosureCodegen {
         }
         builder.call(name: "closure", returnType: signature.returnType)
         try builder.lowerReturnValue(returnType: signature.returnType)
-        return builder.render(abiName: abiName)
+        // Closure glue is run through BasicFormat below, so it needs a syntax tree.
+        return "\(raw: builder.render(abiName: abiName))"
     }
 
     public func renderSupport(for skeleton: BridgeJSSkeleton) throws -> String? {
