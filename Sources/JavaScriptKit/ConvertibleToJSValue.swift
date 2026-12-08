@@ -215,7 +215,8 @@ extension RawJSValue: ConvertibleToJSValue {
 
 extension JSValue {
     func withRawJSValue<T>(_ body: (RawJSValue) -> T) -> T {
-        body(convertToRawJSValue())
+        // The raw value holds this value's reference without owning it.
+        withExtendedLifetime(self) { body(convertToRawJSValue()) }
     }
 
     fileprivate func convertToRawJSValue() -> RawJSValue {
