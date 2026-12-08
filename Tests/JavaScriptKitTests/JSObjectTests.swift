@@ -25,4 +25,17 @@ final class JSObjectTests: XCTestCase {
         XCTAssertEqual(object.key5.array.map(Array.init), [1, 2, 3])
         XCTAssertEqual(object.key6.object?.key, "value")
     }
+
+    /// Each name and string value here is held only by the temporary `JSString` the subscript makes, so
+    /// the bridge call must keep that temporary alive until JavaScript has read the reference.
+    func testPropertiesThroughTemporaryNames() {
+        let object = JSObject()
+        for propertyIndex in 0..<100 {
+            object["temporaryName\(propertyIndex)"] = .string(JSString("value\(propertyIndex)"))
+        }
+
+        for propertyIndex in 0..<100 {
+            XCTAssertEqual(object["temporaryName\(propertyIndex)"], .string(JSString("value\(propertyIndex)")))
+        }
+    }
 }
