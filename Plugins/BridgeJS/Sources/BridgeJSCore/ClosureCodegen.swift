@@ -153,7 +153,6 @@ public struct ClosureCodegen {
         }
         builder.call(name: "closure", returnType: signature.returnType)
         try builder.lowerReturnValue(returnType: signature.returnType)
-        // Closure glue is run through BasicFormat below, so it needs a syntax tree.
         return "\(raw: builder.render(abiName: abiName))"
     }
 

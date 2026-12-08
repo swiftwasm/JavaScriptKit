@@ -14,7 +14,6 @@
 @preconcurrency import class Foundation.FileManager
 @preconcurrency import class Foundation.JSONDecoder
 @preconcurrency import class Foundation.ProcessInfo
-@preconcurrency import class Foundation.NSLock
 #if canImport(Dispatch)
 import Dispatch
 #endif
@@ -71,24 +70,24 @@ import BridgeJSUtilities
             """
     }
 
-    /// Reads and parses the input files, returning `nil` for each file that is skipped.
+    /// Reads and parses the input files, in parallel when Dispatch is available, returning `nil` for skipped files
     ///
-    /// Files are independent, so they are parsed concurrently: parsing dominates generation
-    /// time for large modules, above all when the tool is built without optimization. The
-    /// results stay in input order, so the generated output does not depend on scheduling.
-    /// If files cannot be read, throws the error of the first one in input order.
+    /// Results and the error thrown follow input order
     static func parseInputFiles(_ inputFiles: [String]) throws -> [SourceFileSyntax?] {
-        let results = ParseResults(inputFiles: inputFiles)
-        #if canImport(Dispatch)
-        DispatchQueue.concurrentPerform(iterations: inputFiles.count) { index in
-            results.set(index, Result { try parseInputFile(inputFiles[index]) })
+        var results = [Result<SourceFileSyntax?, any Error>](repeating: .success(nil), count: inputFiles.count)
+        results.withUnsafeMutableBufferPointer { buffer in
+            nonisolated(unsafe) let buffer = buffer
+            #if canImport(Dispatch)
+            DispatchQueue.concurrentPerform(iterations: inputFiles.count) { index in
+                buffer[index] = Result { try parseInputFile(inputFiles[index]) }
+            }
+            #else
+            for index in inputFiles.indices {
+                buffer[index] = Result { try parseInputFile(inputFiles[index]) }
+            }
+            #endif
         }
-        #else
-        for index in inputFiles.indices {
-            results.set(index, Result { try parseInputFile(inputFiles[index]) })
-        }
-        #endif
-        return try results.values()
+        return try results.map { try $0.get() }
     }
 
     private static func parseInputFile(_ inputFile: String) throws -> SourceFileSyntax? {
@@ -548,36 +547,5 @@ struct ArgumentParser {
             doubleDashOptions: doubleDashOptions,
             repeatedDoubleDashOptions: repeatedDoubleDashOptions
         )
-    }
-}
-
-/// One slot per input file, written once each from `DispatchQueue.concurrentPerform`.
-private final class ParseResults: @unchecked Sendable {
-    private let lock = NSLock()
-    private let inputFiles: [String]
-    private var slots: [Result<SourceFileSyntax?, any Error>?]
-
-    init(inputFiles: [String]) {
-        self.inputFiles = inputFiles
-        self.slots = Array(repeating: nil, count: inputFiles.count)
-    }
-
-    func set(_ index: Int, _ result: Result<SourceFileSyntax?, any Error>) {
-        lock.lock()
-        defer { lock.unlock() }
-        slots[index] = result
-    }
-
-    /// The parsed files in input order, or the first error in input order.
-    func values() throws -> [SourceFileSyntax?] {
-        lock.lock()
-        defer { lock.unlock() }
-        return try zip(inputFiles, slots).map { inputFile, slot in
-            // Every slot is set, since `concurrentPerform` returns only after every iteration.
-            guard let slot else {
-                throw BridgeJSToolError("Input file was not parsed: \(inputFile)")
-            }
-            return try slot.get()
-        }
     }
 }

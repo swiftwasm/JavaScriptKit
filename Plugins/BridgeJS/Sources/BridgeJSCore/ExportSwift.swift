@@ -174,14 +174,7 @@ public class ExportSwift {
         return [macroDecl, builder.renderImportDecl().description, glueDecl.description]
     }
 
-    /// Builds the Swift thunk for one exported declaration.
-    ///
-    /// The thunk is assembled as plain text rather than as syntax nodes: the output is only
-    /// ever printed, and building `CodeBlockItemSyntax`/`DeclSyntax` from string literals
-    /// re-parses every fragment, which dominated generation time for large modules.
-    ///
-    /// Each fragment in `body` and `parameterBindings` is one statement with no leading
-    /// whitespace or comments; `render(abiName:)` joins them with newlines.
+    /// Builds the Swift thunk for one exported declaration from statement fragments
     class ExportedThunkBuilder {
         var body: [String] = []
         var parameters: [Parameter] = []
@@ -426,13 +419,13 @@ public class ExportSwift {
                 }
                 body = """
                     return _bjs_makePromise(resolve: \(resolveName), reject: Promise_reject) {\(closureHead)
-                        \(Self.indentingContinuationLines(Self.joinedStatements(bodyItems), by: "    "))
+                        \(Self.indentingContinuationLines(bodyItems.joined(separator: "\n"), by: "    "))
                     }
                     """
             } else if effects.isThrows {
                 body = """
                     do {
-                        \(Self.indentingContinuationLines(Self.joinedStatements(self.body), by: "    "))
+                        \(Self.indentingContinuationLines(self.body.joined(separator: "\n"), by: "    "))
                     } catch let error {
                         if let error = error.thrownValue.object {
                             withExtendedLifetime(error) {
@@ -448,7 +441,7 @@ public class ExportSwift {
                     }
                     """
             } else {
-                body = Self.joinedStatements(self.body)
+                body = self.body.joined(separator: "\n")
             }
             let preparedBody = bindings.map { "\n" + $0 }.joined() + "\n" + body
             // Build function signature using SwiftSignatureBuilder
@@ -466,14 +459,7 @@ public class ExportSwift {
             }
         }
 
-        /// Joins statements one per line.
-        private static func joinedStatements(_ statements: [String]) -> String {
-            statements.joined(separator: "\n")
-        }
-
-        /// Indents every line after the first by `indentation`, leaving blank lines empty.
-        ///
-        /// Use it for a block interpolated after indentation on its first line.
+        /// Indents every line after the first, leaving blank lines empty
         private static func indentingContinuationLines(_ text: String, by indentation: String) -> String {
             var result = ""
             result.reserveCapacity(text.utf8.count)
