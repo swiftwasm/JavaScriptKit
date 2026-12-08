@@ -3,13 +3,17 @@
 import CompilerPluginSupport
 import PackageDescription
 
-let swiftSyntaxVersion = Context.environment["BRIDGEJS_OVERRIDE_SWIFT_SYNTAX_VERSION"] ?? "600.0.1"
+let swiftSyntaxVersion = Context.environment["BRIDGEJS_OVERRIDE_SWIFT_SYNTAX_VERSION"] ?? "603.0.0"
 
 let package = Package(
     name: "BridgeJS",
     platforms: [.macOS(.v13)],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-syntax", from: Version(swiftSyntaxVersion)!),
+        .package(
+            url: "https://github.com/swiftlang/swift-binding-generator-core",
+            .upToNextMinor(from: "0.1.0")
+        ),
         // Development dependencies
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.7.0"),
     ],
@@ -35,6 +39,8 @@ let package = Package(
             dependencies: [
                 "BridgeJSSkeleton",
                 "BridgeJSUtilities",
+                .product(name: "SwiftExtract", package: "swift-binding-generator-core"),
+                .product(name: "SwiftIfConfig", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftBasicFormat", package: "swift-syntax"),

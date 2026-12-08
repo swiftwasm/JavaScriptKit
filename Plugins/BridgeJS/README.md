@@ -16,7 +16,7 @@ BridgeJS provides easy interoperability between Swift and JavaScript/TypeScript.
 The workflow is:
 
 1. `ts2swift` converts TypeScript definitions (`bridge-js.d.ts`) to macro-annotated Swift declarations (`BridgeJS.Macros.swift`)
-2. `bridge-js generate` processes both Swift source files (for export) and macro-annotated Swift files (for import) to generate:
+2. `bridge-js generate` processes both Swift source files (for export) and macro-annotated Swift files (for import) to generate the following. It reads declarations with `SwiftExtract` from [swift-binding-generator-core](https://github.com/swiftlang/swift-binding-generator-core) and lowers them into the skeleton:
    - `BridgeJS.swift` (Swift glue code)
    - `JavaScript/BridgeJS.json` (a unified skeleton for linking)
 3. `bridge-js link` combines module skeletons (`JavaScript/BridgeJS.json`) to produce JavaScript glue code (`bridge-js.js` and `bridge-js.d.ts`)
