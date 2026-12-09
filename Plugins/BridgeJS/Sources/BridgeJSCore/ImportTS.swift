@@ -902,12 +902,12 @@ enum SwiftCodePattern {
             """
     }
 
-    /// Builds a function declaration with @_expose/@_cdecl attributes and conditional compilation
+    /// Builds the source of a function declaration with @_expose/@_cdecl attributes and conditional compilation
     static func buildExposedFunctionDecl(
         abiName: String,
         signature: String,
         body: (CodeFragmentPrinter) -> Void
-    ) -> DeclSyntax {
+    ) -> String {
         let printer = CodeFragmentPrinter()
         printer.write(buildExposeAttributes(abiName: abiName))
         printer.write("public func _\(abiName)\(signature) {")
@@ -915,7 +915,7 @@ enum SwiftCodePattern {
             buildWasmConditionalCompilation(printer: printer, wasmBody: body)
         }
         printer.write("}")
-        return "\(raw: printer.lines.joined(separator: "\n"))"
+        return printer.lines.joined(separator: "\n")
     }
 
     /// Builds the @_extern attribute for WebAssembly extern function declarations

@@ -1,6 +1,4 @@
-import SwiftBasicFormat
 import SwiftSyntax
-import SwiftSyntaxBuilder
 #if canImport(BridgeJSSkeleton)
 import BridgeJSSkeleton
 #endif
@@ -45,7 +43,7 @@ public class ExportSwift {
     }
 
     func renderSwiftGlue() throws -> String? {
-        var decls: [DeclSyntax] = []
+        var decls: [String] = []
 
         try withSpan("Render Protocols") { [self] in
             let protocolCodegen = ProtocolCodegen()
@@ -117,12 +115,12 @@ public class ExportSwift {
             }
         }
         return withSpan("Format Export Glue") {
-            return decls.map { $0.description }.joined(separator: "\n\n")
+            return decls.joined(separator: "\n\n")
         }
     }
 
     /// Generates the per-type `Promise_resolve_<mangled>` settlement helper.
-    private func renderPromiseResolveHelper(_ type: BridgeType) throws -> [DeclSyntax] {
+    private func renderPromiseResolveHelper(_ type: BridgeType) throws -> [String] {
         try renderPromiseSettleHelper(
             functionName: "Promise_resolve_\(type.mangleTypeName)",
             externName: "promise_resolve_\(moduleName)_\(type.mangleTypeName)",
@@ -131,7 +129,7 @@ public class ExportSwift {
     }
 
     /// Generates the shared `Promise_reject` settlement helper.
-    private func renderPromiseRejectHelper() throws -> [DeclSyntax] {
+    private func renderPromiseRejectHelper() throws -> [String] {
         try renderPromiseSettleHelper(
             functionName: "Promise_reject",
             externName: "promise_reject_\(moduleName)",
@@ -145,7 +143,7 @@ public class ExportSwift {
         functionName: String,
         externName: String,
         valueType: BridgeType
-    ) throws -> [DeclSyntax] {
+    ) throws -> [String] {
         let effects = Effects(isAsync: false, isThrows: true)
         // `Void` can't cross the bridge as a parameter, so the void helper takes only the promise.
         var parameters = [Parameter(label: nil, name: "promise", type: .jsObject(nil))]
@@ -166,30 +164,29 @@ public class ExportSwift {
         try builder.liftReturnValue()
 
         let valueParam = valueType == .void ? "" : ", _ value: \(valueType.swiftType)"
-        let macroDecl: DeclSyntax =
-            "@JSFunction func \(raw: functionName)(_ promise: JSObject\(raw: valueParam)) throws(JSException)"
+        let macroDecl = "@JSFunction func \(functionName)(_ promise: JSObject\(valueParam)) throws(JSException)"
         let glueDecl = builder.renderThunkDecl(
             name: "_$\(functionName)",
             parameters: parameters,
             returnType: .void,
             effects: effects
         )
-        return [macroDecl, builder.renderImportDecl(), glueDecl]
+        return [macroDecl, builder.renderImportDecl().description, glueDecl.description]
     }
 
+    /// Builds the Swift thunk for one exported declaration from statement fragments
     class ExportedThunkBuilder {
-        var body: [CodeBlockItemSyntax] = []
+        var body: [String] = []
         var parameters: [Parameter] = []
         var abiParameterSignatures: [(name: String, type: WasmCoreType)] = []
         var abiReturnType: WasmCoreType?
-        var externDecls: [DeclSyntax] = []
         let effects: Effects
 
         /// The async return type settled through `_bjs_makePromise`'s `Promise_resolve_<mangled>`
         /// helper. Set for every `async` thunk.
         var asyncResolveReturnType: BridgeType?
 
-        var parameterBindings: [CodeBlockItemSyntax] = []
+        var parameterBindings: [String] = []
 
         init(effects: Effects, returnType: BridgeType) throws {
             self.effects = effects
@@ -202,12 +199,7 @@ public class ExportSwift {
             self.asyncResolveReturnType = returnType
         }
 
-        private func append(_ item: CodeBlockItemSyntax) {
-            var item = item
-            // Add a newline for items after the first one
-            if !self.body.isEmpty {
-                item = item.with(\.leadingTrivia, .newline)
-            }
+        private func append(_ item: String) {
             self.body.append(item)
         }
 
@@ -223,17 +215,15 @@ public class ExportSwift {
             }
 
             let typeNameForIntrinsic: String
-            let liftingExpr: ExprSyntax
+            let liftingExpr: String
 
             switch param.type {
             case .closure(let signature, _):
                 typeNameForIntrinsic = param.type.swiftType
-                liftingExpr = ExprSyntax(
-                    "_BJS_Closure_\(raw: signature.mangleName).bridgeJSLift(\(raw: escapedName))"
-                )
+                liftingExpr = "_BJS_Closure_\(signature.mangleName).bridgeJSLift(\(escapedName))"
             case .swiftStruct(let structName):
                 typeNameForIntrinsic = structName
-                liftingExpr = ExprSyntax("\(raw: structName).bridgeJSLiftParameter()")
+                liftingExpr = "\(structName).bridgeJSLiftParameter()"
             case .array:
                 typeNameForIntrinsic = param.type.swiftType
                 liftingExpr = StackCodegen().liftExpression(for: param.type)
@@ -245,17 +235,15 @@ public class ExportSwift {
                     optionalSwiftType = "JSUndefinedOr"
                 }
                 typeNameForIntrinsic = "\(optionalSwiftType)<\(wrappedType.swiftType)>"
-                liftingExpr = ExprSyntax(
-                    "\(raw: typeNameForIntrinsic).bridgeJSLiftParameter(\(raw: argumentsToLift.joined(separator: ", ")))"
-                )
+                liftingExpr =
+                    "\(typeNameForIntrinsic).bridgeJSLiftParameter(\(argumentsToLift.joined(separator: ", ")))"
             default:
                 typeNameForIntrinsic = param.type.swiftType
-                liftingExpr = ExprSyntax(
-                    "\(raw: typeNameForIntrinsic).bridgeJSLiftParameter(\(raw: argumentsToLift.joined(separator: ", ")))"
-                )
+                liftingExpr =
+                    "\(typeNameForIntrinsic).bridgeJSLiftParameter(\(argumentsToLift.joined(separator: ", ")))"
             }
 
-            parameterBindings.insert("let \(raw: param.escapedSwiftBindingIdentifier) = \(liftingExpr)", at: 0)
+            parameterBindings.insert("let \(param.escapedSwiftBindingIdentifier) = \(liftingExpr)", at: 0)
             for (name, type) in zip(argumentsToLift, liftingInfo.parameters.map { $0.type }) {
                 abiParameterSignatures.append((name, type))
             }
@@ -274,61 +262,50 @@ public class ExportSwift {
             return parameters.removeFirst().escapedSwiftIdentifier
         }
 
-        private func renderCallStatement(callee: ExprSyntax, returnType: BridgeType) -> CodeBlockItemSyntax {
-            let labeledParams = parameters.map { param in
-                LabeledExprSyntax(
-                    label: param.label,
-                    expression: DeclReferenceExprSyntax(baseName: .identifier(param.escapedSwiftIdentifier))
-                )
+        private func renderCallStatement(callee: String, returnType: BridgeType) -> String {
+            let arguments = parameters.map { param in
+                let name = param.escapedSwiftIdentifier
+                guard let label = param.label else { return name }
+                return "\(label): \(name)"
             }
-            var callExpr: ExprSyntax =
-                "\(raw: callee)(\(raw: labeledParams.map { $0.description }.joined(separator: ", ")))"
+            var callExpr = "\(callee)(\(arguments.joined(separator: ", ")))"
             if effects.isAsync {
-                callExpr = ExprSyntax(
-                    AwaitExprSyntax(awaitKeyword: .keyword(.await).with(\.trailingTrivia, .space), expression: callExpr)
-                )
+                callExpr = "await \(callExpr)"
             }
             if effects.isThrows {
-                callExpr = ExprSyntax(
-                    TryExprSyntax(
-                        tryKeyword: .keyword(.try).with(\.trailingTrivia, .space),
-                        expression: callExpr
-                    )
-                )
+                callExpr = "try \(callExpr)"
             }
 
             if effects.isAsync, returnType != .void {
-                return CodeBlockItemSyntax(item: .init(StmtSyntax("return \(raw: callExpr)")))
+                return "return \(callExpr)"
             }
 
             if returnType == .void {
-                return CodeBlockItemSyntax(item: .init(ExpressionStmtSyntax(expression: callExpr)))
+                return callExpr
             } else {
                 let (prefix, suffix) = protocolCastSuffix(for: returnType)
-                return CodeBlockItemSyntax(
-                    item: .init(DeclSyntax("let ret = \(raw: prefix)\(raw: callExpr)\(raw: suffix)"))
-                )
+                return "let ret = \(prefix)\(callExpr)\(suffix)"
             }
         }
 
         func call(name: String, returnType: BridgeType) {
-            let item = renderCallStatement(callee: "\(raw: name)", returnType: returnType)
+            let item = renderCallStatement(callee: name, returnType: returnType)
             append(item)
         }
 
         func callStaticProperty(name: String, returnType: BridgeType) {
             if returnType == .void {
-                append("\(raw: name)")
+                append(name)
             } else {
                 let (prefix, suffix) = protocolCastSuffix(for: returnType)
-                append("let ret = \(raw: prefix)\(raw: name)\(raw: suffix)")
+                append("let ret = \(prefix)\(name)\(suffix)")
             }
         }
 
         func callMethod(methodName: String, returnType: BridgeType) {
             let selfExpr = removeFirstLiftedParameter()
             let item = renderCallStatement(
-                callee: "\(raw: selfExpr).\(raw: methodName)",
+                callee: "\(selfExpr).\(methodName)",
                 returnType: returnType
             )
             append(item)
@@ -337,22 +314,22 @@ public class ExportSwift {
         func callPropertyGetter(propertyName: String, returnType: BridgeType) {
             let selfExpr = removeFirstLiftedParameter()
             if returnType == .void {
-                append("\(raw: selfExpr).\(raw: propertyName)")
+                append("\(selfExpr).\(propertyName)")
             } else {
                 let (prefix, suffix) = protocolCastSuffix(for: returnType)
-                append("let ret = \(raw: prefix)\(raw: selfExpr).\(raw: propertyName)\(raw: suffix)")
+                append("let ret = \(prefix)\(selfExpr).\(propertyName)\(suffix)")
             }
         }
 
         func callPropertySetter(propertyName: String) {
             let selfExpr = removeFirstLiftedParameter()
             let newValueExpr = removeFirstLiftedParameter()
-            append("\(raw: selfExpr).\(raw: propertyName) = \(raw: newValueExpr)")
+            append("\(selfExpr).\(propertyName) = \(newValueExpr)")
         }
 
         func callStaticPropertySetter(klassName: String, propertyName: String) {
             let newValueExpr = removeFirstLiftedParameter()
-            append("\(raw: klassName).\(raw: propertyName) = \(raw: newValueExpr)")
+            append("\(klassName).\(propertyName) = \(newValueExpr)")
         }
 
         func lowerReturnValue(returnType: BridgeType) throws {
@@ -394,7 +371,7 @@ public class ExportSwift {
                 append(
                     """
                     if let ret {
-                        _swift_js_return_optional_object(1, _bridgeJSUnwrapProtocolExportable(ret, "\(raw: protocolName)").bridgeJSLowerAsProtocolReturn())
+                        _swift_js_return_optional_object(1, _bridgeJSUnwrapProtocolExportable(ret, "\(protocolName)").bridgeJSLowerAsProtocolReturn())
                     } else {
                         _swift_js_return_optional_object(0, 0)
                     }
@@ -425,9 +402,9 @@ public class ExportSwift {
             effects.isThrows && parameterBindings.isEmpty
         }
 
-        func render(abiName: String) -> DeclSyntax {
+        func render(abiName: String) -> String {
             var bindings = parameterBindings
-            let body: CodeBlockItemListSyntax
+            let body: String
             if effects.isAsync, let resolveType = asyncResolveReturnType {
                 let resolveName = "Promise_resolve_\(resolveType.mangleTypeName)"
                 let forcesCapture = asyncThrowsBodyForcesCapture
@@ -438,20 +415,17 @@ public class ExportSwift {
                 var bodyItems = self.body
                 if forcesCapture {
                     bindings.append("let __bjs_capture = 0")
-                    if !bodyItems.isEmpty {
-                        bodyItems[0] = bodyItems[0].with(\.leadingTrivia, .newline)
-                    }
                     bodyItems.insert("_ = __bjs_capture", at: 0)
                 }
                 body = """
-                    return _bjs_makePromise(resolve: \(raw: resolveName), reject: Promise_reject) {\(raw: closureHead)
-                        \(CodeBlockItemListSyntax(bodyItems))
+                    return _bjs_makePromise(resolve: \(resolveName), reject: Promise_reject) {\(closureHead)
+                        \(Self.indentingContinuationLines(bodyItems.joined(separator: "\n"), by: "    "))
                     }
                     """
             } else if effects.isThrows {
                 body = """
                     do {
-                        \(CodeBlockItemListSyntax(self.body))
+                        \(Self.indentingContinuationLines(self.body.joined(separator: "\n"), by: "    "))
                     } catch let error {
                         if let error = error.thrownValue.object {
                             withExtendedLifetime(error) {
@@ -463,16 +437,13 @@ public class ExportSwift {
                                 _swift_js_throw(Int32(bitPattern: $0.id))
                             }
                         }
-                        \(raw: returnPlaceholderStmt())
+                        \(returnPlaceholderStmt())
                     }
                     """
             } else {
-                body = CodeBlockItemListSyntax(self.body)
+                body = self.body.joined(separator: "\n")
             }
-            let preparedBody: CodeBlockItemListSyntax = """
-                \(CodeBlockItemListSyntax(bindings.map { $0.with(\.leadingTrivia, .newline) }))
-                \(body)
-                """
+            let preparedBody = bindings.map { "\n" + $0 }.joined() + "\n" + body
             // Build function signature using SwiftSignatureBuilder
             let signature = SwiftSignatureBuilder.buildABIFunctionSignature(
                 abiParameters: abiParameterSignatures,
@@ -480,14 +451,32 @@ public class ExportSwift {
             )
 
             // Build function declaration using helper function
-            let funcDecl = SwiftCodePattern.buildExposedFunctionDecl(
+            return SwiftCodePattern.buildExposedFunctionDecl(
                 abiName: abiName,
                 signature: signature
             ) { printer in
-                printer.write(multilineString: preparedBody.description)
+                printer.write(multilineString: preparedBody)
             }
+        }
 
-            return DeclSyntax(funcDecl)
+        /// Indents every line after the first, leaving blank lines empty
+        private static func indentingContinuationLines(_ text: String, by indentation: String) -> String {
+            var result = ""
+            result.reserveCapacity(text.utf8.count)
+            var atLineStart = false
+            for character in text {
+                if character == "\n" {
+                    result.append(character)
+                    atLineStart = true
+                    continue
+                }
+                if atLineStart {
+                    result.append(indentation)
+                    atLineStart = false
+                }
+                result.append(character)
+            }
+            return result
         }
 
         private func returnPlaceholderStmt() -> String {
@@ -554,8 +543,8 @@ public class ExportSwift {
     private func renderSingleExportedProperty(
         property: ExportedProperty,
         context: PropertyRenderingContext
-    ) throws -> [DeclSyntax] {
-        var decls: [DeclSyntax] = []
+    ) throws -> [String] {
+        var decls: [String] = []
 
         let callName = context.callName(for: property)
         let className = context.className
@@ -614,7 +603,7 @@ public class ExportSwift {
         return decls
     }
 
-    func renderSingleExportedFunction(function: ExportedFunction) throws -> DeclSyntax {
+    func renderSingleExportedFunction(function: ExportedFunction) throws -> String {
         let builder = try ExportedThunkBuilder(effects: function.effects, returnType: function.returnType)
         for param in function.parameters {
             try builder.liftParameter(param: param)
@@ -643,7 +632,7 @@ public class ExportSwift {
         constructor: ExportedConstructor,
         callName: String,
         returnType: BridgeType
-    ) throws -> DeclSyntax {
+    ) throws -> String {
         let builder = try ExportedThunkBuilder(effects: constructor.effects, returnType: returnType)
         for param in constructor.parameters {
             try builder.liftParameter(param: param)
@@ -657,7 +646,7 @@ public class ExportSwift {
         method: ExportedFunction,
         ownerTypeName: String,
         instanceSelfType: BridgeType
-    ) throws -> DeclSyntax {
+    ) throws -> String {
         let builder = try ExportedThunkBuilder(effects: method.effects, returnType: method.returnType)
         if !method.effects.isStatic {
             try builder.liftParameter(param: Parameter(label: nil, name: "_self", type: instanceSelfType))
@@ -675,8 +664,8 @@ public class ExportSwift {
         return builder.render(abiName: method.abiName)
     }
 
-    func renderSingleExportedStruct(struct structDef: ExportedStruct) throws -> [DeclSyntax] {
-        var decls: [DeclSyntax] = []
+    func renderSingleExportedStruct(struct structDef: ExportedStruct) throws -> [String] {
+        var decls: [String] = []
 
         if let constructor = structDef.constructor {
             decls.append(
@@ -755,8 +744,8 @@ public class ExportSwift {
     ///     Unmanaged<Greeter>.fromOpaque(pointer).release()
     /// }
     /// ```
-    func renderSingleExportedClass(klass: ExportedClass) throws -> [DeclSyntax] {
-        var decls: [DeclSyntax] = []
+    func renderSingleExportedClass(klass: ExportedClass) throws -> [String] {
+        var decls: [String] = []
 
         if let constructor = klass.constructor {
             decls.append(
@@ -794,7 +783,7 @@ public class ExportSwift {
             ) { printer in
                 printer.write("Unmanaged<\(klass.swiftCallName)>.fromOpaque(pointer).release()")
             }
-            decls.append(DeclSyntax(funcDecl))
+            decls.append(funcDecl)
         }
 
         // Generate ConvertibleToJSValue extension
@@ -818,19 +807,19 @@ public class ExportSwift {
     /// @_extern(wasm, module: "MyModule", name: "bjs_Greeter_wrap")
     /// fileprivate func _bjs_Greeter_wrap(_: UnsafeMutableRawPointer) -> Int32
     /// ```
-    func renderConvertibleToJSValueExtension(klass: ExportedClass) -> [DeclSyntax] {
+    func renderConvertibleToJSValueExtension(klass: ExportedClass) -> [String] {
         let wrapFunctionName = "_bjs_\(klass.abiName)_wrap"
         let externFunctionName = "bjs_\(klass.abiName)_wrap"
 
         // If the class has an explicit access control, we need to add it to the extension declaration.
         let accessControl = klass.explicitAccessControl.map { "\($0) " } ?? ""
-        let extensionDecl: DeclSyntax = """
-            extension \(raw: klass.swiftCallName): ConvertibleToJSValue, _BridgedSwiftHeapObject, _BridgedSwiftProtocolExportable {
-                \(raw: accessControl)var jsValue: JSValue {
-                    return .object(JSObject(id: UInt32(bitPattern: \(raw: wrapFunctionName)(Unmanaged.passRetained(self).toOpaque()))))
+        let extensionDecl = """
+            extension \(klass.swiftCallName): ConvertibleToJSValue, _BridgedSwiftHeapObject, _BridgedSwiftProtocolExportable {
+                \(accessControl)var jsValue: JSValue {
+                    return .object(JSObject(id: UInt32(bitPattern: \(wrapFunctionName)(Unmanaged.passRetained(self).toOpaque()))))
                 }
-                \(raw: accessControl)consuming func bridgeJSLowerAsProtocolReturn() -> Int32 {
-                    \(raw: wrapFunctionName)(Unmanaged.passRetained(self).toOpaque())
+                \(accessControl)consuming func bridgeJSLowerAsProtocolReturn() -> Int32 {
+                    \(wrapFunctionName)(Unmanaged.passRetained(self).toOpaque())
                 }
             }
             """
@@ -844,7 +833,7 @@ public class ExportSwift {
             abiParameters: [("pointer", .pointer)],
             returnType: .i32
         )
-        let externDecl: DeclSyntax = "\(raw: externDeclPrinter.lines.joined(separator: "\n"))"
+        let externDecl = externDeclPrinter.lines.joined(separator: "\n")
         return [extensionDecl, externDecl]
     }
 }
@@ -852,7 +841,7 @@ public class ExportSwift {
 // MARK: - GenericConformanceCodegen
 
 struct GenericConformanceCodegen {
-    func renderConformance(typeName: String) -> [DeclSyntax] {
+    func renderConformance(typeName: String) -> [String] {
         let printer = CodeFragmentPrinter()
         printer.write("extension \(typeName): BridgedSwiftGenericBridgeable {")
         printer.indent {
@@ -861,7 +850,7 @@ struct GenericConformanceCodegen {
             )
         }
         printer.write("}")
-        return ["\(raw: printer.lines.joined(separator: "\n"))"]
+        return [printer.lines.joined(separator: "\n")]
     }
 }
 
@@ -906,15 +895,15 @@ public struct GenericTypeRegistrationCodegen {
 struct StackCodegen {
     /// Generates an expression to lift a value from the parameter stack.
     /// - Parameter type: The BridgeType to lift
-    /// - Returns: An ExprSyntax representing the lift expression
-    func liftExpression(for type: BridgeType) -> ExprSyntax {
+    /// - Returns: The Swift source of the lift expression
+    func liftExpression(for type: BridgeType) -> String {
         switch type {
         case .string, .integer, .bool, .float, .double,
             .jsObject(nil), .jsValue, .swiftStruct, .swiftHeapObject, .unsafePointer,
             .swiftProtocol, .caseEnum, .associatedValueEnum, .rawValueEnum, .array, .dictionary, .alias:
-            return "\(raw: type.swiftType).bridgeJSStackPop()"
+            return "\(type.swiftType).bridgeJSStackPop()"
         case .jsObject(let className?):
-            return "\(raw: className)(unsafelyWrapping: JSObject.bridgeJSStackPop())"
+            return "\(className)(unsafelyWrapping: JSObject.bridgeJSStackPop())"
         case .nullable(let wrappedType, let kind):
             return liftNullableExpression(wrappedType: wrappedType, kind: kind)
         case .closure:
@@ -930,15 +919,15 @@ struct StackCodegen {
         }
     }
 
-    private func liftNullableExpression(wrappedType: BridgeType, kind: JSOptionalKind) -> ExprSyntax {
+    private func liftNullableExpression(wrappedType: BridgeType, kind: JSOptionalKind) -> String {
         let typeName = kind == .null ? "Optional" : "JSUndefinedOr"
         switch wrappedType {
         case .string, .integer, .bool, .float, .double, .jsObject(nil), .jsValue,
             .swiftStruct, .swiftHeapObject, .caseEnum, .associatedValueEnum, .rawValueEnum,
             .array, .dictionary, .alias:
-            return "\(raw: typeName)<\(raw: wrappedType.swiftType)>.bridgeJSStackPop()"
+            return "\(typeName)<\(wrappedType.swiftType)>.bridgeJSStackPop()"
         case .jsObject(let className?):
-            return "\(raw: typeName)<JSObject>.bridgeJSStackPop().map { \(raw: className)(unsafelyWrapping: $0) }"
+            return "\(typeName)<JSObject>.bridgeJSStackPop().map { \(className)(unsafelyWrapping: $0) }"
         case .nullable, .void, .namespaceEnum, .closure, .unsafePointer, .swiftProtocol, .generic, .jsUniqueRef:
             fatalError("Invalid nullable wrapped type: \(wrappedType)")
         }
@@ -949,22 +938,22 @@ struct StackCodegen {
     ///   - type: The BridgeType to lower
     ///   - accessor: The expression to access the value (e.g., "self.name" or "paramName")
     ///   - varPrefix: A unique prefix for intermediate variables
-    /// - Returns: An array of CodeBlockItemSyntax representing the lowering statements
+    /// - Returns: The Swift source of the lowering statements, one element per statement
     func lowerStatements(
         for type: BridgeType,
         accessor: String,
         varPrefix: String
-    ) -> [CodeBlockItemSyntax] {
+    ) -> [String] {
         switch type {
         case .string, .integer, .bool, .float, .double, .jsValue,
             .jsObject(nil), .swiftHeapObject, .unsafePointer, .closure,
             .caseEnum, .rawValueEnum, .associatedValueEnum, .swiftStruct, .nullable, .alias:
-            return ["\(raw: accessor).bridgeJSStackPush()"]
+            return ["\(accessor).bridgeJSStackPush()"]
         case .jsObject(_?):
-            return ["\(raw: accessor).jsObject.bridgeJSStackPush()"]
+            return ["\(accessor).jsObject.bridgeJSStackPush()"]
         case .swiftProtocol(let protocolName):
             return [
-                "_swift_js_push_i32(_bridgeJSUnwrapProtocolExportable(\(raw: accessor), \"\(raw: protocolName)\").bridgeJSLowerAsProtocolReturn())"
+                "_swift_js_push_i32(_bridgeJSUnwrapProtocolExportable(\(accessor), \"\(protocolName)\").bridgeJSLowerAsProtocolReturn())"
             ]
         case .void, .namespaceEnum:
             return []
@@ -985,14 +974,14 @@ struct StackCodegen {
         elementType: BridgeType,
         accessor: String,
         varPrefix: String
-    ) -> [CodeBlockItemSyntax] {
+    ) -> [String] {
         switch elementType {
         case .swiftProtocol(let protocolName):
             return lowerProtocolArrayStatements(protocolName: protocolName, accessor: accessor, varPrefix: varPrefix)
         case .void, .namespaceEnum:
             fatalError("Invalid array element type: \(elementType)")
         default:
-            return ["\(raw: accessor).bridgeJSStackPush()"]
+            return ["\(accessor).bridgeJSStackPush()"]
         }
     }
 
@@ -1000,15 +989,15 @@ struct StackCodegen {
         protocolName: String,
         accessor: String,
         varPrefix: String
-    ) -> [CodeBlockItemSyntax] {
+    ) -> [String] {
         let elemVar = "__bjs_elem_\(varPrefix)"
         return [
             """
-            for \(raw: elemVar) in \(raw: accessor) {
-                _swift_js_push_i32(_bridgeJSUnwrapProtocolExportable(\(raw: elemVar), "\(raw: protocolName)").bridgeJSLowerAsProtocolReturn())
+            for \(elemVar) in \(accessor) {
+                _swift_js_push_i32(_bridgeJSUnwrapProtocolExportable(\(elemVar), "\(protocolName)").bridgeJSLowerAsProtocolReturn())
             }
             """,
-            "_swift_js_push_i32(Int32(\(raw: accessor).count))",
+            "_swift_js_push_i32(Int32(\(accessor).count))",
         ]
     }
 
@@ -1016,10 +1005,10 @@ struct StackCodegen {
         valueType: BridgeType,
         accessor: String,
         varPrefix: String
-    ) -> [CodeBlockItemSyntax] {
+    ) -> [String] {
         switch valueType {
         case .jsObject(let className?) where className != "JSObject":
-            return ["\(raw: accessor).mapValues { $0.jsObject }.bridgeJSStackPush()"]
+            return ["\(accessor).mapValues { $0.jsObject }.bridgeJSStackPush()"]
         case .swiftProtocol(let protocolName):
             return lowerProtocolDictionaryStatements(
                 protocolName: protocolName,
@@ -1035,7 +1024,7 @@ struct StackCodegen {
         case .void, .namespaceEnum:
             fatalError("Invalid dictionary value type: \(valueType)")
         default:
-            return ["\(raw: accessor).bridgeJSStackPush()"]
+            return ["\(accessor).bridgeJSStackPush()"]
         }
     }
 
@@ -1043,7 +1032,7 @@ struct StackCodegen {
         valueType: BridgeType,
         accessor: String,
         varPrefix: String
-    ) -> [CodeBlockItemSyntax] {
+    ) -> [String] {
         let pairVarName = "__bjs_kv_\(varPrefix)"
         let keyVarName = "__bjs_key_\(varPrefix)"
         let valueVarName = "__bjs_value_\(varPrefix)"
@@ -1061,24 +1050,24 @@ struct StackCodegen {
                 for: .string,
                 accessor: keyVarName,
                 varPrefix: "\(varPrefix)_key"
-            ).map { $0.description }
+            )
         )
         bodyLines.append(
             contentsOf: lowerStatements(
                 for: valueType,
                 accessor: valueVarName,
                 varPrefix: "\(varPrefix)_value"
-            ).map { $0.description }
+            )
         )
         let body = bodyLines.joined(separator: "\n    ")
 
         return [
             """
-            for \(raw: pairVarName) in \(raw: accessor) {
-                \(raw: body)
+            for \(pairVarName) in \(accessor) {
+                \(body)
             }
             """,
-            "_swift_js_push_i32(Int32(\(raw: accessor).count))",
+            "_swift_js_push_i32(Int32(\(accessor).count))",
         ]
     }
 
@@ -1086,16 +1075,16 @@ struct StackCodegen {
         protocolName: String,
         accessor: String,
         varPrefix: String
-    ) -> [CodeBlockItemSyntax] {
+    ) -> [String] {
         let pairVar = "__bjs_kv_\(varPrefix)"
         return [
             """
-            for \(raw: pairVar) in \(raw: accessor) {
-                \(raw: pairVar).key.bridgeJSStackPush()
-                _swift_js_push_i32(_bridgeJSUnwrapProtocolExportable(\(raw: pairVar).value, "\(raw: protocolName)").bridgeJSLowerAsProtocolReturn())
+            for \(pairVar) in \(accessor) {
+                \(pairVar).key.bridgeJSStackPush()
+                _swift_js_push_i32(_bridgeJSUnwrapProtocolExportable(\(pairVar).value, "\(protocolName)").bridgeJSLowerAsProtocolReturn())
             }
             """,
-            "_swift_js_push_i32(Int32(\(raw: accessor).count))",
+            "_swift_js_push_i32(Int32(\(accessor).count))",
         ]
     }
 }
@@ -1105,7 +1094,7 @@ struct StackCodegen {
 struct EnumCodegen {
     private let stackCodegen = StackCodegen()
 
-    func renderEnumHelpers(_ enumDef: ExportedEnum) -> DeclSyntax? {
+    func renderEnumHelpers(_ enumDef: ExportedEnum) -> String? {
         switch enumDef.enumType {
         case .simple:
             return renderCaseEnumHelpers(enumDef)
@@ -1118,7 +1107,7 @@ struct EnumCodegen {
         }
     }
 
-    private func renderCaseEnumHelpers(_ enumDef: ExportedEnum) -> DeclSyntax {
+    private func renderCaseEnumHelpers(_ enumDef: ExportedEnum) -> String {
         let printer = CodeFragmentPrinter()
         printer.write("extension \(enumDef.swiftCallName): _BridgedSwiftCaseEnum {")
         printer.indent {
@@ -1173,26 +1162,26 @@ struct EnumCodegen {
             printer.write("}")
         }
         printer.write("}")
-        return "\(raw: printer.lines.joined(separator: "\n"))"
+        return printer.lines.joined(separator: "\n")
     }
 
-    private func renderRawValueEnumHelpers(_ enumDef: ExportedEnum) -> DeclSyntax {
+    private func renderRawValueEnumHelpers(_ enumDef: ExportedEnum) -> String {
         let typeName = enumDef.swiftCallName
         guard enumDef.rawType != nil else {
             return """
-                extension \(raw: typeName): _BridgedSwiftEnumNoPayload {
+                extension \(typeName): _BridgedSwiftEnumNoPayload {
                 }
                 """
         }
         // When rawType is present, conform to _BridgedSwiftRawValueEnum which provides
         // default implementations for _BridgedSwiftStackType methods via protocol extension.
         return """
-            extension \(raw: typeName): _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
+            extension \(typeName): _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
             }
             """
     }
 
-    private func renderAssociatedValueEnumHelpers(_ enumDef: ExportedEnum) -> DeclSyntax {
+    private func renderAssociatedValueEnumHelpers(_ enumDef: ExportedEnum) -> String {
         let typeName = enumDef.swiftCallName
         let printer = CodeFragmentPrinter()
         printer.write("extension \(typeName): _BridgedSwiftAssociatedValueEnum {")
@@ -1221,7 +1210,7 @@ struct EnumCodegen {
             printer.write("}")
         }
         printer.write("}")
-        return "\(raw: printer.lines.joined(separator: "\n"))"
+        return printer.lines.joined(separator: "\n")
     }
 
     private func generateStackLiftSwitchCases(printer: CodeFragmentPrinter, enumDef: ExportedEnum) {
@@ -1262,7 +1251,7 @@ struct EnumCodegen {
                 varPrefix: paramName
             )
             for statement in statements {
-                printer.write(multilineString: statement.description)
+                printer.write(multilineString: statement)
             }
         }
     }
@@ -1295,7 +1284,7 @@ struct EnumCodegen {
 struct StructCodegen {
     private let stackCodegen = StackCodegen()
 
-    func renderStructHelpers(_ structDef: ExportedStruct) -> [DeclSyntax] {
+    func renderStructHelpers(_ structDef: ExportedStruct) -> [String] {
         let typeName = structDef.swiftCallName
 
         let lowerExternName = "swift_js_struct_lower_\(structDef.abiName)"
@@ -1343,7 +1332,7 @@ struct StructCodegen {
         }
         printer.write("}")
 
-        let bridgedStructExtension: DeclSyntax = "\(raw: printer.lines.joined(separator: "\n"))"
+        let bridgedStructExtension = printer.lines.joined(separator: "\n")
 
         let lowerExternDeclPrinter = CodeFragmentPrinter()
         SwiftCodePattern.buildExternFunctionDecl(
@@ -1365,8 +1354,8 @@ struct StructCodegen {
         )
 
         return [
-            bridgedStructExtension, "\(raw: lowerExternDeclPrinter.lines.joined(separator: "\n"))",
-            "\(raw: liftExternDeclPrinter.lines.joined(separator: "\n"))",
+            bridgedStructExtension, lowerExternDeclPrinter.lines.joined(separator: "\n"),
+            liftExternDeclPrinter.lines.joined(separator: "\n"),
         ]
     }
 
@@ -1397,7 +1386,7 @@ struct StructCodegen {
                 varPrefix: property.name
             )
             for statement in statements {
-                printer.write(multilineString: statement.description)
+                printer.write(multilineString: statement)
             }
         }
 
@@ -1408,24 +1397,24 @@ struct StructCodegen {
 // MARK: - AliasCodegen
 
 struct AliasCodegen {
-    func renderAliasConformance(_ alias: ExportedAlias) -> DeclSyntax? {
+    func renderAliasConformance(_ alias: ExportedAlias) -> String? {
         guard let protocols = alias.underlying.aliasConformanceProtocols else {
             return nil
         }
         let conformances = (["_BridgedSwiftAlias"] + protocols).joined(separator: ", ")
-        return "extension \(raw: alias.swiftCallName): \(raw: conformances) {}"
+        return "extension \(alias.swiftCallName): \(conformances) {}"
     }
 }
 
 // MARK: - ProtocolCodegen
 
 struct ProtocolCodegen {
-    func renderProtocolWrapper(_ proto: ExportedProtocol, moduleName: String) throws -> [DeclSyntax] {
+    func renderProtocolWrapper(_ proto: ExportedProtocol, moduleName: String) throws -> [String] {
         let wrapperName = "Any\(proto.name)"
         let protocolName = proto.name
 
         var methodDecls: [CodeFragmentPrinter] = []
-        var externDecls: [DeclSyntax] = []
+        var externDecls: [String] = []
 
         for method in proto.methods {
             let builder = try ImportTS.CallJSEmission(
@@ -1459,7 +1448,7 @@ struct ProtocolCodegen {
                 abiParameters: builder.abiParameterSignatures,
                 returnType: builder.abiReturnType
             )
-            externDecls.append(DeclSyntax("\(raw: externDeclPrinter.lines.joined(separator: "\n"))"))
+            externDecls.append(externDeclPrinter.lines.joined(separator: "\n"))
             let methodImplPrinter = CodeFragmentPrinter()
             methodImplPrinter.write("func \(method.name)\(signature) {")
             methodImplPrinter.indent {
@@ -1483,7 +1472,7 @@ struct ProtocolCodegen {
             externDecls.append(contentsOf: propertyExternDecls)
         }
 
-        var decls: [DeclSyntax] = []
+        var decls: [String] = []
         if !methodDecls.isEmpty || !propertyDecls.isEmpty {
             let extensionPrinter = CodeFragmentPrinter()
             extensionPrinter.write("extension \(protocolName) where Self: _BridgedSwiftProtocolWrapper {")
@@ -1496,16 +1485,16 @@ struct ProtocolCodegen {
                 }
             }
             extensionPrinter.write("}")
-            decls.append("\(raw: extensionPrinter.lines.joined(separator: "\n"))")
+            decls.append(extensionPrinter.lines.joined(separator: "\n"))
         }
 
         decls.append(
             """
-            struct \(raw: wrapperName): \(raw: protocolName), _BridgedSwiftProtocolWrapper {
+            struct \(wrapperName): \(protocolName), _BridgedSwiftProtocolWrapper {
                 let jsObject: JSObject
 
                 static func bridgeJSLiftParameter(_ value: Int32) -> Self {
-                    return \(raw: wrapperName)(jsObject: JSObject(id: UInt32(bitPattern: value)))
+                    return \(wrapperName)(jsObject: JSObject(id: UInt32(bitPattern: value)))
                 }
             }
             """
@@ -1518,7 +1507,7 @@ struct ProtocolCodegen {
         property: ExportedProtocolProperty,
         protocolName: String,
         moduleName: String
-    ) throws -> [DeclSyntax] {
+    ) throws -> [String] {
         let getterAbiName = ABINameGenerator.generateABIName(
             baseName: property.name,
             operation: "get",
@@ -1551,8 +1540,8 @@ struct ProtocolCodegen {
             abiParameters: getterBuilder.abiParameterSignatures,
             returnType: getterBuilder.abiReturnType
         )
-        let getterExternDecl = DeclSyntax("\(raw: getterExternDeclPrinter.lines.joined(separator: "\n"))")
-        var externDecls: [DeclSyntax] = [getterExternDecl]
+        let getterExternDecl = getterExternDeclPrinter.lines.joined(separator: "\n")
+        var externDecls: [String] = [getterExternDecl]
 
         printer.write("var \(property.name): \(property.type.swiftType) {")
         try printer.indent {
@@ -1585,7 +1574,7 @@ struct ProtocolCodegen {
                 abiParameters: setterBuilder.abiParameterSignatures,
                 returnType: setterBuilder.abiReturnType
             )
-            let setterExternDecl = DeclSyntax("\(raw: setterExternDeclPrinter.lines.joined(separator: "\n"))")
+            let setterExternDecl = setterExternDeclPrinter.lines.joined(separator: "\n")
             externDecls.append(setterExternDecl)
 
             printer.write("set {")

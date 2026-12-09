@@ -14,6 +14,9 @@
 @preconcurrency import class Foundation.FileManager
 @preconcurrency import class Foundation.JSONDecoder
 @preconcurrency import class Foundation.ProcessInfo
+#if canImport(Dispatch)
+import Dispatch
+#endif
 
 #if canImport(Darwin)
 @preconcurrency import var Darwin.stderr
@@ -65,6 +68,41 @@ import BridgeJSUtilities
                 Generate bridge code for both exporting Swift APIs and importing TypeScript APIs.
                 Input files can be Swift source files (for export) or macro-annotated Swift files (for import).
             """
+    }
+
+    /// Reads and parses the input files, in parallel when Dispatch is available, returning `nil` for skipped files
+    ///
+    /// Results and the error thrown follow input order
+    static func parseInputFiles(_ inputFiles: [String]) throws -> [SourceFileSyntax?] {
+        var results = [Result<SourceFileSyntax?, any Error>](repeating: .success(nil), count: inputFiles.count)
+        results.withUnsafeMutableBufferPointer { buffer in
+            nonisolated(unsafe) let buffer = buffer
+            #if canImport(Dispatch)
+            DispatchQueue.concurrentPerform(iterations: inputFiles.count) { index in
+                buffer[index] = Result { try parseInputFile(inputFiles[index]) }
+            }
+            #else
+            for index in inputFiles.indices {
+                buffer[index] = Result { try parseInputFile(inputFiles[index]) }
+            }
+            #endif
+        }
+        return try results.map { try $0.get() }
+    }
+
+    private static func parseInputFile(_ inputFile: String) throws -> SourceFileSyntax? {
+        // Skip directories (e.g. .docc catalogs included in target.sourceFiles)
+        var isDirectory: ObjCBool = false
+        if FileManager.default.fileExists(atPath: inputFile, isDirectory: &isDirectory),
+            isDirectory.boolValue
+        {
+            return nil
+        }
+        let content = try String(contentsOf: URL(fileURLWithPath: inputFile), encoding: .utf8)
+        if hasBridgeJSSkipComment(content) {
+            return nil
+        }
+        return Parser.parse(source: content)
     }
 
     static func main() throws {
@@ -196,22 +234,13 @@ import BridgeJSUtilities
                     return JavaScriptModulePath.isRegularFile(at: file)
                 }
             )
-            for inputFile in inputFiles.sorted() {
-                try withSpan("Parsing \(inputFile)") {
-                    let inputURL = URL(fileURLWithPath: inputFile)
-                    // Skip directories (e.g. .docc catalogs included in target.sourceFiles)
-                    var isDirectory: ObjCBool = false
-                    if FileManager.default.fileExists(atPath: inputFile, isDirectory: &isDirectory),
-                        isDirectory.boolValue
-                    {
-                        return
-                    }
-                    let content = try String(contentsOf: inputURL, encoding: .utf8)
-                    if hasBridgeJSSkipComment(content) {
-                        return
-                    }
-
-                    let sourceFile = Parser.parse(source: content)
+            let sortedInputFiles = inputFiles.sorted()
+            let parsedInputFiles = try withSpan("Parsing Swift files") {
+                try parseInputFiles(sortedInputFiles)
+            }
+            for (inputFile, sourceFile) in zip(sortedInputFiles, parsedInputFiles) {
+                guard let sourceFile else { continue }
+                withSpan("Processing \(inputFile)") {
                     swiftToSkeleton.addSourceFile(sourceFile, inputFilePath: inputFile)
                 }
             }
