@@ -27,6 +27,18 @@ import Testing
     }
 
     @Test
+    func rejectsInoutNoncopyableClosureParameter() throws {
+        let diagnostics = try #require(
+            moduleDiagnostics(
+                source: """
+                    @JS func call(_ callback: (inout JSUniqueRef) -> Void) {}
+                    """
+            )
+        )
+        #expect(diagnostics.description.contains("Noncopyable closure parameters cannot be 'inout'."))
+    }
+
+    @Test
     func extensionOfUnknownTypeWithJSMemberProducesDiagnostic() throws {
         let source = """
             extension Unknown {
@@ -867,15 +879,15 @@ import Testing
         "@JS func f(_ refs: [JSUniqueRef]) {}",
         "@JS func f() -> [String: JSUniqueRef] { [:] }",
         "@JS func f(_ ref: consuming JSUndefinedOr<JSUniqueRef>) {}",
-        "@JS func f(_ body: (borrowing JSUniqueRef) -> Void) {}",
-        "@JS func f(_ ref: consuming JSUniqueRef) async {}",
-        "@JS func f() async -> JSUniqueRef? { nil }",
+        "@JS func f(_ body: ([JSUniqueRef]) -> Void) {}",
+        "@JS func f() async -> [JSUniqueRef] { [] }",
         "@JS class C { @JS var ref: JSUniqueRef }",
         "@JS struct S { var ref: JSUniqueRef }",
         "@JS enum E { case ref(JSUniqueRef) }",
         "@JS protocol P { func f(_ ref: borrowing JSUniqueRef) }",
+        "@JS protocol P { func f() async -> JSUniqueRef }",
         "@JS(as: JSUniqueRef.self) struct A {}",
-        "@JSFunction func f() async throws(JSException) -> JSUniqueRef",
+        "@JSFunction func f() async throws(JSException) -> [JSUniqueRef]",
         "@JSFunction func f(_ refs: [JSUniqueRef]) throws(JSException)",
         "@JSGetter var ref: JSUniqueRef",
         "@JSClass struct C { @JSGetter var ref: JSUniqueRef? }",

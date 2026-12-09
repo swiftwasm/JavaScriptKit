@@ -17,6 +17,7 @@ import { getImports as getDictionarySupportImports } from './BridgeJSRuntimeTest
 import { getImports as getDefaultArgumentImports } from './BridgeJSRuntimeTests/JavaScript/DefaultArgumentTests.mjs';
 import { getImports as getJSClassSupportImports, JSClassWithArrayMembers } from './BridgeJSRuntimeTests/JavaScript/JSClassSupportTests.mjs';
 import { getImports as getJSUniqueRefSupportImports, JSUniqueRefHolder, NoncopyableNode } from './BridgeJSRuntimeTests/JavaScript/JSUniqueRefSupportTests.mjs';
+import { getImports as getNoncopyableClosureAsyncImports } from './BridgeJSRuntimeTests/JavaScript/NoncopyableClosureAsyncTests.mjs';
 import { getImports as getIntegerTypesSupportImports } from './BridgeJSRuntimeTests/JavaScript/IntegerTypesSupportTests.mjs';
 import { getImports as getAsyncImportImports, runAsyncWorksTests } from './BridgeJSRuntimeTests/JavaScript/AsyncImportTests.mjs';
 import { getImports as getJSTypedArrayImports } from './BridgeJSRuntimeTests/JavaScript/JSTypedArrayTests.mjs';
@@ -225,6 +226,7 @@ export async function setupOptions(options, context) {
                 DefaultArgumentImports: getDefaultArgumentImports(importsContext),
                 JSClassSupportImports: getJSClassSupportImports(importsContext),
                 JSUniqueRefSupportImports: getJSUniqueRefSupportImports(importsContext),
+                NoncopyableClosureAsyncImports: getNoncopyableClosureAsyncImports(importsContext),
                 IntegerTypesSupportImports: getIntegerTypesSupportImports(importsContext),
                 JSTypedArrayImports: getJSTypedArrayImports(importsContext),
                 IdentityModeTestImports: getIdentityModeTestImports(importsContext),

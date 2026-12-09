@@ -1,0 +1,479 @@
+{
+  "exported" : {
+    "aliases" : [
+
+    ],
+    "classes" : [
+
+    ],
+    "enums" : [
+
+    ],
+    "exposeToGlobal" : false,
+    "functions" : [
+      {
+        "abiName" : "bjs_exportAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "exportAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          },
+          {
+            "label" : "borrowed",
+            "name" : "borrowed",
+            "type" : {
+              "jsUniqueRef" : {
+                "_0" : "ClosureNode"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_exportOptionalAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "exportOptionalAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "node",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsUniqueRef" : {
+                    "_0" : "ClosureNode"
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "nullable" : {
+            "_0" : {
+              "jsUniqueRef" : {
+                "_0" : "ClosureNode"
+              }
+            },
+            "_1" : "null"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_exportVoidAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "exportVoidAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "void" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_exportClosure",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "exportClosure",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "body",
+            "type" : {
+              "closure" : {
+                "_0" : {
+                  "isAsync" : false,
+                  "isThrows" : true,
+                  "mangleName" : "10TestModuleK11JSUniqueRefV_11JSUniqueRefV",
+                  "moduleName" : "TestModule",
+                  "parameters" : [
+                    {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  ],
+                  "returnType" : {
+                    "jsUniqueRef" : {
+
+                    }
+                  },
+                  "sendingParameters" : false
+                },
+                "useJSTypedClosure" : false
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "void" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_exportAsyncClosure",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "exportAsyncClosure",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "body",
+            "type" : {
+              "closure" : {
+                "_0" : {
+                  "consumingParameterIndices" : [
+                    0
+                  ],
+                  "isAsync" : true,
+                  "isThrows" : true,
+                  "mangleName" : "10TestModuleYaK11JSUniqueRefVn_11JSUniqueRefV",
+                  "moduleName" : "TestModule",
+                  "parameters" : [
+                    {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  ],
+                  "returnType" : {
+                    "jsUniqueRef" : {
+
+                    }
+                  },
+                  "sendingParameters" : false
+                },
+                "useJSTypedClosure" : false
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "void" : {
+
+          }
+        }
+      }
+    ],
+    "protocols" : [
+
+    ],
+    "structs" : [
+
+    ]
+  },
+  "imported" : {
+    "children" : [
+      {
+        "functions" : [
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : true,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importAsync",
+            "parameters" : [
+
+            ],
+            "returnType" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : true,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importOptionalAsync",
+            "parameters" : [
+
+            ],
+            "returnType" : {
+              "nullable" : {
+                "_0" : {
+                  "jsUniqueRef" : {
+                    "_0" : "ClosureNode"
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importBorrowingClosure",
+            "parameters" : [
+              {
+                "name" : "body",
+                "type" : {
+                  "closure" : {
+                    "_0" : {
+                      "isAsync" : false,
+                      "isThrows" : false,
+                      "mangleName" : "10TestModule11JSUniqueRefV_y",
+                      "moduleName" : "TestModule",
+                      "parameters" : [
+                        {
+                          "jsUniqueRef" : {
+
+                          }
+                        }
+                      ],
+                      "returnType" : {
+                        "void" : {
+
+                        }
+                      },
+                      "sendingParameters" : false
+                    },
+                    "useJSTypedClosure" : true
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importConsumingClosure",
+            "parameters" : [
+              {
+                "name" : "body",
+                "type" : {
+                  "closure" : {
+                    "_0" : {
+                      "consumingParameterIndices" : [
+                        0
+                      ],
+                      "isAsync" : false,
+                      "isThrows" : false,
+                      "mangleName" : "10TestModule11JSUniqueRefVnSq11ClosureNodeV_Sq11ClosureNodeV",
+                      "moduleName" : "TestModule",
+                      "parameters" : [
+                        {
+                          "jsUniqueRef" : {
+
+                          }
+                        },
+                        {
+                          "nullable" : {
+                            "_0" : {
+                              "jsUniqueRef" : {
+                                "_0" : "ClosureNode"
+                              }
+                            },
+                            "_1" : "null"
+                          }
+                        }
+                      ],
+                      "returnType" : {
+                        "nullable" : {
+                          "_0" : {
+                            "jsUniqueRef" : {
+                              "_0" : "ClosureNode"
+                            }
+                          },
+                          "_1" : "null"
+                        }
+                      },
+                      "sendingParameters" : false
+                    },
+                    "useJSTypedClosure" : true
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importEscapingClosure",
+            "parameters" : [
+              {
+                "name" : "body",
+                "type" : {
+                  "closure" : {
+                    "_0" : {
+                      "consumingParameterIndices" : [
+                        0
+                      ],
+                      "isAsync" : false,
+                      "isThrows" : false,
+                      "mangleName" : "10TestModule11ClosureNodeVn_y",
+                      "moduleName" : "TestModule",
+                      "parameters" : [
+                        {
+                          "jsUniqueRef" : {
+                            "_0" : "ClosureNode"
+                          }
+                        }
+                      ],
+                      "returnType" : {
+                        "void" : {
+
+                        }
+                      },
+                      "sendingParameters" : false
+                    },
+                    "useJSTypedClosure" : false
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importReturnedClosure",
+            "parameters" : [
+
+            ],
+            "returnType" : {
+              "closure" : {
+                "_0" : {
+                  "isAsync" : false,
+                  "isThrows" : false,
+                  "mangleName" : "10TestModule11ClosureNodeV_11JSUniqueRefV",
+                  "moduleName" : "TestModule",
+                  "parameters" : [
+                    {
+                      "jsUniqueRef" : {
+                        "_0" : "ClosureNode"
+                      }
+                    }
+                  ],
+                  "returnType" : {
+                    "jsUniqueRef" : {
+
+                    }
+                  },
+                  "sendingParameters" : false
+                },
+                "useJSTypedClosure" : false
+              }
+            }
+          }
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+
+            ],
+            "isNoncopyable" : true,
+            "methods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "load",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+                    "_0" : "ClosureNode"
+                  }
+                }
+              }
+            ],
+            "name" : "ClosureNode",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "moduleName" : "TestModule",
+  "usedExternalModules" : [
+
+  ]
+}

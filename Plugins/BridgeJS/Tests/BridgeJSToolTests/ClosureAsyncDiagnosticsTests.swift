@@ -34,12 +34,14 @@ import Testing
 
         let reject = ClosureSignature(
             parameters: [.jsValue],
+            consumingParameterIndices: [],
             returnType: .void,
             moduleName: "App",
             sendingParameters: true
         )
         let resolve = ClosureSignature(
             parameters: [.string],
+            consumingParameterIndices: [],
             returnType: .void,
             moduleName: "App",
             sendingParameters: true
@@ -60,12 +62,14 @@ import Testing
 
         let reject = ClosureSignature(
             parameters: [.jsValue],
+            consumingParameterIndices: [],
             returnType: .void,
             moduleName: "App",
             sendingParameters: true
         )
         let voidResolve = ClosureSignature(
             parameters: [],
+            consumingParameterIndices: [],
             returnType: .void,
             moduleName: "App"
         )
@@ -126,6 +130,22 @@ import Testing
         )
         let resolveTypes = try #require(app.exported?.asyncPromiseResolveReturnTypes)
         #expect(resolveTypes.contains { $0.mangleTypeName == "5ShapeO" })
+    }
+
+    @Test
+    func asyncClosureReturnOwnershipGetsDistinctPromiseResolvers() throws {
+        let app = try resolveApp(
+            source: """
+                @JS func makeBorrowing() async -> JSTypedClosure<(borrowing JSUniqueRef) -> Void> {
+                    fatalError()
+                }
+                @JS func makeConsuming() async -> JSTypedClosure<(consuming JSUniqueRef) -> Void> {
+                    fatalError()
+                }
+                """
+        )
+        let resolveTypes = try #require(app.exported?.asyncPromiseResolveReturnTypes)
+        #expect(resolveTypes.count == 2)
     }
 
     // MARK: - Utilities
