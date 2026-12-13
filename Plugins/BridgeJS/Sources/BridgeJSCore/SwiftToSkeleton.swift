@@ -1998,6 +1998,15 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
 
         diagnoseUnsupportedJSName(from: jsAttribute)
 
+        if let optionalMark = node.optionalMark {
+            diagnose(
+                node: optionalMark,
+                message: "@JS initializer cannot be failable",
+                hint: "Export a static function that returns an optional of the type instead"
+            )
+            return .skipChildren
+        }
+
         switch state {
         case .classBody(_, let classKey):
             if extractNamespace(from: jsAttribute) != nil {

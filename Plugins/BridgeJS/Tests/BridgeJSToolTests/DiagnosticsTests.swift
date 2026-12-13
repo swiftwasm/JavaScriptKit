@@ -551,6 +551,53 @@ import Testing
     }
 
     @Test
+    func failableClassInitProducesDiagnostic() throws {
+        let source = """
+            @JS class Celsius {
+                let degrees: Double
+
+                @JS init?(_ degrees: Double) {
+                    guard degrees >= -273.15 else { return nil }
+                    self.degrees = degrees
+                }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer cannot be failable"))
+    }
+
+    @Test
+    func implicitlyUnwrappedFailableClassInitProducesDiagnostic() throws {
+        let source = """
+            @JS class Celsius {
+                let degrees: Double
+
+                @JS init!(_ degrees: Double) {
+                    self.degrees = degrees
+                }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer cannot be failable"))
+    }
+
+    @Test
+    func failableStructInitProducesDiagnostic() throws {
+        let source = """
+            @JS struct Celsius {
+                var degrees: Double
+
+                @JS init?(degrees: Double) {
+                    guard degrees >= -273.15 else { return nil }
+                    self.degrees = degrees
+                }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer cannot be failable"))
+    }
+
+    @Test
     func structWithoutExplicitInitSucceeds() throws {
         let source = """
             @JS struct Point {

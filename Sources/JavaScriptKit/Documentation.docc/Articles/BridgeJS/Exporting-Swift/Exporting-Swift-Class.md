@@ -225,6 +225,7 @@ Identity mode improves performance for reuse-heavy workloads (same objects cross
 | Initializers that throw JSException: `init() throws(JSException)` | ✅ |
 | Initializers that throw any exception: `init() throws` | ❌  |
 | Async initializers: `init() async` | ❌ |
+| Failable initializers: `init?()`, `init!()` | ❌ (export a `static func` that returns an optional instead) |
 | Deinitializers: `deinit` | ✅ |
 | Stored properties: `var`, `let` (with `willSet`, `didSet`) | ✅ |
 | Computed properties: `var x: X { get set }` | ✅ |
