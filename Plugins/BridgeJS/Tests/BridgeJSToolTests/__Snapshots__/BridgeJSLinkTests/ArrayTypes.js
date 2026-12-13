@@ -240,7 +240,7 @@ export async function createInstantiator(options, swift) {
                 i64Stack.push(v);
             },
             lift: () => {
-                const int = i64Stack.pop();
+                const int = BigInt.asUintN(64, i64Stack.pop());
                 return int;
             },
         },
@@ -378,6 +378,7 @@ export async function createInstantiator(options, swift) {
 
     const __bjs_codec_Array_Int = __bjs_arrayCodec(__bjs_primitiveCodecs.Int);
     const __bjs_codec_Array_String = __bjs_arrayCodec(__bjs_stringCodec);
+    const __bjs_codec_Array_UInt64 = __bjs_arrayCodec(__bjs_primitiveCodecs.UInt64);
     const __bjs_codec_Array_Double = __bjs_arrayCodec(__bjs_primitiveCodecs.Double);
     const __bjs_codec_Array_Bool = __bjs_arrayCodec(__bjs_primitiveCodecs.Bool);
     const __bjs_codec_M10TestModuleT5Point = {
@@ -998,6 +999,12 @@ export async function createInstantiator(options, swift) {
                     __bjs_codec_Array_Int.lower(values);
                     instance.exports.bjs_processIntArray();
                     const arrayResult = __bjs_codec_Array_Int.lift();
+                    return arrayResult;
+                },
+                processUInt64Array: function bjs_processUInt64Array(values) {
+                    __bjs_codec_Array_UInt64.lower(values);
+                    instance.exports.bjs_processUInt64Array();
+                    const arrayResult = __bjs_codec_Array_UInt64.lift();
                     return arrayResult;
                 },
                 processStringArray: function bjs_processStringArray(values) {

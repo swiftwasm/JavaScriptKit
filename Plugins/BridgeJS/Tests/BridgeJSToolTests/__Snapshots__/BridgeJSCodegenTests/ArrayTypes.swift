@@ -104,6 +104,18 @@ public func _bjs_processIntArray() -> Void {
     #endif
 }
 
+@_expose(wasm, "bjs_processUInt64Array")
+@_cdecl("bjs_processUInt64Array")
+public func _bjs_processUInt64Array() -> Void {
+    #if arch(wasm32)
+    let values = [UInt64].bridgeJSStackPop()
+    let ret = processUInt64Array(_: values)
+    ret.bridgeJSStackPush()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
 @_expose(wasm, "bjs_processStringArray")
 @_cdecl("bjs_processStringArray")
 public func _bjs_processStringArray() -> Void {
