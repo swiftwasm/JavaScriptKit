@@ -51,6 +51,10 @@ export interface Vector2D {
     describe(): string;
     dot(components: number[]): number;
 }
+export interface PublicSize {
+    width: number;
+    height: number;
+}
 export type PrecisionObject = typeof PrecisionValues;
 
 /// Represents a Swift heap object like a class instance or an actor instance.

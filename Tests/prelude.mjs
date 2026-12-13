@@ -996,6 +996,9 @@ function testStructSupport(exports) {
     const publicPoint = { x: 9, y: -3 };
     assert.deepEqual(exports.roundTripPublicPoint(publicPoint), publicPoint);
 
+    const publicSize = { width: 1.5, height: 2.5 };
+    assert.deepEqual(exports.roundTripPublicSize(publicSize), publicSize);
+
     const pointerFields1 = { raw: 1, mutRaw: 4, opaque: 1024, ptr: 65536, mutPtr: 2 };
     assert.deepEqual(exports.roundTripPointerFields(pointerFields1), pointerFields1);
 

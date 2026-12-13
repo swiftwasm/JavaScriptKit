@@ -8975,13 +8975,13 @@ public func _bjs_DataPoint_static_origin() -> Void {
 }
 
 extension PublicPoint: _BridgedSwiftStruct {
-    @_spi(BridgeJS) @_transparent public static func bridgeJSStackPop() -> PublicPoint {
+    @_spi(BridgeJS) public static func bridgeJSStackPop() -> PublicPoint {
         let y = Int.bridgeJSStackPop()
         let x = Int.bridgeJSStackPop()
         return PublicPoint(x: x, y: y)
     }
 
-    @_spi(BridgeJS) @_transparent public consuming func bridgeJSStackPush() {
+    @_spi(BridgeJS) public consuming func bridgeJSStackPush() {
         self.x.bridgeJSStackPush()
         self.y.bridgeJSStackPush()
     }
@@ -9033,6 +9033,54 @@ public func _bjs_PublicPoint_init(_ x: Int32, _ y: Int32) -> Void {
     #else
     fatalError("Only available on WebAssembly")
     #endif
+}
+
+extension PublicSize: _BridgedSwiftStruct {
+    @_spi(BridgeJS) public static func bridgeJSStackPop() -> PublicSize {
+        let height = Double.bridgeJSStackPop()
+        let width = Double.bridgeJSStackPop()
+        return PublicSize(width: width, height: height)
+    }
+
+    @_spi(BridgeJS) public consuming func bridgeJSStackPush() {
+        self.width.bridgeJSStackPush()
+        self.height.bridgeJSStackPush()
+    }
+
+    public init(unsafelyCopying jsObject: JSObject) {
+        _bjs_struct_lower_PublicSize(jsObject.bridgeJSLowerParameter())
+        self = Self.bridgeJSStackPop()
+    }
+
+    public func toJSObject() -> JSObject {
+        let __bjs_self = self
+        __bjs_self.bridgeJSStackPush()
+        return JSObject(id: UInt32(bitPattern: _bjs_struct_lift_PublicSize()))
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_PublicSize")
+fileprivate func _bjs_struct_lower_PublicSize_extern(_ objectId: Int32) -> Void
+#else
+fileprivate func _bjs_struct_lower_PublicSize_extern(_ objectId: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func _bjs_struct_lower_PublicSize(_ objectId: Int32) -> Void {
+    return _bjs_struct_lower_PublicSize_extern(objectId)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_PublicSize")
+fileprivate func _bjs_struct_lift_PublicSize_extern() -> Int32
+#else
+fileprivate func _bjs_struct_lift_PublicSize_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func _bjs_struct_lift_PublicSize() -> Int32 {
+    return _bjs_struct_lift_PublicSize_extern()
 }
 
 extension Address: _BridgedSwiftStruct {
@@ -12487,6 +12535,18 @@ public func _bjs_roundTripPublicPoint() -> Void {
     #if arch(wasm32)
     let point = PublicPoint.bridgeJSLiftParameter()
     let ret = roundTripPublicPoint(_: point)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_roundTripPublicSize")
+@_cdecl("bjs_roundTripPublicSize")
+public func _bjs_roundTripPublicSize() -> Void {
+    #if arch(wasm32)
+    let size = PublicSize.bridgeJSLiftParameter()
+    let ret = roundTripPublicSize(_: size)
     return ret.bridgeJSLowerReturn()
     #else
     fatalError("Only available on WebAssembly")
@@ -16985,6 +17045,10 @@ extension DataPoint: BridgedSwiftGenericBridgeable {
 
 extension PublicPoint: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = PublicPoint.bridgeJSMakeTypeHandle()
+}
+
+extension PublicSize: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = PublicSize.bridgeJSMakeTypeHandle()
 }
 
 extension Address: BridgedSwiftGenericBridgeable {
@@ -23298,6 +23362,7 @@ public func _bjs_BridgeJSRuntimeTests_register_type_handles() {
         PointerFields.bridgeJSTypeID,
         DataPoint.bridgeJSTypeID,
         PublicPoint.bridgeJSTypeID,
+        PublicSize.bridgeJSTypeID,
         Address.bridgeJSTypeID,
         Contact.bridgeJSTypeID,
         Config.bridgeJSTypeID,
