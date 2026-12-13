@@ -1899,7 +1899,7 @@ extension DeclModifierSyntax {
 extension WithModifiersSyntax {
     var explicitAccessControl: DeclModifierSyntax? {
         return self.modifiers.first { modifier in
-            modifier.isAccessControl
+            modifier.isAccessControl && modifier.detail == nil
         }
     }
 }

@@ -140,7 +140,7 @@ struct TestError: Error {
 
 @JS public class Greeter {
     @JS var name: String
-    @JS let prefix: String = "Hello"
+    @JS private(set) var prefix: String = "Hello"
 
     nonisolated(unsafe) static var onDeinit: () -> Void = {}
 
