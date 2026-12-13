@@ -40,6 +40,8 @@ import JavaScriptKit
 }
 ```
 
+The class and its exported members must be at least `internal`. JavaScript can read a property with a `private(set)` or `fileprivate(set)` setter but cannot assign to it.
+
 In JavaScript:
 
 ```javascript

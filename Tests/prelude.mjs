@@ -377,6 +377,7 @@ function BridgeJSRuntimeTests_runJsWorks(instance, exports, swift) {
     assert.equal(g.greet(), "Hello, Jane!");
 
     // Test readonly property (should still be readable)
+    assert.equal(Reflect.set(g, "prefix", "Hi"), false);
     assert.equal(g.prefix, "Hello");
 
     // Test method-based name change still works
