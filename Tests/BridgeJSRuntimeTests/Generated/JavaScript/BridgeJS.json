@@ -19420,6 +19420,31 @@
         }
       },
       {
+        "abiName" : "bjs_roundTripPublicSize",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripPublicSize",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "size",
+            "type" : {
+              "swiftStruct" : {
+                "_0" : "PublicSize"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "swiftStruct" : {
+            "_0" : "PublicSize"
+          }
+        }
+      },
+      {
         "abiName" : "bjs_asyncRoundTripPublicPoint",
         "effects" : {
           "isAsync" : true,
@@ -21719,6 +21744,36 @@
           }
         ],
         "swiftCallName" : "PublicPoint"
+      },
+      {
+        "explicitAccessControl" : "public",
+        "methods" : [
+
+        ],
+        "name" : "PublicSize",
+        "properties" : [
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "name" : "width",
+            "type" : {
+              "double" : {
+
+              }
+            }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "name" : "height",
+            "type" : {
+              "double" : {
+
+              }
+            }
+          }
+        ],
+        "swiftCallName" : "PublicSize"
       },
       {
         "methods" : [

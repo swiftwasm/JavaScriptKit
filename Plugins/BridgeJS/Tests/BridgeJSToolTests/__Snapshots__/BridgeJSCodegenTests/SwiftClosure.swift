@@ -2237,12 +2237,12 @@ extension APIResult: _BridgedSwiftAssociatedValueEnum {
 }
 
 extension Animal: _BridgedSwiftStruct {
-    @_spi(BridgeJS) @_transparent public static func bridgeJSStackPop() -> Animal {
+    @_spi(BridgeJS) public static func bridgeJSStackPop() -> Animal {
         let type = String.bridgeJSStackPop()
         return Animal(type: type)
     }
 
-    @_spi(BridgeJS) @_transparent public consuming func bridgeJSStackPush() {
+    @_spi(BridgeJS) public consuming func bridgeJSStackPush() {
         self.type.bridgeJSStackPush()
     }
 
