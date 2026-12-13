@@ -284,7 +284,7 @@ extension Greeter {
 @JS enum SessionId: UInt64 {
     case none = 0
     case active = 9876543210
-    case expired = 1234567890
+    case expired = 18446744073709551615
 }
 
 @JS enum Precision: Float {

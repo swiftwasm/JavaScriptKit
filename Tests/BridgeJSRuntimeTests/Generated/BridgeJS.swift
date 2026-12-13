@@ -7563,6 +7563,30 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripUInt64(_ v: Int64) -
     #endif
 }
 
+@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripOptionalUInt32")
+@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripOptionalUInt32")
+public func _bjs_IntegerTypesSupportExports_static_roundTripOptionalUInt32(_ vIsSome: Int32, _ vValue: Int32) -> Void {
+    #if arch(wasm32)
+    let v = Optional<UInt32>.bridgeJSLiftParameter(vIsSome, vValue)
+    let ret = IntegerTypesSupportExports.roundTripOptionalUInt32(_: v)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripUInt64Array")
+@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripUInt64Array")
+public func _bjs_IntegerTypesSupportExports_static_roundTripUInt64Array() -> Void {
+    #if arch(wasm32)
+    let v = [UInt64].bridgeJSStackPop()
+    let ret = IntegerTypesSupportExports.roundTripUInt64Array(_: v)
+    ret.bridgeJSStackPush()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
 @_expose(wasm, "bjs_Renaming_JSNameTools_static_apply")
 @_cdecl("bjs_Renaming_JSNameTools_static_apply")
 public func _bjs_Renaming_JSNameTools_static_apply(_ transformer: Int32, _ value: Int32) -> Int32 {

@@ -25,6 +25,7 @@
 }
 
 @JS func processIntArray(_ values: [Int]) -> [Int]
+@JS func processUInt64Array(_ values: [UInt64]) -> [UInt64]
 @JS func processStringArray(_ values: [String]) -> [String]
 @JS func processDoubleArray(_ values: [Double]) -> [Double]
 @JS func processBoolArray(_ values: [Bool]) -> [Bool]

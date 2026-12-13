@@ -42,6 +42,7 @@ export interface MultiArrayContainer extends SwiftHeapObject {
 }
 export type Exports = {
     processIntArray(values: number[]): number[];
+    processUInt64Array(values: bigint[]): bigint[];
     processStringArray(values: string[]): string[];
     processDoubleArray(values: number[]): number[];
     processBoolArray(values: boolean[]): boolean[];

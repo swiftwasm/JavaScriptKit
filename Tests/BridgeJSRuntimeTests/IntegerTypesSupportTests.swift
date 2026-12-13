@@ -70,4 +70,6 @@ final class IntegerTypesSupportTests: XCTestCase {
     @JS static func roundTripUInt32(_ v: UInt32) -> UInt32 { v }
     @JS static func roundTripInt64(_ v: Int64) -> Int64 { v }
     @JS static func roundTripUInt64(_ v: UInt64) -> UInt64 { v }
+    @JS static func roundTripOptionalUInt32(_ v: UInt32?) -> UInt32? { v }
+    @JS static func roundTripUInt64Array(_ v: [UInt64]) -> [UInt64] { v }
 }

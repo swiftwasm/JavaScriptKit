@@ -1232,13 +1232,18 @@ struct IntrinsicJSFragment: Sendable {
         )
     }
 
-    private static func optionalLiftReturnFromStorage(storage: String) -> IntrinsicJSFragment {
+    private static func optionalLiftReturnFromStorage(storage: String, coerce: String? = nil) -> IntrinsicJSFragment {
         IntrinsicJSFragment(
             parameters: [],
             printCode: { _, context in
                 let (scope, printer) = (context.scope, context.printer)
                 let resultVar = scope.variable("optResult")
-                printer.write("const \(resultVar) = \(storage);")
+                if let coerce {
+                    let value = coerce.replacingOccurrences(of: "$0", with: storage)
+                    printer.write("const \(resultVar) = \(storage) == null ? \(storage) : \(value);")
+                } else {
+                    printer.write("const \(resultVar) = \(storage);")
+                }
                 printer.write("\(storage) = undefined;")
                 return [resultVar]
             }
@@ -1345,7 +1350,8 @@ struct IntrinsicJSFragment: Sendable {
         // storage/imports instead of the bridge stacks, so they cannot go
         // through the shared optional codec combinator.
         if let scalarKind = wrappedType.optionalScalarKind {
-            return optionalLiftReturnFromStorage(storage: scalarKind.storageName)
+            let coerce = scalarKind == .int ? wrappedType.liftCoerce : nil
+            return optionalLiftReturnFromStorage(storage: scalarKind.storageName, coerce: coerce)
         }
         if case .sideChannelReturn(let mode) = wrappedType.optionalConvention, mode != .none {
             return optionalLiftReturnFromStorage(storage: JSGlueVariableScope.reservedStorageToReturnString)
@@ -2983,11 +2989,9 @@ private extension BridgeType {
     var liftCoerce: String? {
         switch self {
         case .bool, .rawValueEnum(_, .bool): return "$0 !== 0"
-        case .integer(let t) where !t.is64Bit && !t.isSigned: return "$0 >>> 0"
-        case .rawValueEnum(_, let rawType)
-        where rawType.integerType?.is64Bit == false
-            && rawType.integerType?.isSigned == false:
-            return "$0 >>> 0"
+        case .integer(let t), .rawValueEnum(_, .integer(let t)):
+            guard !t.isSigned else { return nil }
+            return t.is64Bit ? "BigInt.asUintN(64, $0)" : "$0 >>> 0"
         default: return nil
         }
     }

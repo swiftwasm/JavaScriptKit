@@ -307,7 +307,7 @@ export async function createInstantiator(options, swift) {
                 i64Stack.push(v);
             },
             lift: () => {
-                const int = i64Stack.pop();
+                const int = BigInt.asUintN(64, i64Stack.pop());
                 return int;
             },
         },
@@ -458,7 +458,7 @@ export async function createInstantiator(options, swift) {
             i64Stack.push(v);
         },
         lift: () => {
-            const rawValue = i64Stack.pop();
+            const rawValue = BigInt.asUintN(64, i64Stack.pop());
             return rawValue;
         },
     };
@@ -956,7 +956,7 @@ export async function createInstantiator(options, swift) {
                 roundTripOptionalUserId: function bjs_roundTripOptionalUserId(input) {
                     const isSome = input != null;
                     instance.exports.bjs_roundTripOptionalUserId(+isSome, isSome ? input : 0);
-                    const optResult = tmpRetOptionalInt;
+                    const optResult = tmpRetOptionalInt == null ? tmpRetOptionalInt : tmpRetOptionalInt >>> 0;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
@@ -970,7 +970,7 @@ export async function createInstantiator(options, swift) {
                 roundTripOptionalTokenId: function bjs_roundTripOptionalTokenId(input) {
                     const isSome = input != null;
                     instance.exports.bjs_roundTripOptionalTokenId(+isSome, isSome ? input : 0);
-                    const optResult = tmpRetOptionalInt;
+                    const optResult = tmpRetOptionalInt == null ? tmpRetOptionalInt : tmpRetOptionalInt >>> 0;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
