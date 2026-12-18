@@ -439,6 +439,18 @@ enum Direction: String {
     case right = "right"
 }
 extension Direction: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}
+
+@JSFunction func setAlignment(_ alignment: String) throws(JSException) -> Void
+
+@JSFunction func getAlignment() throws(JSException) -> String
+
+@JSFunction func createPanel() throws(JSException) -> Panel
+
+@JSClass struct Panel {
+    @JSGetter var side: String
+    @JSSetter func setSide(_ value: String) throws(JSException)
+    @JSGetter var direction: Direction
+}
 "
 `;
 

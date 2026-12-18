@@ -1037,10 +1037,15 @@ export class TypeProcessor {
                 return this.renderTypeIdentifier(typeName);
             }
 
+            // Only a named string literal union becomes a Swift enum. An inline
+            // one has no name to give the enum, so it falls back to `String` below.
             const stringLiteralUnion = this.getStringLiteralUnionLiterals(type);
-            if (stringLiteralUnion && stringLiteralUnion.length > 0) {
+            const stringLiteralUnionName = stringLiteralUnion && stringLiteralUnion.length > 0
+                ? this.deriveTypeName(type)
+                : undefined;
+            if (stringLiteralUnionName) {
                 this.seenTypes.set(type, node);
-                return this.renderTypeIdentifier(this.deriveTypeName(type) ?? this.checker.typeToString(type));
+                return this.renderTypeIdentifier(stringLiteralUnionName);
             }
 
             if (this.checker.isTupleType(type) || type.getCallSignatures().length > 0) {
