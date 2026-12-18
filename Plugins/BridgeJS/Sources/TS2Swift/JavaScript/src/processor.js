@@ -71,13 +71,22 @@ export class TypeProcessor {
     }
 
     /**
-     * Escape a string for a Swift string literal inside macro arguments.
+     * Escape a string for use between the quotes of a Swift string literal.
      * @param {string} value
      * @returns {string}
      * @private
      */
     escapeForSwiftStringLiteral(value) {
-        return value.replaceAll("\\", "\\\\").replaceAll("\"", "\\\\\"");
+        return value.replace(/[\\"\u0000-\u001F\u007F]/g, (ch) => {
+            switch (ch) {
+                case "\\": return "\\\\";
+                case "\"": return "\\\"";
+                case "\n": return "\\n";
+                case "\r": return "\\r";
+                case "\t": return "\\t";
+                default: return `\\u{${ch.charCodeAt(0).toString(16)}}`;
+            }
+        });
     }
 
     /**
@@ -408,7 +417,7 @@ export class TypeProcessor {
         this.emitDocComment(diagnosticNode, { indent: "" });
         this.swiftLines.push(`enum ${swiftEnumName}: String {`);
         for (const { name, raw } of deduped) {
-            this.swiftLines.push(`    case ${this.renderIdentifier(name)} = "${raw.replaceAll("\"", "\\\"")}"`);
+            this.swiftLines.push(`    case ${this.renderIdentifier(name)} = "${this.escapeForSwiftStringLiteral(raw)}"`);
         }
         this.swiftLines.push("}");
         this.swiftLines.push(`extension ${swiftEnumName}: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}`);
@@ -525,7 +534,7 @@ export class TypeProcessor {
                     this.diagnosticEngine.print("warning", `Invalid string literal: ${raw}`, diagnosticNode);
                     continue;
                 }
-                this.swiftLines.push(`    case ${this.renderIdentifier(name)} = "${raw.replaceAll("\"", "\\\\\"")}"`);
+                this.swiftLines.push(`    case ${this.renderIdentifier(name)} = "${this.escapeForSwiftStringLiteral(raw)}"`);
             }
             this.swiftLines.push("}");
             this.swiftLines.push(`extension ${swiftEnumName}: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}`);
@@ -1421,7 +1430,8 @@ function makeValidSwiftIdentifier(name, options = {}) {
             result = "_" + result;
         }
     }
-    if (isSwiftKeyword(result)) {
+    // A lone `_` is the wildcard pattern in Swift, so it can't name a declaration either.
+    if (isSwiftKeyword(result) || result === "_") {
         result = result + "_";
     }
     return result;
