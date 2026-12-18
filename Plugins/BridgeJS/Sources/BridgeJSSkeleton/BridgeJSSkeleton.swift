@@ -160,9 +160,13 @@ public struct ClosureSignature: Codable, Equatable, Hashable, Sendable {
     /// Used for async Promise resolve/reject callbacks where values are
     /// transferred through a continuation.
     public let sendingParameters: Bool
+    /// Indices of the noncopyable parameters declared `consuming`, or `nil` if there are none.
+    /// Other noncopyable parameters are `borrowing`, except that `sending` ones are always consumed.
+    public let consumingParameterIndices: [Int]?
 
     public init(
         parameters: [BridgeType],
+        consumingParameterIndices: [Int],
         returnType: BridgeType,
         moduleName: String,
         isAsync: Bool = false,
@@ -175,14 +179,35 @@ public struct ClosureSignature: Codable, Equatable, Hashable, Sendable {
         self.isAsync = isAsync
         self.isThrows = isThrows
         self.sendingParameters = sendingParameters
+        self.consumingParameterIndices = consumingParameterIndices.isEmpty ? nil : consumingParameterIndices
+        let signaturePart = Self.mangleSignature(
+            parameters: parameters,
+            consumingParameterIndices: consumingParameterIndices,
+            returnType: returnType,
+            isAsync: isAsync,
+            isThrows: isThrows,
+            sendingParameters: sendingParameters
+        )
+        self.mangleName = "\(moduleName.count)\(moduleName)\(signaturePart)"
+    }
+
+    fileprivate static func mangleSignature(
+        parameters: [BridgeType],
+        consumingParameterIndices: [Int],
+        returnType: BridgeType,
+        isAsync: Bool,
+        isThrows: Bool,
+        sendingParameters: Bool
+    ) -> String {
         let paramPart =
             parameters.isEmpty
             ? "y"
-            : parameters.map { $0.mangleTypeName }.joined()
+            : parameters.enumerated().map { index, type in
+                type.mangleTypeName + (consumingParameterIndices.contains(index) ? "n" : "")
+            }.joined()
         let sendingPart = sendingParameters ? "s" : ""
         let effects = (isAsync ? "Ya" : "") + (isThrows ? "K" : "")
-        let signaturePart = "\(sendingPart)\(effects)\(paramPart)_\(returnType.mangleTypeName)"
-        self.mangleName = "\(moduleName.count)\(moduleName)\(signaturePart)"
+        return "\(sendingPart)\(effects)\(paramPart)_\(returnType.mangleTypeName)"
     }
 }
 
@@ -1896,6 +1921,7 @@ public struct ClosureSignatureCollectorVisitor: BridgeSkeletonVisitor {
         recordSignature(
             ClosureSignature(
                 parameters: [.jsValue],
+                consumingParameterIndices: [],
                 returnType: .void,
                 moduleName: moduleName,
                 sendingParameters: true
@@ -1907,6 +1933,7 @@ public struct ClosureSignatureCollectorVisitor: BridgeSkeletonVisitor {
             recordSignature(
                 ClosureSignature(
                     parameters: [],
+                    consumingParameterIndices: [],
                     returnType: .void,
                     moduleName: moduleName
                 ),
@@ -1916,6 +1943,7 @@ public struct ClosureSignatureCollectorVisitor: BridgeSkeletonVisitor {
             recordSignature(
                 ClosureSignature(
                     parameters: [returnType],
+                    consumingParameterIndices: [],
                     returnType: .void,
                     moduleName: moduleName,
                     sendingParameters: true
@@ -2070,10 +2098,10 @@ extension BridgeType {
     /// Whether a value of this type can be passed to a generated `Promise_resolve_<mangled>`
     /// settlement helper, i.e. lowered through the imported-parameter ABI. Every `async`
     /// exported return settles through `_bjs_makePromise`; the few types that cannot be lowered
-    /// (protocols, namespace enums, noncopyable references, and their compositions) are diagnosed.
+    /// (protocols, namespace enums, and their compositions) are diagnosed.
     public var isAsyncResolvable: Bool {
         switch self {
-        case .swiftProtocol, .namespaceEnum, .jsUniqueRef:
+        case .swiftProtocol, .namespaceEnum:
             return false
         case .nullable(let wrapped, _):
             return wrapped.isAsyncResolvable
@@ -2135,12 +2163,15 @@ extension BridgeType {
         case .swiftStruct(let name):
             return "\(Self.mangleQualifiedName(name))V"
         case .closure(let signature, let useJSTypedClosure):
-            let params =
-                signature.parameters.isEmpty
-                ? "y"
-                : signature.parameters.map { $0.mangleTypeName }.joined()
-            let effects = (signature.isAsync ? "Ya" : "") + (signature.isThrows ? "K" : "")
-            return "K\(effects)\(params)_\(signature.returnType.mangleTypeName)\(useJSTypedClosure ? "J" : "")"
+            let signaturePart = ClosureSignature.mangleSignature(
+                parameters: signature.parameters,
+                consumingParameterIndices: signature.consumingParameterIndices ?? [],
+                returnType: signature.returnType,
+                isAsync: signature.isAsync,
+                isThrows: signature.isThrows,
+                sendingParameters: signature.sendingParameters
+            )
+            return "K\(signaturePart)\(useJSTypedClosure ? "J" : "")"
         case .array(let elementType):
             // Array mangling: "Sa" prefix followed by element type
             return "Sa\(elementType.mangleTypeName)"

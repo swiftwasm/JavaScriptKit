@@ -2791,6 +2791,45 @@ where Key == String, Value: _BridgedSwiftStackType, Value.StackLiftResult == Val
     }
 }
 
+/// Holds a noncopyable value so that it can go through places that only take copyable ones,
+/// such as continuations and the captures of escaping closures.
+@_spi(BridgeJS) public final class _BridgeJSNoncopyableBox<Value: ~Copyable> {
+    private var value: Value?
+
+    public init(_ value: consuming Value) {
+        self.value = consume value
+    }
+
+    /// Moves the value out of the box. This can be called only once.
+    public func take() -> Value {
+        guard let value = value.take() else {
+            fatalError("The value has already been taken")
+        }
+        return value
+    }
+}
+
+/// `_bjs_awaitPromise` for noncopyable values, which continuations cannot carry directly.
+@_spi(BridgeJS)
+public func _bjs_awaitNoncopyablePromise<
+    T: ~Copyable,
+    R: _BridgeJSReleasableClosure,
+    E: _BridgeJSReleasableClosure
+>(
+    makeResolveClosure: (@escaping (consuming sending T) -> Void) -> R,
+    makeRejectClosure: (@escaping (sending JSValue) -> Void) -> E,
+    _ body: (_ resolveRef: Int32, _ rejectRef: Int32) -> Void
+) async throws(JSException) -> T {
+    let box: _BridgeJSNoncopyableBox<T> = try await _bjs_awaitPromise(
+        makeResolveClosure: { (resume: @escaping (sending _BridgeJSNoncopyableBox<T>) -> Void) in
+            makeResolveClosure { value in resume(_BridgeJSNoncopyableBox(value)) }
+        },
+        makeRejectClosure: makeRejectClosure,
+        body
+    )
+    return box.take()
+}
+
 // MARK: Async Promise Creation
 
 #if arch(wasm32)
@@ -2848,6 +2887,37 @@ private struct _BridgeJSMakeVoidPromiseContext: @unchecked Sendable {
         do throws(JSException) {
             try await context.body()
             try context.resolve(context.promise)
+        } catch {
+            try? context.reject(context.promise, error.thrownValue)
+        }
+    }
+    return promise.bridgeJSLowerReturn()
+}
+
+private struct _BridgeJSMakeNoncopyablePromiseContext<T: ~Copyable>: @unchecked Sendable {
+    let promise: JSObject
+    let resolve: (JSObject, borrowing T) throws(JSException) -> Void
+    let reject: (JSObject, JSValue) throws(JSException) -> Void
+    let body: () async throws(JSException) -> T
+}
+
+/// `_bjs_makePromise` for noncopyable values.
+@_spi(BridgeJS) public func _bjs_makeNoncopyablePromise<T: ~Copyable>(
+    resolve: @escaping (JSObject, borrowing T) throws(JSException) -> Void,
+    reject: @escaping (JSObject, JSValue) throws(JSException) -> Void,
+    _ body: @escaping () async throws(JSException) -> T
+) -> Int32 {
+    let promise = JSObject(id: JavaScriptObjectRef(bitPattern: _swift_js_make_promise_extern()))
+    let context = _BridgeJSMakeNoncopyablePromiseContext(
+        promise: promise,
+        resolve: resolve,
+        reject: reject,
+        body: body
+    )
+    Task {
+        do throws(JSException) {
+            let value = try await context.body()
+            try context.resolve(context.promise, value)
         } catch {
             try? context.reject(context.promise, error.thrownValue)
         }

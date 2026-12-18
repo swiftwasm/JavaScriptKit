@@ -352,10 +352,13 @@ public struct ImportTS {
                 )
             } else {
                 let resolveSwiftType = returnType.closureSwiftType
+                let ownership = returnType.isNoncopyable ? "consuming " : ""
+                let awaitPromise =
+                    returnType.isNoncopyable ? "_bjs_awaitNoncopyablePromise" : "_bjs_awaitPromise"
                 let resolveFactory =
-                    "makeResolveClosure: { JSTypedClosure<(sending \(resolveSwiftType)) -> Void>.sending($0) }"
+                    "makeResolveClosure: { JSTypedClosure<(\(ownership)sending \(resolveSwiftType)) -> Void>.sending($0) }"
                 body.write(
-                    "let resolved = \(tryKeyword) await _bjs_awaitPromise(\(resolveFactory), \(rejectFactory)) { resolveRef, rejectRef in"
+                    "let resolved = \(tryKeyword) await \(awaitPromise)(\(resolveFactory), \(rejectFactory)) { resolveRef, rejectRef in"
                 )
             }
             body.indent {
