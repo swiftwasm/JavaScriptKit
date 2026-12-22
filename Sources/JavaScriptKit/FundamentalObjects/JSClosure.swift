@@ -384,13 +384,19 @@ private func makeAsyncClosure(
                 let body: (sending [JSValue]) async throws(JSException) -> JSValue
             }
             let context = Context(resolver: resolver, arguments: arguments, body: body)
-            Task(executorPreference: taskExecutor, priority: priority) {
+            let operation: @Sendable () async -> Void = {
                 do throws(JSException) {
                     let result = try await context.body(context.arguments)
                     context.resolver(.success(result))
                 } catch {
                     context.resolver(.failure(error.thrownValue))
                 }
+            }
+            // The Embedded Swift runtime traps on any executor preference, even `nil`.
+            if let taskExecutor {
+                Task(executorPreference: taskExecutor, priority: priority, operation: operation)
+            } else {
+                Task(priority: priority, operation: operation)
             }
         }.jsValue()
     }

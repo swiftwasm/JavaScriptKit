@@ -255,7 +255,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
         }
     }
 
-    #if !hasFeature(Embedded)
+    #if !hasFeature(Embedded) || compiler(>=6.4)
     /// A modifier to call methods as throwing methods capturing `this`
     ///
     ///
@@ -332,7 +332,7 @@ extension JSObject: CustomStringConvertible {
     public var description: String { self.toString!().string! }
 }
 
-#if !hasFeature(Embedded)
+#if !hasFeature(Embedded) || compiler(>=6.4)
 /// A `JSObject` wrapper that enables throwing method calls capturing `this`.
 /// Exceptions produced by JavaScript functions will be thrown as `JSValue`.
 @dynamicMemberLookup
