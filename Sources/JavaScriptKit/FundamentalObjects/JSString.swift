@@ -31,15 +31,13 @@ public struct JSString: LosslessStringConvertible, Equatable {
         lazy var buffer: String = {
             var bytesRef: JavaScriptObjectRef = 0
             let bytesLength = Int(swjs_encode_string(jsObject.id, &bytesRef))
-            // +1 for null terminator
-            let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: bytesLength + 1)
+            let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: bytesLength)
             defer {
                 buffer.deallocate()
                 swjs_release(bytesRef)  // bytesRef is a same-thread temporary
             }
             swjs_load_string(bytesRef, buffer)
-            buffer[bytesLength] = 0
-            return String(decodingCString: UnsafePointer(buffer), as: UTF8.self)
+            return String(decoding: UnsafeBufferPointer(start: buffer, count: bytesLength), as: UTF8.self)
         }()
 
         init(from stringValue: String) {
