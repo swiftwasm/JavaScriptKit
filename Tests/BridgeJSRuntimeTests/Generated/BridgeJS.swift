@@ -3084,7 +3084,7 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa1
     #if arch(wasm32)
     let param0 = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(param0))
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(consuming JSUniqueRef) async -> JSUniqueRef>>.fromOpaque(boxPtr).takeUnretainedValue().closure
-    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) {
+    return _bjs_makePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) {
         return await closure(param0.take())
     }
     #else
@@ -3155,7 +3155,7 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYaK
     #if arch(wasm32)
     let param0 = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(param0))
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(consuming JSUniqueRef) async throws(JSException) -> JSUniqueRef>>.fromOpaque(boxPtr).takeUnretainedValue().closure
-    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
+    return _bjs_makePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
         return try await closure(param0.take())
     }
     #else
@@ -13063,7 +13063,7 @@ public func _bjs_callNoncopyableAsyncCallback(_ body: Int32, _ ref: Int32) -> In
     #if arch(wasm32)
     let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
     let body = _BJS_Closure_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV.bridgeJSLift(body)
-    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
+    return _bjs_makePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
         return try await callNoncopyableAsyncCallback(_: body, _: ref.take())
     }
     #else
@@ -13076,7 +13076,7 @@ public func _bjs_callNoncopyableAsyncCallback(_ body: Int32, _ ref: Int32) -> In
 public func _bjs_roundTripJSUniqueRefAsync(_ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
-    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) {
+    return _bjs_makePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) {
         return await roundTripJSUniqueRefAsync(_: ref.take())
     }
     #else
@@ -13089,7 +13089,7 @@ public func _bjs_roundTripJSUniqueRefAsync(_ ref: Int32) -> Int32 {
 public func _bjs_roundTripOptionalNodeAsync(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Int32 {
     #if arch(wasm32)
     let node = _BridgeJSNoncopyableBox(Optional<NoncopyableNode>.bridgeJSLiftParameter(nodeIsSome, nodeValue))
-    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_Sq15NoncopyableNodeV, reject: Promise_reject) { () async throws(JSException) -> Optional<NoncopyableNode> in
+    return _bjs_makePromise(resolve: Promise_resolve_Sq15NoncopyableNodeV, reject: Promise_reject) { () async throws(JSException) -> Optional<NoncopyableNode> in
         return try await roundTripOptionalNodeAsync(_: node.take())
     }
     #else
@@ -13116,7 +13116,7 @@ public func _bjs_readNoncopyableNodesAsync(_ first: Int32, _ second: Int32) -> I
 public func _bjs_dropAndThrowAsync(_ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
-    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
+    return _bjs_makePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
         return try await dropAndThrowAsync(_: ref.take())
     }
     #else

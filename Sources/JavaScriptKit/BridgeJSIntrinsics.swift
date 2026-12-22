@@ -2840,17 +2840,17 @@ private func _swift_js_make_promise_extern() -> Int32 { _onlyAvailableOnWasm() }
 #endif
 
 // `@unchecked Sendable` is safe because the Wasm runtime is single-threaded.
-private struct _BridgeJSMakePromiseContext<T>: @unchecked Sendable {
+private struct _BridgeJSMakePromiseContext<T: ~Copyable>: @unchecked Sendable {
     let promise: JSObject
-    let resolve: (JSObject, T) throws(JSException) -> Void
+    let resolve: (JSObject, borrowing T) throws(JSException) -> Void
     let reject: (JSObject, JSValue) throws(JSException) -> Void
     let body: () async throws(JSException) -> T
 }
 
 /// Returns a `Promise` synchronously and settles it from a `Task` via the generated
 /// `resolve` / `reject` thunks, which this library cannot name directly.
-@_spi(BridgeJS) public func _bjs_makePromise<T>(
-    resolve: @escaping (JSObject, T) throws(JSException) -> Void,
+@_spi(BridgeJS) public func _bjs_makePromise<T: ~Copyable>(
+    resolve: @escaping (JSObject, borrowing T) throws(JSException) -> Void,
     reject: @escaping (JSObject, JSValue) throws(JSException) -> Void,
     _ body: @escaping () async throws(JSException) -> T
 ) -> Int32 {
@@ -2887,37 +2887,6 @@ private struct _BridgeJSMakeVoidPromiseContext: @unchecked Sendable {
         do throws(JSException) {
             try await context.body()
             try context.resolve(context.promise)
-        } catch {
-            try? context.reject(context.promise, error.thrownValue)
-        }
-    }
-    return promise.bridgeJSLowerReturn()
-}
-
-private struct _BridgeJSMakeNoncopyablePromiseContext<T: ~Copyable>: @unchecked Sendable {
-    let promise: JSObject
-    let resolve: (JSObject, borrowing T) throws(JSException) -> Void
-    let reject: (JSObject, JSValue) throws(JSException) -> Void
-    let body: () async throws(JSException) -> T
-}
-
-/// `_bjs_makePromise` for noncopyable values.
-@_spi(BridgeJS) public func _bjs_makeNoncopyablePromise<T: ~Copyable>(
-    resolve: @escaping (JSObject, borrowing T) throws(JSException) -> Void,
-    reject: @escaping (JSObject, JSValue) throws(JSException) -> Void,
-    _ body: @escaping () async throws(JSException) -> T
-) -> Int32 {
-    let promise = JSObject(id: JavaScriptObjectRef(bitPattern: _swift_js_make_promise_extern()))
-    let context = _BridgeJSMakeNoncopyablePromiseContext(
-        promise: promise,
-        resolve: resolve,
-        reject: reject,
-        body: body
-    )
-    Task {
-        do throws(JSException) {
-            let value = try await context.body()
-            try context.resolve(context.promise, value)
         } catch {
             try? context.reject(context.promise, error.thrownValue)
         }

@@ -414,7 +414,6 @@ public class ExportSwift {
             let body: String
             if effects.isAsync, let resolveType = asyncResolveReturnType {
                 let resolveName = "Promise_resolve_\(resolveType.mangleTypeName)"
-                let makePromise = resolveType.isNoncopyable ? "_bjs_makeNoncopyablePromise" : "_bjs_makePromise"
                 let forcesCapture = asyncThrowsBodyForcesCapture
                 let closureHead = asyncThrowsClosureHead(
                     returnSpelling: resolveType.swiftType,
@@ -426,7 +425,7 @@ public class ExportSwift {
                     bodyItems.insert("_ = __bjs_capture", at: 0)
                 }
                 body = """
-                    return \(makePromise)(resolve: \(resolveName), reject: Promise_reject) {\(closureHead)
+                    return _bjs_makePromise(resolve: \(resolveName), reject: Promise_reject) {\(closureHead)
                         \(Self.indentingContinuationLines(bodyItems.joined(separator: "\n"), by: "    "))
                     }
                     """

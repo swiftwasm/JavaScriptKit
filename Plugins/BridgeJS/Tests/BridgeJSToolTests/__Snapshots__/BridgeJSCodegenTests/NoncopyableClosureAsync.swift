@@ -400,7 +400,7 @@ public func _invoke_swift_closure_TestModule_10TestModuleYaK11JSUniqueRefVn_11JS
     #if arch(wasm32)
     let param0 = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(param0))
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(consuming JSUniqueRef) async throws(JSException) -> JSUniqueRef>>.fromOpaque(boxPtr).takeUnretainedValue().closure
-    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
+    return _bjs_makePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
         return try await closure(param0.take())
     }
     #else
@@ -666,7 +666,7 @@ public func _bjs_exportAsync(_ ref: Int32, _ borrowed: Int32) -> Int32 {
     #if arch(wasm32)
     let borrowed = _BridgeJSNoncopyableBox(ClosureNode.bridgeJSLiftParameter(borrowed))
     let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
-    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) {
+    return _bjs_makePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) {
         return await exportAsync(_: ref.take(), borrowed: borrowed.take())
     }
     #else
@@ -679,7 +679,7 @@ public func _bjs_exportAsync(_ ref: Int32, _ borrowed: Int32) -> Int32 {
 public func _bjs_exportOptionalAsync(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Int32 {
     #if arch(wasm32)
     let node = _BridgeJSNoncopyableBox(Optional<ClosureNode>.bridgeJSLiftParameter(nodeIsSome, nodeValue))
-    return _bjs_makeNoncopyablePromise(resolve: Promise_resolve_Sq11ClosureNodeV, reject: Promise_reject) { () async throws(JSException) -> Optional<ClosureNode> in
+    return _bjs_makePromise(resolve: Promise_resolve_Sq11ClosureNodeV, reject: Promise_reject) { () async throws(JSException) -> Optional<ClosureNode> in
         return try await exportOptionalAsync(_: node.take())
     }
     #else
