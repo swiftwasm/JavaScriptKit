@@ -563,6 +563,93 @@ import Testing
     }
 
     @Test
+    func failableClassInitProducesDiagnostic() throws {
+        let source = """
+            @JS class Celsius {
+                let degrees: Double
+
+                @JS init?(_ degrees: Double) {
+                    guard degrees >= -273.15 else { return nil }
+                    self.degrees = degrees
+                }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer cannot be failable"))
+    }
+
+    @Test
+    func implicitlyUnwrappedFailableClassInitProducesDiagnostic() throws {
+        let source = """
+            @JS class Celsius {
+                let degrees: Double
+
+                @JS init!(_ degrees: Double) {
+                    self.degrees = degrees
+                }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer cannot be failable"))
+    }
+
+    @Test
+    func failableStructInitProducesDiagnostic() throws {
+        let source = """
+            @JS struct Celsius {
+                var degrees: Double
+
+                @JS init?(degrees: Double) {
+                    guard degrees >= -273.15 else { return nil }
+                    self.degrees = degrees
+                }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer cannot be failable"))
+    }
+
+    @Test
+    func privateMembersProduceDiagnostics() throws {
+        let source = """
+            @JS class Vault {
+                @JS fileprivate init() {}
+                @JS private var code: Int = 0
+                @JS private func secret() -> Int { code }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer visibility must be at least internal"))
+        #expect(diagnostics.description.contains("@JS property visibility must be at least internal"))
+        #expect(diagnostics.description.contains("@JS function visibility must be at least internal"))
+    }
+
+    @Test
+    func privateExtensionProvidesDefaultAccess() throws {
+        let source = """
+            @JS class Vault {}
+            private extension Vault {
+                @JS func secret() -> Int { 42 }
+                @JS internal var count: Int { 1 }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS function visibility must be at least internal"))
+        #expect(!diagnostics.description.contains("@JS property visibility"))
+    }
+
+    @Test
+    func fileprivateStructFieldProducesDiagnostic() throws {
+        let source = """
+            @JS struct Point {
+                fileprivate var x: Int
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("Struct field visibility must be at least internal"))
+    }
+
+    @Test
     func structWithoutExplicitInitSucceeds() throws {
         let source = """
             @JS struct Point {

@@ -308,7 +308,7 @@ export async function createInstantiator(options, swift) {
                 i64Stack.push(v);
             },
             lift: () => {
-                const int = i64Stack.pop();
+                const int = BigInt.asUintN(64, i64Stack.pop());
                 return int;
             },
         },

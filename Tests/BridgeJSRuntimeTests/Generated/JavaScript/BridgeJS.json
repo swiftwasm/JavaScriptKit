@@ -9237,7 +9237,7 @@
 
             ],
             "name" : "expired",
-            "rawValue" : "1234567890"
+            "rawValue" : "18446744073709551615"
           }
         ],
         "emitStyle" : "const",
@@ -11755,6 +11755,102 @@
                 "_0" : {
                   "isSigned" : false,
                   "width" : "w64"
+                }
+              }
+            },
+            "staticContext" : {
+              "namespaceEnum" : {
+                "_0" : "IntegerTypesSupportExports"
+              }
+            }
+          },
+          {
+            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripOptionalUInt32",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : true,
+              "isThrows" : false
+            },
+            "name" : "roundTripOptionalUInt32",
+            "namespace" : [
+              "IntegerTypesSupportExports"
+            ],
+            "parameters" : [
+              {
+                "label" : "_",
+                "name" : "v",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : false,
+                          "width" : "w32"
+                        }
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "nullable" : {
+                "_0" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : false,
+                      "width" : "w32"
+                    }
+                  }
+                },
+                "_1" : "null"
+              }
+            },
+            "staticContext" : {
+              "namespaceEnum" : {
+                "_0" : "IntegerTypesSupportExports"
+              }
+            }
+          },
+          {
+            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripUInt64Array",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : true,
+              "isThrows" : false
+            },
+            "name" : "roundTripUInt64Array",
+            "namespace" : [
+              "IntegerTypesSupportExports"
+            ],
+            "parameters" : [
+              {
+                "label" : "_",
+                "name" : "v",
+                "type" : {
+                  "array" : {
+                    "_0" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : false,
+                          "width" : "w64"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "array" : {
+                "_0" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : false,
+                      "width" : "w64"
+                    }
+                  }
                 }
               }
             },
@@ -19651,6 +19747,31 @@
         }
       },
       {
+        "abiName" : "bjs_roundTripPublicSize",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripPublicSize",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "size",
+            "type" : {
+              "swiftStruct" : {
+                "_0" : "PublicSize"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "swiftStruct" : {
+            "_0" : "PublicSize"
+          }
+        }
+      },
+      {
         "abiName" : "bjs_asyncRoundTripPublicPoint",
         "effects" : {
           "isAsync" : true,
@@ -21950,6 +22071,36 @@
           }
         ],
         "swiftCallName" : "PublicPoint"
+      },
+      {
+        "explicitAccessControl" : "public",
+        "methods" : [
+
+        ],
+        "name" : "PublicSize",
+        "properties" : [
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "name" : "width",
+            "type" : {
+              "double" : {
+
+              }
+            }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "name" : "height",
+            "type" : {
+              "double" : {
+
+              }
+            }
+          }
+        ],
+        "swiftCallName" : "PublicSize"
       },
       {
         "methods" : [

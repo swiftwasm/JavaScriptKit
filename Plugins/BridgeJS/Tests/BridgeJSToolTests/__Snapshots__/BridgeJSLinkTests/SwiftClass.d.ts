@@ -16,6 +16,7 @@ export interface Greeter extends SwiftHeapObject {
     changeName(name: string): void;
     greetEnthusiastically(): string;
     name: string;
+    readonly greetingCount: number;
     readonly nameCount: number;
 }
 export interface PublicGreeter extends SwiftHeapObject {
@@ -27,6 +28,7 @@ export type Exports = {
     Greeter: {
         new(name: string): Greeter;
         greetAnonymously(): string;
+        readonly defaultName: string;
         readonly defaultGreeting: string;
     },
     PackageGreeter: {

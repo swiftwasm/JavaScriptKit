@@ -7,6 +7,7 @@ Swift types and their JavaScript/TypeScript equivalents at the BridgeJS boundary
 | Swift type | JavaScript | TypeScript |
 |:--|:--|:--|
 | `Int`, `UInt`, `Double`, `Float` | number | `number` |
+| `Int64`, `UInt64` | bigint | `bigint` |
 | `String` | string | `string` |
 | `Bool` | boolean | `boolean` |
 | `Void` | - | `void` |
@@ -19,6 +20,12 @@ Swift types and their JavaScript/TypeScript equivalents at the BridgeJS boundary
 | `~Copyable` `@JSClass` struct | object | the struct's name |
 | ``JSValue`` | any | `any` |
 | ``JSTypedArray`` `<T>` | TypedArray | `Uint8Array`, `Float32Array`, etc. |
+
+### Integer range
+
+`Int` and `UInt` are 32 bits wide on wasm32, and BridgeJS does not check the range of the numbers it receives from JavaScript. A number outside the range wraps, and the fraction of a number is dropped, without an error: a Swift `Int` parameter receives `1` for `4294967297`.
+
+Use `Int64` or `UInt64` for larger integers. They take a `bigint`, and passing a `number` throws a `TypeError`. `Double` represents every integer up to `Number.MAX_SAFE_INTEGER` exactly and keeps the type `number`.
 
 ### TypedArray mapping
 

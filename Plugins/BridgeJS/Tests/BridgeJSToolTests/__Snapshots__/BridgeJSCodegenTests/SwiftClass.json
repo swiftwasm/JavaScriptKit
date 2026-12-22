@@ -122,6 +122,34 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "name" : "greetingCount",
+            "type" : {
+              "integer" : {
+                "_0" : {
+                  "isSigned" : true,
+                  "width" : "word"
+                }
+              }
+            }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : true,
+            "name" : "defaultName",
+            "staticContext" : {
+              "className" : {
+                "_0" : "Greeter"
+              }
+            },
+            "type" : {
+              "string" : {
+
+              }
+            }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
             "name" : "nameCount",
             "type" : {
               "integer" : {

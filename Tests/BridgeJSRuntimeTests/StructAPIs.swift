@@ -50,6 +50,11 @@ import JavaScriptKit
     }
 }
 
+@JS public struct PublicSize {
+    public var width: Double
+    var height: Double
+}
+
 @JS struct Address {
     var street: String
     var city: String
@@ -212,6 +217,10 @@ extension Vector2D {
 
 @JS public func roundTripPublicPoint(_ point: PublicPoint) -> PublicPoint {
     point
+}
+
+@JS public func roundTripPublicSize(_ size: PublicSize) -> PublicSize {
+    size
 }
 
 @JS public func asyncRoundTripPublicPoint(_ point: PublicPoint) async -> PublicPoint {

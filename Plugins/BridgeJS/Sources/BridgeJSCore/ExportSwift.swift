@@ -1299,17 +1299,22 @@ struct StructCodegen {
         let lowerFunctionName = "_bjs_struct_lower_\(structDef.abiName)"
         let liftFunctionName = "_bjs_struct_lift_\(structDef.abiName)"
 
+        // Not `@_transparent` for a public struct: its initializer (the synthesized memberwise
+        // one always is) and its stored properties can be internal, and a public transparent
+        // function cannot refer to them.
+        let transparent = structDef.explicitAccessControl == "public" ? "" : "@_transparent "
+
         let printer = CodeFragmentPrinter()
         printer.write("extension \(typeName): _BridgedSwiftStruct {")
         printer.indent {
-            printer.write("@_spi(BridgeJS) @_transparent public static func bridgeJSStackPop() -> \(typeName) {")
+            printer.write("@_spi(BridgeJS) \(transparent)public static func bridgeJSStackPop() -> \(typeName) {")
             printer.indent {
                 printer.write(lines: generateStructLiftCode(structDef: structDef))
             }
             printer.write("}")
             printer.nextLine()
 
-            printer.write("@_spi(BridgeJS) @_transparent public consuming func bridgeJSStackPush() {")
+            printer.write("@_spi(BridgeJS) \(transparent)public consuming func bridgeJSStackPush() {")
             printer.indent {
                 printer.write(lines: generateStructLowerCode(structDef: structDef))
             }
@@ -1903,7 +1908,7 @@ extension DeclModifierSyntax {
 extension WithModifiersSyntax {
     var explicitAccessControl: DeclModifierSyntax? {
         return self.modifiers.first { modifier in
-            modifier.isAccessControl
+            modifier.isAccessControl && modifier.detail == nil
         }
     }
 }

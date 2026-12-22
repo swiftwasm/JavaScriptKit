@@ -125,6 +125,55 @@ exports[`ts2swift > snapshots Swift output for Documentation.d.ts > Documentatio
 "
 `;
 
+exports[`ts2swift > snapshots Swift output for EscapedStringLiterals.d.ts > EscapedStringLiterals 1`] = `
+"// swift-format-ignore-file
+// NOTICE: This is auto-generated code by BridgeJS from JavaScriptKit,
+// DO NOT EDIT.
+//
+// To update this file, just rebuild your project or run
+// \`swift package bridge-js\`.
+
+@_spi(BridgeJS) import JavaScriptKit
+
+enum Quote: String {
+    case Single = "'"
+    case Double = "\\""
+}
+extension Quote: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}
+
+enum Template: String {
+    case Placeholder = "\\\\(value)"
+    case Tab = "\\t"
+    case Null = "\\u{0}"
+}
+extension Template: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}
+
+@JSFunction func join(_ separator: PathSeparator, _ lineEnding: LineEnding) throws(JSException) -> String
+
+enum PathSeparator: String {
+    case __ = "\\\\"
+    case ___2 = "/"
+}
+extension PathSeparator: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}
+
+enum LineEnding: String {
+    case __ = "\\n"
+    case ___2 = "\\r\\n"
+}
+extension LineEnding: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}
+
+@JSFunction func wrap(_ quote: Quote, _ template: Template) throws(JSException) -> String
+
+@JSFunction func getQuotedNames() throws(JSException) -> QuotedNames
+
+@JSClass struct QuotedNames {
+    @JSGetter(jsName: "data-\\"x\\"") var data__x_: Double
+    @JSSetter(jsName: "data-\\"x\\"") func setData__x_(_ value: Double) throws(JSException)
+    @JSFunction(jsName: "a\\\\b") func a_b() throws(JSException) -> Void
+}
+"
+`;
+
 exports[`ts2swift > snapshots Swift output for ExportAssignment.d.ts > ExportAssignment 1`] = `
 "// swift-format-ignore-file
 // NOTICE: This is auto-generated code by BridgeJS from JavaScriptKit,
@@ -439,6 +488,18 @@ enum Direction: String {
     case right = "right"
 }
 extension Direction: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}
+
+@JSFunction func setAlignment(_ alignment: String) throws(JSException) -> Void
+
+@JSFunction func getAlignment() throws(JSException) -> String
+
+@JSFunction func createPanel() throws(JSException) -> Panel
+
+@JSClass struct Panel {
+    @JSGetter var side: String
+    @JSSetter func setSide(_ value: String) throws(JSException)
+    @JSGetter var direction: Direction
+}
 "
 `;
 

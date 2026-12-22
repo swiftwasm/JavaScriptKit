@@ -502,6 +502,16 @@ export async function createInstantiator(options, swift) {
                     const valueId = swift.memory.retain(valueBytes);
                     instance.exports.bjs_Greeter_name_set(this.pointer, valueId, valueBytes.length);
                 }
+                get greetingCount() {
+                    const ret = instance.exports.bjs_Greeter_greetingCount_get(this.pointer);
+                    return ret;
+                }
+                static get defaultName() {
+                    instance.exports.bjs_Greeter_static_defaultName_get();
+                    const ret = tmpRetString;
+                    tmpRetString = undefined;
+                    return ret;
+                }
                 get nameCount() {
                     const ret = instance.exports.bjs_Greeter_nameCount_get(this.pointer);
                     return ret;

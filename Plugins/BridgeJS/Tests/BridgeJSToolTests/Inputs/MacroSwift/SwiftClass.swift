@@ -1,5 +1,7 @@
 @JS class Greeter {
     @JS var name: String
+    @JS private(set) var greetingCount: Int = 0
+    @JS public fileprivate(set) static var defaultName: String = "World"
 
     @JS init(name: String) {
         self.name = name

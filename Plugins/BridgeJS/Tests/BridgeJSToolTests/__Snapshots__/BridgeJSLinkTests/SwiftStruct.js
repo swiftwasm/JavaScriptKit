@@ -232,7 +232,7 @@ export async function createInstantiator(options, swift) {
                 i64Stack.push(v);
             },
             lift: () => {
-                const int = i64Stack.pop();
+                const int = BigInt.asUintN(64, i64Stack.pop());
                 return int;
             },
         },
@@ -545,6 +545,17 @@ export async function createInstantiator(options, swift) {
             return instance1;
         }
     });
+    const __bjs_createStructHelpers_M10TestModuleT10PublicSize = () => ({
+        lower: (value) => {
+            f64Stack.push(value.width);
+            f64Stack.push(value.height);
+        },
+        lift: () => {
+            const f64 = f64Stack.pop();
+            const f641 = f64Stack.pop();
+            return { width: f641, height: f64 };
+        }
+    });
 
     return {
         /**
@@ -675,6 +686,13 @@ export async function createInstantiator(options, swift) {
             }
             bjs["swift_js_struct_lift_Vector2D"] = function() {
                 const value = structHelpers.M10TestModuleT8Vector2D.lift();
+                return swift.memory.retain(value);
+            }
+            bjs["swift_js_struct_lower_PublicSize"] = function(objectId) {
+                structHelpers.M10TestModuleT10PublicSize.lower(swift.memory.getObject(objectId));
+            }
+            bjs["swift_js_struct_lift_PublicSize"] = function() {
+                const value = structHelpers.M10TestModuleT10PublicSize.lift();
                 return swift.memory.retain(value);
             }
             bjs["bjs_core_register_type_handles"] = function() {};
@@ -1050,6 +1068,9 @@ export async function createInstantiator(options, swift) {
 
             const __bjs_helpers_M10TestModuleT8Vector2D = __bjs_createStructHelpers_M10TestModuleT8Vector2D();
             structHelpers.M10TestModuleT8Vector2D = __bjs_helpers_M10TestModuleT8Vector2D;
+
+            const __bjs_helpers_M10TestModuleT10PublicSize = __bjs_createStructHelpers_M10TestModuleT10PublicSize();
+            structHelpers.M10TestModuleT10PublicSize = __bjs_helpers_M10TestModuleT10PublicSize;
 
             const exports = {
                 roundtrip: function bjs_roundtrip(session) {

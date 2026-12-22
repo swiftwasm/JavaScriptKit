@@ -1728,6 +1728,11 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
             return nil
         }
 
+        _ = computeExplicitAtLeastInternalAccessControl(
+            for: node,
+            message: "@JS function visibility must be at least internal"
+        )
+
         if let genericClause = node.genericParameterClause, let firstGenericParam = genericClause.parameters.first {
             diagnose(
                 node: firstGenericParam,
@@ -2009,7 +2014,21 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
     override func visit(_ node: InitializerDeclSyntax) -> SyntaxVisitorContinueKind {
         guard let jsAttribute = node.attributes.firstJSAttribute else { return .skipChildren }
 
+        _ = computeExplicitAtLeastInternalAccessControl(
+            for: node,
+            message: "@JS initializer visibility must be at least internal"
+        )
+
         diagnoseUnsupportedJSName(from: jsAttribute)
+
+        if let optionalMark = node.optionalMark {
+            diagnose(
+                node: optionalMark,
+                message: "@JS initializer cannot be failable",
+                hint: "Export a static function that returns an optional of the type instead"
+            )
+            return .skipChildren
+        }
 
         switch state {
         case .classBody(_, let classKey):
@@ -2088,6 +2107,11 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
 
     override func visit(_ node: VariableDeclSyntax) -> SyntaxVisitorContinueKind {
         guard let jsAttribute = node.attributes.firstJSAttribute else { return .skipChildren }
+
+        _ = computeExplicitAtLeastInternalAccessControl(
+            for: node,
+            message: "@JS property visibility must be at least internal"
+        )
 
         let isStatic = node.modifiers.contains { modifier in
             modifier.name.tokenKind == .keyword(.static) || modifier.name.tokenKind == .keyword(.class)
@@ -2183,7 +2207,10 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
             let isLet = node.bindingSpecifier.tokenKind == .keyword(.let)
             let isGetterOnly = node.bindings.contains(where: { self.hasOnlyGetter($0.accessorBlock) })
 
-            let isReadonly = isLet || isGetterOnly
+            let hasRestrictedSetter = node.modifiers.contains { modifier in
+                modifier.isAccessControl && modifier.detail?.detail.text == "set" && !modifier.isAtLeastInternal
+            }
+            let isReadonly = isLet || isGetterOnly || hasRestrictedSetter
 
             let exportedProperty = ExportedProperty(
                 name: propertyName,
@@ -2623,6 +2650,11 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
                     continue
                 }
 
+                _ = computeExplicitAtLeastInternalAccessControl(
+                    for: varDecl,
+                    message: "Struct field visibility must be at least internal"
+                )
+
                 for binding in varDecl.bindings {
                     guard let pattern = binding.pattern.as(IdentifierPatternSyntax.self) else {
                         continue
@@ -2969,7 +3001,14 @@ private final class ExportSwiftAPICollector: SyntaxAnyVisitor {
         for node: some WithModifiersSyntax,
         message: String
     ) -> String? {
-        guard let accessControl = node.explicitAccessControl else {
+        var parent = node.parent
+        while let current = parent, !current.is(DeclSyntax.self) {
+            parent = current.parent
+        }
+        guard
+            let accessControl = node.explicitAccessControl
+                ?? parent?.as(ExtensionDeclSyntax.self)?.explicitAccessControl
+        else {
             return nil
         }
         guard accessControl.isAtLeastInternal else {

@@ -49,4 +49,11 @@ import Testing
         #expect(features.sharedMemory == false)
         #expect(features.importedMemory?.minimum == 17)
     }
+
+    @Test func removeMatchingCustomSections() throws {
+        let removed: [UInt8] = [0x00, 0x06, 0x04] + Array("name".utf8) + [0xAA]
+        let kept: [UInt8] = [0x00, 0x06, 0x04] + Array("kept".utf8) + [0xAA]
+        let result = try removeCustomSections(moduleBytes: moduleBytes + removed + kept) { $0 == "name" }
+        #expect(result == moduleBytes + kept)
+    }
 }

@@ -561,6 +561,54 @@ public func _bjs_Vector2D_dot() -> Float64 {
     #endif
 }
 
+extension PublicSize: _BridgedSwiftStruct {
+    @_spi(BridgeJS) public static func bridgeJSStackPop() -> PublicSize {
+        let height = Double.bridgeJSStackPop()
+        let width = Double.bridgeJSStackPop()
+        return PublicSize(width: width, height: height)
+    }
+
+    @_spi(BridgeJS) public consuming func bridgeJSStackPush() {
+        self.width.bridgeJSStackPush()
+        self.height.bridgeJSStackPush()
+    }
+
+    public init(unsafelyCopying jsObject: JSObject) {
+        _bjs_struct_lower_PublicSize(jsObject.bridgeJSLowerParameter())
+        self = Self.bridgeJSStackPop()
+    }
+
+    public func toJSObject() -> JSObject {
+        let __bjs_self = self
+        __bjs_self.bridgeJSStackPush()
+        return JSObject(id: UInt32(bitPattern: _bjs_struct_lift_PublicSize()))
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_PublicSize")
+fileprivate func _bjs_struct_lower_PublicSize_extern(_ objectId: Int32) -> Void
+#else
+fileprivate func _bjs_struct_lower_PublicSize_extern(_ objectId: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func _bjs_struct_lower_PublicSize(_ objectId: Int32) -> Void {
+    return _bjs_struct_lower_PublicSize_extern(objectId)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_PublicSize")
+fileprivate func _bjs_struct_lift_PublicSize_extern() -> Int32
+#else
+fileprivate func _bjs_struct_lift_PublicSize_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func _bjs_struct_lift_PublicSize() -> Int32 {
+    return _bjs_struct_lift_PublicSize_extern()
+}
+
 @_expose(wasm, "bjs_roundtrip")
 @_cdecl("bjs_roundtrip")
 public func _bjs_roundtrip() -> Void {
@@ -696,6 +744,10 @@ extension Vector2D: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = Vector2D.bridgeJSMakeTypeHandle()
 }
 
+extension PublicSize: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = PublicSize.bridgeJSMakeTypeHandle()
+}
+
 extension Precision: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = Precision.bridgeJSMakeTypeHandle()
 }
@@ -715,6 +767,7 @@ public func _bjs_TestModule_register_type_handles() {
         ConfigStruct.bridgeJSTypeID,
         Container.bridgeJSTypeID,
         Vector2D.bridgeJSTypeID,
+        PublicSize.bridgeJSTypeID,
         Precision.bridgeJSTypeID,
     ]
     typeIds.withUnsafeBufferPointer { buffer in
