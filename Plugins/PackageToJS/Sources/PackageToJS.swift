@@ -447,6 +447,8 @@ struct PackagingPlanner {
     let selfPath: BuildPath
     /// The BridgeJS API skeletons source files
     let skeletons: [BridgeJSSkeletonInput]
+    /// The instantiate hooks that targets contribute, in the order they are called
+    let instantiateHooks: [InstantiateHooksInput]
     /// The directory for the final output
     let outputDir: BuildPath
     /// The directory for intermediate files
@@ -466,6 +468,7 @@ struct PackagingPlanner {
         intermediatesDir: BuildPath,
         selfPackageDir: BuildPath,
         skeletons: [BridgeJSSkeletonInput],
+        instantiateHooks: [InstantiateHooksInput] = [],
         outputDir: BuildPath,
         wasmProductArtifact: BuildPath,
         wasmFilename: String,
@@ -480,6 +483,7 @@ struct PackagingPlanner {
         self.packageId = packageId
         self.selfPackageDir = selfPackageDir
         self.skeletons = skeletons
+        self.instantiateHooks = instantiateHooks
         self.outputDir = outputDir
         self.intermediatesDir = intermediatesDir
         self.wasmFilename = wasmFilename
@@ -628,7 +632,7 @@ struct PackagingPlanner {
         )
         packageInputs.append(packageJsonTask)
 
-        if !skeletons.isEmpty {
+        if !skeletons.isEmpty || !instantiateHooks.isEmpty {
             packageInputs.append(
                 contentsOf: try planBridgeJS(
                     make: &make,
@@ -637,6 +641,10 @@ struct PackagingPlanner {
                     wasmImportsTask: wasmImportsTask
                 )
             )
+        }
+
+        if !instantiateHooks.isEmpty {
+            packageInputs.append(planInstantiateHooks(make: &make, outputDirTask: outputDirTask))
         }
 
         // Copy the template files
@@ -681,6 +689,14 @@ struct PackagingPlanner {
         var link = BridgeJSLink()
         var moduleSources: [String: BuildPath] = [:]
 
+        func addModule(source: URL, relativeOutputPath: String) throws {
+            let source = BuildPath(absolute: source.path)
+            if let existing = moduleSources[relativeOutputPath], existing != source {
+                throw PackageToJSError("Conflicting JavaScript module sources for '\(relativeOutputPath)'.")
+            }
+            moduleSources[relativeOutputPath] = source
+        }
+
         for input in skeletons {
             let skeleton = try link.addSkeletonFile(data: Data(contentsOf: input.source))
             // Only target-local modules are files we copy. Bare specifiers (e.g. "node:path",
@@ -698,14 +714,12 @@ struct PackagingPlanner {
                         "JavaScript module file was not found at '\(reference.path)' in target '\(skeleton.moduleName)'."
                     )
                 }
-                let source = BuildPath(absolute: sourceURL.path)
-                if let existing = moduleSources[reference.relativeOutputPath], existing != source {
-                    throw PackageToJSError(
-                        "Conflicting JavaScript module sources for '\(reference.relativeOutputPath)'."
-                    )
-                }
-                moduleSources[reference.relativeOutputPath] = source
+                try addModule(source: sourceURL, relativeOutputPath: reference.relativeOutputPath)
             }
+        }
+
+        for file in try instantiateHooks.flatMap({ try $0.files() }) {
+            try addModule(source: file.source, relativeOutputPath: file.relativeOutputPath)
         }
 
         return (
@@ -714,6 +728,22 @@ struct PackagingPlanner {
                 JavaScriptModuleInput(source: $0.value, relativeOutputPath: $0.key)
             }
         )
+    }
+
+    /// Plan the task generating the module that `instantiate.js` imports the hooks from
+    private func planInstantiateHooks(
+        make: inout MiniMake,
+        outputDirTask: MiniMake.TaskKey
+    ) -> MiniMake.TaskKey {
+        let content = InstantiateHooksInput.aggregateModule(instantiateHooks)
+        return make.addTask(
+            inputFiles: [selfPath],
+            inputTasks: [outputDirTask],
+            output: outputDir.appending(path: "instantiate-hooks.js"),
+            salt: content
+        ) {
+            try system.writeFile(atPath: $1.resolve(path: $0.output).path, content: Data(content.utf8))
+        }
     }
 
     /// Plan the artifacts that several per-runner test bundles packaged as subdirectories
@@ -773,8 +803,8 @@ struct PackagingPlanner {
         )
     }
 
-    /// Plan the tasks generating the BridgeJS glue and syncing the JavaScript modules it
-    /// imports into the output directory
+    /// Plan the tasks generating the BridgeJS glue, if there are skeletons, and syncing
+    /// the JavaScript modules shipped in Swift targets into the output directory
     private func planBridgeJS(
         make: inout MiniMake,
         outputDirTask: MiniMake.TaskKey,
@@ -827,7 +857,7 @@ struct PackagingPlanner {
                 content: Data()
             )
         }
-        return [bridgeJsTask, bridgeModulesTask]
+        return skeletons.isEmpty ? [bridgeModulesTask] : [bridgeJsTask, bridgeModulesTask]
     }
 
     /// Plan the task parsing the imports of the product .wasm file
@@ -968,6 +998,7 @@ struct PackagingPlanner {
             "USE_UWASI_FILESYSTEM": options.wasiRuntime == .uwasi && options.enableCodeCoverage,
             "HAS_BRIDGE": skeletons.count > 0,
             "HAS_IMPORTS": skeletons.count > 0,
+            "HAS_INSTANTIATE_HOOKS": instantiateHooks.count > 0,
             "TARGET_DEFAULT_PLATFORM_NODE": options.defaultPlatform == .node,
             "TARGET_DEFAULT_PLATFORM_BROWSER": options.defaultPlatform == .browser,
         ]

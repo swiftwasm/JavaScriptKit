@@ -118,6 +118,8 @@ const options = await defaultBrowserSetup({
 const { instance, swift, exports } = await instantiate(options);
 ```
 
+A Swift library can add its own WebAssembly imports without setup in the app. See <doc:PackageToJS-Configuration> for details.
+
 ### Platform-Specific Setup
 
 The `platforms/` directory contains platform-specific setup functions:

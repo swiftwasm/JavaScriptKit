@@ -14,6 +14,8 @@ The configuration system supports two complementary files:
 
 > Note: The presence of a configuration file, even if empty, is required to expose `@JS` types to other modules in the package. See `Examples/MultiModule/` for an example.
 
+PackageToJS has its own configuration file. See <doc:PackageToJS-Configuration> for details.
+
 ## Configuration Loading
 
 ### File Locations
