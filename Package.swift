@@ -49,8 +49,11 @@ let package = Package(
     ],
     traits: [tracingTrait],
     dependencies: [
-        // SwiftExtract (BridgeJSTool's analysis layer) requires swift-syntax 603+.
-        .package(url: "https://github.com/swiftlang/swift-syntax", "603.0.0"..<"604.0.0")
+        .package(url: "https://github.com/swiftlang/swift-syntax", "603.0.0"..<"605.0.0"),
+        .package(
+            url: "https://github.com/swiftlang/swift-binding-generator-core",
+            revision: "d52ca4146d259c4d84b8b38767e0c89b30dc81ed"
+        ),
     ],
     targets: [
         .target(
@@ -190,31 +193,11 @@ let package = Package(
             dependencies: ["BridgeJSTool"],
             path: "Plugins/BridgeJS/Sources/BridgeJSCommandPlugin"
         ),
-        .target(
-            name: "SwiftExtractConfigurationShared"
-        ),
-        .target(
-            name: "SwiftExtract",
-            dependencies: [
-                "SwiftExtractConfigurationShared",
-                .product(name: "SwiftBasicFormat", package: "swift-syntax"),
-                .product(name: "SwiftIfConfig", package: "swift-syntax"),
-                .product(name: "SwiftLexicalLookup", package: "swift-syntax"),
-                .product(name: "SwiftParser", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ],
-            resources: [
-                .process("Resources")
-            ],
-            swiftSettings: [
-                .swiftLanguageMode(.v5)
-            ]
-        ),
         .executableTarget(
             name: "BridgeJSTool",
             dependencies: [
-                "SwiftExtract",
+                .product(name: "SwiftExtract", package: "swift-binding-generator-core"),
+                .product(name: "SwiftIfConfig", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftBasicFormat", package: "swift-syntax"),
