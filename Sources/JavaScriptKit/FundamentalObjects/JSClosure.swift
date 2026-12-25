@@ -118,6 +118,28 @@ public class JSOneshotClosure: JSObject, JSClosureProtocol {
 /// button.removeEventListener!("click", JSValue.function(eventListener))
 /// ```
 ///
+/// ## Lifetime
+///
+/// The Swift closure is freed some time after both Swift and JavaScript have dropped the
+/// function, once the JavaScript garbage collector finds it unreachable and the event loop
+/// gets a turn.
+///
+/// A closure that captures an object which in turn holds the closure is never freed, because
+/// neither Swift nor the garbage collector can see the whole cycle:
+///
+/// ```swift
+/// button.onclick = .object(JSClosure { _ in
+///     button.disabled = true
+///     return .undefined
+/// })
+/// ```
+///
+/// Break the cycle when the closure is no longer needed, for example by clearing the handler:
+///
+/// ```swift
+/// button.onclick = .null
+/// ```
+///
 public class JSClosure: JSObject, JSClosureProtocol {
 
     /// The Swift closures that JavaScript functions created on this thread can call.
