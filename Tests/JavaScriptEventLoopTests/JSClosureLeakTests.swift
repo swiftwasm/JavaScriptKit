@@ -161,7 +161,7 @@ final class JSClosureLeakTests: XCTestCase {
         try await Task.sleep(for: .milliseconds(1))
     }
 
-    func testThenWithBothCallbacksFreesBothOnceSettled() async throws {
+    func testThenWithBothCallbacksIsFreed() async throws {
         let counter = Counter()
         func attach(_ promise: JSPromise) -> JSPromise {
             let marker = Marker(counter)
@@ -176,28 +176,11 @@ final class JSClosureLeakTests: XCTestCase {
                 }
             )
         }
-        // No garbage collection is needed.
         try await settle({ .resolve(1) }, attach)
-        XCTAssertEqual(counter.alive, 0)
+        try await assertAllFreed(counter)
         try await settle({ .reject(1) }, attach)
-        XCTAssertEqual(counter.alive, 0)
-    }
-
-    func testThenWithBothCallbacksIsFreedWithoutSettling() async throws {
-        let counter = Counter()
-        func attach(_ promise: JSPromise) -> JSPromise {
-            let marker = Marker(counter)
-            return promise.then(
-                success: { _ -> JSValue in
-                    _ = marker
-                    return .undefined
-                },
-                failure: { _ -> JSValue in
-                    _ = marker
-                    return .undefined
-                }
-            )
-        }
+        try await assertAllFreed(counter)
+        // Neither callback is called when the promise is dropped without settling.
         try await settle({ JSPromise { _ in } }, attach)
         try await assertAllFreed(counter)
     }

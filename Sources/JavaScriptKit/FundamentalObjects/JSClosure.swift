@@ -90,17 +90,6 @@ public class JSOneshotClosure: JSObject, JSClosureProtocol {
         #endif
         JSClosure.sharedClosures.wrappedValue.remove(hostFuncRef)
     }
-
-    /// Makes a call to either closure release both, for callbacks of which JavaScript calls
-    /// at most one.
-    ///
-    /// The closures refer to each other by `hostFuncRef`. If they held each other's object,
-    /// neither would be freed when JavaScript drops both without calling one.
-    static func releaseBothOnFirstCall(_ lhs: JSOneshotClosure, _ rhs: JSOneshotClosure) {
-        let closures = JSClosure.sharedClosures.wrappedValue
-        closures[lhs.hostFuncRef]?.pairedRef = rhs.hostFuncRef
-        closures[rhs.hostFuncRef]?.pairedRef = lhs.hostFuncRef
-    }
 }
 
 /// `JSClosure` represents a JavaScript function the body of which is written in Swift.
@@ -154,9 +143,6 @@ public class JSClosure: JSObject, JSClosureProtocol {
             let body: (sending [JSValue]) -> JSValue
             /// Whether the first call releases the entry.
             let isOneshot: Bool
-            /// The other entry of a pair made by `releaseBothOnFirstCall`, released along with
-            /// this one when this one is called.
-            var pairedRef: JavaScriptHostFuncRef?
             #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
             /// Keeps the closure object alive until `release()`, which is the only way to
             /// free it in this mode.
@@ -534,10 +520,7 @@ func _call_host_function_impl(
     defer { traceEnd?() }
     #endif
     defer {
-        if entry.isOneshot {
-            closures.remove(hostFuncRef)
-            if let pairedRef = entry.pairedRef { closures.remove(pairedRef) }
-        }
+        if entry.isOneshot { closures.remove(hostFuncRef) }
     }
     let result = entry.body(arguments)
     let callbackFuncRef = JSObject(id: callbackFuncRef)
