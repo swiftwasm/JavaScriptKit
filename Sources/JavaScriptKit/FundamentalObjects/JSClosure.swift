@@ -96,10 +96,10 @@ public class JSOneshotClosure: JSObject, JSClosureProtocol {
     ///
     /// The closures refer to each other by `hostFuncRef`. If they held each other's object,
     /// neither would be freed when JavaScript drops both without calling one.
-    static func releaseTogether(_ lhs: JSOneshotClosure, _ rhs: JSOneshotClosure) {
+    static func releaseBothOnFirstCall(_ lhs: JSOneshotClosure, _ rhs: JSOneshotClosure) {
         let closures = JSClosure.sharedClosures.wrappedValue
-        closures[lhs.hostFuncRef]?.alternative = rhs.hostFuncRef
-        closures[rhs.hostFuncRef]?.alternative = lhs.hostFuncRef
+        closures[lhs.hostFuncRef]?.pairedRef = rhs.hostFuncRef
+        closures[rhs.hostFuncRef]?.pairedRef = lhs.hostFuncRef
     }
 }
 
@@ -154,8 +154,9 @@ public class JSClosure: JSObject, JSClosureProtocol {
             let body: (sending [JSValue]) -> JSValue
             /// Whether the first call releases the entry.
             let isOneshot: Bool
-            /// Another oneshot entry to release when this one is called.
-            var alternative: JavaScriptHostFuncRef?
+            /// The other entry of a pair made by `releaseBothOnFirstCall`, released along with
+            /// this one when this one is called.
+            var pairedRef: JavaScriptHostFuncRef?
             #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
             /// Keeps the closure object alive until `release()`, which is the only way to
             /// free it in this mode.
@@ -535,7 +536,7 @@ func _call_host_function_impl(
     defer {
         if entry.isOneshot {
             closures.remove(hostFuncRef)
-            if let alternative = entry.alternative { closures.remove(alternative) }
+            if let pairedRef = entry.pairedRef { closures.remove(pairedRef) }
         }
     }
     let result = entry.body(arguments)

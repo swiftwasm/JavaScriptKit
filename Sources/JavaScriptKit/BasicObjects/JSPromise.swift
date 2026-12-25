@@ -161,7 +161,7 @@ public final class JSPromise: JSBridgedClass {
         let failureClosure = JSOneshotClosure {
             failure($0[0]).jsValue
         }
-        JSOneshotClosure.releaseTogether(successClosure, failureClosure)
+        JSOneshotClosure.releaseBothOnFirstCall(successClosure, failureClosure)
         return JSPromise(unsafelyWrapping: jsObject.then!(successClosure, failureClosure).object!)
     }
 
@@ -179,7 +179,7 @@ public final class JSPromise: JSBridgedClass {
         let failureClosure = JSOneshotClosure.async { arguments throws(JSException) -> JSValue in
             try await failure(arguments[0]).jsValue
         }
-        JSOneshotClosure.releaseTogether(successClosure, failureClosure)
+        JSOneshotClosure.releaseBothOnFirstCall(successClosure, failureClosure)
         return JSPromise(unsafelyWrapping: jsObject.then!(successClosure, failureClosure).object!)
     }
     #endif
