@@ -92,6 +92,29 @@ public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes
     #endif
 }
 
+@_expose(wasm, "bjs_Greeter_greetingCount_get")
+@_cdecl("bjs_Greeter_greetingCount_get")
+public func _bjs_Greeter_greetingCount_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+    #if arch(wasm32)
+    let _self = Greeter.bridgeJSLiftParameter(_self)
+    let ret = _self.greetingCount
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_Greeter_static_defaultName_get")
+@_cdecl("bjs_Greeter_static_defaultName_get")
+public func _bjs_Greeter_static_defaultName_get() -> Void {
+    #if arch(wasm32)
+    let ret = Greeter.defaultName
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
 @_expose(wasm, "bjs_Greeter_nameCount_get")
 @_cdecl("bjs_Greeter_nameCount_get")
 public func _bjs_Greeter_nameCount_get(_ _self: UnsafeMutableRawPointer) -> Int32 {

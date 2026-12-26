@@ -91,3 +91,8 @@ extension DataPoint {
 
     @JS static var dimensions: Int { 2 }
 }
+
+@JS public struct PublicSize {
+    public var width: Double
+    var height: Double
+}

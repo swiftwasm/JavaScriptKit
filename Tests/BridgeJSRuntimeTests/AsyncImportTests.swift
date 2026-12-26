@@ -26,6 +26,7 @@ import JavaScriptKit
     ) async throws(JSException) -> AsyncImportedPayloadResult?
     @JSFunction static func jsAsyncThrowSynchronously(_ message: String) async throws(JSException) -> Double
     @JSFunction static func jsAsyncReturnNonPromise(_ v: Double) async throws(JSException) -> Double
+    @JSFunction static func jsAsyncResolveUnloweredStringArray() async throws(JSException) -> [String]
 }
 
 @Suite struct AsyncImportTests {
@@ -113,6 +114,34 @@ import JavaScriptKit
             try await AsyncImportImports.jsAsyncThrowSynchronously("SyncFailure")
         }
         #expect(error?.thrownValue.object?["message"].string == "SyncFailure")
+    }
+
+    @Test func asyncResolveLoweringFailureRejects() async throws {
+        final class Outcome: @unchecked Sendable {
+            var continuation: CheckedContinuation<String, Never>?
+            func finish(_ value: String) {
+                continuation?.resume(returning: value)
+                continuation = nil
+            }
+        }
+        // A hung import would never resume, so race it against a timer to keep the suite from stalling.
+        let outcome = Outcome()
+        let result = await withCheckedContinuation { continuation in
+            outcome.continuation = continuation
+            Task {
+                do {
+                    _ = try await AsyncImportImports.jsAsyncResolveUnloweredStringArray()
+                    outcome.finish("resolved")
+                } catch {
+                    outcome.finish("rejected")
+                }
+            }
+            Task {
+                try? await Task.sleep(for: .seconds(5))
+                outcome.finish("timed out")
+            }
+        }
+        #expect(result == "rejected")
     }
 
     @Test func asyncNonPromiseReturnResolves() async throws {

@@ -29,17 +29,17 @@ public struct JSString: LosslessStringConvertible, Equatable {
         }()
 
         lazy var buffer: String = {
+            #if !arch(wasm32)
+            guard #available(macOS 11.0, iOS 14.0, watchOS 7.0, tvOS 14.0, *) else { _onlyAvailableOnWasm() }
+            #endif
             var bytesRef: JavaScriptObjectRef = 0
             let bytesLength = Int(swjs_encode_string(jsObject.id, &bytesRef))
-            // +1 for null terminator
-            let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: bytesLength + 1)
-            defer {
-                buffer.deallocate()
-                swjs_release(bytesRef)  // bytesRef is a same-thread temporary
+            defer { swjs_release(bytesRef) }  // bytesRef is a same-thread temporary
+            guard bytesLength > 0 else { return "" }
+            return String(unsafeUninitializedCapacity: bytesLength) { buffer in
+                swjs_load_string(bytesRef, buffer.baseAddress!)
+                return bytesLength
             }
-            swjs_load_string(bytesRef, buffer)
-            buffer[bytesLength] = 0
-            return String(decodingCString: UnsafePointer(buffer), as: UTF8.self)
         }()
 
         init(from stringValue: String) {

@@ -9,7 +9,7 @@ import _CJavaScriptKit
 public typealias JSFunction = JSObject
 
 extension JSObject {
-    #if !hasFeature(Embedded)
+    #if !hasFeature(Embedded) || compiler(>=6.4)
     /// Call this function with given `arguments` and binding given `this` as context.
     /// - Parameters:
     ///   - this: The value to be passed as the `this` parameter to this function.
@@ -164,7 +164,7 @@ extension JSObject {
     }
     #endif
 
-    #if !hasFeature(Embedded)
+    #if !hasFeature(Embedded) || compiler(>=6.4)
     final func invokeNonThrowingJSFunction(arguments: [ConvertibleToJSValue]) -> RawJSValue {
         #if Tracing
         let jsValues = arguments.map { $0.jsValue }

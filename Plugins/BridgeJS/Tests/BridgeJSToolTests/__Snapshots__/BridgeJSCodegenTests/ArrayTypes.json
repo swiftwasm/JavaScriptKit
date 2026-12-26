@@ -212,6 +212,45 @@
         }
       },
       {
+        "abiName" : "bjs_processUInt64Array",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "processUInt64Array",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "values",
+            "type" : {
+              "array" : {
+                "_0" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : false,
+                      "width" : "w64"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "array" : {
+            "_0" : {
+              "integer" : {
+                "_0" : {
+                  "isSigned" : false,
+                  "width" : "w64"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
         "abiName" : "bjs_processStringArray",
         "effects" : {
           "isAsync" : false,

@@ -400,7 +400,7 @@ export async function createInstantiator(options, swift) {
                 const resolve = swift.memory.getObject(resolveRef);
                 const reject = swift.memory.getObject(rejectRef);
                 try {
-                    Promise.resolve(imports.AsyncBox.asyncStaticRoundTrip(v)).then(resolve, reject);
+                    Promise.resolve(imports.AsyncBox.asyncStaticRoundTrip(v)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -409,7 +409,7 @@ export async function createInstantiator(options, swift) {
                 const resolve = swift.memory.getObject(resolveRef);
                 const reject = swift.memory.getObject(rejectRef);
                 try {
-                    Promise.resolve(imports.AsyncBox.asyncStaticVoid()).then(resolve, reject);
+                    Promise.resolve(imports.AsyncBox.asyncStaticVoid()).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }

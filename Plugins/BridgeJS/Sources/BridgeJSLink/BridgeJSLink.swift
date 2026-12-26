@@ -3037,7 +3037,7 @@ extension BridgeJSLink {
 
         private func call(callExpr: String) throws {
             if effects.isAsync {
-                body.write("Promise.resolve(\(callExpr)).then(resolve, reject);")
+                body.write("Promise.resolve(\(callExpr)).then(resolve).catch(reject);")
                 return
             }
             if let name = returnType.referencedGenericName {
@@ -4640,6 +4640,8 @@ extension BridgeType {
             if let name, let tsName = Self.jsTypedArrayTSNames[name] {
                 return tsName
             }
+            return name ?? "any"
+        case .jsUniqueRef(let name):
             return name ?? "any"
         case .jsValue:
             return "any"

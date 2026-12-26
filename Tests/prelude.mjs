@@ -16,11 +16,14 @@ import { getImports as getArraySupportImports, ArrayElementObject } from './Brid
 import { getImports as getDictionarySupportImports } from './BridgeJSRuntimeTests/JavaScript/DictionarySupportTests.mjs';
 import { getImports as getDefaultArgumentImports } from './BridgeJSRuntimeTests/JavaScript/DefaultArgumentTests.mjs';
 import { getImports as getJSClassSupportImports, JSClassWithArrayMembers } from './BridgeJSRuntimeTests/JavaScript/JSClassSupportTests.mjs';
+import { getImports as getJSUniqueRefSupportImports, JSUniqueRefHolder, NoncopyableNode } from './BridgeJSRuntimeTests/JavaScript/JSUniqueRefSupportTests.mjs';
+import { getImports as getNoncopyableClosureAsyncImports } from './BridgeJSRuntimeTests/JavaScript/NoncopyableClosureAsyncTests.mjs';
 import { getImports as getIntegerTypesSupportImports } from './BridgeJSRuntimeTests/JavaScript/IntegerTypesSupportTests.mjs';
 import { getImports as getAsyncImportImports, runAsyncWorksTests } from './BridgeJSRuntimeTests/JavaScript/AsyncImportTests.mjs';
 import { getImports as getJSTypedArrayImports } from './BridgeJSRuntimeTests/JavaScript/JSTypedArrayTests.mjs';
 import { getImports as getIdentityModeTestImports } from './BridgeJSIdentityTests/JavaScript/IdentityModeTests.mjs';
 import { runJSNameTests } from './BridgeJSRuntimeTests/JavaScript/JSNameTests.mjs';
+import { getImports as getEnumBacktickedCaseImports } from './BridgeJSRuntimeTests/JavaScript/EnumBacktickedCaseTests.mjs';
 
 /** @type {import('../.build/plugins/PackageToJS/outputs/PackageTests/test.d.ts').SetupOptionsFn} */
 export async function setupOptions(options, context) {
@@ -112,6 +115,8 @@ export async function setupOptions(options, context) {
                 },
                 ArrayElementObject,
                 JSClassWithArrayMembers,
+                JSUniqueRefHolder,
+                NoncopyableNode,
                 Surface,
                 JsGreeter: class {
                     /**
@@ -220,10 +225,13 @@ export async function setupOptions(options, context) {
                 DictionarySupportImports: getDictionarySupportImports(importsContext),
                 DefaultArgumentImports: getDefaultArgumentImports(importsContext),
                 JSClassSupportImports: getJSClassSupportImports(importsContext),
+                JSUniqueRefSupportImports: getJSUniqueRefSupportImports(importsContext),
+                NoncopyableClosureAsyncImports: getNoncopyableClosureAsyncImports(importsContext),
                 IntegerTypesSupportImports: getIntegerTypesSupportImports(importsContext),
                 JSTypedArrayImports: getJSTypedArrayImports(importsContext),
                 IdentityModeTestImports: getIdentityModeTestImports(importsContext),
                 AliasImports: getAliasImports(importsContext),
+                EnumBacktickedCaseImports: getEnumBacktickedCaseImports(importsContext),
             };
         },
         addToCoreImports(importObject, importsContext) {
@@ -232,6 +240,18 @@ export async function setupOptions(options, context) {
             importObject["JavaScriptEventLoopTestSupportTests"] = {
                 "isMainThread": () => context.isMainThread,
             }
+            importObject["JavaScriptKitTests"] = {
+                // Returns a new reference, owned by the caller, to the value `ref` references.
+                "retainNew": (ref) => _swift.memory.retain(_swift.memory.getObject(ref)),
+                "isLive": (ref) => {
+                    try {
+                        _swift.memory.getObject(ref);
+                        return true;
+                    } catch {
+                        return false;
+                    }
+                },
+            };
             const bridgeJSRuntimeTests = importObject["BridgeJSRuntimeTests"] || {};
             bridgeJSRuntimeTests["runJsWorks"] = () => {
                 const exports = getExports();
@@ -359,6 +379,7 @@ function BridgeJSRuntimeTests_runJsWorks(instance, exports, swift) {
     assert.equal(g.greet(), "Hello, Jane!");
 
     // Test readonly property (should still be readable)
+    assert.equal(Reflect.set(g, "prefix", "Hi"), false);
     assert.equal(g.prefix, "Hello");
 
     // Test method-based name change still works
@@ -614,7 +635,7 @@ function BridgeJSRuntimeTests_runJsWorks(instance, exports, swift) {
     const madeObject = exports.makeJSValueObject();
     assert.deepStrictEqual(madeObject, {});
 
-    const isRetained = (value) => swift.memory._slotByValue.has(value);
+    const isRetained = (value) => swift.memory._values.includes(value);
     assert.equal(isRetained(madeObject), false);
     for (const value of [{}, "roundTripJSValue-ownership", Symbol("ownership"), 0xfedcba9876543210n]) {
         assert.strictEqual(exports.roundTripJSValue(value), value);
@@ -977,6 +998,9 @@ function testStructSupport(exports) {
 
     const publicPoint = { x: 9, y: -3 };
     assert.deepEqual(exports.roundTripPublicPoint(publicPoint), publicPoint);
+
+    const publicSize = { width: 1.5, height: 2.5 };
+    assert.deepEqual(exports.roundTripPublicSize(publicSize), publicSize);
 
     const pointerFields1 = { raw: 1, mutRaw: 4, opaque: 1024, ptr: 65536, mutPtr: 2 };
     assert.deepEqual(exports.roundTripPointerFields(pointerFields1), pointerFields1);

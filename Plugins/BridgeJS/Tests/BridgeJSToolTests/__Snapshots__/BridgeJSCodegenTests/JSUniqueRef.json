@@ -1,0 +1,418 @@
+{
+  "exported" : {
+    "aliases" : [
+
+    ],
+    "classes" : [
+      {
+        "constructor" : {
+          "abiName" : "bjs_UniqueRefOwner_init",
+          "effects" : {
+            "isAsync" : false,
+            "isStatic" : false,
+            "isThrows" : false
+          },
+          "parameters" : [
+            {
+              "label" : "_",
+              "name" : "ref",
+              "type" : {
+                "jsUniqueRef" : {
+
+                }
+              }
+            }
+          ]
+        },
+        "methods" : [
+          {
+            "abiName" : "bjs_UniqueRefOwner_replace",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "name" : "replace",
+            "parameters" : [
+              {
+                "label" : "with",
+                "name" : "ref",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "nullable" : {
+                "_0" : {
+                  "jsUniqueRef" : {
+
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          }
+        ],
+        "name" : "UniqueRefOwner",
+        "properties" : [
+
+        ],
+        "swiftCallName" : "UniqueRefOwner"
+      }
+    ],
+    "enums" : [
+
+    ],
+    "exposeToGlobal" : false,
+    "functions" : [
+      {
+        "abiName" : "bjs_exportBorrow",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "exportBorrow",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "void" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_exportRoundTrip",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "exportRoundTrip",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_exportOptionalRoundTrip",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "exportOptionalRoundTrip",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsUniqueRef" : {
+
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "nullable" : {
+            "_0" : {
+              "jsUniqueRef" : {
+
+              }
+            },
+            "_1" : "null"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_exportThrows",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "exportThrows",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      }
+    ],
+    "protocols" : [
+
+    ],
+    "structs" : [
+
+    ]
+  },
+  "imported" : {
+    "children" : [
+      {
+        "functions" : [
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importBorrow",
+            "parameters" : [
+              {
+                "name" : "ref",
+                "type" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importConsume",
+            "parameters" : [
+              {
+                "name" : "ref",
+                "type" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importReturn",
+            "parameters" : [
+
+            ],
+            "returnType" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importOptional",
+            "parameters" : [
+              {
+                "name" : "ref",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "name" : "other",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "nullable" : {
+                "_0" : {
+                  "jsUniqueRef" : {
+
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : true,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importAsync",
+            "parameters" : [
+              {
+                "name" : "ref",
+                "type" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "optional",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          }
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "constructor" : {
+              "accessLevel" : "internal",
+              "parameters" : [
+                {
+                  "name" : "ref",
+                  "type" : {
+                    "jsUniqueRef" : {
+
+                    }
+                  }
+                }
+              ]
+            },
+            "getters" : [
+
+            ],
+            "methods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "exchange",
+                "parameters" : [
+                  {
+                    "name" : "ref",
+                    "type" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              }
+            ],
+            "name" : "UniqueRefHolder",
+            "setters" : [
+              {
+                "accessLevel" : "internal",
+                "functionName" : "ref_set",
+                "name" : "ref",
+                "type" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              }
+            ],
+            "staticMethods" : [
+
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "moduleName" : "TestModule",
+  "usedExternalModules" : [
+
+  ]
+}

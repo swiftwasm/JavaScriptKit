@@ -54,6 +54,22 @@ private func _swift_js_throw_extern(_ id: Int32) {
     #endif
 }
 
+/// Traps if a JavaScript function called through a non-throwing signature threw.
+///
+/// Non-throwing callbacks and protocol members implemented in JavaScript have no way
+/// to report an error to Swift. Trapping prevents returning a placeholder value and
+/// leaving the exception pending for an unrelated later call.
+@_spi(BridgeJS) @_transparent public func _swift_js_trap_on_exception() {
+    if let error = _swift_js_take_exception() {
+        _swift_js_trap_unhandled_exception(error)
+    }
+}
+
+@usableFromInline @inline(never)
+func _swift_js_trap_unhandled_exception(_ error: JSException) -> Never {
+    fatalError("JavaScript exception thrown through a non-throwing signature: \(error.description)")
+}
+
 /// Releases a Swift closure from the FinalizationRegistry
 ///
 /// This function is called by the BridgeJS code generator when a Swift closure is released.
@@ -942,6 +958,95 @@ extension JSObject: _BridgedSwiftStackType {
 
     @_spi(BridgeJS) public consuming func bridgeJSStackPush() {
         _swift_js_push_i32(bridgeJSLowerReturn())
+    }
+}
+
+extension JSUniqueRef: _JSUniqueBridgedClass {
+    public var jsRef: JSUniqueRef {
+        @_transparent _read { yield self }
+    }
+    public init(unsafelyWrapping jsRef: consuming JSUniqueRef) { self = jsRef }
+    public consuming func takeJSRef() -> JSUniqueRef { self }
+
+    // MARK: ImportTS
+
+    /// Lends the reference to JavaScript. `self` keeps owning it.
+    @_spi(BridgeJS) @_transparent public borrowing func bridgeJSLowerParameter() -> Int32 {
+        Int32(bitPattern: self.id)
+    }
+    @_spi(BridgeJS) public static func bridgeJSLiftReturn(_ id: Int32) -> JSUniqueRef {
+        JSUniqueRef(adopting: JavaScriptObjectRef(bitPattern: id))
+    }
+
+    // MARK: ExportSwift
+
+    @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ id: Int32) -> JSUniqueRef {
+        JSUniqueRef(adopting: JavaScriptObjectRef(bitPattern: id))
+    }
+
+    /// Hands the reference over to JavaScript, which releases it.
+    @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() -> Int32 {
+        Int32(bitPattern: unsafeTake())
+    }
+}
+
+extension _JSUniqueBridgedClass where Self: ~Copyable {
+    // MARK: ImportTS
+
+    @_spi(BridgeJS) public borrowing func bridgeJSLowerParameter() -> Int32 {
+        jsRef.bridgeJSLowerParameter()
+    }
+    @_spi(BridgeJS) public static func bridgeJSLiftReturn(_ id: Int32) -> Self {
+        Self(unsafelyWrapping: JSUniqueRef.bridgeJSLiftReturn(id))
+    }
+
+    // MARK: ExportSwift
+
+    @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ id: Int32) -> Self {
+        Self(unsafelyWrapping: JSUniqueRef.bridgeJSLiftParameter(id))
+    }
+    @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() -> Int32 {
+        takeJSRef().bridgeJSLowerReturn()
+    }
+}
+
+extension Optional where Wrapped: _JSUniqueBridgedClass & ~Copyable {
+    // Same ABI as `Optional<JSObject>`: parameters are passed directly and returns go through the bridge stack.
+
+    // MARK: ImportTS
+
+    @_spi(BridgeJS) public borrowing func bridgeJSLowerParameter() -> (isSome: Int32, value: Int32) {
+        switch self {
+        case .none:
+            return (isSome: 0, value: 0)
+        case .some(let ref):
+            return (isSome: 1, value: ref.bridgeJSLowerParameter())
+        }
+    }
+    @_spi(BridgeJS) public static func bridgeJSLiftReturn() -> Wrapped? {
+        let isSome = _swift_js_pop_i32()
+        if isSome == 0 {
+            return nil
+        }
+        return Wrapped.bridgeJSLiftReturn(_swift_js_pop_i32())
+    }
+
+    // MARK: ExportSwift
+
+    @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ isSome: Int32, _ id: Int32) -> Wrapped? {
+        if isSome == 0 {
+            return nil
+        }
+        return Wrapped.bridgeJSLiftParameter(id)
+    }
+    @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() {
+        switch consume self {
+        case .none:
+            _swift_js_push_i32(0)
+        case .some(let ref):
+            _swift_js_push_i32(ref.bridgeJSLowerReturn())
+            _swift_js_push_i32(1)
+        }
     }
 }
 
@@ -2250,8 +2355,14 @@ extension _BridgedAsOptional where Wrapped: _JSBridgedClass {
     // (`isSome`, object id) ABI while returns travel through the bridge stack.
     //
     // Stack push/pop is provided by the generic `Wrapped: _BridgedSwiftStackType`
-    // extension; only the direct parameter lift and the export return lowering need
-    // dedicated implementations here.
+    // extension; only the direct parameter lift/lower and the export return lowering
+    // need dedicated implementations here.
+    @_spi(BridgeJS) @_transparent public consuming func bridgeJSLowerParameter() -> (
+        isSome: Int32, value: Int32
+    ) {
+        asOptional._bridgeJSLowerParameter(noneValue: 0, lowerWrapped: { $0.bridgeJSLowerParameter() })
+    }
+
     @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ isSome: Int32, _ objectId: Int32) -> Self {
         Self(
             optional: Optional<Wrapped>._bridgeJSLiftParameter(
@@ -2680,6 +2791,45 @@ where Key == String, Value: _BridgedSwiftStackType, Value.StackLiftResult == Val
     }
 }
 
+/// Holds a noncopyable value so that it can go through places that only take copyable ones,
+/// such as continuations and the captures of escaping closures.
+@_spi(BridgeJS) public final class _BridgeJSNoncopyableBox<Value: ~Copyable> {
+    private var value: Value?
+
+    public init(_ value: consuming Value) {
+        self.value = consume value
+    }
+
+    /// Moves the value out of the box. This can be called only once.
+    public func take() -> Value {
+        guard let value = value.take() else {
+            fatalError("The value has already been taken")
+        }
+        return value
+    }
+}
+
+/// `_bjs_awaitPromise` for noncopyable values, which continuations cannot carry directly.
+@_spi(BridgeJS)
+public func _bjs_awaitNoncopyablePromise<
+    T: ~Copyable,
+    R: _BridgeJSReleasableClosure,
+    E: _BridgeJSReleasableClosure
+>(
+    makeResolveClosure: (@escaping (consuming sending T) -> Void) -> R,
+    makeRejectClosure: (@escaping (sending JSValue) -> Void) -> E,
+    _ body: (_ resolveRef: Int32, _ rejectRef: Int32) -> Void
+) async throws(JSException) -> T {
+    let box: _BridgeJSNoncopyableBox<T> = try await _bjs_awaitPromise(
+        makeResolveClosure: { (resume: @escaping (sending _BridgeJSNoncopyableBox<T>) -> Void) in
+            makeResolveClosure { value in resume(_BridgeJSNoncopyableBox(value)) }
+        },
+        makeRejectClosure: makeRejectClosure,
+        body
+    )
+    return box.take()
+}
+
 // MARK: Async Promise Creation
 
 #if arch(wasm32)
@@ -2690,17 +2840,17 @@ private func _swift_js_make_promise_extern() -> Int32 { _onlyAvailableOnWasm() }
 #endif
 
 // `@unchecked Sendable` is safe because the Wasm runtime is single-threaded.
-private struct _BridgeJSMakePromiseContext<T>: @unchecked Sendable {
+private struct _BridgeJSMakePromiseContext<T: ~Copyable>: @unchecked Sendable {
     let promise: JSObject
-    let resolve: (JSObject, T) throws(JSException) -> Void
+    let resolve: (JSObject, borrowing T) throws(JSException) -> Void
     let reject: (JSObject, JSValue) throws(JSException) -> Void
     let body: () async throws(JSException) -> T
 }
 
 /// Returns a `Promise` synchronously and settles it from a `Task` via the generated
 /// `resolve` / `reject` thunks, which this library cannot name directly.
-@_spi(BridgeJS) public func _bjs_makePromise<T>(
-    resolve: @escaping (JSObject, T) throws(JSException) -> Void,
+@_spi(BridgeJS) public func _bjs_makePromise<T: ~Copyable>(
+    resolve: @escaping (JSObject, borrowing T) throws(JSException) -> Void,
     reject: @escaping (JSObject, JSValue) throws(JSException) -> Void,
     _ body: @escaping () async throws(JSException) -> T
 ) -> Int32 {

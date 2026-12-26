@@ -7,6 +7,7 @@ Swift types and their JavaScript/TypeScript equivalents at the BridgeJS boundary
 | Swift type | JavaScript | TypeScript |
 |:--|:--|:--|
 | `Int`, `UInt`, `Double`, `Float` | number | `number` |
+| `Int64`, `UInt64` | bigint | `bigint` |
 | `String` | string | `string` |
 | `Bool` | boolean | `boolean` |
 | `Void` | - | `void` |
@@ -15,8 +16,16 @@ Swift types and their JavaScript/TypeScript equivalents at the BridgeJS boundary
 | `Optional<T>` | `null` or `T` | `T \| null` |
 | ``JSUndefinedOr`` `<T>` | `undefined` or `T` | `T \| undefined` |
 | ``JSObject`` | object | `object` |
+| ``JSUniqueRef`` | object | `any` |
+| `~Copyable` `@JSClass` struct | object | the struct's name |
 | ``JSValue`` | any | `any` |
 | ``JSTypedArray`` `<T>` | TypedArray | `Uint8Array`, `Float32Array`, etc. |
+
+### Integer range
+
+`Int` and `UInt` are 32 bits wide on wasm32, and BridgeJS does not check the range of the numbers it receives from JavaScript. A number outside the range wraps, and the fraction of a number is dropped, without an error: a Swift `Int` parameter receives `1` for `4294967297`.
+
+Use `Int64` or `UInt64` for larger integers. They take a `bigint`, and passing a `number` throws a `TypeError`. `Double` represents every integer up to `Number.MAX_SAFE_INTEGER` exactly and keeps the type `number`.
 
 ### TypedArray mapping
 
@@ -30,6 +39,38 @@ When using `JSTypedArray<T>` (or convenience typealiases) in `@JS` signatures, t
 | `JSTypedArray<Double>` / `JSFloat64Array` | `Float64Array` |
 
 See <doc:Exporting-Swift-Array> for usage details.
+
+### Noncopyable references
+
+``JSUniqueRef`` is the `~Copyable` counterpart of ``JSObject``. It avoids the Swift heap allocation and reference counting of a `JSObject`. Swift requires its parameters to be marked `borrowing` or `consuming`:
+
+```swift
+@JSFunction func makeNode() throws(JSException) -> JSUniqueRef
+@JSFunction func appendNode(_ node: borrowing JSUniqueRef) throws(JSException)
+
+@JS func identity(_ node: consuming JSUniqueRef) -> JSUniqueRef { node }
+```
+
+`JSUniqueRef`, `~Copyable` `@JSClass` structs (see <doc:Importing-JS-Class>), and optionals of them are supported as:
+
+- parameters of `@JSFunction` and `@JSSetter` declarations, and of `@JS` functions, methods, and class initializers
+- return types of `@JSFunction` and `@JS` functions and methods, including `async` ones
+- parameters and return types of closures, including `async` ones
+
+They are not supported elsewhere, such as in properties, struct fields, enum payloads, arrays, dictionaries, and protocols. Use `JSObject` there; `JSObject(ref)` converts a `JSUniqueRef` by taking over its reference.
+
+A closure parameter is also `borrowing` or `consuming`, and the two make different closure types. Use `consuming` to keep the reference after the closure returns:
+
+```swift
+@JSFunction func onNode(_ body: JSTypedClosure<(consuming JSUniqueRef) -> Void>) throws(JSException)
+```
+
+With Swift 6.3, creating a `JSTypedClosure` from a closure literal is ambiguous if the module uses closure types that differ only in `borrowing` and `consuming`. Store the closure in a variable with an explicit type first:
+
+```swift
+let body: (consuming JSUniqueRef) -> Void = { ref in ... }
+let closure = JSTypedClosure<(consuming JSUniqueRef) -> Void>(body)
+```
 
 ## Generic type parameters
 

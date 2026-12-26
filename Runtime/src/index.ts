@@ -685,6 +685,11 @@ export class SwiftRuntime {
                 return lhs == rhs;
             },
 
+            swjs_value_strict_equals: (lhs_ref: ref, rhs_ref: ref) => {
+                const memory = this.memory;
+                return memory.getObject(lhs_ref) === memory.getObject(rhs_ref);
+            },
+
             swjs_create_function: (
                 host_func_id: number,
                 line: number,
@@ -707,6 +712,9 @@ export class SwiftRuntime {
                 const func = (...args: any[]) =>
                     this.callHostFunction(host_func_id, line, fileString, args);
                 const func_ref = this.memory.retain(func);
+                // A oneshot closure frees itself when called. This covers the ones
+                // that JavaScript drops without calling.
+                this.closureDeallocator?.track(func, host_func_id);
                 return func_ref;
             },
 
@@ -778,6 +786,10 @@ export class SwiftRuntime {
 
             swjs_release: (ref: ref) => {
                 this.memory.release(ref);
+            },
+
+            swjs_proc_exit: (code: number) => {
+                throw new ProcessExit(code);
             },
 
             swjs_release_remote: (tid: number, ref: ref) => {
@@ -1075,3 +1087,12 @@ export class SwiftRuntime {
 /// the JavaScript side. Otherwise, the `swift_task_asyncMainDrainQueue` ends up with `abort()`
 /// because the event loop expects `exit()` call before the end of the event loop.
 class UnsafeEventLoopYield extends Error {}
+
+/// Thrown by the default `swjs_proc_exit` import when the Swift program exits
+/// without a WASI implementation (see `WASIShim`). A host can
+/// replace the import to handle the exit itself, such as with `process.exit`.
+export class ProcessExit extends Error {
+    constructor(readonly code: number) {
+        super(`Process exited with code ${code}`);
+    }
+}

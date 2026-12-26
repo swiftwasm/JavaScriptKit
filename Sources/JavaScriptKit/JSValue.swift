@@ -239,19 +239,27 @@ extension JSValue: ExpressibleByNilLiteral {
 
 public func getJSValue(this: JSObject, name: JSString) -> JSValue {
     var rawValue = RawJSValue()
-    let rawBitPattern = swjs_get_prop(
-        this.id,
-        name.asInternalJSRef(),
-        &rawValue.payload1,
-        &rawValue.payload2
-    )
+    // `asInternalJSRef()` reads a reference the JSString releases when it is destroyed, and an
+    // optimized build may destroy a temporary JSString right after that read.
+    let rawBitPattern = withExtendedLifetime((this, name)) {
+        swjs_get_prop(
+            this.id,
+            name.asInternalJSRef(),
+            &rawValue.payload1,
+            &rawValue.payload2
+        )
+    }
     rawValue.kind = unsafeBitCast(rawBitPattern, to: JavaScriptValueKind.self)
     return rawValue.jsValue
 }
 
 public func setJSValue(this: JSObject, name: JSString, value: JSValue) {
-    value.withRawJSValue { rawValue in
-        swjs_set_prop(this.id, name.asInternalJSRef(), rawValue.kind, rawValue.payload1, rawValue.payload2)
+    // `asInternalJSRef()` reads a reference the JSString releases when it is destroyed, and an
+    // optimized build may destroy a temporary JSString right after that read.
+    withExtendedLifetime((this, name)) {
+        value.withRawJSValue { rawValue in
+            swjs_set_prop(this.id, name.asInternalJSRef(), rawValue.kind, rawValue.payload1, rawValue.payload2)
+        }
     }
 }
 

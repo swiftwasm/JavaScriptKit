@@ -33,7 +33,7 @@ extension JSFunctionMacro: BodyMacro {
 
             var arguments: [String] = []
             if isInstanceMember {
-                arguments.append("self.jsObject")
+                arguments.append("self.\(JSMacroHelper.referencePropertyName(in: context))")
             }
             arguments.append(
                 contentsOf: JSMacroHelper.parameterNames(functionDecl.signature.parameterClause.parameters)
@@ -86,9 +86,10 @@ extension JSFunctionMacro: BodyMacro {
             let isAsync = effects?.asyncSpecifier != nil
             let prefix = JSMacroHelper.tryAwaitPrefix(isAsync: isAsync, isThrows: true)
 
+            let reference = JSMacroHelper.referencePropertyName(in: context)
             return [
-                CodeBlockItemSyntax(stringLiteral: "let jsObject = \(prefix)\(call)"),
-                CodeBlockItemSyntax(stringLiteral: "self.init(unsafelyWrapping: jsObject)"),
+                CodeBlockItemSyntax(stringLiteral: "let \(reference) = \(prefix)\(call)"),
+                CodeBlockItemSyntax(stringLiteral: "self.init(unsafelyWrapping: \(reference))"),
             ]
         }
 

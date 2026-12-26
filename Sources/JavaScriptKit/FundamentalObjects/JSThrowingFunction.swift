@@ -1,4 +1,4 @@
-#if !hasFeature(Embedded)
+#if !hasFeature(Embedded) || compiler(>=6.4)
 import _CJavaScriptKit
 
 /// A `JSFunction` wrapper that enables throwing function calls.

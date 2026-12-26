@@ -55,6 +55,23 @@ enum JSMacroHelper {
         return nil
     }
 
+    static func isNoncopyable(_ structDecl: StructDeclSyntax) -> Bool {
+        (structDecl.inheritanceClause?.inheritedTypes ?? []).contains { inherited in
+            let suppressed = inherited.type.as(SuppressedTypeSyntax.self)?.type.trimmedDescription
+            return suppressed == "Copyable" || suppressed == "Swift.Copyable"
+        }
+    }
+
+    /// The name of the property that holds the JavaScript reference in the enclosing `@JSClass` struct.
+    static func referencePropertyName(in context: some MacroExpansionContext) -> String {
+        guard let structDecl = enclosingTypeSyntax(from: context)?.as(StructDeclSyntax.self) else { return "jsObject" }
+        return referencePropertyName(of: structDecl)
+    }
+
+    static func referencePropertyName(of structDecl: StructDeclSyntax) -> String {
+        isNoncopyable(structDecl) ? "jsRef" : "jsObject"
+    }
+
     static func isStatic(_ modifiers: DeclModifierListSyntax?) -> Bool {
         guard let modifiers else { return false }
         return modifiers.contains { modifier in

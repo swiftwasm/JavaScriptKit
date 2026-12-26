@@ -227,7 +227,7 @@ export async function createInstantiator(options, swift) {
                 i64Stack.push(v);
             },
             lift: () => {
-                const int = i64Stack.pop();
+                const int = BigInt.asUintN(64, i64Stack.pop());
                 return int;
             },
         },
@@ -640,7 +640,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     let ret = swift.memory.getObject(self).boolOrNull;
                     const isSome = ret != null;
-                    bjs["swift_js_return_optional_bool"](isSome ? 1 : 0, isSome ? (ret ? 1 : 0) : 0);
+                    return isSome ? (ret ? 1 : 0) : -1;
                 } catch (error) {
                     setException(error);
                 }
@@ -649,7 +649,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     let ret = swift.memory.getObject(self).boolOrUndefined;
                     const isSome = ret !== undefined;
-                    bjs["swift_js_return_optional_bool"](isSome ? 1 : 0, isSome ? (ret ? 1 : 0) : 0);
+                    return isSome ? (ret ? 1 : 0) : -1;
                 } catch (error) {
                     setException(error);
                 }
@@ -811,7 +811,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     let ret = swift.memory.getObject(self).roundTripBoolOrNull(valueIsSome ? valueWrappedValue !== 0 : null);
                     const isSome = ret != null;
-                    bjs["swift_js_return_optional_bool"](isSome ? 1 : 0, isSome ? (ret ? 1 : 0) : 0);
+                    return isSome ? (ret ? 1 : 0) : -1;
                 } catch (error) {
                     setException(error);
                 }
@@ -820,7 +820,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     let ret = swift.memory.getObject(self).roundTripBoolOrUndefined(valueIsSome ? valueWrappedValue !== 0 : undefined);
                     const isSome = ret !== undefined;
-                    bjs["swift_js_return_optional_bool"](isSome ? 1 : 0, isSome ? (ret ? 1 : 0) : 0);
+                    return isSome ? (ret ? 1 : 0) : -1;
                 } catch (error) {
                     setException(error);
                 }
@@ -1270,7 +1270,7 @@ export async function createInstantiator(options, swift) {
                 roundTripUInt8: function bjs_roundTripUInt8(value) {
                     const isSome = value != null;
                     instance.exports.bjs_roundTripUInt8(+isSome, isSome ? value : 0);
-                    const optResult = tmpRetOptionalInt;
+                    const optResult = tmpRetOptionalInt == null ? tmpRetOptionalInt : tmpRetOptionalInt >>> 0;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
@@ -1284,7 +1284,7 @@ export async function createInstantiator(options, swift) {
                 roundTripUInt16: function bjs_roundTripUInt16(value) {
                     const isSome = value != null;
                     instance.exports.bjs_roundTripUInt16(+isSome, isSome ? value : 0);
-                    const optResult = tmpRetOptionalInt;
+                    const optResult = tmpRetOptionalInt == null ? tmpRetOptionalInt : tmpRetOptionalInt >>> 0;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
@@ -1298,7 +1298,7 @@ export async function createInstantiator(options, swift) {
                 roundTripUInt32: function bjs_roundTripUInt32(value) {
                     const isSome = value != null;
                     instance.exports.bjs_roundTripUInt32(+isSome, isSome ? value : 0);
-                    const optResult = tmpRetOptionalInt;
+                    const optResult = tmpRetOptionalInt == null ? tmpRetOptionalInt : tmpRetOptionalInt >>> 0;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },

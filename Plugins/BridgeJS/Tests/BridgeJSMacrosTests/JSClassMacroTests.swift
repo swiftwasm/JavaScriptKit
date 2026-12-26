@@ -526,4 +526,63 @@ import BridgeJSMacros
             indentationWidth: indentationWidth
         )
     }
+
+    @Test func noncopyableStruct() {
+        TestSupport.assertMacroExpansion(
+            """
+            @JSClass
+            public struct MyClass: ~Copyable {
+            }
+            """,
+            expandedSource: """
+                public struct MyClass: ~Copyable {
+
+                    public let jsRef: JSUniqueRef
+
+                    public init(unsafelyWrapping jsRef: consuming JSUniqueRef) {
+                        self.jsRef = jsRef
+                    }
+
+                    public consuming func takeJSRef() -> JSUniqueRef {
+                        jsRef
+                    }
+                }
+
+                extension MyClass: _JSUniqueBridgedClass {
+                }
+                """,
+            macroSpecs: [
+                "JSClass": MacroSpec(
+                    type: JSClassMacro.self,
+                    conformances: ["_JSBridgedClass", "_JSUniqueBridgedClass"]
+                )
+            ],
+            indentationWidth: indentationWidth
+        )
+    }
+
+    @Test func structAlreadyConformingThroughAnotherProtocol() {
+        TestSupport.assertMacroExpansion(
+            """
+            @JSClass
+            struct MyClass: JSBridgedClass {
+            }
+            """,
+            expandedSource: """
+                struct MyClass: JSBridgedClass {
+
+                    let jsObject: JSObject
+
+                    init(unsafelyWrapping jsObject: JSObject) {
+                        self.jsObject = jsObject
+                    }
+                }
+                """,
+            macroSpecs: [
+                // The compiler passes only the conformances the struct lacks.
+                "JSClass": MacroSpec(type: JSClassMacro.self, conformances: ["_JSUniqueBridgedClass"])
+            ],
+            indentationWidth: indentationWidth
+        )
+    }
 }

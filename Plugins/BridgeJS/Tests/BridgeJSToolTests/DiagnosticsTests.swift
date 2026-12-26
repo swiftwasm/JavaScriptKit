@@ -27,6 +27,18 @@ import Testing
     }
 
     @Test
+    func rejectsInoutNoncopyableClosureParameter() throws {
+        let diagnostics = try #require(
+            moduleDiagnostics(
+                source: """
+                    @JS func call(_ callback: (inout JSUniqueRef) -> Void) {}
+                    """
+            )
+        )
+        #expect(diagnostics.description.contains("Noncopyable closure parameters cannot be 'inout'."))
+    }
+
+    @Test
     func extensionOfUnknownTypeWithJSMemberProducesDiagnostic() throws {
         let source = """
             extension Unknown {
@@ -551,6 +563,93 @@ import Testing
     }
 
     @Test
+    func failableClassInitProducesDiagnostic() throws {
+        let source = """
+            @JS class Celsius {
+                let degrees: Double
+
+                @JS init?(_ degrees: Double) {
+                    guard degrees >= -273.15 else { return nil }
+                    self.degrees = degrees
+                }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer cannot be failable"))
+    }
+
+    @Test
+    func implicitlyUnwrappedFailableClassInitProducesDiagnostic() throws {
+        let source = """
+            @JS class Celsius {
+                let degrees: Double
+
+                @JS init!(_ degrees: Double) {
+                    self.degrees = degrees
+                }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer cannot be failable"))
+    }
+
+    @Test
+    func failableStructInitProducesDiagnostic() throws {
+        let source = """
+            @JS struct Celsius {
+                var degrees: Double
+
+                @JS init?(degrees: Double) {
+                    guard degrees >= -273.15 else { return nil }
+                    self.degrees = degrees
+                }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer cannot be failable"))
+    }
+
+    @Test
+    func privateMembersProduceDiagnostics() throws {
+        let source = """
+            @JS class Vault {
+                @JS fileprivate init() {}
+                @JS private var code: Int = 0
+                @JS private func secret() -> Int { code }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS initializer visibility must be at least internal"))
+        #expect(diagnostics.description.contains("@JS property visibility must be at least internal"))
+        #expect(diagnostics.description.contains("@JS function visibility must be at least internal"))
+    }
+
+    @Test
+    func privateExtensionProvidesDefaultAccess() throws {
+        let source = """
+            @JS class Vault {}
+            private extension Vault {
+                @JS func secret() -> Int { 42 }
+                @JS internal var count: Int { 1 }
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("@JS function visibility must be at least internal"))
+        #expect(!diagnostics.description.contains("@JS property visibility"))
+    }
+
+    @Test
+    func fileprivateStructFieldProducesDiagnostic() throws {
+        let source = """
+            @JS struct Point {
+                fileprivate var x: Int
+            }
+            """
+        let diagnostics = try #require(moduleDiagnostics(source: source))
+        #expect(diagnostics.description.contains("Struct field visibility must be at least internal"))
+    }
+
+    @Test
     func structWithoutExplicitInitSucceeds() throws {
         let source = """
             @JS struct Point {
@@ -860,6 +959,42 @@ import Testing
             }
             @JS func get() -> Base { MyImpl() }
             """
+        )
+    }
+
+    @Test(arguments: [
+        "@JS func f(_ refs: [JSUniqueRef]) {}",
+        "@JS func f() -> [String: JSUniqueRef] { [:] }",
+        "@JS func f(_ ref: consuming JSUndefinedOr<JSUniqueRef>) {}",
+        "@JS func f(_ body: ([JSUniqueRef]) -> Void) {}",
+        "@JS func f() async -> [JSUniqueRef] { [] }",
+        "@JS class C { @JS var ref: JSUniqueRef }",
+        "@JS struct S { var ref: JSUniqueRef }",
+        "@JS enum E { case ref(JSUniqueRef) }",
+        "@JS protocol P { func f(_ ref: borrowing JSUniqueRef) }",
+        "@JS protocol P { func f() async -> JSUniqueRef }",
+        "@JS(as: JSUniqueRef.self) struct A {}",
+        "@JSFunction func f() async throws(JSException) -> [JSUniqueRef]",
+        "@JSFunction func f(_ refs: [JSUniqueRef]) throws(JSException)",
+        "@JSGetter var ref: JSUniqueRef",
+        "@JSClass struct C { @JSGetter var ref: JSUniqueRef? }",
+    ])
+    func unsupportedNoncopyablePosition(declaration: String) throws {
+        let diagnostics = try #require(moduleDiagnostics(source: declaration))
+        #expect(
+            diagnostics.description.contains("Noncopyable type 'JSUniqueRef' is not supported in this position.")
+        )
+
+        let wrapperDiagnostics = try #require(
+            moduleDiagnostics(
+                source: """
+                    @JSClass struct Wrapper: ~Copyable {}
+                    \(declaration.replacingOccurrences(of: "JSUniqueRef", with: "Wrapper"))
+                    """
+            )
+        )
+        #expect(
+            wrapperDiagnostics.description.contains("Noncopyable type 'Wrapper' is not supported in this position.")
         )
     }
 }

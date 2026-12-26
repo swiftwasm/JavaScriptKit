@@ -63,16 +63,20 @@ extension JSClassMacro: MemberMacro {
 
         let memberAccessModifier = synthesizedMemberAccessModifier(for: declaration).map { "\($0) " } ?? ""
 
+        let isNoncopyable = JSMacroHelper.isNoncopyable(structDecl)
+        let reference = JSMacroHelper.referencePropertyName(of: structDecl)
+        let referenceType = isNoncopyable ? "JSUniqueRef" : "JSObject"
+
         let existingMembers = declaration.memberBlock.members
-        let hasJSObjectProperty = existingMembers.contains { member in
+        let hasReferenceProperty = existingMembers.contains { member in
             guard let variable = member.decl.as(VariableDeclSyntax.self) else { return false }
             return variable.bindings.contains { binding in
-                binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == "jsObject"
+                binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == reference
             }
         }
 
-        if !hasJSObjectProperty {
-            members.append(DeclSyntax("\(raw: memberAccessModifier)let jsObject: JSObject"))
+        if !hasReferenceProperty {
+            members.append(DeclSyntax("\(raw: memberAccessModifier)let \(raw: reference): \(raw: referenceType)"))
         }
 
         let hasUnsafelyWrappingInit = existingMembers.contains { member in
@@ -81,15 +85,27 @@ extension JSClassMacro: MemberMacro {
             guard let firstParam = parameters.first else { return false }
             let externalName = firstParam.firstName.text
             let internalName = firstParam.secondName?.text
-            return externalName == "unsafelyWrapping" && internalName == "jsObject"
+            return externalName == "unsafelyWrapping" && internalName == reference
         }
 
         if !hasUnsafelyWrappingInit {
             members.append(
                 DeclSyntax(
                     """
-                    \(raw: memberAccessModifier)init(unsafelyWrapping jsObject: JSObject) {
-                        self.jsObject = jsObject
+                    \(raw: memberAccessModifier)init(unsafelyWrapping \(raw: reference): \(raw: isNoncopyable ? "consuming " : "")\(raw: referenceType)) {
+                        self.\(raw: reference) = \(raw: reference)
+                    }
+                    """
+                )
+            )
+        }
+
+        if isNoncopyable {
+            members.append(
+                DeclSyntax(
+                    """
+                    \(raw: memberAccessModifier)consuming func takeJSRef() -> JSUniqueRef {
+                        jsRef
                     }
                     """
                 )
@@ -109,23 +125,34 @@ extension JSClassMacro: ExtensionMacro {
         in context: some MacroExpansionContext
     ) throws -> [ExtensionDeclSyntax] {
         guard let structDecl = declaration.as(StructDeclSyntax.self) else { return [] }
-        guard !protocols.isEmpty else { return [] }
         if let accessLevel = accessLevel(from: structDecl.modifiers),
             accessLevel == .private || accessLevel == .fileprivate
         {
             return []
         }
 
-        // Do not add extension if the struct already conforms to _JSBridgedClass
+        let bridgedProtocol = JSMacroHelper.isNoncopyable(structDecl) ? "_JSUniqueBridgedClass" : "_JSBridgedClass"
+
+        // Do not add extension if the struct already conforms to the protocol
         if let clause = structDecl.inheritanceClause,
-            clause.inheritedTypes.contains(where: { $0.type.trimmed.description == "_JSBridgedClass" })
+            clause.inheritedTypes.contains(where: { $0.type.trimmed.description == bridgedProtocol })
         {
             return []
         }
 
-        let conformanceList = protocols.map { $0.trimmed.description }.joined(separator: ", ")
+        // `protocols` lists the protocols `@JSClass` can add that the struct does not conform to yet,
+        // including the one that does not apply to it.
+        guard
+            protocols.contains(where: { type in
+                let name = type.trimmedDescription
+                return name == bridgedProtocol || name.hasSuffix(".\(bridgedProtocol)")
+            })
+        else {
+            return []
+        }
+
         return [
-            try ExtensionDeclSyntax("extension \(type.trimmed): \(raw: conformanceList) {}")
+            try ExtensionDeclSyntax("extension \(type.trimmed): \(raw: bridgedProtocol) {}")
         ]
     }
 

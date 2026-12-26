@@ -5408,6 +5408,69 @@
       },
       {
         "constructor" : {
+          "abiName" : "bjs_JSUniqueRefOwner_init",
+          "effects" : {
+            "isAsync" : false,
+            "isStatic" : false,
+            "isThrows" : false
+          },
+          "parameters" : [
+            {
+              "label" : "_",
+              "name" : "ref",
+              "type" : {
+                "jsUniqueRef" : {
+
+                }
+              }
+            }
+          ]
+        },
+        "methods" : [
+          {
+            "abiName" : "bjs_JSUniqueRefOwner_replace",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "name" : "replace",
+            "parameters" : [
+              {
+                "label" : "with",
+                "name" : "ref",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "nullable" : {
+                "_0" : {
+                  "jsUniqueRef" : {
+
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          }
+        ],
+        "name" : "JSUniqueRefOwner",
+        "properties" : [
+
+        ],
+        "swiftCallName" : "JSUniqueRefOwner"
+      },
+      {
+        "constructor" : {
           "abiName" : "bjs_OptionalHolder_init",
           "effects" : {
             "isAsync" : false,
@@ -8733,6 +8796,239 @@
             "associatedValues" : [
 
             ],
+            "name" : "default"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "class"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "plain"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "KeywordMode",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "KeywordMode",
+        "tsFullPath" : "KeywordMode"
+      },
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "default"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "return"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "plain"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "KeywordTheme",
+        "rawType" : "String",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "KeywordTheme",
+        "tsFullPath" : "KeywordTheme"
+      },
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ],
+            "name" : "default"
+          },
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              }
+            ],
+            "name" : "case"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "KeywordPayload",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "KeywordPayload",
+        "tsFullPath" : "KeywordPayload"
+      },
+      {
+        "cases" : [
+
+        ],
+        "emitStyle" : "const",
+        "name" : "EnumBacktickedCaseExports",
+        "staticMethods" : [
+          {
+            "abiName" : "bjs_EnumBacktickedCaseExports_static_roundTripKeywordMode",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : true,
+              "isThrows" : false
+            },
+            "name" : "roundTripKeywordMode",
+            "namespace" : [
+              "EnumBacktickedCaseExports"
+            ],
+            "parameters" : [
+              {
+                "defaultValue" : {
+                  "enumCase" : {
+                    "_0" : "KeywordMode",
+                    "_1" : "default"
+                  }
+                },
+                "label" : "_",
+                "name" : "value",
+                "type" : {
+                  "caseEnum" : {
+                    "_0" : "KeywordMode"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "caseEnum" : {
+                "_0" : "KeywordMode"
+              }
+            },
+            "staticContext" : {
+              "namespaceEnum" : {
+                "_0" : "EnumBacktickedCaseExports"
+              }
+            }
+          },
+          {
+            "abiName" : "bjs_EnumBacktickedCaseExports_static_roundTripKeywordTheme",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : true,
+              "isThrows" : false
+            },
+            "name" : "roundTripKeywordTheme",
+            "namespace" : [
+              "EnumBacktickedCaseExports"
+            ],
+            "parameters" : [
+              {
+                "defaultValue" : {
+                  "enumCase" : {
+                    "_0" : "KeywordTheme",
+                    "_1" : "default"
+                  }
+                },
+                "label" : "_",
+                "name" : "value",
+                "type" : {
+                  "rawValueEnum" : {
+                    "_0" : "KeywordTheme",
+                    "_1" : "String"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "rawValueEnum" : {
+                "_0" : "KeywordTheme",
+                "_1" : "String"
+              }
+            },
+            "staticContext" : {
+              "namespaceEnum" : {
+                "_0" : "EnumBacktickedCaseExports"
+              }
+            }
+          },
+          {
+            "abiName" : "bjs_EnumBacktickedCaseExports_static_roundTripKeywordPayload",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : true,
+              "isThrows" : false
+            },
+            "name" : "roundTripKeywordPayload",
+            "namespace" : [
+              "EnumBacktickedCaseExports"
+            ],
+            "parameters" : [
+              {
+                "label" : "_",
+                "name" : "value",
+                "type" : {
+                  "associatedValueEnum" : {
+                    "_0" : "KeywordPayload"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "associatedValueEnum" : {
+                "_0" : "KeywordPayload"
+              }
+            },
+            "staticContext" : {
+              "namespaceEnum" : {
+                "_0" : "EnumBacktickedCaseExports"
+              }
+            }
+          }
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "EnumBacktickedCaseExports",
+        "tsFullPath" : "EnumBacktickedCaseExports"
+      },
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+
+            ],
             "name" : "north"
           },
           {
@@ -8941,7 +9237,7 @@
 
             ],
             "name" : "expired",
-            "rawValue" : "1234567890"
+            "rawValue" : "18446744073709551615"
           }
         ],
         "emitStyle" : "const",
@@ -11459,6 +11755,102 @@
                 "_0" : {
                   "isSigned" : false,
                   "width" : "w64"
+                }
+              }
+            },
+            "staticContext" : {
+              "namespaceEnum" : {
+                "_0" : "IntegerTypesSupportExports"
+              }
+            }
+          },
+          {
+            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripOptionalUInt32",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : true,
+              "isThrows" : false
+            },
+            "name" : "roundTripOptionalUInt32",
+            "namespace" : [
+              "IntegerTypesSupportExports"
+            ],
+            "parameters" : [
+              {
+                "label" : "_",
+                "name" : "v",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : false,
+                          "width" : "w32"
+                        }
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "nullable" : {
+                "_0" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : false,
+                      "width" : "w32"
+                    }
+                  }
+                },
+                "_1" : "null"
+              }
+            },
+            "staticContext" : {
+              "namespaceEnum" : {
+                "_0" : "IntegerTypesSupportExports"
+              }
+            }
+          },
+          {
+            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripUInt64Array",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : true,
+              "isThrows" : false
+            },
+            "name" : "roundTripUInt64Array",
+            "namespace" : [
+              "IntegerTypesSupportExports"
+            ],
+            "parameters" : [
+              {
+                "label" : "_",
+                "name" : "v",
+                "type" : {
+                  "array" : {
+                    "_0" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : false,
+                          "width" : "w64"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "array" : {
+                "_0" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : false,
+                      "width" : "w64"
+                    }
+                  }
                 }
               }
             },
@@ -18664,6 +19056,500 @@
         }
       },
       {
+        "abiName" : "bjs_readJSUniqueRef",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "readJSUniqueRef",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "integer" : {
+            "_0" : {
+              "isSigned" : true,
+              "width" : "word"
+            }
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_dropJSUniqueRef",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "dropJSUniqueRef",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "void" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripJSUniqueRef",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripJSUniqueRef",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripOptionalJSUniqueRef",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripOptionalJSUniqueRef",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsUniqueRef" : {
+
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "nullable" : {
+            "_0" : {
+              "jsUniqueRef" : {
+
+              }
+            },
+            "_1" : "null"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_throwOrRoundTripJSUniqueRef",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "throwOrRoundTripJSUniqueRef",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          },
+          {
+            "label" : "shouldThrow",
+            "name" : "shouldThrow",
+            "type" : {
+              "bool" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_readNoncopyableNode",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "readNoncopyableNode",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "node",
+            "type" : {
+              "jsUniqueRef" : {
+                "_0" : "NoncopyableNode"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "integer" : {
+            "_0" : {
+              "isSigned" : true,
+              "width" : "word"
+            }
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_makeNoncopyableNode",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "makeNoncopyableNode",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "value",
+            "type" : {
+              "integer" : {
+                "_0" : {
+                  "isSigned" : true,
+                  "width" : "word"
+                }
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+            "_0" : "NoncopyableNode"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripNoncopyableNode",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripNoncopyableNode",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "node",
+            "type" : {
+              "jsUniqueRef" : {
+                "_0" : "NoncopyableNode"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+            "_0" : "NoncopyableNode"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripOptionalNoncopyableNode",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripOptionalNoncopyableNode",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "node",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsUniqueRef" : {
+                    "_0" : "NoncopyableNode"
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "nullable" : {
+            "_0" : {
+              "jsUniqueRef" : {
+                "_0" : "NoncopyableNode"
+              }
+            },
+            "_1" : "null"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_callNoncopyableCallback",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "callNoncopyableCallback",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "body",
+            "type" : {
+              "closure" : {
+                "_0" : {
+                  "isAsync" : false,
+                  "isThrows" : true,
+                  "mangleName" : "20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV",
+                  "moduleName" : "BridgeJSRuntimeTests",
+                  "parameters" : [
+                    {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  ],
+                  "returnType" : {
+                    "jsUniqueRef" : {
+
+                    }
+                  },
+                  "sendingParameters" : false
+                },
+                "useJSTypedClosure" : false
+              }
+            }
+          },
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_callNoncopyableAsyncCallback",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "callNoncopyableAsyncCallback",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "body",
+            "type" : {
+              "closure" : {
+                "_0" : {
+                  "consumingParameterIndices" : [
+                    0
+                  ],
+                  "isAsync" : true,
+                  "isThrows" : true,
+                  "mangleName" : "20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV",
+                  "moduleName" : "BridgeJSRuntimeTests",
+                  "parameters" : [
+                    {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  ],
+                  "returnType" : {
+                    "jsUniqueRef" : {
+
+                    }
+                  },
+                  "sendingParameters" : false
+                },
+                "useJSTypedClosure" : false
+              }
+            }
+          },
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripJSUniqueRefAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripJSUniqueRefAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripOptionalNodeAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "roundTripOptionalNodeAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "node",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsUniqueRef" : {
+                    "_0" : "NoncopyableNode"
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "nullable" : {
+            "_0" : {
+              "jsUniqueRef" : {
+                "_0" : "NoncopyableNode"
+              }
+            },
+            "_1" : "null"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_readNoncopyableNodesAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "readNoncopyableNodesAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "first",
+            "type" : {
+              "jsUniqueRef" : {
+                "_0" : "NoncopyableNode"
+              }
+            }
+          },
+          {
+            "label" : "_",
+            "name" : "second",
+            "type" : {
+              "jsUniqueRef" : {
+                "_0" : "NoncopyableNode"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "integer" : {
+            "_0" : {
+              "isSigned" : true,
+              "width" : "word"
+            }
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_dropAndThrowAsync",
+        "effects" : {
+          "isAsync" : true,
+          "isStatic" : false,
+          "isThrows" : true
+        },
+        "name" : "dropAndThrowAsync",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "ref",
+            "type" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsUniqueRef" : {
+
+          }
+        }
+      },
+      {
         "abiName" : "bjs_roundTripPointerFields",
         "effects" : {
           "isAsync" : false,
@@ -18857,6 +19743,31 @@
         "returnType" : {
           "swiftStruct" : {
             "_0" : "PublicPoint"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripPublicSize",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripPublicSize",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "size",
+            "type" : {
+              "swiftStruct" : {
+                "_0" : "PublicSize"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "swiftStruct" : {
+            "_0" : "PublicSize"
           }
         }
       },
@@ -21160,6 +22071,36 @@
           }
         ],
         "swiftCallName" : "PublicPoint"
+      },
+      {
+        "explicitAccessControl" : "public",
+        "methods" : [
+
+        ],
+        "name" : "PublicSize",
+        "properties" : [
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "name" : "width",
+            "type" : {
+              "double" : {
+
+              }
+            }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "name" : "height",
+            "type" : {
+              "double" : {
+
+              }
+            }
+          }
+        ],
+        "swiftCallName" : "PublicSize"
       },
       {
         "methods" : [
@@ -23892,6 +24833,27 @@
 
                   }
                 }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsAsyncResolveUnloweredStringArray",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "array" : {
+                    "_0" : {
+                      "string" : {
+
+                      }
+                    }
+                  }
+                }
               }
             ]
           }
@@ -24740,6 +25702,52 @@
                   "isStatic" : false,
                   "isThrows" : true
                 },
+                "name" : "jsMakeOptionalBoolNegate",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "closure" : {
+                    "_0" : {
+                      "isAsync" : false,
+                      "isThrows" : false,
+                      "mangleName" : "20BridgeJSRuntimeTestsSqSb_SqSb",
+                      "moduleName" : "BridgeJSRuntimeTests",
+                      "parameters" : [
+                        {
+                          "nullable" : {
+                            "_0" : {
+                              "bool" : {
+
+                              }
+                            },
+                            "_1" : "null"
+                          }
+                        }
+                      ],
+                      "returnType" : {
+                        "nullable" : {
+                          "_0" : {
+                            "bool" : {
+
+                            }
+                          },
+                          "_1" : "null"
+                        }
+                      },
+                      "sendingParameters" : false
+                    },
+                    "useJSTypedClosure" : false
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
                 "name" : "jsCallTwice",
                 "parameters" : [
                   {
@@ -25400,6 +26408,120 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+
+            ],
+            "methods" : [
+
+            ],
+            "name" : "EnumBacktickedCaseImports",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsRoundTripKeywordMode",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "caseEnum" : {
+                        "_0" : "KeywordMode"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "caseEnum" : {
+                    "_0" : "KeywordMode"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsRoundTripKeywordTheme",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "rawValueEnum" : {
+                        "_0" : "KeywordTheme",
+                        "_1" : "String"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "rawValueEnum" : {
+                    "_0" : "KeywordTheme",
+                    "_1" : "String"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsKeywordThemeRawValue",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "rawValueEnum" : {
+                        "_0" : "KeywordTheme",
+                        "_1" : "String"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "string" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "runJsEnumBacktickedCaseTests",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "void" : {
+
                   }
                 }
               }
@@ -27657,6 +28779,20 @@
                     }
                   }
                 }
+              },
+              {
+                "accessLevel" : "internal",
+                "name" : "peer",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSClassWithArrayMembers"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
               }
             ],
             "methods" : [
@@ -27757,6 +28893,35 @@
 
                   }
                 }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "isPeer",
+                "parameters" : [
+                  {
+                    "name" : "other",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsObject" : {
+                            "_0" : "JSClassWithArrayMembers"
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "bool" : {
+
+                  }
+                }
               }
             ],
             "name" : "JSClassWithArrayMembers",
@@ -27789,6 +28954,21 @@
 
                       }
                     }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "functionName" : "peer_set",
+                "name" : "peer",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSClassWithArrayMembers"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               }
@@ -27850,6 +29030,74 @@
                 "returnType" : {
                   "jsObject" : {
                     "_0" : "JSClassWithArrayMembers"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "roundTripOptionalJSClass",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsObject" : {
+                            "_0" : "JSClassWithArrayMembers"
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSClassWithArrayMembers"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "roundTripUndefinedOrJSClass",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsObject" : {
+                            "_0" : "JSClassWithArrayMembers"
+                          }
+                        },
+                        "_1" : "undefined"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSClassWithArrayMembers"
+                      }
+                    },
+                    "_1" : "undefined"
                   }
                 }
               }
@@ -28366,6 +29614,504 @@
             "constructor" : {
               "accessLevel" : "internal",
               "parameters" : [
+                {
+                  "name" : "ref",
+                  "type" : {
+                    "jsUniqueRef" : {
+
+                    }
+                  }
+                }
+              ]
+            },
+            "getters" : [
+              {
+                "accessLevel" : "internal",
+                "name" : "ref",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "methods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "exchange",
+                "parameters" : [
+                  {
+                    "name" : "ref",
+                    "type" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              }
+            ],
+            "name" : "JSUniqueRefHolder",
+            "setters" : [
+              {
+                "accessLevel" : "internal",
+                "functionName" : "ref_set",
+                "name" : "ref",
+                "type" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              }
+            ],
+            "staticMethods" : [
+
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "constructor" : {
+              "accessLevel" : "internal",
+              "parameters" : [
+                {
+                  "name" : "value",
+                  "type" : {
+                    "integer" : {
+                      "_0" : {
+                        "isSigned" : true,
+                        "width" : "word"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "getters" : [
+              {
+                "accessLevel" : "internal",
+                "name" : "value",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ],
+            "isNoncopyable" : true,
+            "methods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "takeNext",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsUniqueRef" : {
+                        "_0" : "NoncopyableNode"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "exchangeNext",
+                "parameters" : [
+                  {
+                    "name" : "next",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsUniqueRef" : {
+                            "_0" : "NoncopyableNode"
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsUniqueRef" : {
+                        "_0" : "NoncopyableNode"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "sumAsync",
+                "parameters" : [
+                  {
+                    "name" : "other",
+                    "type" : {
+                      "jsUniqueRef" : {
+                        "_0" : "NoncopyableNode"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "fail",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+                    "_0" : "NoncopyableNode"
+                  }
+                }
+              }
+            ],
+            "name" : "NoncopyableNode",
+            "setters" : [
+              {
+                "accessLevel" : "internal",
+                "functionName" : "value_set",
+                "name" : "value",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "functionName" : "next_set",
+                "name" : "next",
+                "type" : {
+                  "jsUniqueRef" : {
+                    "_0" : "NoncopyableNode"
+                  }
+                }
+              }
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "make",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+                    "_0" : "NoncopyableNode"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+
+            ],
+            "methods" : [
+
+            ],
+            "name" : "JSUniqueRefSupportImports",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "makeObject",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "readValue",
+                "parameters" : [
+                  {
+                    "name" : "ref",
+                    "type" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "consumeValue",
+                "parameters" : [
+                  {
+                    "name" : "ref",
+                    "type" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "roundTripOptional",
+                "parameters" : [
+                  {
+                    "name" : "ref",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsUniqueRef" : {
+
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "throwInsteadOfReturning",
+                "parameters" : [
+                  {
+                    "name" : "ref",
+                    "type" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "readValuesAsync",
+                "parameters" : [
+                  {
+                    "name" : "ref",
+                    "type" : {
+                      "jsUniqueRef" : {
+
+                      }
+                    }
+                  },
+                  {
+                    "name" : "optional",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsUniqueRef" : {
+
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "liveReferenceCount",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "runJSUniqueRefExportTests",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "void" : {
+
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "constructor" : {
+              "accessLevel" : "internal",
+              "parameters" : [
 
               ]
             },
@@ -28537,6 +30283,441 @@
             "methods" : [
 
             ],
+            "name" : "NoncopyableClosureAsyncImports",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "callBorrowing",
+                "parameters" : [
+                  {
+                    "name" : "body",
+                    "type" : {
+                      "closure" : {
+                        "_0" : {
+                          "isAsync" : false,
+                          "isThrows" : false,
+                          "mangleName" : "20BridgeJSRuntimeTests11JSUniqueRefV_Si",
+                          "moduleName" : "BridgeJSRuntimeTests",
+                          "parameters" : [
+                            {
+                              "jsUniqueRef" : {
+
+                              }
+                            }
+                          ],
+                          "returnType" : {
+                            "integer" : {
+                              "_0" : {
+                                "isSigned" : true,
+                                "width" : "word"
+                              }
+                            }
+                          },
+                          "sendingParameters" : false
+                        },
+                        "useJSTypedClosure" : true
+                      }
+                    }
+                  },
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "callConsuming",
+                "parameters" : [
+                  {
+                    "name" : "body",
+                    "type" : {
+                      "closure" : {
+                        "_0" : {
+                          "consumingParameterIndices" : [
+                            0
+                          ],
+                          "isAsync" : false,
+                          "isThrows" : false,
+                          "mangleName" : "20BridgeJSRuntimeTestsSq15NoncopyableNodeVn_Sq15NoncopyableNodeV",
+                          "moduleName" : "BridgeJSRuntimeTests",
+                          "parameters" : [
+                            {
+                              "nullable" : {
+                                "_0" : {
+                                  "jsUniqueRef" : {
+                                    "_0" : "NoncopyableNode"
+                                  }
+                                },
+                                "_1" : "null"
+                              }
+                            }
+                          ],
+                          "returnType" : {
+                            "nullable" : {
+                              "_0" : {
+                                "jsUniqueRef" : {
+                                  "_0" : "NoncopyableNode"
+                                }
+                              },
+                              "_1" : "null"
+                            }
+                          },
+                          "sendingParameters" : false
+                        },
+                        "useJSTypedClosure" : true
+                      }
+                    }
+                  },
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "makeBorrowingCallback",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "closure" : {
+                    "_0" : {
+                      "isAsync" : false,
+                      "isThrows" : false,
+                      "mangleName" : "20BridgeJSRuntimeTests15NoncopyableNodeV_11JSUniqueRefV",
+                      "moduleName" : "BridgeJSRuntimeTests",
+                      "parameters" : [
+                        {
+                          "jsUniqueRef" : {
+                            "_0" : "NoncopyableNode"
+                          }
+                        }
+                      ],
+                      "returnType" : {
+                        "jsUniqueRef" : {
+
+                        }
+                      },
+                      "sendingParameters" : false
+                    },
+                    "useJSTypedClosure" : false
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "makeConsumingCallback",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "closure" : {
+                    "_0" : {
+                      "consumingParameterIndices" : [
+                        0
+                      ],
+                      "isAsync" : false,
+                      "isThrows" : false,
+                      "mangleName" : "20BridgeJSRuntimeTestsSq11JSUniqueRefVn_Sq11JSUniqueRefV",
+                      "moduleName" : "BridgeJSRuntimeTests",
+                      "parameters" : [
+                        {
+                          "nullable" : {
+                            "_0" : {
+                              "jsUniqueRef" : {
+
+                              }
+                            },
+                            "_1" : "null"
+                          }
+                        }
+                      ],
+                      "returnType" : {
+                        "nullable" : {
+                          "_0" : {
+                            "jsUniqueRef" : {
+
+                            }
+                          },
+                          "_1" : "null"
+                        }
+                      },
+                      "sendingParameters" : false
+                    },
+                    "useJSTypedClosure" : false
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "callAsyncClosure",
+                "parameters" : [
+                  {
+                    "name" : "body",
+                    "type" : {
+                      "closure" : {
+                        "_0" : {
+                          "consumingParameterIndices" : [
+                            0
+                          ],
+                          "isAsync" : true,
+                          "isThrows" : false,
+                          "mangleName" : "20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV",
+                          "moduleName" : "BridgeJSRuntimeTests",
+                          "parameters" : [
+                            {
+                              "jsUniqueRef" : {
+
+                              }
+                            }
+                          ],
+                          "returnType" : {
+                            "jsUniqueRef" : {
+
+                            }
+                          },
+                          "sendingParameters" : false
+                        },
+                        "useJSTypedClosure" : true
+                      }
+                    }
+                  },
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "makeObjectAsync",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "roundTripNodeAsync",
+                "parameters" : [
+                  {
+                    "name" : "node",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "jsUniqueRef" : {
+                            "_0" : "NoncopyableNode"
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsUniqueRef" : {
+                        "_0" : "NoncopyableNode"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "rejectAsync",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "jsUniqueRef" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : true,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "runExportTests",
+                "parameters" : [
+
+                ],
+                "returnType" : {
+                  "void" : {
+
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+              {
+                "accessLevel" : "internal",
+                "name" : "value",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "bool" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "methods" : [
+
+            ],
+            "name" : "OptionalBoolHolder",
+            "setters" : [
+              {
+                "accessLevel" : "internal",
+                "functionName" : "value_set",
+                "name" : "value",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "bool" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "staticMethods" : [
+
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+
+            ],
+            "methods" : [
+
+            ],
             "name" : "OptionalSupportImports",
             "setters" : [
 
@@ -28619,6 +30800,103 @@
                       }
                     },
                     "_1" : "undefined"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsRoundTripOptionalBoolNull",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "bool" : {
+
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "bool" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsRoundTripOptionalBoolUndefined",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "bool" : {
+
+                          }
+                        },
+                        "_1" : "undefined"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "nullable" : {
+                    "_0" : {
+                      "bool" : {
+
+                      }
+                    },
+                    "_1" : "undefined"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsMakeOptionalBoolHolder",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "nullable" : {
+                        "_0" : {
+                          "bool" : {
+
+                          }
+                        },
+                        "_1" : "null"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+                    "_0" : "OptionalBoolHolder"
                   }
                 }
               },

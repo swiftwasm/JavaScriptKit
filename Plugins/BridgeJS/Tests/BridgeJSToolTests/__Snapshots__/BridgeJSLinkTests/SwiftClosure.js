@@ -257,7 +257,7 @@ export async function createInstantiator(options, swift) {
                 i64Stack.push(v);
             },
             lift: () => {
-                const int = i64Stack.pop();
+                const int = BigInt.asUintN(64, i64Stack.pop());
                 return int;
             },
         },
@@ -1286,7 +1286,7 @@ export async function createInstantiator(options, swift) {
                     const callback = swift.memory.getObject(callbackId);
                     let ret = callback(param0IsSome ? param0WrappedValue !== 0 : null);
                     const isSome = ret != null;
-                    bjs["swift_js_return_optional_bool"](isSome ? 1 : 0, isSome ? (ret ? 1 : 0) : 0);
+                    return isSome ? (ret ? 1 : 0) : -1;
                 } catch (error) {
                     setException(error);
                 }
@@ -1391,7 +1391,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     const callback = swift.memory.getObject(callbackId);
                     const string = decodeString(param0Word0, param0Word1, param0Word2);
-                    Promise.resolve(callback(string)).then(resolve, reject);
+                    Promise.resolve(callback(string)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -1418,7 +1418,7 @@ export async function createInstantiator(options, swift) {
                 const reject = swift.memory.getObject(rejectRef);
                 try {
                     const callback = swift.memory.getObject(callbackId);
-                    Promise.resolve(callback(param0 !== 0)).then(resolve, reject);
+                    Promise.resolve(callback(param0 !== 0)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -1444,7 +1444,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     const callback = swift.memory.getObject(callbackId);
                     const string = decodeString(param0Word0, param0Word1, param0Word2);
-                    Promise.resolve(callback(string)).then(resolve, reject);
+                    Promise.resolve(callback(string)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -1466,7 +1466,7 @@ export async function createInstantiator(options, swift) {
                 try {
                     const callback = swift.memory.getObject(callbackId);
                     const string = decodeString(param0Word0, param0Word1, param0Word2);
-                    Promise.resolve(callback(string)).then(resolve, reject);
+                    Promise.resolve(callback(string)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }

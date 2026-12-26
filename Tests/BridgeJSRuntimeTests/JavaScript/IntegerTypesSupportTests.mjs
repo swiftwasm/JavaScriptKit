@@ -63,6 +63,10 @@ export function runJsIntegerTypesSupportTests(rootExports) {
     const int64Max = (1n << 63n) - 1n;
     const uint64Max = (1n << 64n) - 1n;
 
+    assert.deepEqual(exports.roundTripUInt64Array([0n, uint64Max]), [0n, uint64Max]);
+    assert.equal(exports.roundTripOptionalUInt32(uint32Max), uint32Max);
+    assert.equal(exports.roundTripOptionalUInt32(null), null);
+
     for (const v of [0, 1, -1, int32Min, int32Max]) {
         assert.equal(exports.roundTripInt(v), v);
     }

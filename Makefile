@@ -1,5 +1,6 @@
 SWIFT_SDK_ID ?=
 BUILD_SYSTEM ?= swiftbuild
+CONFIGURATION ?= debug
 ifeq ($(JAVASCRIPTKIT_DISABLE_TRACING_TRAIT),1)
 	TRACING_ARGS :=
 else
@@ -20,7 +21,8 @@ unittest:
 	swift package --build-system "$(BUILD_SYSTEM)" --swift-sdk "$(SWIFT_SDK_ID)" \
 	    $(TRACING_ARGS) \
 	    --disable-sandbox \
-	    js test --prelude ./Tests/prelude.mjs -Xnode --expose-gc
+	    $(if $(filter release,$(CONFIGURATION)),-Xswiftc -enable-testing) \
+	    js test -c "$(CONFIGURATION)" --prelude ./Tests/prelude.mjs -Xnode --expose-gc
 
 .PHONY: regenerate_swiftpm_resources
 regenerate_swiftpm_resources:

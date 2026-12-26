@@ -2,6 +2,10 @@ export class JSClassWithArrayMembers {
     constructor(numbers, labels) {
         this.numbers = numbers;
         this.labels = labels;
+        this.peer = null;
+    }
+    isPeer(other) {
+        return this.peer === other;
     }
     concatNumbers(values) {
         return [...this.numbers, ...values];
@@ -22,6 +26,18 @@ export function getImports(importsContext) {
     return {
         makeJSClassWithArrayMembers: (numbers, labels) => {
             return new JSClassWithArrayMembers(numbers, labels);
+        },
+        roundTripOptionalJSClass: (value) => {
+            if (value !== null && !(value instanceof JSClassWithArrayMembers)) {
+                throw new Error("Expected JSClassWithArrayMembers or null");
+            }
+            return value;
+        },
+        roundTripUndefinedOrJSClass: (value) => {
+            if (value !== undefined && !(value instanceof JSClassWithArrayMembers)) {
+                throw new Error("Expected JSClassWithArrayMembers or undefined");
+            }
+            return value;
         },
     };
 }

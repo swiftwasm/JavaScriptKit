@@ -28,6 +28,15 @@ export function getImports(importsContext) {
         jsRoundTripOptionalNumberUndefined: (v) => {
             return v === undefined ? undefined : v;
         },
+        jsRoundTripOptionalBoolNull: (v) => {
+            return v ?? null;
+        },
+        jsRoundTripOptionalBoolUndefined: (v) => {
+            return v === undefined ? undefined : v;
+        },
+        jsMakeOptionalBoolHolder: (value) => {
+            return { value };
+        },
         jsRoundTripOptionalStringNull: (v) => {
             return v ?? null;
         },

@@ -2,9 +2,19 @@ import XCTest
 import JavaScriptKit
 import JavaScriptEventLoop
 
+@JSClass struct OptionalBoolHolder {
+    @JSGetter var value: Bool?
+    @JSSetter func setValue(_ value: Bool?) throws(JSException)
+}
+
 @JSClass struct OptionalSupportImports {
     @JSFunction static func jsRoundTripOptionalNumberNull(_ value: Int?) throws -> Int?
     @JSFunction static func jsRoundTripOptionalNumberUndefined(_ value: JSUndefinedOr<Int>) throws -> JSUndefinedOr<Int>
+    @JSFunction static func jsRoundTripOptionalBoolNull(_ value: Bool?) throws(JSException) -> Bool?
+    @JSFunction static func jsRoundTripOptionalBoolUndefined(
+        _ value: JSUndefinedOr<Bool>
+    ) throws(JSException) -> JSUndefinedOr<Bool>
+    @JSFunction static func jsMakeOptionalBoolHolder(_ value: Bool?) throws(JSException) -> OptionalBoolHolder
     @JSFunction static func jsRoundTripOptionalStringNull(_ name: String?) throws -> String?
     @JSFunction static func jsRoundTripOptionalStringUndefined(
         _ name: JSUndefinedOr<String>
@@ -66,6 +76,26 @@ final class OptionalSupportTests: XCTestCase {
 
     func testRoundTripOptionalNumberUndefined() throws {
         try roundTripTest(OptionalSupportImports.jsRoundTripOptionalNumberUndefined, 42)
+    }
+
+    func testRoundTripOptionalBoolNull() throws {
+        try XCTAssertNil(OptionalSupportImports.jsRoundTripOptionalBoolNull(nil))
+        try XCTAssertEqual(OptionalSupportImports.jsRoundTripOptionalBoolNull(true), true)
+        try XCTAssertEqual(OptionalSupportImports.jsRoundTripOptionalBoolNull(false), false)
+    }
+
+    func testRoundTripOptionalBoolUndefined() throws {
+        try roundTripTest(OptionalSupportImports.jsRoundTripOptionalBoolUndefined, true)
+        try roundTripTest(OptionalSupportImports.jsRoundTripOptionalBoolUndefined, false)
+    }
+
+    func testOptionalBoolGetter() throws {
+        let holder = try OptionalSupportImports.jsMakeOptionalBoolHolder(true)
+        XCTAssertEqual(try holder.value, true)
+        try holder.setValue(false)
+        XCTAssertEqual(try holder.value, false)
+        try holder.setValue(nil)
+        XCTAssertNil(try holder.value)
     }
 
     func testRoundTripOptionalJSValueArrayNull() throws {

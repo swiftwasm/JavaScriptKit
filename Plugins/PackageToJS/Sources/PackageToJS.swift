@@ -361,11 +361,19 @@ final class DefaultPackagingSystem: PackagingSystem {
     func wasmOpt(_ arguments: [String], input: String, output: String) throws {
         guard let wasmOpt = try? which("wasm-opt") else {
             _ = warnMissingWasmOpt
-            // Remove existing output file if it exists (to match wasm-opt behavior)
-            if FileManager.default.fileExists(atPath: output) {
-                try FileManager.default.removeItem(atPath: output)
+            var module = try Data(contentsOf: URL(fileURLWithPath: input))
+            do {
+                // Remove the debug info that wasm-opt would not keep with the same arguments
+                module = try removeCustomSections(moduleBytes: module) { name in
+                    if name == "name" {
+                        return !arguments.contains("--debuginfo")
+                    }
+                    return name.hasPrefix(".debug_") && arguments.contains("--strip-dwarf")
+                }
+            } catch {
+                printWarning("Warning: Failed to remove debug info from \(input): \(error)")
             }
-            try FileManager.default.copyItem(atPath: input, toPath: output)
+            try module.write(to: URL(fileURLWithPath: output))
             return
         }
         try runCommand(wasmOpt, arguments + ["-o", output, input])

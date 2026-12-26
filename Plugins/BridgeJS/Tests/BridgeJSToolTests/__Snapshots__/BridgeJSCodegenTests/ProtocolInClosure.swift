@@ -30,6 +30,7 @@ private enum _BJS_Closure_10TestModule10RenderableP_10RenderableP {
             let param0ObjectId = _bridgeJSUnwrapProtocolExportable(param0, "Renderable").bridgeJSLowerAsProtocolReturn()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModule10RenderableP_10RenderableP(callbackValue, param0ObjectId)
+            _swift_js_trap_on_exception()
             return AnyRenderable.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -94,6 +95,7 @@ private enum _BJS_Closure_10TestModule10RenderableP_SS {
             let param0ObjectId = _bridgeJSUnwrapProtocolExportable(param0, "Renderable").bridgeJSLowerAsProtocolReturn()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModule10RenderableP_SS(callbackValue, param0ObjectId)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -163,6 +165,7 @@ private enum _BJS_Closure_10TestModuleSq10RenderableP_SS {
             }
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuleSq10RenderableP_SS(callbackValue, param0IsSome, param0ObjectId)
+            _swift_js_trap_on_exception()
             return String.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -226,6 +229,7 @@ private enum _BJS_Closure_10TestModuley_10RenderableP {
             #if arch(wasm32)
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModuley_10RenderableP(callbackValue)
+            _swift_js_trap_on_exception()
             return AnyRenderable.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")
@@ -261,6 +265,7 @@ extension Renderable where Self: _BridgedSwiftProtocolWrapper {
     func render() -> String {
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         let ret = bjs_Renderable_render(jsObjectValue)
+        _swift_js_trap_on_exception()
         return String.bridgeJSLiftReturn(ret)
     }
 }

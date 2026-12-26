@@ -17,6 +17,8 @@
 @preconcurrency import var Musl.stderr
 #elseif canImport(Android)
 @preconcurrency import var Android.stderr
+#elseif os(Windows)
+@preconcurrency import var Foundation.stderr
 #endif
 
 import PackagePlugin

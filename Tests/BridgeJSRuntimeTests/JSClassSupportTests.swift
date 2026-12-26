@@ -10,6 +10,9 @@ import JavaScriptKit
     @JSFunction func concatNumbers(_ values: [Int]) throws(JSException) -> [Int]
     @JSFunction func concatLabels(_ values: [String]) throws(JSException) -> [String]
     @JSFunction func firstLabel(_ values: [String]) throws(JSException) -> String
+    @JSGetter var peer: JSClassWithArrayMembers?
+    @JSSetter func setPeer(_ value: JSClassWithArrayMembers?) throws(JSException)
+    @JSFunction func isPeer(_ other: JSClassWithArrayMembers?) throws(JSException) -> Bool
 }
 
 @JSClass struct JSClassSupportImports {
@@ -17,6 +20,12 @@ import JavaScriptKit
         _ numbers: [Int],
         _ labels: [String]
     ) throws(JSException) -> JSClassWithArrayMembers
+    @JSFunction static func roundTripOptionalJSClass(
+        _ value: JSClassWithArrayMembers?
+    ) throws(JSException) -> JSClassWithArrayMembers?
+    @JSFunction static func roundTripUndefinedOrJSClass(
+        _ value: JSUndefinedOr<JSClassWithArrayMembers>
+    ) throws(JSException) -> JSUndefinedOr<JSClassWithArrayMembers>
 }
 
 final class JSClassSupportTests: XCTestCase {
@@ -37,5 +46,31 @@ final class JSClassSupportTests: XCTestCase {
         XCTAssertEqual(try host.concatLabels(["delta", "epsilon"]), ["gamma", "delta", "epsilon"])
         XCTAssertEqual(try host.firstLabel([]), "gamma")
         XCTAssertEqual(try host.firstLabel(["zeta"]), "zeta")
+    }
+
+    func testOptionalJSClassImportParameters() throws {
+        let host = try JSClassSupportImports.makeJSClassWithArrayMembers([1], ["a"])
+        let other = try JSClassSupportImports.makeJSClassWithArrayMembers([2], ["b"])
+
+        XCTAssertNil(try JSClassSupportImports.roundTripOptionalJSClass(nil))
+        XCTAssertEqual(try JSClassSupportImports.roundTripOptionalJSClass(host)?.labels, ["a"])
+
+        if case .value = try JSClassSupportImports.roundTripUndefinedOrJSClass(.undefined) {
+            XCTFail("Expected undefined")
+        }
+        guard case .value(let roundTripped) = try JSClassSupportImports.roundTripUndefinedOrJSClass(.value(other))
+        else {
+            return XCTFail("Expected defined value")
+        }
+        XCTAssertEqual(try roundTripped.labels, ["b"])
+
+        XCTAssertNil(try host.peer)
+        try host.setPeer(other)
+        XCTAssertEqual(try host.peer?.labels, ["b"])
+        XCTAssertTrue(try host.isPeer(other))
+        XCTAssertFalse(try host.isPeer(nil))
+        try host.setPeer(nil)
+        XCTAssertNil(try host.peer)
+        XCTAssertTrue(try host.isPeer(nil))
     }
 }

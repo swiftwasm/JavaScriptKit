@@ -30,6 +30,7 @@ private enum _BJS_Closure_10TestModule8Workshop5BenchC_8Workshop5BenchC {
             let param0Pointer = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
             let ret = invoke_js_callback_TestModule_10TestModule8Workshop5BenchC_8Workshop5BenchC(callbackValue, param0Pointer)
+            _swift_js_trap_on_exception()
             return Workshop.Bench.bridgeJSLiftReturn(ret)
             #else
             fatalError("Only available on WebAssembly")

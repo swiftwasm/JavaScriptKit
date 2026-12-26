@@ -32,6 +32,24 @@ extension _JSBridgedClass {
     }
 }
 
+/// A protocol that `~Copyable` `@JSClass` structs conform to.
+///
+/// The conformance is automatically synthesized by `@JSClass`. `JSUniqueRef` conforms too, as a wrapper of itself.
+///
+/// The bridging methods must not be requirements of this protocol. Requirements are public, which would let
+/// code without the BridgeJS SPI create a second owner of a reference.
+public protocol _JSUniqueBridgedClass: ~Copyable {
+    /// The reference to the wrapped JavaScript object, owned by this instance.
+    var jsRef: JSUniqueRef { get }
+
+    /// Create an instance that takes over the given reference.
+    /// You may assume that the referenced object is an instance of the JavaScript class this type wraps.
+    init(unsafelyWrapping jsRef: consuming JSUniqueRef)
+
+    /// Returns the reference, ending the lifetime of this instance without releasing the JavaScript object.
+    consuming func takeJSRef() -> JSUniqueRef
+}
+
 /// Conform to this protocol when your Swift class wraps a JavaScript class.
 public protocol JSBridgedClass: JSBridgedType, _JSBridgedClass {
     /// The constructor function for the JavaScript class

@@ -251,7 +251,7 @@ export async function createInstantiator(options, swift) {
                 i64Stack.push(v);
             },
             lift: () => {
-                const int = i64Stack.pop();
+                const int = BigInt.asUintN(64, i64Stack.pop());
                 return int;
             },
         },
@@ -1065,7 +1065,7 @@ export async function createInstantiator(options, swift) {
                 const reject = swift.memory.getObject(rejectRef);
                 try {
                     const string = decodeString(keyWord0, keyWord1, keyWord2);
-                    Promise.resolve(swift.memory.getObject(self).loadLabel(string)).then(resolve, reject);
+                    Promise.resolve(swift.memory.getObject(self).loadLabel(string)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -1074,7 +1074,7 @@ export async function createInstantiator(options, swift) {
                 const resolve = swift.memory.getObject(resolveRef);
                 const reject = swift.memory.getObject(rejectRef);
                 try {
-                    Promise.resolve(swift.memory.getObject(self).reset()).then(resolve, reject);
+                    Promise.resolve(swift.memory.getObject(self).reset()).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -1083,7 +1083,7 @@ export async function createInstantiator(options, swift) {
                 const resolve = swift.memory.getObject(resolveRef);
                 const reject = swift.memory.getObject(rejectRef);
                 try {
-                    Promise.resolve(swift.memory.getObject(self).fetchCount()).then(resolve, reject);
+                    Promise.resolve(swift.memory.getObject(self).fetchCount()).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }

@@ -19,25 +19,29 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     internal static var constructor: JSObject { _constructor.wrappedValue }
     private static let _constructor = LazyThreadLocal(initialize: { JSObject.global.Object.object! })
 
+    /// The reference this object owns. Releasing it is left to `JSUniqueRef`'s `deinit`.
     @usableFromInline
-    internal var _id: JavaScriptObjectRef
+    internal var _ref: JSUniqueRef
 
     #if _runtime(_multithreaded)
-    package let ownerTid: Int32
+    package var ownerTid: Int32 { _ref.ownerTid }
     #endif
 
     @_spi(JSObject_id)
     @_spi(BridgeJS)
     @inlinable
-    public var id: JavaScriptObjectRef { _id }
+    public var id: JavaScriptObjectRef { _ref._id }
 
+    /// Creates an object that takes over the reference `ref` owns.
+    public init(_ ref: consuming JSUniqueRef) {
+        self._ref = ref
+    }
+
+    /// Creates an object that takes over `id`, a reference the caller owns.
     @_spi(JSObject_id)
     @_spi(BridgeJS)
-    public init(id: JavaScriptObjectRef) {
-        self._id = id
-        #if _runtime(_multithreaded)
-        self.ownerTid = swjs_get_worker_thread_id_cached()
-        #endif
+    public convenience init(id: JavaScriptObjectRef) {
+        self.init(JSUniqueRef(adopting: id))
     }
 
     /// Creates an empty JavaScript object.
@@ -241,7 +245,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
         }
     }
 
-    #if !hasFeature(Embedded)
+    #if !hasFeature(Embedded) || compiler(>=6.4)
     /// A modifier to call methods as throwing methods capturing `this`
     ///
     ///
@@ -281,25 +285,15 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
         JSObject(id: _JS_Predef_Value_Global)
     })
 
-    deinit {
-        #if _runtime(_multithreaded)
-        if ownerTid != swjs_get_worker_thread_id_cached() {
-            // If the object is not owned by the current thread
-            swjs_release_remote(ownerTid, id)
-            return
-        }
-        #endif
-        swjs_release(id)
-    }
-
-    /// Returns a Boolean value indicating whether two values point to same objects.
+    /// Returns a Boolean value indicating whether two values point to same objects, using the `===` operator in JS.
     ///
     /// - Parameters:
     ///   - lhs: A object to compare.
     ///   - rhs: Another object to compare.
     public static func == (lhs: JSObject, rhs: JSObject) -> Bool {
         assertSameOwnerThread(lhs: lhs, rhs: rhs, hint: "comparing two JSObjects for equality")
-        return lhs.id == rhs.id
+        lhs.assertOnOwnerThread(hint: "comparing two JSObjects for equality")
+        return swjs_value_strict_equals(lhs.id, rhs.id)
     }
 
     public static func construct(from value: JSValue) -> Self? {
@@ -328,18 +322,7 @@ extension JSObject: CustomStringConvertible {
     public var description: String { self.toString!().string! }
 }
 
-extension JSObject: Hashable {
-    /// Hashes the essential components of this value by feeding them into the
-    /// given hasher.
-    ///
-    /// - Parameter hasher: The hasher to use when combining the components
-    ///   of this instance.
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-}
-
-#if !hasFeature(Embedded)
+#if !hasFeature(Embedded) || compiler(>=6.4)
 /// A `JSObject` wrapper that enables throwing method calls capturing `this`.
 /// Exceptions produced by JavaScript functions will be thrown as `JSValue`.
 @dynamicMemberLookup

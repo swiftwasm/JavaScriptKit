@@ -65,7 +65,7 @@ struct ImportEntry: Codable {
 /// Parse state for WebAssembly parsing
 private class ParseState {
     private let moduleBytes: Data
-    private var offset: Int
+    private(set) var offset: Int
 
     init(moduleBytes: Data) {
         self.moduleBytes = moduleBytes
@@ -219,6 +219,35 @@ func parseImports(moduleBytes: Data) throws -> [ImportEntry] {
     }
 
     return []
+}
+
+/// Returns the WebAssembly module without the custom sections whose name matches the predicate.
+/// - Parameters:
+///   - moduleBytes: The WebAssembly module bytes
+///   - shouldRemove: Whether to remove the custom section with the given name
+/// - Returns: The module bytes, with every other section unchanged
+/// - Throws: ParseError if the module bytes are invalid
+func removeCustomSections(moduleBytes: Data, where shouldRemove: (String) -> Bool) throws -> Data {
+    let parseState = ParseState(moduleBytes: moduleBytes)
+    try parseMagicNumber(parseState)
+    try parseVersion(parseState)
+
+    var result = Data(moduleBytes[..<parseState.offset])
+
+    while parseState.hasMoreBytes() {
+        let sectionStart = parseState.offset
+        let sectionId = try parseState.readByte()
+        let sectionSize = try parseState.readUnsignedLEB128()
+        let sectionEnd = parseState.offset + Int(sectionSize)
+
+        let isRemoved = sectionId == 0 ? shouldRemove(try parseState.readName()) : false
+        try parseState.skipBytes(sectionEnd - parseState.offset)
+        if !isRemoved {
+            result.append(moduleBytes[sectionStart..<sectionEnd])
+        }
+    }
+
+    return result
 }
 
 private func parseMagicNumber(_ parseState: ParseState) throws {

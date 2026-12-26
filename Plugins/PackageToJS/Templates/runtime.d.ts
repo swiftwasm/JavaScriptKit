@@ -2,7 +2,6 @@ type ref = number;
 type pointer = number;
 
 declare class JSObjectSpace {
-    private _slotByValue;
     private _values;
     private _stateBySlot;
     private _freeSlotStack;
@@ -213,6 +212,10 @@ declare class SwiftRuntime {
 }
 declare class UnsafeEventLoopYield extends Error {
 }
+declare class ProcessExit extends Error {
+    readonly code: number;
+    constructor(code: number);
+}
 
-export { SwiftRuntime };
+export { ProcessExit, SwiftRuntime };
 export type { SwiftRuntimeOptions, SwiftRuntimeThreadChannel };

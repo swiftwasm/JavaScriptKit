@@ -483,7 +483,7 @@ export async function createInstantiator(options, swift) {
                 const resolve = swift.memory.getObject(resolveRef);
                 const reject = swift.memory.getObject(rejectRef);
                 try {
-                    Promise.resolve(imports.asyncReturnVoid()).then(resolve, reject);
+                    Promise.resolve(imports.asyncReturnVoid()).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -492,7 +492,7 @@ export async function createInstantiator(options, swift) {
                 const resolve = swift.memory.getObject(resolveRef);
                 const reject = swift.memory.getObject(rejectRef);
                 try {
-                    Promise.resolve(imports.asyncRoundTripInt(v)).then(resolve, reject);
+                    Promise.resolve(imports.asyncRoundTripInt(v)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -502,7 +502,7 @@ export async function createInstantiator(options, swift) {
                 const reject = swift.memory.getObject(rejectRef);
                 try {
                     const string = decodeString(vWord0, vWord1, vWord2);
-                    Promise.resolve(imports.asyncRoundTripString(string)).then(resolve, reject);
+                    Promise.resolve(imports.asyncRoundTripString(string)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -511,7 +511,7 @@ export async function createInstantiator(options, swift) {
                 const resolve = swift.memory.getObject(resolveRef);
                 const reject = swift.memory.getObject(rejectRef);
                 try {
-                    Promise.resolve(imports.asyncRoundTripBool(v !== 0)).then(resolve, reject);
+                    Promise.resolve(imports.asyncRoundTripBool(v !== 0)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -520,7 +520,7 @@ export async function createInstantiator(options, swift) {
                 const resolve = swift.memory.getObject(resolveRef);
                 const reject = swift.memory.getObject(rejectRef);
                 try {
-                    Promise.resolve(imports.asyncRoundTripDouble(v)).then(resolve, reject);
+                    Promise.resolve(imports.asyncRoundTripDouble(v)).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }
@@ -529,7 +529,7 @@ export async function createInstantiator(options, swift) {
                 const resolve = swift.memory.getObject(resolveRef);
                 const reject = swift.memory.getObject(rejectRef);
                 try {
-                    Promise.resolve(imports.asyncRoundTripJSObject(swift.memory.getObject(v))).then(resolve, reject);
+                    Promise.resolve(imports.asyncRoundTripJSObject(swift.memory.getObject(v))).then(resolve).catch(reject);
                 } catch (error) {
                     reject(error);
                 }

@@ -6,6 +6,7 @@ import Testing
     private func sig(async a: Bool, throws t: Bool) -> ClosureSignature {
         ClosureSignature(
             parameters: [.integer(.int)],
+            consumingParameterIndices: [],
             returnType: .integer(.int),
             moduleName: "M",
             isAsync: a,
@@ -26,5 +27,17 @@ import Testing
         } else {
             Issue.record("expected both Ya and K in async-throws mangle")
         }
+    }
+
+    @Test func ownershipDisambiguatesMangle() {
+        func mangle(consuming indices: [Int]) -> String {
+            ClosureSignature(
+                parameters: [.jsUniqueRef(nil), .jsUniqueRef(nil)],
+                consumingParameterIndices: indices,
+                returnType: .void,
+                moduleName: "M"
+            ).mangleName
+        }
+        #expect(Set([mangle(consuming: []), mangle(consuming: [0]), mangle(consuming: [1])]).count == 3)
     }
 }

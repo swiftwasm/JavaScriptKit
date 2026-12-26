@@ -50,6 +50,9 @@ export function getImports(importsContext) {
         jsAsyncReturnNonPromise: (v) => {
             return v;
         },
+        jsAsyncResolveUnloweredStringArray: () => {
+            return Promise.resolve([Symbol("not a string")]);
+        },
     };
 }
 

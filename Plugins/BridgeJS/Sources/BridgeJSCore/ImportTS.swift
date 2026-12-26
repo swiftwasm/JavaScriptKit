@@ -286,8 +286,12 @@ public struct ImportTS {
                 }
             }
 
-            if !effects.isAsync && (context == .importTS || effects.isThrows) {
-                body.write("if let error = _swift_js_take_exception() { throw error }")
+            if !effects.isAsync {
+                if context == .importTS || effects.isThrows {
+                    body.write("if let error = _swift_js_take_exception() { throw error }")
+                } else {
+                    body.write("_swift_js_trap_on_exception()")
+                }
             }
         }
 
@@ -348,10 +352,13 @@ public struct ImportTS {
                 )
             } else {
                 let resolveSwiftType = returnType.closureSwiftType
+                let ownership = returnType.isNoncopyable ? "consuming " : ""
+                let awaitPromise =
+                    returnType.isNoncopyable ? "_bjs_awaitNoncopyablePromise" : "_bjs_awaitPromise"
                 let resolveFactory =
-                    "makeResolveClosure: { JSTypedClosure<(sending \(resolveSwiftType)) -> Void>.sending($0) }"
+                    "makeResolveClosure: { JSTypedClosure<(\(ownership)sending \(resolveSwiftType)) -> Void>.sending($0) }"
                 body.write(
-                    "let resolved = \(tryKeyword) await _bjs_awaitPromise(\(resolveFactory), \(rejectFactory)) { resolveRef, rejectRef in"
+                    "let resolved = \(tryKeyword) await \(awaitPromise)(\(resolveFactory), \(rejectFactory)) { resolveRef, rejectRef in"
                 )
             }
             body.indent {
@@ -479,7 +486,8 @@ public struct ImportTS {
     }
 
     func renderSwiftType(_ type: ImportedTypeSkeleton, topLevelDecls: inout [DeclSyntax]) throws -> [DeclSyntax] {
-        let selfParameter = Parameter(label: nil, name: "self", type: .jsObject(nil))
+        let referenceType: BridgeType = type.isNoncopyable == true ? .jsUniqueRef(nil) : .jsObject(nil)
+        let selfParameter = Parameter(label: nil, name: "self", type: referenceType)
         var decls: [DeclSyntax] = []
 
         func renderMethod(method: ImportedFunctionSkeleton) throws -> [DeclSyntax] {
@@ -540,7 +548,7 @@ public struct ImportTS {
                 moduleName: moduleName,
                 abiName: constructor.abiName(context: type),
                 effects: effects,
-                returnType: .jsObject(nil)
+                returnType: referenceType
             )
             for param in constructor.parameters {
                 try builder.lowerParameter(param: param)
@@ -553,7 +561,7 @@ public struct ImportTS {
                 builder.renderThunkDecl(
                     name: Self.thunkName(type: type),
                     parameters: constructor.parameters,
-                    returnType: .jsObject(nil),
+                    returnType: referenceType,
                     effects: effects,
                     genericParameters: constructor.genericParameters ?? []
                 )
@@ -800,6 +808,8 @@ struct SwiftSignatureBuilder {
         switch type {
         case .closure(_, useJSTypedClosure: false):
             return "@escaping \(type.swiftType)"
+        case _ where type.isNoncopyable:
+            return "borrowing \(type.swiftType)"
         default:
             return buildTypeSyntax(from: type)
         }
@@ -895,12 +905,12 @@ enum SwiftCodePattern {
             """
     }
 
-    /// Builds a function declaration with @_expose/@_cdecl attributes and conditional compilation
+    /// Builds the source of a function declaration with @_expose/@_cdecl attributes and conditional compilation
     static func buildExposedFunctionDecl(
         abiName: String,
         signature: String,
         body: (CodeFragmentPrinter) -> Void
-    ) -> DeclSyntax {
+    ) -> String {
         let printer = CodeFragmentPrinter()
         printer.write(buildExposeAttributes(abiName: abiName))
         printer.write("public func _\(abiName)\(signature) {")
@@ -908,7 +918,7 @@ enum SwiftCodePattern {
             buildWasmConditionalCompilation(printer: printer, wasmBody: body)
         }
         printer.write("}")
-        return "\(raw: printer.lines.joined(separator: "\n"))"
+        return printer.lines.joined(separator: "\n")
     }
 
     /// Builds the @_extern attribute for WebAssembly extern function declarations
@@ -948,7 +958,7 @@ extension BridgeType {
         case .float: return .float
         case .double: return .double
         case .string: return .string
-        case .jsObject: return .jsObject
+        case .jsObject, .jsUniqueRef: return .jsObject
         case .jsValue: return .jsValue
         case .void: return .void
         case .closure:
@@ -1017,7 +1027,7 @@ extension BridgeType {
         case .float: return .float
         case .double: return .double
         case .string: return .string
-        case .jsObject: return .jsObject
+        case .jsObject, .jsUniqueRef: return .jsObject
         case .jsValue: return .jsValue
         case .void: return .void
         case .closure:
@@ -1046,8 +1056,9 @@ extension BridgeType {
         case .nullable(let wrappedType, _):
             // jsObject uses the stack ABI for optionals — the thunk returns void and the
             // value (plus isSome discriminator) flows through the stacks.
-            if case .jsObject = wrappedType {
-                return LiftingReturnInfo(valueToLift: nil)
+            switch wrappedType {
+            case .jsObject, .jsUniqueRef: return LiftingReturnInfo(valueToLift: nil)
+            default: break
             }
             let wrappedInfo = try wrappedType.liftingReturnInfo(context: context)
             return LiftingReturnInfo(valueToLift: wrappedInfo.valueToLift)

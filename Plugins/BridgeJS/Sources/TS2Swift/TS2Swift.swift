@@ -5,7 +5,6 @@
 @preconcurrency import struct Foundation.URL
 @preconcurrency import struct Foundation.Data
 @preconcurrency import struct Foundation.ObjCBool
-@preconcurrency import func Foundation.kill
 @preconcurrency import var Foundation.SIGINT
 @preconcurrency import var Foundation.SIGTERM
 import protocol Dispatch.DispatchSourceSignal
@@ -15,6 +14,8 @@ import SwiftSyntax
 
 #if os(Windows)
 import WinSDK
+#else
+@preconcurrency import func Foundation.kill
 #endif
 #if canImport(BridgeJSCore)
 import BridgeJSCore

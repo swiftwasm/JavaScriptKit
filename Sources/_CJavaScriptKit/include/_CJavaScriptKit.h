@@ -266,6 +266,13 @@ IMPORT_JS_FUNCTION(swjs_instanceof, bool, (const JavaScriptObjectRef obj,
 /// @result Return `true` if `lhs` is `==` to `rhs`. Return `false` if not.
 IMPORT_JS_FUNCTION(swjs_value_equals, bool, (const JavaScriptObjectRef lhs, const JavaScriptObjectRef rhs))
 
+/// Performs "===" comparison, a.k.a the "Strict Equality Comparison" algorithm defined in the ECMAScript.
+///
+/// @param lhs The left-hand side value to compare.
+/// @param rhs The right-hand side value to compare.
+/// @result Return `true` if `lhs` is `===` to `rhs`. Return `false` if not.
+IMPORT_JS_FUNCTION(swjs_value_strict_equals, bool, (const JavaScriptObjectRef lhs, const JavaScriptObjectRef rhs))
+
 /// Creates a JavaScript thunk function that calls Swift side closure.
 /// See also comments on JSFunction.swift
 ///
@@ -308,6 +315,12 @@ IMPORT_JS_FUNCTION(swjs_load_typed_array, void, (const JavaScriptObjectRef ref, 
 ///
 /// @param ref The target JavaScript object.
 IMPORT_JS_FUNCTION(swjs_release, void, (const JavaScriptObjectRef ref))
+
+/// Ends the program with `code` when it runs without a WASI implementation.
+/// The JavaScript side throws or stops the process, so this doesn't return.
+///
+/// @param code The exit code.
+IMPORT_JS_FUNCTION(swjs_proc_exit, void, (const int code))
 
 /// Decrements reference count of `ref` retained by `SwiftRuntimeHeap` in `object_tid` thread.
 ///

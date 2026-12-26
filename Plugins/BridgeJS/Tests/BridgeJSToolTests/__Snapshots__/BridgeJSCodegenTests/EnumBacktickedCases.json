@@ -1,0 +1,281 @@
+{
+  "exported" : {
+    "aliases" : [
+
+    ],
+    "classes" : [
+
+    ],
+    "enums" : [
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "default"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "class"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "plain"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "KeywordMode",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "KeywordMode",
+        "tsFullPath" : "KeywordMode"
+      },
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "default"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "return"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "plain"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "KeywordTheme",
+        "rawType" : "String",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "KeywordTheme",
+        "tsFullPath" : "KeywordTheme"
+      },
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ],
+            "name" : "default"
+          },
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              }
+            ],
+            "name" : "case"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "KeywordPayload",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "KeywordPayload",
+        "tsFullPath" : "KeywordPayload"
+      }
+    ],
+    "exposeToGlobal" : false,
+    "functions" : [
+      {
+        "abiName" : "bjs_roundTripKeywordMode",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripKeywordMode",
+        "parameters" : [
+          {
+            "defaultValue" : {
+              "enumCase" : {
+                "_0" : "KeywordMode",
+                "_1" : "default"
+              }
+            },
+            "label" : "_",
+            "name" : "value",
+            "type" : {
+              "caseEnum" : {
+                "_0" : "KeywordMode"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "caseEnum" : {
+            "_0" : "KeywordMode"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripKeywordTheme",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripKeywordTheme",
+        "parameters" : [
+          {
+            "defaultValue" : {
+              "enumCase" : {
+                "_0" : "KeywordTheme",
+                "_1" : "default"
+              }
+            },
+            "label" : "_",
+            "name" : "value",
+            "type" : {
+              "rawValueEnum" : {
+                "_0" : "KeywordTheme",
+                "_1" : "String"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "rawValueEnum" : {
+            "_0" : "KeywordTheme",
+            "_1" : "String"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_roundTripKeywordPayload",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripKeywordPayload",
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "value",
+            "type" : {
+              "associatedValueEnum" : {
+                "_0" : "KeywordPayload"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "associatedValueEnum" : {
+            "_0" : "KeywordPayload"
+          }
+        }
+      }
+    ],
+    "protocols" : [
+
+    ],
+    "structs" : [
+
+    ]
+  },
+  "imported" : {
+    "children" : [
+      {
+        "functions" : [
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "jsRoundTripKeywordMode",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "caseEnum" : {
+                    "_0" : "KeywordMode"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "caseEnum" : {
+                "_0" : "KeywordMode"
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "jsRoundTripKeywordTheme",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "rawValueEnum" : {
+                    "_0" : "KeywordTheme",
+                    "_1" : "String"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "rawValueEnum" : {
+                "_0" : "KeywordTheme",
+                "_1" : "String"
+              }
+            }
+          }
+        ],
+        "types" : [
+
+        ]
+      }
+    ]
+  },
+  "moduleName" : "TestModule",
+  "usedExternalModules" : [
+
+  ]
+}

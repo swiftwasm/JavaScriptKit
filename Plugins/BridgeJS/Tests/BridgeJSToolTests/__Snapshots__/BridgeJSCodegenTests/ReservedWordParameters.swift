@@ -29,6 +29,7 @@ private enum _BJS_Closure_10TestModuley_y {
             #if arch(wasm32)
             let callbackValue = callback.bridgeJSLowerParameter()
             invoke_js_callback_TestModule_10TestModuley_y(callbackValue)
+            _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -66,6 +67,7 @@ extension ReservedWordDelegate where Self: _BridgedSwiftProtocolWrapper {
             let jsObjectValue = jsObject.bridgeJSLowerParameter()
             bjs_ReservedWordDelegate_handle(jsObjectValue, inValue, forWord0, forWord1, forWord2, defaultValue)
         }
+        _swift_js_trap_on_exception()
     }
 }
 
@@ -94,6 +96,7 @@ extension BacktickedLabelDelegate where Self: _BridgedSwiftProtocolWrapper {
         let inValue = `in`.bridgeJSLowerParameter()
         let jsObjectValue = jsObject.bridgeJSLowerParameter()
         bjs_BacktickedLabelDelegate_handle(jsObjectValue, inValue)
+        _swift_js_trap_on_exception()
     }
 }
 

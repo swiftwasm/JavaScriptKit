@@ -83,6 +83,23 @@ const { exports } = await init({
 
 **If you chose global or module-backed lookup:** Do not pass the class in `getImports()`; the runtime resolves it from `globalThis` or the copied module.
 
+## Noncopyable wrappers
+
+Declare the struct `~Copyable` to make each value own its reference to the JavaScript object directly, without the Swift heap allocation and reference counting of a ``JSObject``. The reference is released when the value is destroyed.
+
+```swift
+@JSClass struct Node: ~Copyable {
+    @JSFunction init(_ name: String) throws(JSException)
+    @JSGetter var name: String
+    @JSFunction func append(_ child: borrowing Node) throws(JSException)
+    @JSFunction func firstChild() throws(JSException) -> Node?
+}
+```
+
+- Swift requires parameters of such a type to be `borrowing` or `consuming`. A `borrowing` parameter lends the reference for the call; a `consuming` one releases it when the call returns.
+- The wrapper has a `jsRef` property of type ``JSUniqueRef`` instead of `jsObject`. `JSObject(node.takeJSRef())` converts a wrapper to a `JSObject`.
+- `@JSGetter` cannot read a property whose type is a noncopyable wrapper, because Swift does not allow a throwing getter of a noncopyable type. <doc:Supported-Types> lists where these types can be used.
+
 ## Macro options
 
 For optional parameters (`jsName`, `from`, etc.), see the API reference: ``JSClass(jsName:from:)``, ``JSFunction(jsName:from:)``, ``JSGetter(jsName:from:)``, and ``JSSetter(jsName:from:)``.
