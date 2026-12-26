@@ -44,16 +44,6 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
         self.init(JSUniqueRef(adopting: id))
     }
 
-    /// Replaces a placeholder reference of 0 with `id`, a reference the caller owns.
-    ///
-    /// For subclasses that need `self` before they can create their JavaScript object.
-    internal func _replacePlaceholderRef(with id: JavaScriptObjectRef) {
-        var ref = JSUniqueRef(adopting: id)
-        swap(&_ref, &ref)
-        let placeholder = ref.unsafeTake()
-        assert(placeholder == 0, "replaced a reference other than the placeholder")
-    }
-
     /// Creates an empty JavaScript object.
     public convenience init() {
         self.init(id: swjs_create_object())

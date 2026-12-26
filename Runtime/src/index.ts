@@ -712,6 +712,9 @@ export class SwiftRuntime {
                 const func = (...args: any[]) =>
                     this.callHostFunction(host_func_id, line, fileString, args);
                 const func_ref = this.memory.retain(func);
+                // A oneshot closure frees itself when called. This covers the ones
+                // that JavaScript drops without calling.
+                this.closureDeallocator?.track(func, host_func_id);
                 return func_ref;
             },
 
