@@ -4523,6 +4523,8 @@ extension BridgeType {
             return name
         case .unsafePointer:
             return "number"
+        case .span(let element, _):
+            return element.jsTypedArrayName
         case .nullable(let wrappedType, let kind):
             return "\(wrappedType.tsType) | \(kind.absenceLiteral)"
         case .caseEnum(let name):
@@ -4555,16 +4557,9 @@ extension BridgeType {
     }
 
     /// Maps JSTypedArray Swift typealias names to their JavaScript TypedArray constructor names.
-    private static let jsTypedArrayTSNames: [String: String] = [
-        "JSInt8Array": "Int8Array",
-        "JSUint8Array": "Uint8Array",
-        "JSInt16Array": "Int16Array",
-        "JSUint16Array": "Uint16Array",
-        "JSInt32Array": "Int32Array",
-        "JSUint32Array": "Uint32Array",
-        "JSFloat32Array": "Float32Array",
-        "JSFloat64Array": "Float64Array",
-    ]
+    private static let jsTypedArrayTSNames = Dictionary(
+        uniqueKeysWithValues: TypedArrayElement.allCases.map { ($0.swiftTypedArrayName, $0.jsTypedArrayName) }
+    )
 }
 
 extension WasmCoreType {

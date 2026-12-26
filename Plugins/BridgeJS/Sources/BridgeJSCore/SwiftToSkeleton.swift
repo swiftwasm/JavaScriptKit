@@ -418,30 +418,21 @@ public final class SwiftToSkeleton {
         return diagnostics
     }
 
-    private static let jsTypedArrayTypealiasNames: [String: String] = [
-        "Int8": "JSInt8Array",
-        "UInt8": "JSUint8Array",
-        "Int16": "JSInt16Array",
-        "UInt16": "JSUint16Array",
-        "Int32": "JSInt32Array",
-        "UInt32": "JSUint32Array",
-        "Float": "JSFloat32Array",
-        "Float32": "JSFloat32Array",
-        "Double": "JSFloat64Array",
-        "Float64": "JSFloat64Array",
-    ]
-
     /// - Parameter allowsNoncopyable: Whether the position `type` appears in can hold a noncopyable type.
     ///   Optionals inherit it from where they appear. Any other enclosing type is copyable and turns it off.
+    /// - Parameter allowsNonescapable: Whether the position `type` appears in can hold a nonescapable type.
+    ///   No enclosing type inherits it.
     func lookupType(
         for type: TypeSyntax,
         allowsNoncopyable: Bool,
+        allowsNonescapable: Bool = false,
         errors: inout [DiagnosticError]
     ) -> BridgeType? {
         if let attributedType = type.as(AttributedTypeSyntax.self) {
             return lookupType(
                 for: attributedType.baseType,
                 allowsNoncopyable: allowsNoncopyable,
+                allowsNonescapable: allowsNonescapable,
                 errors: &errors
             )
         }
@@ -458,7 +449,12 @@ public final class SwiftToSkeleton {
             tupleType.elements.count == 1,
             let element = tupleType.elements.first
         {
-            return lookupType(for: element.type, allowsNoncopyable: allowsNoncopyable, errors: &errors)
+            return lookupType(
+                for: element.type,
+                allowsNoncopyable: allowsNoncopyable,
+                allowsNonescapable: allowsNonescapable,
+                errors: &errors
+            )
         }
 
         // JSTypedArray<T>
@@ -467,9 +463,26 @@ public final class SwiftToSkeleton {
             let genericArgs = identifierType.genericArgumentClause?.arguments,
             genericArgs.count == 1,
             let elementName = genericArgs.first?.argument.as(IdentifierTypeSyntax.self)?.name.text,
-            let typealiasName = Self.jsTypedArrayTypealiasNames[elementName]
+            let element = TypedArrayElement(swiftType: elementName)
         {
-            return .jsObject(typealiasName)
+            return .jsObject(element.swiftTypedArrayName)
+        }
+
+        // Span<T>, MutableSpan<T>
+        if let spanType = Self.parseSpanType(type) {
+            guard allowsNonescapable else {
+                errors.append(
+                    DiagnosticError(
+                        node: type,
+                        message: "Nonescapable type '\(type.trimmedDescription)' is not supported in this position.",
+                        hint:
+                            "Use it as a parameter of a synchronous '@JSFunction' declaration, "
+                            + "or use 'JSTypedArray' instead"
+                    )
+                )
+                return nil
+            }
+            return spanType
         }
 
         if let identifierType = type.as(IdentifierTypeSyntax.self),
@@ -694,6 +707,7 @@ public final class SwiftToSkeleton {
             if let resolvedType = lookupType(
                 for: aliasDecl.initializer.value,
                 allowsNoncopyable: allowsNoncopyable,
+                allowsNonescapable: allowsNonescapable,
                 errors: &errors
             ) {
                 return resolvedType
@@ -934,6 +948,30 @@ public final class SwiftToSkeleton {
             return nil
         }
         return .alias(name: swiftCallName, underlying: targetType)
+    }
+
+    fileprivate static func parseSpanType(_ type: TypeSyntax) -> BridgeType? {
+        let name: String
+        let genericArgs: GenericArgumentListSyntax?
+        if let identifier = type.as(IdentifierTypeSyntax.self) {
+            name = identifier.name.text
+            genericArgs = identifier.genericArgumentClause?.arguments
+        } else if let member = type.as(MemberTypeSyntax.self),
+            member.baseType.as(IdentifierTypeSyntax.self)?.name.text == "Swift"
+        {
+            name = member.name.text
+            genericArgs = member.genericArgumentClause?.arguments
+        } else {
+            return nil
+        }
+        guard name == "Span" || name == "MutableSpan",
+            let genericArgs, genericArgs.count == 1,
+            let elementName = genericArgs.firstAsTypeSyntax?.as(IdentifierTypeSyntax.self)?.name.text,
+            let element = TypedArrayElement(swiftType: elementName)
+        else {
+            return nil
+        }
+        return .span(element, isMutable: name == "MutableSpan")
     }
 
     fileprivate static func parseUnsafePointerType(_ type: TypeSyntax) -> UnsafePointerType? {
@@ -3777,7 +3815,8 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
         }
         let parameters = parseParameters(
             from: initializer.signature.parameterClause,
-            genericParameterNames: genericParameterNames
+            genericParameterNames: genericParameterNames,
+            effects: effects
         )
         for genericName in genericParameterNames
         where !parameters.contains(where: { $0.type.referencedGenericName == genericName }) {
@@ -3837,7 +3876,8 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
 
         let parameters = parseParameters(
             from: node.signature.parameterClause,
-            genericParameterNames: genericParameterNames
+            genericParameterNames: genericParameterNames,
+            effects: effects
         )
         let returnType: BridgeType
         if let returnTypeSyntax = node.signature.returnClause?.type {
@@ -3973,7 +4013,8 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
     private func lookupTypeWithGenerics(
         for type: TypeSyntax,
         genericParameterNames: [String],
-        allowsNoncopyable: Bool
+        allowsNoncopyable: Bool,
+        allowsNonescapable: Bool = false
     ) -> BridgeType? {
         switch resolveGenericTypeReference(for: type, genericParameterNames: genericParameterNames) {
         case .resolved(let bridgeType):
@@ -3984,14 +4025,20 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
                 return nil
             }
             return withLookupErrors {
-                parent.lookupType(for: type, allowsNoncopyable: allowsNoncopyable, errors: &$0)
+                parent.lookupType(
+                    for: type,
+                    allowsNoncopyable: allowsNoncopyable,
+                    allowsNonescapable: allowsNonescapable,
+                    errors: &$0
+                )
             }
         }
     }
 
     private func parseParameters(
         from clause: FunctionParameterClauseSyntax,
-        genericParameterNames: [String] = []
+        genericParameterNames: [String] = [],
+        effects: Effects
     ) -> [Parameter] {
         clause.parameters.compactMap { param in
             let type = param.type
@@ -4008,7 +4055,9 @@ private final class ImportSwiftMacrosAPICollector: SyntaxAnyVisitor {
                 let bridgeType = lookupTypeWithGenerics(
                     for: type,
                     genericParameterNames: genericParameterNames,
-                    allowsNoncopyable: true
+                    allowsNoncopyable: true,
+                    // An async import can use its parameters after the call returns.
+                    allowsNonescapable: !effects.isAsync
                 )
             else {
                 return nil

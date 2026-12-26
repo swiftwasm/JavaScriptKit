@@ -681,6 +681,15 @@ struct IntrinsicJSFragment: Sendable {
             return [resultLabel]
         }
     )
+    static func spanLiftParameter(element: TypedArrayElement) -> IntrinsicJSFragment {
+        IntrinsicJSFragment(
+            parameters: ["spanAddress", "spanCount"],
+            printCode: { arguments, context in
+                let memory = JSGlueVariableScope.reservedMemory
+                return ["new \(element.jsTypedArrayName)(\(memory).buffer, \(arguments[0]) >>> 0, \(arguments[1]))"]
+            }
+        )
+    }
     static let stringLiftParameter = IntrinsicJSFragment(
         parameters: ["word0", "word1", "word2"],
         printCode: { arguments, context in
@@ -1769,6 +1778,7 @@ struct IntrinsicJSFragment: Sendable {
             return .identity
         case .string: return .stringLiftParameter
         case .jsObject, .jsUniqueRef: return .jsObjectLiftParameter
+        case .span(let element, _): return .spanLiftParameter(element: element)
         case .jsValue: return .jsValueLiftParameter
         case .swiftHeapObject(let name):
             return .swiftHeapObjectLiftParameter(name)
@@ -2856,7 +2866,7 @@ private extension BridgeType {
             return .inlineFlag
         case .closure:
             return .inlineFlag
-        case .swiftStruct, .array, .dictionary, .void, .namespaceEnum, .generic:
+        case .swiftStruct, .array, .dictionary, .void, .namespaceEnum, .generic, .span:
             return .stackABI
         case .nullable(let wrapped, _):
             return wrapped.optionalConvention
@@ -2954,7 +2964,7 @@ private extension BridgeType {
             return [("caseId", .i32)]
         case .closure:
             return [("funcRef", .i32)]
-        case .void, .namespaceEnum, .swiftStruct, .array, .dictionary, .generic:
+        case .void, .namespaceEnum, .swiftStruct, .array, .dictionary, .generic, .span:
             return []
         case .nullable(let wrapped, _):
             return wrapped.wasmParams

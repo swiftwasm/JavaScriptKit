@@ -230,6 +230,45 @@ public struct UnsafePointerType: Codable, Equatable, Hashable, Sendable {
     }
 }
 
+/// An element type of `JSTypedArray`, whose Swift and JavaScript memory layouts match.
+public enum TypedArrayElement: String, CaseIterable, Codable, Equatable, Hashable, Sendable {
+    case int8 = "Int8"
+    case uint8 = "UInt8"
+    case int16 = "Int16"
+    case uint16 = "UInt16"
+    case int32 = "Int32"
+    case uint32 = "UInt32"
+    case float = "Float"
+    case double = "Double"
+
+    public init?(swiftType: String) {
+        switch swiftType {
+        case "Float32": self = .float
+        case "Float64": self = .double
+        default: self.init(rawValue: swiftType)
+        }
+    }
+
+    public var swiftType: String { rawValue }
+
+    /// The name of the JavaScript TypedArray constructor.
+    public var jsTypedArrayName: String {
+        switch self {
+        case .int8: return "Int8Array"
+        case .uint8: return "Uint8Array"
+        case .int16: return "Int16Array"
+        case .uint16: return "Uint16Array"
+        case .int32: return "Int32Array"
+        case .uint32: return "Uint32Array"
+        case .float: return "Float32Array"
+        case .double: return "Float64Array"
+        }
+    }
+
+    /// The name of the `JSTypedArray` type alias in JavaScriptKit.
+    public var swiftTypedArrayName: String { "JS\(jsTypedArrayName)" }
+}
+
 /// JS semantics for optional/nullable types: which value represents "absent".
 public enum JSOptionalKind: String, Codable, Equatable, Hashable, Sendable {
     case null
@@ -315,6 +354,8 @@ public enum BridgeType: Codable, Equatable, Hashable, Sendable {
     /// JavaScript sees the same thing as for `jsObject`.
     case jsUniqueRef(String?)
     case unsafePointer(UnsafePointerType)
+    /// `Span`, or `MutableSpan` when `isMutable` is true. JavaScript sees a TypedArray view of Wasm memory.
+    case span(TypedArrayElement, isMutable: Bool)
     indirect case nullable(BridgeType, JSOptionalKind)
     indirect case array(BridgeType)
     indirect case dictionary(BridgeType)
@@ -2026,7 +2067,7 @@ extension BridgeType {
         case .array(let element): return .array(element.unaliased)
         case .dictionary(let value): return .dictionary(value.unaliased)
         case .bool, .integer, .float, .double, .string, .jsValue, .jsObject, .jsUniqueRef,
-            .swiftHeapObject, .unsafePointer, .swiftProtocol, .void,
+            .swiftHeapObject, .unsafePointer, .span, .swiftProtocol, .void,
             .caseEnum, .rawValueEnum, .associatedValueEnum, .swiftStruct,
             .namespaceEnum, .closure, .generic:
             return self
@@ -2048,6 +2089,8 @@ extension BridgeType {
             return .pointer
         case .unsafePointer:
             return .pointer
+        case .span:
+            return nil
         case .nullable:
             return nil
         case .caseEnum:
@@ -2090,6 +2133,7 @@ extension BridgeType {
     public var isNoncopyable: Bool {
         switch self {
         case .jsUniqueRef: return true
+        case .span(_, let isMutable): return isMutable
         case .nullable(let wrapped, _): return wrapped.isNoncopyable
         default: return false
         }
@@ -2150,6 +2194,9 @@ extension BridgeType {
                 return "\(kindCode)\(p.count)\(p)"
             }
             return kindCode
+        case .span(let element, let isMutable):
+            let name = isMutable ? "MutableSpan" : "Span"
+            return "\(name.count)\(name)Vy\(element.swiftType.count)\(element.swiftType)G"
         case .nullable(let wrapped, let kind):
             let prefix = kind == .null ? "Sq" : "Su"
             return "\(prefix)\(wrapped.mangleTypeName)"
