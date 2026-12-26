@@ -389,6 +389,98 @@ import Testing
             #expect(generated.contains("from \"node:path\""))
         }
     }
+
+    /// Targets without a BridgeJS skeleton can contribute hooks, and a hooks module can
+    /// import the files next to it.
+    @Test func instantiateHooksArePackaged() throws {
+        try withTemporaryDirectory { temporaryDirectory, _ in
+            let wasm = temporaryDirectory.appending(path: "main.wasm")
+            let plannerSource = temporaryDirectory.appending(path: "PackageToJS.swift")
+            let output = temporaryDirectory.appending(path: "output")
+            try Data([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]).write(to: wasm)
+            try Data().write(to: plannerSource)
+
+            let hooks = try ["First", "Second"].map { name in
+                let target = try makeTarget(
+                    named: name,
+                    in: temporaryDirectory,
+                    files: [
+                        "package-to-js.config.json": #"{ "instantiateHooks": "/JavaScript/hooks.js" }"#,
+                        "JavaScript/hooks.js": "import \"./data/data.js\";\n",
+                        "JavaScript/data/data.js": "export default \"\(name)\";\n",
+                    ]
+                )
+                return try #require(try InstantiateHooksInput.load(targetName: name, targetDirectory: target))
+            }
+            let planner = PackagingPlanner(
+                options: PackageToJS.PackageOptions(),
+                packageId: "test",
+                intermediatesDir: BuildPath(absolute: temporaryDirectory.appending(path: "intermediates").path),
+                selfPackageDir: BuildPath(absolute: ExampleTests.repoPath.path),
+                skeletons: [],
+                instantiateHooks: hooks,
+                outputDir: BuildPath(absolute: output.path),
+                wasmProductArtifact: BuildPath(absolute: wasm.path),
+                wasmFilename: "main.wasm",
+                configuration: "debug",
+                selfPath: BuildPath(absolute: plannerSource.path),
+                system: TestPackagingSystem()
+            )
+            var make = MiniMake(printProgress: { _, _ in })
+            let root = try planner.planBuild(
+                make: &make,
+                buildOptions: PackageToJS.BuildOptions(
+                    product: "test",
+                    noOptimize: false,
+                    debugInfoFormat: .none,
+                    packageOptions: PackageToJS.PackageOptions()
+                )
+            )
+            try make.build(output: root, scope: MiniMake.VariableScope(variables: [:]))
+
+            func content(_ path: String) throws -> String {
+                try String(contentsOf: output.appending(path: path), encoding: .utf8)
+            }
+            #expect(try content("bridge-js-modules/First/JavaScript/data/data.js") == "export default \"First\";\n")
+            #expect(try content("bridge-js-modules/Second/JavaScript/data/data.js") == "export default \"Second\";\n")
+            #expect(
+                try content("instantiate-hooks.js") == """
+                    import * as hooks0 from "./bridge-js-modules/First/JavaScript/hooks.js";
+                    import * as hooks1 from "./bridge-js-modules/Second/JavaScript/hooks.js";
+
+                    /** @type {Pick<import("./instantiate.d").InstantiateOptions, "addToCoreImports" | "instrumentInstance">[]} */
+                    export const instantiateHooks = [hooks0, hooks1];
+
+                    """
+            )
+        }
+    }
+
+    @Test(arguments: ["JavaScript/hooks.js", "/JavaScript/missing.js", "/hooks.js", "/./hooks.js"])
+    func invalidInstantiateHooksPath(path: String) throws {
+        try withTemporaryDirectory { temporaryDirectory, _ in
+            let target = try makeTarget(
+                named: "Target",
+                in: temporaryDirectory,
+                files: ["JavaScript/hooks.js": "", "hooks.js": ""]
+            )
+            let hooks = InstantiateHooksInput(targetName: "Target", targetDirectory: target, path: path)
+            #expect(throws: PackageToJSError.self) { try hooks.files() }
+        }
+    }
+
+    private func makeTarget(named name: String, in directory: URL, files: [String: String]) throws -> URL {
+        let target = directory.appending(path: name)
+        for (path, content) in files {
+            let file = target.appending(path: path)
+            try FileManager.default.createDirectory(
+                at: file.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
+            try Data(content.utf8).write(to: file)
+        }
+        return target
+    }
 }
 
 @Suite struct WasmFeaturesTests {
