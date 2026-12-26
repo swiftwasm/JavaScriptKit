@@ -231,6 +231,22 @@ import Testing
         }
     }
 
+    /// A module importing `names` from `module` as `() -> ()` functions, so that their glue isn't dropped as unused
+    private func wasmModule(importing names: [String], from module: String) -> Data {
+        func name(_ value: String) -> [UInt8] {
+            [UInt8(value.utf8.count)] + Array(value.utf8)
+        }
+        let typeSection: [UInt8] = [0x01, 0x60, 0x00, 0x00]
+        var importSection: [UInt8] = [UInt8(names.count)]
+        for importName in names {
+            importSection += name(module) + name(importName) + [0x00, 0x00]
+        }
+        var bytes: [UInt8] = [0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]
+        bytes += [0x01, UInt8(typeSection.count)] + typeSection
+        bytes += [0x02, UInt8(importSection.count)] + importSection
+        return Data(bytes)
+    }
+
     /// A bare specifier must not suppress copying of local modules that appear alongside it.
     @Test func mixedLocalAndBareModulesBothWork() throws {
         try withTemporaryDirectory { temporaryDirectory, _ in
@@ -267,7 +283,7 @@ import Testing
             )
             try JSONEncoder().encode(bridgeSkeleton).write(to: skeleton)
             try Data("export const value = 1;\n".utf8).write(to: module)
-            try Data([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]).write(to: wasm)
+            try wasmModule(importing: ["bjs_value", "bjs_basename"], from: "TestModule").write(to: wasm)
             try Data().write(to: plannerSource)
 
             let system = TestPackagingSystem()
@@ -340,7 +356,7 @@ import Testing
                 )
             )
             try JSONEncoder().encode(bridgeSkeleton).write(to: skeleton)
-            try Data([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]).write(to: wasm)
+            try wasmModule(importing: ["bjs_basename"], from: "TestModule").write(to: wasm)
             try Data().write(to: plannerSource)
 
             let system = TestPackagingSystem()
