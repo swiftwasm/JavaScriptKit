@@ -997,4 +997,21 @@ import Testing
             wrapperDiagnostics.description.contains("Noncopyable type 'Wrapper' is not supported in this position.")
         )
     }
+
+    @Test(arguments: [
+        "@JS func f(_ bytes: Span<UInt8>) {}",
+        "@JS struct S { var bytes: Span<UInt8> }",
+        "@JSFunction func f() throws(JSException) -> Span<UInt8>",
+        "@JSFunction func f(_ bytes: Span<UInt8>?) throws(JSException)",
+        "@JSFunction func f(_ bytes: [Span<UInt8>]) throws(JSException)",
+        "@JSFunction func f(_ body: (Span<UInt8>) -> Void) throws(JSException)",
+        "@JSFunction func f(_ bytes: Span<UInt8>) async throws(JSException)",
+        "@JSClass struct C { @JSSetter func setBytes(_ bytes: Span<UInt8>) throws(JSException) }",
+    ])
+    func unsupportedNonescapablePosition(declaration: String) throws {
+        let diagnostics = try #require(moduleDiagnostics(source: declaration))
+        #expect(
+            diagnostics.description.contains("Nonescapable type 'Span<UInt8>' is not supported in this position.")
+        )
+    }
 }

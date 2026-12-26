@@ -919,6 +919,8 @@ struct StackCodegen {
             return "()"
         case .jsUniqueRef:
             fatalError("Noncopyable references are only supported as a direct parameter or return value")
+        case .span:
+            fatalError("Span types are only supported as a direct parameter of an imported function")
         case .generic:
             fatalError(
                 "Generic parameters are only supported on imported declarations, not exported concrete-type codegen"
@@ -935,7 +937,8 @@ struct StackCodegen {
             return "\(typeName)<\(wrappedType.swiftType)>.bridgeJSStackPop()"
         case .jsObject(let className?):
             return "\(typeName)<JSObject>.bridgeJSStackPop().map { \(className)(unsafelyWrapping: $0) }"
-        case .nullable, .void, .namespaceEnum, .closure, .unsafePointer, .swiftProtocol, .generic, .jsUniqueRef:
+        case .nullable, .void, .namespaceEnum, .closure, .unsafePointer, .swiftProtocol, .generic, .jsUniqueRef,
+            .span:
             fatalError("Invalid nullable wrapped type: \(wrappedType)")
         }
     }
@@ -970,6 +973,8 @@ struct StackCodegen {
             return lowerDictionaryStatements(valueType: valueType, accessor: accessor, varPrefix: varPrefix)
         case .jsUniqueRef:
             fatalError("Noncopyable references are only supported as a direct parameter or return value")
+        case .span:
+            fatalError("Span types are only supported as a direct parameter of an imported function")
         case .generic:
             fatalError(
                 "Generic parameters are only supported on imported declarations, not exported concrete-type codegen"
@@ -1642,7 +1647,8 @@ extension BridgeType {
         case .associatedValueEnum:
             return ["_BridgedSwiftAssociatedValueEnum"]
         case .rawValueEnum, .void, .unsafePointer, .namespaceEnum,
-            .swiftProtocol, .closure, .nullable, .array, .dictionary, .alias, .generic, .jsUniqueRef:
+            .swiftProtocol, .closure, .nullable, .array, .dictionary, .alias, .generic, .jsUniqueRef,
+            .span:
             // Not supported yet.
             return nil
         }
@@ -1683,6 +1689,7 @@ extension BridgeType {
         case .jsUniqueRef(let name): return name ?? "JSUniqueRef"
         case .swiftHeapObject(let name): return name
         case .unsafePointer(let ptr): return ptr.swiftType
+        case .span(let element, let isMutable): return "\(isMutable ? "MutableSpan" : "Span")<\(element.swiftType)>"
         case .swiftProtocol(let name): return "Any\(name)"
         case .void: return "Void"
         case .nullable(let wrappedType, let kind):
@@ -1751,6 +1758,8 @@ extension BridgeType {
         case .jsValue: return .jsValue
         case .swiftHeapObject: return .swiftHeapObject
         case .unsafePointer: return .unsafePointer
+        case .span:
+            throw BridgeJSCoreError("Span types are only supported as a direct parameter of an imported function")
         case .swiftProtocol: return .jsObject
         case .void: return .void
         case .nullable(let wrappedType, _):
@@ -1815,6 +1824,8 @@ extension BridgeType {
         case .jsValue: return .jsValue
         case .swiftHeapObject: return .swiftHeapObject
         case .unsafePointer: return .unsafePointer
+        case .span:
+            throw BridgeJSCoreError("Span types are only supported as a direct parameter of an imported function")
         case .swiftProtocol: return .jsObject
         case .void: return .void
         case .nullable: return .optional
