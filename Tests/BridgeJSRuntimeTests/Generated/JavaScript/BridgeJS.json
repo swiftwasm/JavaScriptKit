@@ -31204,6 +31204,235 @@
             "methods" : [
 
             ],
+            "name" : "SpanParameterImports",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsSumUInt8",
+                "parameters" : [
+                  {
+                    "name" : "values",
+                    "type" : {
+                      "span" : {
+                        "_0" : "UInt8",
+                        "isMutable" : false
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "double" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsSumFloat",
+                "parameters" : [
+                  {
+                    "name" : "values",
+                    "type" : {
+                      "span" : {
+                        "_0" : "Float",
+                        "isMutable" : false
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "double" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsIsViewOfWasmMemory",
+                "parameters" : [
+                  {
+                    "name" : "values",
+                    "type" : {
+                      "span" : {
+                        "_0" : "UInt8",
+                        "isMutable" : false
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "bool" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsScale",
+                "parameters" : [
+                  {
+                    "name" : "source",
+                    "type" : {
+                      "span" : {
+                        "_0" : "Int16",
+                        "isMutable" : false
+                      }
+                    }
+                  },
+                  {
+                    "label" : "by",
+                    "name" : "factor",
+                    "type" : {
+                      "double" : {
+
+                      }
+                    }
+                  },
+                  {
+                    "name" : "label",
+                    "type" : {
+                      "string" : {
+
+                      }
+                    }
+                  },
+                  {
+                    "label" : "into",
+                    "name" : "destination",
+                    "type" : {
+                      "span" : {
+                        "_0" : "Double",
+                        "isMutable" : true
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "string" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "jsFillThenThrow",
+                "parameters" : [
+                  {
+                    "name" : "values",
+                    "type" : {
+                      "span" : {
+                        "_0" : "Int32",
+                        "isMutable" : true
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "void" : {
+
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "constructor" : {
+              "accessLevel" : "internal",
+              "parameters" : [
+                {
+                  "name" : "header",
+                  "type" : {
+                    "span" : {
+                      "_0" : "UInt8",
+                      "isMutable" : false
+                    }
+                  }
+                }
+              ]
+            },
+            "getters" : [
+
+            ],
+            "methods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "readHeader",
+                "parameters" : [
+                  {
+                    "label" : "into",
+                    "name" : "bytes",
+                    "type" : {
+                      "span" : {
+                        "_0" : "UInt8",
+                        "isMutable" : true
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "void" : {
+
+                  }
+                }
+              }
+            ],
+            "name" : "SpanHeaderStore",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+
+            ]
+          }
+        ]
+      },
+      {
+        "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+
+            ],
+            "methods" : [
+
+            ],
             "name" : "StringABIImports",
             "setters" : [
 

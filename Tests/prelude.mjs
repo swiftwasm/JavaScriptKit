@@ -21,6 +21,7 @@ import { getImports as getNoncopyableClosureAsyncImports } from './BridgeJSRunti
 import { getImports as getIntegerTypesSupportImports } from './BridgeJSRuntimeTests/JavaScript/IntegerTypesSupportTests.mjs';
 import { getImports as getAsyncImportImports, runAsyncWorksTests } from './BridgeJSRuntimeTests/JavaScript/AsyncImportTests.mjs';
 import { getImports as getJSTypedArrayImports } from './BridgeJSRuntimeTests/JavaScript/JSTypedArrayTests.mjs';
+import { getImports as getSpanParameterImports, SpanHeaderStore } from './BridgeJSRuntimeTests/JavaScript/SpanParameterTests.mjs';
 import { getImports as getIdentityModeTestImports } from './BridgeJSIdentityTests/JavaScript/IdentityModeTests.mjs';
 import { runJSNameTests } from './BridgeJSRuntimeTests/JavaScript/JSNameTests.mjs';
 import { getImports as getEnumBacktickedCaseImports } from './BridgeJSRuntimeTests/JavaScript/EnumBacktickedCaseTests.mjs';
@@ -117,6 +118,7 @@ export async function setupOptions(options, context) {
                 JSClassWithArrayMembers,
                 JSUniqueRefHolder,
                 NoncopyableNode,
+                SpanHeaderStore,
                 Surface,
                 JsGreeter: class {
                     /**
@@ -229,6 +231,7 @@ export async function setupOptions(options, context) {
                 NoncopyableClosureAsyncImports: getNoncopyableClosureAsyncImports(importsContext),
                 IntegerTypesSupportImports: getIntegerTypesSupportImports(importsContext),
                 JSTypedArrayImports: getJSTypedArrayImports(importsContext),
+                SpanParameterImports: getSpanParameterImports(importsContext),
                 IdentityModeTestImports: getIdentityModeTestImports(importsContext),
                 AliasImports: getAliasImports(importsContext),
                 EnumBacktickedCaseImports: getEnumBacktickedCaseImports(importsContext),

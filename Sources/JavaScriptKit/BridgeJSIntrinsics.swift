@@ -1930,6 +1930,26 @@ private func _swift_js_pop_pointer_extern() -> UnsafeMutableRawPointer {
     _swift_js_pop_pointer_extern()
 }
 
+// MARK: - Span and MutableSpan
+
+extension Span where Element: TypedArrayElement {
+    // MARK: ImportTS
+
+    @_spi(BridgeJS) public func bridgeJSWithLoweredParameter<T>(_ body: (Int32, Int32) -> T) -> T {
+        withUnsafeBufferPointer { body(Int32(truncatingIfNeeded: Int(bitPattern: $0.baseAddress)), Int32($0.count)) }
+    }
+}
+
+extension MutableSpan where Element: TypedArrayElement {
+    // MARK: ImportTS
+
+    @_spi(BridgeJS) public mutating func bridgeJSWithLoweredParameter<T>(_ body: (Int32, Int32) -> T) -> T {
+        withUnsafeMutableBufferPointer {
+            body(Int32(truncatingIfNeeded: Int(bitPattern: $0.baseAddress)), Int32($0.count))
+        }
+    }
+}
+
 // MARK: - UnsafePointer family
 
 public protocol _BridgedSwiftUnsafePointerLike: _BridgedSwiftStackType {
