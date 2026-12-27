@@ -1,0 +1,174 @@
+{
+  "imported" : {
+    "children" : [
+      {
+        "functions" : [
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "checksum",
+            "parameters" : [
+              {
+                "name" : "bytes",
+                "type" : {
+                  "span" : {
+                    "_0" : "UInt8",
+                    "isMutable" : false
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "double" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "fillSamples",
+            "parameters" : [
+              {
+                "name" : "samples",
+                "type" : {
+                  "span" : {
+                    "_0" : "Float",
+                    "isMutable" : true
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "scale",
+            "parameters" : [
+              {
+                "name" : "source",
+                "type" : {
+                  "span" : {
+                    "_0" : "Int16",
+                    "isMutable" : false
+                  }
+                }
+              },
+              {
+                "name" : "sourceCount",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              },
+              {
+                "name" : "label",
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              },
+              {
+                "label" : "into",
+                "name" : "destination",
+                "type" : {
+                  "span" : {
+                    "_0" : "Double",
+                    "isMutable" : true
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "double" : {
+
+              }
+            }
+          }
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "constructor" : {
+              "accessLevel" : "internal",
+              "parameters" : [
+                {
+                  "name" : "header",
+                  "type" : {
+                    "span" : {
+                      "_0" : "UInt8",
+                      "isMutable" : false
+                    }
+                  }
+                }
+              ]
+            },
+            "getters" : [
+
+            ],
+            "methods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "write",
+                "parameters" : [
+                  {
+                    "name" : "bytes",
+                    "type" : {
+                      "span" : {
+                        "_0" : "UInt8",
+                        "isMutable" : false
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "void" : {
+
+                  }
+                }
+              }
+            ],
+            "name" : "ByteSink",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "moduleName" : "TestModule",
+  "usedExternalModules" : [
+
+  ]
+}

@@ -106,6 +106,7 @@ Constraints may use `@JS` protocols from dependency modules, including qualified
 |:--|:--|
 | Primitive parameter/result types (e.g. `Double`, `Bool`) | ✅ |
 | `String` parameter/result type | ✅ |
+| `Span`/`MutableSpan` parameters (see <doc:Supported-Types>) | ✅ |
 | Generic parameter/result types (constrained to `BridgedSwiftGenericBridgeable`) | ✅ |
 | `@JS` protocol constraints on generic imports | ✅ |
 | Async function | ❌ |

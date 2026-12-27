@@ -808,6 +808,8 @@ struct SwiftSignatureBuilder {
         switch type {
         case .closure(_, useJSTypedClosure: false):
             return "@escaping \(type.swiftType)"
+        case .span(_, isMutable: true):
+            return "consuming \(type.swiftType)"
         case _ where type.isNoncopyable:
             return "borrowing \(type.swiftType)"
         default:
@@ -966,6 +968,11 @@ extension BridgeType {
             return LoweringParameterInfo(loweredParameters: [("funcRef", .i32)])
         case .unsafePointer:
             return LoweringParameterInfo(loweredParameters: [("pointer", .pointer)])
+        case .span:
+            return LoweringParameterInfo(
+                loweredParameters: [("spanAddress", .i32), ("spanCount", .i32)],
+                useBorrowing: true
+            )
         case .swiftHeapObject:
             return LoweringParameterInfo(loweredParameters: [("pointer", .pointer)])
         case .swiftProtocol:
@@ -1035,6 +1042,8 @@ extension BridgeType {
             return LiftingReturnInfo(valueToLift: .i32)
         case .unsafePointer:
             return LiftingReturnInfo(valueToLift: .pointer)
+        case .span:
+            throw BridgeJSCoreError("Span types are only supported as a direct parameter of an imported function")
         case .swiftHeapObject:
             return LiftingReturnInfo(valueToLift: .pointer)
         case .swiftProtocol:

@@ -20,6 +20,7 @@ Swift types and their JavaScript/TypeScript equivalents at the BridgeJS boundary
 | `~Copyable` `@JSClass` struct | object | the struct's name |
 | ``JSValue`` | any | `any` |
 | ``JSTypedArray`` `<T>` | TypedArray | `Uint8Array`, `Float32Array`, etc. |
+| `Span<T>`, `MutableSpan<T>` | TypedArray view of Wasm memory | `Uint8Array`, `Float32Array`, etc. |
 
 ### Integer range
 
@@ -39,6 +40,26 @@ When using `JSTypedArray<T>` (or convenience typealiases) in `@JS` signatures, t
 | `JSTypedArray<Double>` / `JSFloat64Array` | `Float64Array` |
 
 See <doc:Exporting-Swift-Array> for usage details.
+
+### Spans
+
+`Span<T>` and `MutableSpan<T>` pass memory to JavaScript without copying it. They take the element types of ``JSTypedArray`` and are supported only as parameters of synchronous `@JSFunction` declarations. A `MutableSpan` parameter must be `consuming`:
+
+```swift
+@JSFunction func checksum(_ bytes: Span<UInt8>) throws(JSException) -> Double
+@JSFunction func fillSamples(_ samples: consuming MutableSpan<Float>) throws(JSException)
+
+func render(into samples: inout [Float]) throws(JSException) {
+    try fillSamples(samples.mutableSpan)
+}
+```
+
+JavaScript receives a TypedArray view of Wasm memory and must follow these rules:
+
+- Do not use the view after the function returns. Copy it with `slice()` to keep the elements.
+- Do not write to the view of a `Span`.
+- If JavaScript calls into Swift and Wasm memory grows, the view becomes empty and later writes to it are lost.
+- In builds with threads, the view is backed by a `SharedArrayBuffer`. Some Web APIs, such as `crypto.getRandomValues`, reject such views, so pass them a copy and write the result back with `set()`.
 
 ### Noncopyable references
 

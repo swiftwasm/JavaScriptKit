@@ -24106,6 +24106,176 @@ func _$OptionalSupportImports_runJsOptionalSupportTests() throws(JSException) ->
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_SpanParameterImports_jsSumUInt8_static")
+fileprivate func bjs_SpanParameterImports_jsSumUInt8_static_extern(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Float64
+#else
+fileprivate func bjs_SpanParameterImports_jsSumUInt8_static_extern(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_SpanParameterImports_jsSumUInt8_static(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Float64 {
+    return bjs_SpanParameterImports_jsSumUInt8_static_extern(valuesSpanAddress, valuesSpanCount)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_SpanParameterImports_jsSumFloat_static")
+fileprivate func bjs_SpanParameterImports_jsSumFloat_static_extern(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Float64
+#else
+fileprivate func bjs_SpanParameterImports_jsSumFloat_static_extern(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_SpanParameterImports_jsSumFloat_static(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Float64 {
+    return bjs_SpanParameterImports_jsSumFloat_static_extern(valuesSpanAddress, valuesSpanCount)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_SpanParameterImports_jsIsViewOfWasmMemory_static")
+fileprivate func bjs_SpanParameterImports_jsIsViewOfWasmMemory_static_extern(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Int32
+#else
+fileprivate func bjs_SpanParameterImports_jsIsViewOfWasmMemory_static_extern(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_SpanParameterImports_jsIsViewOfWasmMemory_static(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Int32 {
+    return bjs_SpanParameterImports_jsIsViewOfWasmMemory_static_extern(valuesSpanAddress, valuesSpanCount)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_SpanParameterImports_jsScale_static")
+fileprivate func bjs_SpanParameterImports_jsScale_static_extern(_ sourceSpanAddress: Int32, _ sourceSpanCount: Int32, _ factor: Float64, _ labelWord0: Int32, _ labelWord1: Int32, _ labelWord2: Int32, _ destinationSpanAddress: Int32, _ destinationSpanCount: Int32) -> Int32
+#else
+fileprivate func bjs_SpanParameterImports_jsScale_static_extern(_ sourceSpanAddress: Int32, _ sourceSpanCount: Int32, _ factor: Float64, _ labelWord0: Int32, _ labelWord1: Int32, _ labelWord2: Int32, _ destinationSpanAddress: Int32, _ destinationSpanCount: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_SpanParameterImports_jsScale_static(_ sourceSpanAddress: Int32, _ sourceSpanCount: Int32, _ factor: Float64, _ labelWord0: Int32, _ labelWord1: Int32, _ labelWord2: Int32, _ destinationSpanAddress: Int32, _ destinationSpanCount: Int32) -> Int32 {
+    return bjs_SpanParameterImports_jsScale_static_extern(sourceSpanAddress, sourceSpanCount, factor, labelWord0, labelWord1, labelWord2, destinationSpanAddress, destinationSpanCount)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_SpanParameterImports_jsFillThenThrow_static")
+fileprivate func bjs_SpanParameterImports_jsFillThenThrow_static_extern(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Void
+#else
+fileprivate func bjs_SpanParameterImports_jsFillThenThrow_static_extern(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_SpanParameterImports_jsFillThenThrow_static(_ valuesSpanAddress: Int32, _ valuesSpanCount: Int32) -> Void {
+    return bjs_SpanParameterImports_jsFillThenThrow_static_extern(valuesSpanAddress, valuesSpanCount)
+}
+
+func _$SpanParameterImports_jsSumUInt8(_ values: Span<UInt8>) throws(JSException) -> Double {
+    let ret0 = values.bridgeJSWithLoweredParameter { (valuesSpanAddress, valuesSpanCount) in
+        let ret = bjs_SpanParameterImports_jsSumUInt8_static(valuesSpanAddress, valuesSpanCount)
+        return ret
+    }
+    let ret = ret0
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$SpanParameterImports_jsSumFloat(_ values: Span<Float>) throws(JSException) -> Double {
+    let ret0 = values.bridgeJSWithLoweredParameter { (valuesSpanAddress, valuesSpanCount) in
+        let ret = bjs_SpanParameterImports_jsSumFloat_static(valuesSpanAddress, valuesSpanCount)
+        return ret
+    }
+    let ret = ret0
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$SpanParameterImports_jsIsViewOfWasmMemory(_ values: Span<UInt8>) throws(JSException) -> Bool {
+    let ret0 = values.bridgeJSWithLoweredParameter { (valuesSpanAddress, valuesSpanCount) in
+        let ret = bjs_SpanParameterImports_jsIsViewOfWasmMemory_static(valuesSpanAddress, valuesSpanCount)
+        return ret
+    }
+    let ret = ret0
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Bool.bridgeJSLiftReturn(ret)
+}
+
+func _$SpanParameterImports_jsScale(_ source: Span<Int16>, _ factor: Double, _ label: String, _ destination: consuming MutableSpan<Double>) throws(JSException) -> String {
+    let ret0 = source.bridgeJSWithLoweredParameter { (sourceSpanAddress, sourceSpanCount) in
+        let ret1 = label.bridgeJSWithLoweredParameter { (labelWord0, labelWord1, labelWord2) in
+            let ret2 = destination.bridgeJSWithLoweredParameter { (destinationSpanAddress, destinationSpanCount) in
+                let factorValue = factor.bridgeJSLowerParameter()
+                let ret = bjs_SpanParameterImports_jsScale_static(sourceSpanAddress, sourceSpanCount, factorValue, labelWord0, labelWord1, labelWord2, destinationSpanAddress, destinationSpanCount)
+                return ret
+            }
+            return ret2
+        }
+        return ret1
+    }
+    let ret = ret0
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$SpanParameterImports_jsFillThenThrow(_ values: consuming MutableSpan<Int32>) throws(JSException) -> Void {
+    values.bridgeJSWithLoweredParameter { (valuesSpanAddress, valuesSpanCount) in
+        bjs_SpanParameterImports_jsFillThenThrow_static(valuesSpanAddress, valuesSpanCount)
+    }
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_SpanHeaderStore_init")
+fileprivate func bjs_SpanHeaderStore_init_extern(_ headerSpanAddress: Int32, _ headerSpanCount: Int32) -> Int32
+#else
+fileprivate func bjs_SpanHeaderStore_init_extern(_ headerSpanAddress: Int32, _ headerSpanCount: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_SpanHeaderStore_init(_ headerSpanAddress: Int32, _ headerSpanCount: Int32) -> Int32 {
+    return bjs_SpanHeaderStore_init_extern(headerSpanAddress, headerSpanCount)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_SpanHeaderStore_readHeader")
+fileprivate func bjs_SpanHeaderStore_readHeader_extern(_ self: Int32, _ bytesSpanAddress: Int32, _ bytesSpanCount: Int32) -> Void
+#else
+fileprivate func bjs_SpanHeaderStore_readHeader_extern(_ self: Int32, _ bytesSpanAddress: Int32, _ bytesSpanCount: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_SpanHeaderStore_readHeader(_ self: Int32, _ bytesSpanAddress: Int32, _ bytesSpanCount: Int32) -> Void {
+    return bjs_SpanHeaderStore_readHeader_extern(self, bytesSpanAddress, bytesSpanCount)
+}
+
+func _$SpanHeaderStore_init(_ header: Span<UInt8>) throws(JSException) -> JSObject {
+    let ret0 = header.bridgeJSWithLoweredParameter { (headerSpanAddress, headerSpanCount) in
+        let ret = bjs_SpanHeaderStore_init(headerSpanAddress, headerSpanCount)
+        return ret
+    }
+    let ret = ret0
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+func _$SpanHeaderStore_readHeader(_ self: JSObject, _ bytes: consuming MutableSpan<UInt8>) throws(JSException) -> Void {
+    bytes.bridgeJSWithLoweredParameter { (bytesSpanAddress, bytesSpanCount) in
+        let selfValue = self.bridgeJSLowerParameter()
+        bjs_SpanHeaderStore_readHeader(selfValue, bytesSpanAddress, bytesSpanCount)
+    }
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_StringABIImports_jsEcho_static")
 fileprivate func bjs_StringABIImports_jsEcho_static_extern(_ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Int32
 #else
