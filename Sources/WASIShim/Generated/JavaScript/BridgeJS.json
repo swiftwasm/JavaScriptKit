@@ -3,74 +3,66 @@
     "children" : [
       {
         "functions" : [
-
-        ],
-        "types" : [
           {
             "accessLevel" : "internal",
-            "from" : "global",
-            "getters" : [
-
-            ],
-            "jsName" : "console",
-            "methods" : [
-
-            ],
-            "name" : "HostConsole",
-            "setters" : [
-
-            ],
-            "staticMethods" : [
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/console.js"
+            },
+            "name" : "logLine",
+            "parameters" : [
               {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "name" : "log",
-                "parameters" : [
-                  {
-                    "name" : "line",
-                    "type" : {
-                      "string" : {
-
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "void" : {
-
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "name" : "error",
-                "parameters" : [
-                  {
-                    "name" : "line",
-                    "type" : {
-                      "string" : {
-
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "void" : {
-
+                "name" : "line",
+                "type" : {
+                  "span" : {
+                    "_0" : "UInt8",
+                    "isMutable" : false
                   }
                 }
               }
-            ]
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
           },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/console.js"
+            },
+            "name" : "errorLine",
+            "parameters" : [
+              {
+                "name" : "line",
+                "type" : {
+                  "span" : {
+                    "_0" : "UInt8",
+                    "isMutable" : false
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          }
+        ],
+        "types" : [
           {
             "accessLevel" : "internal",
             "from" : "global",
@@ -96,10 +88,11 @@
                 "name" : "getRandomValues",
                 "parameters" : [
                   {
-                    "name" : "array",
+                    "name" : "bytes",
                     "type" : {
-                      "jsObject" : {
-                        "_0" : "HostUint8Array"
+                      "span" : {
+                        "_0" : "UInt8",
+                        "isMutable" : true
                       }
                     }
                   }
@@ -110,40 +103,6 @@
                   }
                 }
               }
-            ]
-          },
-          {
-            "accessLevel" : "internal",
-            "constructor" : {
-              "accessLevel" : "internal",
-              "parameters" : [
-                {
-                  "name" : "length",
-                  "type" : {
-                    "integer" : {
-                      "_0" : {
-                        "isSigned" : true,
-                        "width" : "word"
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "from" : "global",
-            "getters" : [
-
-            ],
-            "jsName" : "Uint8Array",
-            "methods" : [
-
-            ],
-            "name" : "HostUint8Array",
-            "setters" : [
-
-            ],
-            "staticMethods" : [
-
             ]
           },
           {

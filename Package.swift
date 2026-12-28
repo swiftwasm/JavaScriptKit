@@ -161,7 +161,7 @@ let package = Package(
         .target(
             name: "WASIShim",
             dependencies: ["JavaScriptKit", "_CJavaScriptKit"],
-            exclude: ["Generated/JavaScript"],
+            exclude: ["Generated/JavaScript", "JavaScript"],
             swiftSettings: [
                 .strictMemorySafety(),
                 .enableExperimentalFeature("Extern"),
