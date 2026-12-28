@@ -1,1 +1,0 @@
-../../../../../swift-java/Sources/SwiftExtract/SourceDependencies.swift

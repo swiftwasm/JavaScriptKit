@@ -28,11 +28,19 @@ final class ImportLowering {
 
     private func bridgeType(
         for type: SwiftType,
+        allowsNoncopyable: Bool,
+        allowsNonescapable: Bool = false,
         anchor: some SyntaxProtocol,
         file: String
     ) -> BridgeType? {
         var lookupErrors: [DiagnosticError] = []
-        let result = context.bridgeType(for: type, anchor: anchor, errors: &lookupErrors)
+        let result = context.bridgeType(
+            for: type,
+            allowsNoncopyable: allowsNoncopyable,
+            allowsNonescapable: allowsNonescapable,
+            anchor: anchor,
+            errors: &lookupErrors
+        )
         errors.append(contentsOf: lookupErrors.map { (file: file, diagnostic: $0) })
         return result
     }
@@ -107,7 +115,7 @@ final class ImportLowering {
         let accessLevel = Self.bridgeAccessLevel(from: modifiers)
 
         var constructor: ImportedConstructorSkeleton?
-        for initializer in type.initializers {
+        for initializer in context.sourceOrdered(type.initializers) {
             guard let initNode = initializer.swiftDecl.as(InitializerDeclSyntax.self),
                 initNode.attributes.hasAttribute(name: "JSFunction")
             else { continue }
@@ -125,7 +133,7 @@ final class ImportLowering {
         var methods: [ImportedFunctionSkeleton] = []
         var staticMethods: [ImportedFunctionSkeleton] = []
         var setters: [ImportedSetterSkeleton] = []
-        for method in type.methods {
+        for method in context.sourceOrdered(type.methods) {
             guard let methodNode = method.swiftDecl.as(FunctionDeclSyntax.self) else { continue }
             let isStaticMember = methodNode.modifiers.containsStaticOrClass
             if let jsFunction = methodNode.attributes.firstAttribute(named: "JSFunction") {
@@ -157,7 +165,7 @@ final class ImportLowering {
         }
 
         var getters: [ImportedGetterSkeleton] = []
-        for variable in type.variables where variable.apiKind == .getter {
+        for variable in context.sourceOrdered(type.variables) where variable.apiKind == .getter {
             guard let varNode = variable.swiftDecl.as(VariableDeclSyntax.self),
                 let jsGetter = varNode.attributes.firstAttribute(named: "JSGetter")
             else { continue }
@@ -183,6 +191,7 @@ final class ImportLowering {
             name: nominal.name,
             jsName: extractedJSName?.memberName,
             from: from,
+            isNoncopyable: node.as(StructDeclSyntax.self)?.isNoncopyable ?? false,
             constructor: constructor,
             methods: methods,
             staticMethods: staticMethods,
@@ -214,7 +223,7 @@ final class ImportLowering {
         }
 
         guard
-            let genericParameterNames = parseGenericParameterNames(
+            let genericParameters = parseGenericParameters(
                 genericParameterClause: node.genericParameterClause,
                 genericWhereClause: node.genericWhereClause,
                 node: Syntax(node),
@@ -223,6 +232,7 @@ final class ImportLowering {
         else {
             return nil
         }
+        let genericParameterNames = genericParameters.map(\.name)
 
         let baseName = SwiftToSkeleton.normalizeIdentifier(node.name.text)
         let extractedJSName = extractJSName(from: jsFunction, file: file)
@@ -235,6 +245,7 @@ final class ImportLowering {
                 semantic: function.functionSignature.parameters,
                 syntax: node.signature.parameterClause,
                 genericParameterNames: genericParameterNames,
+                effects: effects,
                 file: file
             )
         else { return nil }
@@ -251,6 +262,7 @@ final class ImportLowering {
             guard
                 let resolved = bridgeType(
                     for: function.functionSignature.result.type,
+                    allowsNoncopyable: true,
                     anchor: returnTypeSyntax,
                     file: file
                 )
@@ -296,7 +308,7 @@ final class ImportLowering {
             effects: effects,
             documentation: nil,
             accessLevel: accessLevel,
-            genericParameters: genericParameterNames.isEmpty ? nil : genericParameterNames
+            genericParameters: genericParameters.isEmpty ? nil : genericParameters
         )
     }
 
@@ -317,7 +329,7 @@ final class ImportLowering {
             return nil
         }
         guard
-            let genericParameterNames = parseGenericParameterNames(
+            let genericParameters = parseGenericParameters(
                 genericParameterClause: node.genericParameterClause,
                 genericWhereClause: node.genericWhereClause,
                 node: Syntax(node),
@@ -326,6 +338,7 @@ final class ImportLowering {
         else {
             return nil
         }
+        let genericParameterNames = genericParameters.map(\.name)
         if !genericParameterNames.isEmpty && effects.isAsync {
             diagnose(
                 node: node,
@@ -339,6 +352,7 @@ final class ImportLowering {
                 semantic: initializer.functionSignature.parameters,
                 syntax: node.signature.parameterClause,
                 genericParameterNames: genericParameterNames,
+                effects: effects,
                 file: file
             )
         else { return nil }
@@ -358,7 +372,7 @@ final class ImportLowering {
         return ImportedConstructorSkeleton(
             parameters: parameters,
             accessLevel: accessLevel,
-            genericParameters: genericParameterNames.isEmpty ? nil : genericParameterNames
+            genericParameters: genericParameters.isEmpty ? nil : genericParameters
         )
     }
 
@@ -385,6 +399,7 @@ final class ImportLowering {
         guard
             let propertyType = bridgeType(
                 for: variable.functionSignature.result.type,
+                allowsNoncopyable: false,
                 anchor: typeAnnotation.type,
                 file: file
             )
@@ -455,7 +470,12 @@ final class ImportLowering {
         }
 
         guard let firstParamSemantic = method.functionSignature.parameters.first,
-            let valueType = bridgeType(for: firstParamSemantic.type, anchor: firstParamSyntax.type, file: file)
+            let valueType = bridgeType(
+                for: firstParamSemantic.type,
+                allowsNoncopyable: true,
+                anchor: firstParamSyntax.type,
+                file: file
+            )
         else {
             return nil
         }
@@ -502,6 +522,7 @@ final class ImportLowering {
         semantic: [SwiftParameter],
         syntax: FunctionParameterClauseSyntax,
         genericParameterNames: [String],
+        effects: Effects,
         file: String
     ) -> [Parameter]? {
         var parameters: [Parameter] = []
@@ -522,7 +543,16 @@ final class ImportLowering {
             ) {
                 return nil
             }
-            guard let bridgeType = bridgeType(for: semantic[index].type, anchor: syntaxParam.type, file: file) else {
+            guard
+                let bridgeType = bridgeType(
+                    for: semantic[index].type,
+                    allowsNoncopyable: true,
+                    // An async import can use its parameters after the call returns.
+                    allowsNonescapable: !effects.isAsync,
+                    anchor: syntaxParam.type,
+                    file: file
+                )
+            else {
                 continue
             }
             let nameToken = syntaxParam.secondName ?? syntaxParam.firstName
@@ -602,27 +632,22 @@ final class ImportLowering {
     ///
     /// Returns `nil` when a diagnostic was emitted; an empty array when the
     /// declaration is not generic.
-    private func parseGenericParameterNames(
+    private func parseGenericParameters(
         genericParameterClause: GenericParameterClauseSyntax?,
         genericWhereClause: GenericWhereClauseSyntax?,
         node: Syntax,
         file: String
-    ) -> [String]? {
-        var genericParameterNames: [String] = []
+    ) -> [GenericParameter]? {
+        var genericParameters: [GenericParameter] = []
         if let genericParameterClause {
             for genericParam in genericParameterClause.parameters {
-                let paramName = genericParam.name.text
-                let constraintText = genericParam.inheritedType?.trimmedDescription
-                guard Self.isBridgeableGenericConstraint(constraintText) else {
-                    diagnose(
-                        node: genericParam,
-                        file: file,
-                        message:
-                            "Generic parameter '\(paramName)' must be constrained to 'BridgedSwiftGenericBridgeable' to be used with @JSFunction."
-                    )
+                switch context.parseGenericParameterConstraints(genericParam, attributeName: "@JSFunction") {
+                case .failed(let message):
+                    diagnose(node: genericParam, file: file, message: message)
                     return nil
+                case .parsed(let genericParameter):
+                    genericParameters.append(genericParameter)
                 }
-                genericParameterNames.append(paramName)
             }
         }
         if genericWhereClause != nil {
@@ -633,12 +658,7 @@ final class ImportLowering {
             )
             return nil
         }
-        return genericParameterNames
-    }
-
-    private static func isBridgeableGenericConstraint(_ constraint: String?) -> Bool {
-        constraint == "BridgedSwiftGenericBridgeable"
-            || constraint == "JavaScriptKit.BridgedSwiftGenericBridgeable"
+        return genericParameters
     }
 
     // MARK: Effects
@@ -873,7 +893,7 @@ final class ImportLowering {
     /// Maps Swift's declaration modifiers to a `BridgeJSAccessLevel` for
     /// recording on imported skeleton entries. Falls back to `default` when no
     /// access modifier is present (typically `.internal`, but the caller may
-    /// override — e.g. an `init` inheriting from its enclosing `@JSClass`).
+    /// override - e.g. an `init` inheriting from its enclosing `@JSClass`).
     /// `private`/`fileprivate` are mapped to the fallback because the macros
     /// already reject those access levels for `@JS*` declarations.
     static func bridgeAccessLevel(
