@@ -21,7 +21,6 @@ struct RandomSource: ~Copyable {
                     try HostCrypto.getRandomValues(block.mutableSpan)
                     remaining = block.count
                 }
-                // Bytes handed out once are never reused.
                 remaining -= 1
                 output[index] = block[remaining]
             }

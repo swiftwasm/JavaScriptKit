@@ -1,10 +1,6 @@
 import JavaScriptKit
 
-// The JavaScript the shim calls, imported through BridgeJS. Together with JavaScriptKit's runtime
-// import `swjs_proc_exit` (see `Exports.swift`), it is everything the shim needs from the host.
-//
-// These declarations stay outside the `#if` gate the rest of the module uses: BridgeJS generates
-// glue for them regardless of `#if`, and that glue refers to them.
+// Not behind the module's `#if` gate: BridgeJS generates glue for these regardless of `#if`.
 
 @JSFunction(from: .snippet("/JavaScript/console.js"))
 func logLine(_ line: Span<UInt8>) throws(JSException)

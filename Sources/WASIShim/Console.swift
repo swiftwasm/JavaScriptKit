@@ -30,7 +30,6 @@ struct LineBuffer: ~Copyable {
         }
     }
 
-    /// Emits a pending partial line.
     mutating func flush() {
         guard !pending.isEmpty else { return }
         emit(pending.span)
