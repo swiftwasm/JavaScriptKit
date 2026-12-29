@@ -23,7 +23,12 @@ jobs:
               JAVASCRIPTKIT_DISABLE_TRACING_TRAIT=1
           - os: ubuntu-24.04
             toolchain:
-              download-url: https://download.swift.org/swift-6.3.2-release/ubuntu2404/swift-6.3.2-RELEASE/swift-6.3.2-RELEASE-ubuntu24.04.tar.gz
+              download-url: https://download.swift.org/swift-6.4.4-release/ubuntu2404/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-ubuntu24.04.tar.gz
+            # swift-sdk-index has no entries for 6.4.x releases, so install the swift.org Wasm SDK
+            swift-sdk:
+              url: https://download.swift.org/swift-6.4.4-release/wasm-sdk/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE_wasm.artifactbundle.tar.gz
+              checksum: 01e9c7af493f398d545050d5279901fff0fd9f3d0bd2fb345fd5ea862063a734
+              id: swift-6.4.4-RELEASE_wasm
             wasi-backend: Node
             target: "wasm32-unknown-wasip1"
             build-system: native
@@ -50,12 +55,16 @@ jobs:
         with:
           download-url: ${{ matrix.entry.toolchain.download-url }}
       - uses: swiftwasm/setup-swiftwasm@v2
+        if: ${{ !matrix.entry.swift-sdk }}
         id: setup-swiftwasm
         with:
           target: ${{ matrix.entry.target }}
+      - name: Install Swift SDK from swift.org
+        if: ${{ matrix.entry.swift-sdk }}
+        run: swift sdk install "${{ matrix.entry.swift-sdk.url }}" --checksum "${{ matrix.entry.swift-sdk.checksum }}"
       - name: Configure environment variables
         run: |
-          echo "SWIFT_SDK_ID=${{ steps.setup-swiftwasm.outputs.swift-sdk-id }}" >> $GITHUB_ENV
+          echo "SWIFT_SDK_ID=${{ matrix.entry.swift-sdk.id || steps.setup-swiftwasm.outputs.swift-sdk-id }}" >> $GITHUB_ENV
           echo "SWIFT_BIN_PATH=$(dirname $(which swiftc))" >> $GITHUB_ENV
       - run: make bootstrap
       - run: npm run test:runtime
@@ -80,7 +89,7 @@ jobs:
     strategy:
       matrix:
         entry:
-          - image: "swift:6.3"
+          - image: "swift:6.4"
             swift-syntax-version: "603.0.0"
           - image: "swift:6.4"
             swift-syntax-version: "604.0.0"
@@ -110,8 +119,8 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: macos-26
-            xcode: Xcode_26.5
+          - os: xcode-27
+            xcode: Xcode_27.2
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -135,7 +144,7 @@ jobs:
   format:
     runs-on: ubuntu-latest
     container:
-      image: swift:6.3
+      image: swift:6.4
     steps:
       - uses: actions/checkout@v7
       - run: ./Utilities/format.swift

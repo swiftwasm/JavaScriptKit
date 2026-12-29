@@ -86,7 +86,6 @@ private var objectConstructor: JSObject { _objectConstructor.wrappedValue }
 private let _arrayConstructor = LazyThreadLocal(initialize: { JSObject.global.Array.object! })
 private var arrayConstructor: JSObject { _arrayConstructor.wrappedValue }
 
-#if !hasFeature(Embedded) || compiler(>=6.4)
 extension Dictionary where Value == ConvertibleToJSValue, Key == String {
     public var jsValue: JSValue {
         let object = objectConstructor.new()
@@ -96,7 +95,6 @@ extension Dictionary where Value == ConvertibleToJSValue, Key == String {
         return .object(object)
     }
 }
-#endif
 
 extension Dictionary: ConvertibleToJSValue where Value: ConvertibleToJSValue, Key == String {
     public var jsValue: JSValue {
@@ -158,7 +156,6 @@ extension Array: ConvertibleToJSValue where Element: ConvertibleToJSValue {
     }
 }
 
-#if !hasFeature(Embedded) || compiler(>=6.4)
 extension Array where Element == ConvertibleToJSValue {
     public var jsValue: JSValue {
         let array = arrayConstructor.new(count)
@@ -168,7 +165,6 @@ extension Array where Element == ConvertibleToJSValue {
         return .object(array)
     }
 }
-#endif
 
 extension Array: ConstructibleFromJSValue where Element: ConstructibleFromJSValue {
     public static func construct(from value: JSValue) -> [Element]? {
@@ -265,7 +261,6 @@ extension Array where Element: ConvertibleToJSValue {
     }
 }
 
-#if !hasFeature(Embedded) || compiler(>=6.4)
 extension Array where Element == ConvertibleToJSValue {
     func withRawJSValues<T>(_ body: ([RawJSValue]) -> T) -> T {
         let jsValues = map { $0.jsValue }
@@ -275,4 +270,3 @@ extension Array where Element == ConvertibleToJSValue {
         }
     }
 }
-#endif

@@ -29,20 +29,24 @@ If you already have an **OSS** Swift toolchain installed via [`swiftly`](https:/
 ```
 
 The script verifies prerequisites, installs a matching Wasm Swift SDK from
-[swift-sdk-index](https://github.com/swiftwasm/swift-sdk-index), runs `make bootstrap`,
+[swift-sdk-index](https://github.com/swiftwasm/swift-sdk-index) (or from swift.org for
+releases the index doesn't list), runs `make bootstrap`,
 and prints the `SWIFT_SDK_ID` to use with `make unittest`. Re-running it is
 idempotent.
 
 If a `.swift-version` file is present in the repo root, the script will install
 that toolchain via `swiftly` automatically. Create one to pin your local dev
-toolchain to an indexed release (e.g. `echo 6.3.0 > .swift-version`). The repo
+toolchain to a release (e.g. `echo 6.4.4 > .swift-version`). The repo
 does not track `.swift-version`; if you'd like git to ignore it locally, add it
 to `.git/info/exclude`.
 
 #### Manual setup
 
 1. Install an **OSS** Swift toolchain via `swiftly`.
-2. Install the Swift SDK for Wasm corresponding to the Swift version:
+2. Install the Swift SDK for Wasm corresponding to the Swift version. For a Swift release,
+   use the install command from the "Swift SDK for WASI" section of https://www.swift.org/install/
+   and set `SWIFT_SDK_ID` to the installed ID (e.g. `swift-6.4.4-RELEASE_wasm`).
+   For a development snapshot, use swift-sdk-index:
     ```bash
     (
       set -eo pipefail; \

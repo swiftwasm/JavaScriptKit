@@ -1,15 +1,9 @@
 import JavaScriptKit
-#if compiler(>=6.4) || (swift(>=6.3) && arch(wasm32))
 @_spi(ExperimentalCustomExecutors) import _Concurrency
-#else
-import _Concurrency
-#endif
 import _CJavaScriptEventLoop
 import _CJavaScriptKit
 
 // NOTE: `@available` annotations are semantically wrong, but they make it easier to develop applications targeting WebAssembly in Xcode.
-
-#if compiler(>=5.5)
 
 /// Singleton type responsible for integrating JavaScript event loop as a Swift concurrency executor, conforming to
 /// `SerialExecutor` protocol from the standard library. To utilize it:
@@ -143,9 +137,8 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     private static func installGlobalExecutorIsolated() {
         guard !didInstallGlobalExecutor else { return }
         didInstallGlobalExecutor = true
-        #if (compiler(>=6.4) || (swift(>=6.3) && arch(wasm32))) && !hasFeature(Embedded)
+        #if !hasFeature(Embedded)
         if #available(macOS 9999, iOS 9999, watchOS 9999, tvOS 9999, visionOS 9999, *) {
-            // For Swift 6.4 and above, we can use the new `ExecutorFactory` API
             _Concurrency._createExecutors(factory: JavaScriptEventLoop.self)
         }
         #else
@@ -161,11 +154,7 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
         setTimeout(
             milliseconds,
             {
-                #if compiler(>=5.9)
                 job.runSynchronously(on: self.asUnownedSerialExecutor())
-                #else
-                job._runSynchronously(on: self.asUnownedSerialExecutor())
-                #endif
             }
         )
     }
@@ -186,18 +175,12 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
         insertJobQueue(job: job)
     }
 
-    #if compiler(>=5.9)
     @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
     public func enqueue(_ job: consuming ExecutorJob) {
         // NOTE: Converting a `ExecutorJob` to an ``UnownedJob`` and invoking
         // ``UnownedJob/runSynchronously(_:)` on it multiple times is undefined behavior.
         unsafeEnqueue(UnownedJob(job))
     }
-    #else
-    public func enqueue(_ job: UnownedJob) {
-        unsafeEnqueue(job)
-    }
-    #endif
 
     public func asUnownedSerialExecutor() -> UnownedSerialExecutor {
         return UnownedSerialExecutor(ordinary: self)
@@ -260,5 +243,3 @@ extension JSPromise {
         }
     }
 }
-
-#endif

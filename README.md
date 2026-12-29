@@ -122,7 +122,7 @@ Check out the [examples](https://github.com/swiftwasm/JavaScriptKit/tree/main/Ex
 
 ## Minimum Supported Swift Version (MSSV)
 
-The minimum supported Swift version is 6.3.
+The minimum supported Swift version is 6.4.
 
 ## Contributing
 

@@ -1,13 +1,10 @@
-#if os(WASI) && !compiler(>=6.4)
-#error("WASIShim requires Swift 6.4 or later.")
-#endif
 #if os(WASI) && _runtime(_multithreaded)
 #error("WASIShim supports only single-threaded wasm32-unknown-wasip1.")
 #endif
 
-// The shim's sources are gated on the same conditions, so a rejected build reports only the
-// errors above.
-#if os(WASI) && compiler(>=6.4) && !_runtime(_multithreaded)
+// The shim's sources are gated on the same condition, so a rejected build reports only the
+// error above.
+#if os(WASI) && !_runtime(_multithreaded)
 
 /// WASI preview1 error codes returned by the shim.
 enum Errno: UInt16, Error {

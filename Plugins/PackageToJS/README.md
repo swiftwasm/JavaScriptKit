@@ -34,7 +34,7 @@ blocking implementation.
 
 ## Requirements
 
-- Swift 6.3 or later
+- Swift 6.4 or later
 - A compatible WebAssembly SDK
 
 ## Relationship with Carton

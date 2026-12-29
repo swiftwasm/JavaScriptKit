@@ -392,41 +392,20 @@ public class ExportSwift {
         /// A throwing async body needs an explicit closure type, otherwise Swift infers
         /// `throws(any Error)` instead of `throws(JSException)`.
         /// See: https://github.com/swiftlang/swift/issues/76165
-        private func asyncThrowsClosureHead(returnSpelling: String?, forcesCapture: Bool) -> String {
+        private func asyncThrowsClosureHead(returnSpelling: String?) -> String {
             guard effects.isThrows else { return "" }
             let returns = returnSpelling.map { " -> \($0)" } ?? ""
-            let capture = forcesCapture ? "[__bjs_capture] " : ""
-            return " \(capture)() async throws(JSException)\(returns) in"
-        }
-
-        /// A captureless throwing async body closure lowers via `thin_to_thick_function`,
-        /// which miscompiles typed-error calls on wasm32. Forcing a capture that the body
-        /// reads turns the closure into a partial apply with a context, avoiding the
-        /// broken convention. An unread capture list entry is dropped by capture analysis,
-        /// so the body must also read the captured value.
-        /// See: https://github.com/swiftlang/swift/issues/89320
-        private var asyncThrowsBodyForcesCapture: Bool {
-            effects.isThrows && parameterBindings.isEmpty
+            return " () async throws(JSException)\(returns) in"
         }
 
         func render(abiName: String) -> String {
-            var bindings = parameterBindings
             let body: String
             if effects.isAsync, let resolveType = asyncResolveReturnType {
                 let resolveName = "Promise_resolve_\(resolveType.mangleTypeName)"
-                let forcesCapture = asyncThrowsBodyForcesCapture
-                let closureHead = asyncThrowsClosureHead(
-                    returnSpelling: resolveType.swiftType,
-                    forcesCapture: forcesCapture
-                )
-                var bodyItems = self.body
-                if forcesCapture {
-                    bindings.append("let __bjs_capture = 0")
-                    bodyItems.insert("_ = __bjs_capture", at: 0)
-                }
+                let closureHead = asyncThrowsClosureHead(returnSpelling: resolveType.swiftType)
                 body = """
                     return _bjs_makePromise(resolve: \(resolveName), reject: Promise_reject) {\(closureHead)
-                        \(Self.indentingContinuationLines(bodyItems.joined(separator: "\n"), by: "    "))
+                        \(Self.indentingContinuationLines(self.body.joined(separator: "\n"), by: "    "))
                     }
                     """
             } else if effects.isThrows {
@@ -450,7 +429,7 @@ public class ExportSwift {
             } else {
                 body = self.body.joined(separator: "\n")
             }
-            let preparedBody = bindings.map { "\n" + $0 }.joined() + "\n" + body
+            let preparedBody = parameterBindings.map { "\n" + $0 }.joined() + "\n" + body
             // Build function signature using SwiftSignatureBuilder
             let signature = SwiftSignatureBuilder.buildABIFunctionSignature(
                 abiParameters: abiParameterSignatures,

@@ -106,7 +106,6 @@ public final class JSTypedArray<Traits>: JSBridgedClass, ExpressibleByArrayLiter
         return result
     }
 
-    #if compiler(>=5.5)
     /// Calls the given async closure with a pointer to a copy of the underlying bytes of the
     /// array's storage.
     ///
@@ -130,7 +129,6 @@ public final class JSTypedArray<Traits>: JSBridgedClass, ExpressibleByArrayLiter
         let result = try await body(UnsafeBufferPointer(buffer))
         return result
     }
-    #endif
 
     /// Copies the contents of the array to the given buffer.
     ///

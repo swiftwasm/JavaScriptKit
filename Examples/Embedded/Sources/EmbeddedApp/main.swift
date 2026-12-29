@@ -64,14 +64,12 @@ do {
 }
 _ = document.body.appendChild(genericResultElement)
 
-#if compiler(>=6.4)
 let parse = JSObject.global.JSON.object!.parse.function!
 do {
     print("Unexpectedly parsed \(try parse.throws("not JSON"))")
 } catch let error as JSException {
     print("Caught \(error.thrownValue)")
 }
-#endif
 
 func print(_ message: String) {
     _ = JSObject.global.console.log(message)
