@@ -84,7 +84,7 @@ else
 ${C_RED}error:${C_RESET} no Wasm SDK found for '$SWIFT_VERSION_KEY'.
 
 This usually means the toolchain is a development snapshot that the
-swift-sdk-index hasn't published a Wasm SDK for yet. Try one of:
+swift-sdk-index hasn't published a Wasm Swift SDK for yet. Try one of:
 
   - Pin to an indexed version. List indexed versions:
         curl -fsSL '$INDEX_BASE/tag-by-version.json' | jq 'keys'

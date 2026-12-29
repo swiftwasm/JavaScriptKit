@@ -24,7 +24,6 @@ jobs:
           - os: ubuntu-24.04
             toolchain:
               download-url: https://download.swift.org/swift-6.4.4-release/ubuntu2404/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-ubuntu24.04.tar.gz
-            # swift-sdk-index has no entries for 6.4.x releases, so install the swift.org Wasm SDK
             swift-sdk:
               url: https://download.swift.org/swift-6.4.4-release/wasm-sdk/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE_wasm.artifactbundle.tar.gz
               checksum: 01e9c7af493f398d545050d5279901fff0fd9f3d0bd2fb345fd5ea862063a734
