@@ -1,40 +1,16 @@
 import JavaScriptKit
 
-// The browser globals the shim calls, imported through BridgeJS. Together with JavaScriptKit's
-// runtime imports `swjs_load_typed_array` (see `Random.swift`) and `swjs_proc_exit` (see
-// `Exports.swift`), they are everything the shim needs from the host.
-//
-// These declarations stay outside the `#if` gate the rest of the module uses: BridgeJS generates
-// glue for them regardless of `#if`, and that glue refers to them.
+// Not behind the module's `#if` gate: BridgeJS generates glue for these regardless of `#if`.
 
-@JSClass(jsName: "console", from: .global)
-struct HostConsole {
-    @JSFunction static func log(_ line: String) throws(JSException)
-    @JSFunction static func error(_ line: String) throws(JSException)
-}
+@JSFunction(from: .snippet("/JavaScript/console.js"))
+func logLine(_ line: Span<UInt8>) throws(JSException)
 
-#if os(WASI) && compiler(>=6.4) && !_runtime(_multithreaded)
-// The imports BridgeJS generates for `HostConsole`, redeclared under other names because its own
-// declarations are fileprivate. The module name is this target's name.
-// Once BridgeJS lowers `Span<UInt8>` / `UTF8Span` parameters to pointer and length, `log` and
-// `error` can take the span directly and these, along with `unsafeCallUnowned`, can go.
-@_extern(wasm, module: "WASIShim", name: "bjs_HostConsole_log_static")
-func bjs_HostConsole_log_static_unowned(_ count: Int32, _ storage: Int32, _ flags: Int32)
+@JSFunction(from: .snippet("/JavaScript/console.js"))
+func errorLine(_ line: Span<UInt8>) throws(JSException)
 
-@_extern(wasm, module: "WASIShim", name: "bjs_HostConsole_error_static")
-func bjs_HostConsole_error_static_unowned(_ count: Int32, _ storage: Int32, _ flags: Int32)
-#endif
-
-// `getRandomValues` fills a JS-owned `Uint8Array` that `RandomSource` then copies into wasm
-// memory. A BridgeJS `MutableSpan<UInt8>` parameter bridged as a view would remove that copy.
 @JSClass(jsName: "crypto", from: .global)
 struct HostCrypto {
-    @JSFunction static func getRandomValues(_ array: HostUint8Array) throws(JSException)
-}
-
-@JSClass(jsName: "Uint8Array", from: .global)
-struct HostUint8Array {
-    @JSFunction init(_ length: Int) throws(JSException)
+    @JSFunction static func getRandomValues(_ bytes: consuming MutableSpan<UInt8>) throws(JSException)
 }
 
 @JSClass(jsName: "Date", from: .global)

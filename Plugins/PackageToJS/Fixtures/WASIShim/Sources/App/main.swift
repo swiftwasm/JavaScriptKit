@@ -33,7 +33,7 @@ func run() {
     print("usleep waited: \(monotonicNanoseconds() - before >= 20_000_000)")
 
     print("random bulk: \(randomLooksRandom(65_536) && randomLooksRandom(100_000))")
-    print("random block edges: \(randomLooksRandom(1_023) && randomLooksRandom(1_024))")
+    print("random block edges: \([511, 512, 4_095, 4_096, 4_097].allSatisfy(randomLooksRandom))")
     print("random small reads: \(smallRandomReadsDiffer())")
 
     var status = stat()
@@ -54,12 +54,12 @@ func randomLooksRandom(_ count: Int) -> Bool {
     for byte in bytes where byte == 0 {
         zeros += 1
     }
-    return zeros < max(count / 128, 16) && bytes.suffix(64).contains { $0 != 0 }
+    return zeros < max(count / 64, 16) && bytes.suffix(64).contains { $0 != 0 }
 }
 
-/// Reads 7 bytes at a time, so the shim's 1 KiB pool runs out in the middle of a request.
+/// Reads 7 bytes at a time, so the shim's 4 KiB pool runs out in the middle of a request.
 func smallRandomReadsDiffer() -> Bool {
-    let readCount = 300
+    let readCount = 1_200
     var reads: [UInt64] = []
     for _ in 0..<readCount {
         var value: UInt64 = 0

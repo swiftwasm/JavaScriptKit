@@ -9,41 +9,41 @@
 @_spi(BridgeJS) import JavaScriptKit
 
 #if arch(wasm32)
-@_extern(wasm, module: "WASIShim", name: "bjs_HostConsole_log_static")
-fileprivate func bjs_HostConsole_log_static_extern(_ lineWord0: Int32, _ lineWord1: Int32, _ lineWord2: Int32) -> Void
+@_extern(wasm, module: "WASIShim", name: "bjs_logLine")
+fileprivate func bjs_logLine_extern(_ lineSpanAddress: Int32, _ lineSpanCount: Int32) -> Void
 #else
-fileprivate func bjs_HostConsole_log_static_extern(_ lineWord0: Int32, _ lineWord1: Int32, _ lineWord2: Int32) -> Void {
+fileprivate func bjs_logLine_extern(_ lineSpanAddress: Int32, _ lineSpanCount: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostConsole_log_static(_ lineWord0: Int32, _ lineWord1: Int32, _ lineWord2: Int32) -> Void {
-    return bjs_HostConsole_log_static_extern(lineWord0, lineWord1, lineWord2)
+@inline(never) fileprivate func bjs_logLine(_ lineSpanAddress: Int32, _ lineSpanCount: Int32) -> Void {
+    return bjs_logLine_extern(lineSpanAddress, lineSpanCount)
 }
 
-#if arch(wasm32)
-@_extern(wasm, module: "WASIShim", name: "bjs_HostConsole_error_static")
-fileprivate func bjs_HostConsole_error_static_extern(_ lineWord0: Int32, _ lineWord1: Int32, _ lineWord2: Int32) -> Void
-#else
-fileprivate func bjs_HostConsole_error_static_extern(_ lineWord0: Int32, _ lineWord1: Int32, _ lineWord2: Int32) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostConsole_error_static(_ lineWord0: Int32, _ lineWord1: Int32, _ lineWord2: Int32) -> Void {
-    return bjs_HostConsole_error_static_extern(lineWord0, lineWord1, lineWord2)
-}
-
-func _$HostConsole_log(_ line: String) throws(JSException) -> Void {
-    line.bridgeJSWithLoweredParameter { (lineWord0, lineWord1, lineWord2) in
-        bjs_HostConsole_log_static(lineWord0, lineWord1, lineWord2)
+func _$logLine(_ line: Span<UInt8>) throws(JSException) -> Void {
+    line.bridgeJSWithLoweredParameter { (lineSpanAddress, lineSpanCount) in
+        bjs_logLine(lineSpanAddress, lineSpanCount)
     }
     if let error = _swift_js_take_exception() {
         throw error
     }
 }
 
-func _$HostConsole_error(_ line: String) throws(JSException) -> Void {
-    line.bridgeJSWithLoweredParameter { (lineWord0, lineWord1, lineWord2) in
-        bjs_HostConsole_error_static(lineWord0, lineWord1, lineWord2)
+#if arch(wasm32)
+@_extern(wasm, module: "WASIShim", name: "bjs_errorLine")
+fileprivate func bjs_errorLine_extern(_ lineSpanAddress: Int32, _ lineSpanCount: Int32) -> Void
+#else
+fileprivate func bjs_errorLine_extern(_ lineSpanAddress: Int32, _ lineSpanCount: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_errorLine(_ lineSpanAddress: Int32, _ lineSpanCount: Int32) -> Void {
+    return bjs_errorLine_extern(lineSpanAddress, lineSpanCount)
+}
+
+func _$errorLine(_ line: Span<UInt8>) throws(JSException) -> Void {
+    line.bridgeJSWithLoweredParameter { (lineSpanAddress, lineSpanCount) in
+        bjs_errorLine(lineSpanAddress, lineSpanCount)
     }
     if let error = _swift_js_take_exception() {
         throw error
@@ -52,43 +52,23 @@ func _$HostConsole_error(_ line: String) throws(JSException) -> Void {
 
 #if arch(wasm32)
 @_extern(wasm, module: "WASIShim", name: "bjs_HostCrypto_getRandomValues_static")
-fileprivate func bjs_HostCrypto_getRandomValues_static_extern(_ array: Int32) -> Void
+fileprivate func bjs_HostCrypto_getRandomValues_static_extern(_ bytesSpanAddress: Int32, _ bytesSpanCount: Int32) -> Void
 #else
-fileprivate func bjs_HostCrypto_getRandomValues_static_extern(_ array: Int32) -> Void {
+fileprivate func bjs_HostCrypto_getRandomValues_static_extern(_ bytesSpanAddress: Int32, _ bytesSpanCount: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostCrypto_getRandomValues_static(_ array: Int32) -> Void {
-    return bjs_HostCrypto_getRandomValues_static_extern(array)
+@inline(never) fileprivate func bjs_HostCrypto_getRandomValues_static(_ bytesSpanAddress: Int32, _ bytesSpanCount: Int32) -> Void {
+    return bjs_HostCrypto_getRandomValues_static_extern(bytesSpanAddress, bytesSpanCount)
 }
 
-func _$HostCrypto_getRandomValues(_ array: HostUint8Array) throws(JSException) -> Void {
-    let arrayValue = array.bridgeJSLowerParameter()
-    bjs_HostCrypto_getRandomValues_static(arrayValue)
+func _$HostCrypto_getRandomValues(_ bytes: consuming MutableSpan<UInt8>) throws(JSException) -> Void {
+    bytes.bridgeJSWithLoweredParameter { (bytesSpanAddress, bytesSpanCount) in
+        bjs_HostCrypto_getRandomValues_static(bytesSpanAddress, bytesSpanCount)
+    }
     if let error = _swift_js_take_exception() {
         throw error
     }
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "WASIShim", name: "bjs_HostUint8Array_init")
-fileprivate func bjs_HostUint8Array_init_extern(_ length: Int32) -> Int32
-#else
-fileprivate func bjs_HostUint8Array_init_extern(_ length: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostUint8Array_init(_ length: Int32) -> Int32 {
-    return bjs_HostUint8Array_init_extern(length)
-}
-
-func _$HostUint8Array_init(_ length: Int) throws(JSException) -> JSObject {
-    let lengthValue = length.bridgeJSLowerParameter()
-    let ret = bjs_HostUint8Array_init(lengthValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)

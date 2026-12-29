@@ -192,12 +192,10 @@ func wasi_sched_yield() -> Int32 {
     success
 }
 
-/// Flushes pending output and hands the exit code to JavaScriptKit's runtime, which throws or
-/// stops the process. It is a plain runtime import rather than a BridgeJS one because BridgeJS
-/// glue catches every JavaScript exception and hands it back to Swift.
 @c(__imported_wasi_snapshot_preview1_proc_exit)
 func wasi_proc_exit(_ code: UInt32) -> Never {
     withConsole { $0.flush() }
+    // Not a BridgeJS import: its glue would catch the exception that ends the program.
     swjs_proc_exit(Int32(bitPattern: code))
     // Only a host whose `swjs_proc_exit` returns gets here.
     abort()

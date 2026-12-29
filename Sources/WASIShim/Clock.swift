@@ -3,10 +3,7 @@
 import JavaScriptKit
 
 extension ClockID {
-    /// Nanoseconds since the Unix epoch (realtime) or since page load (everything else).
-    ///
-    /// Throws `EIO` when the host's clock throws, so a sleep fails instead of waiting on a clock
-    /// that never advances.
+    /// The clock's current time in nanoseconds. Only `.realtime` is wall-clock time.
     func now() throws(Errno) -> UInt64 {
         let milliseconds: Double
         do {

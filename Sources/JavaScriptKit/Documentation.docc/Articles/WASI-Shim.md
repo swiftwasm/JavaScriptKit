@@ -22,7 +22,7 @@ The shim is meant for apps that run in a browser or in Node.js. Add the product 
 )
 ```
 
-There is nothing to import or call. Apps that don't depend on the product are unaffected. On other platforms, such as a host build for Xcode, the module is empty.
+There is nothing to import or call. Apps that don't depend on the product are unaffected. On other platforms, such as a host build for Xcode, the module does nothing.
 
 Don't add a `condition:` to this dependency: `swift package js` then won't see it and will leave out the glue code the shim needs.
 
