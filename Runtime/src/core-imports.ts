@@ -121,6 +121,8 @@ export function coreImports(
             ),
         bjs_core_setTimeout2: (id: number, arg0: number, arg1: number) =>
             memory.getObject(id).setTimeout(memory.getObject(arg0), arg1),
+        bjs_core_observePromise: (id: number, arg0: number) =>
+            observePromise(memory.getObject(id), memory.getObject(arg0)),
         bjs_core_length: (id: number) =>
             numberResult(memory.getObject(id).length),
         bjs_core_byteLength: (id: number) =>
@@ -130,6 +132,17 @@ export function coreImports(
         bjs_core_name: (id: number) =>
             memory.retain(stringResult(memory.getObject(id).name)),
     };
+}
+
+// Both reactions share one Swift registration. Do not retain the unused child Promise.
+function observePromise(
+    promise: Promise<unknown>,
+    resume: (ok: boolean, value: unknown) => void,
+) {
+    promise.then(
+        (value) => resume(true, value),
+        (error) => resume(false, error),
+    );
 }
 
 function objectResult(value: unknown): object {

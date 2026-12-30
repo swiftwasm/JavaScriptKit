@@ -790,6 +790,24 @@ package func core_setTimeout2(_ receiver: JSObject, _ arg0: JSObject, _ arg1: Do
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "javascript_kit", name: "bjs_core_observePromise")
+private func bjs_core_observePromise(_ id: Int32, _ arg0: Int32) -> Void
+#else
+private func bjs_core_observePromise(_ id: Int32, _ arg0: Int32) -> Void { _onlyAvailableOnWasm() }
+#endif
+
+package func core_observePromise(_ receiver: JSObject, _ arg0: JSObject) -> Void {
+    receiver.assertOnOwnerThread(hint: "observePromise")
+    #if Tracing
+    let end = JSTracingHooks.beginJSCall(.method(receiver: receiver, methodName: "observePromise", arguments: [arg0.jsValue]))
+    defer { end?() }
+    #endif
+    return withExtendedLifetime((receiver, arg0)) {
+        bjs_core_observePromise(receiver.bridgeJSLowerParameter(), arg0.bridgeJSLowerParameter())
+    }
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "javascript_kit", name: "bjs_core_length")
 private func bjs_core_length(_ id: Int32) -> Double
 #else

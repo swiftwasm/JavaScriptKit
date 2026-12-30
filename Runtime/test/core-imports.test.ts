@@ -41,3 +41,26 @@ test("core imports preserve thrown values and reject coercion", () => {
     expect(() => imports.bjs_core_name(id)).toThrow(TypeError);
     expect(() => imports.bjs_core_valueOf(id)).toThrow(TypeError);
 });
+
+test("Promise observation distinguishes fulfillment and rejection without retaining a child", async () => {
+    const heap = new JSObjectSpace();
+    const imports = coreImports(heap, () => {
+        throw Error("unexpected scheduler callback");
+    });
+    const outcomes: unknown[] = [];
+    const callback = heap.retain((ok: boolean, value: unknown) => {
+        outcomes.push([ok, value]);
+    });
+    const value = {};
+    for (const promise of [Promise.resolve(value), Promise.reject(value)]) {
+        const id = heap.retain(promise);
+        expect(imports.bjs_core_observePromise(id, callback)).toBeUndefined();
+        heap.release(id);
+    }
+    heap.release(callback);
+    await Promise.resolve();
+    expect(outcomes).toEqual([
+        [true, value],
+        [false, value],
+    ]);
+});

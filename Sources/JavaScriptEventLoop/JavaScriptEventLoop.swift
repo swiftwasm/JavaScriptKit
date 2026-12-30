@@ -221,56 +221,46 @@ func _swjs_continue_job_drain() {
 
 @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
 extension JSPromise {
-    /// Wait for the promise to complete, returning (or throwing) its result.
-    public var value: JSValue {
-        get async throws(JSException) {
-            try await withUnsafeContinuation { [self] continuation in
-                self.then(
-                    success: {
-                        continuation.resume(returning: Swift.Result<JSValue, JSException>.success($0))
-                        return JSValue.undefined
-                    },
-                    failure: {
-                        continuation.resume(returning: Swift.Result<JSValue, JSException>.failure(.init($0)))
-                        return JSValue.undefined
-                    }
-                )
-            }.get()
+    // A Promise settles once, so its success and failure reactions can share a
+    // registration. Neither path has to wait for GC to release the other body.
+    private func observe(_ body: @escaping (sending JSPromise.Result) -> Void) {
+        let callback = JSOneshotClosure { arguments in
+            if arguments[0].boolean! {
+                body(.success(arguments[1]))
+            } else {
+                body(.failure(arguments[1]))
+            }
+            return .undefined
+        }
+        core_observePromise(jsObject, callback.jsObject)
+    }
+
+    private func resumeOnSettlement(_ continuation: UnsafeContinuation<Swift.Result<JSValue, JSException>, Never>) {
+        observe { result in
+            switch result {
+            case .success(let value): continuation.resume(returning: .success(value))
+            case .failure(let error): continuation.resume(returning: .failure(JSException(error)))
+            }
         }
     }
 
-    /// Wait for the promise to complete, returning its result or exception as a Result.
-    ///
-    /// - Note: Calling this function does not switch from the caller's isolation domain.
+    /// Wait for the promise to complete, returning (or throwing) its result.
+    public var value: JSValue {
+        get async throws(JSException) {
+            try await withUnsafeContinuation { resumeOnSettlement($0) }.get()
+        }
+    }
+
+    /// Wait for the promise to complete without switching from the caller's isolation domain.
     public func value(isolation: isolated (any Actor)? = #isolation) async throws(JSException) -> JSValue {
-        try await withUnsafeContinuation(isolation: isolation) { [self] continuation in
-            self.then(
-                success: {
-                    continuation.resume(returning: Swift.Result<JSValue, JSException>.success($0))
-                    return JSValue.undefined
-                },
-                failure: {
-                    continuation.resume(returning: Swift.Result<JSValue, JSException>.failure(.init($0)))
-                    return JSValue.undefined
-                }
-            )
-        }.get()
+        try await withUnsafeContinuation(isolation: isolation) { resumeOnSettlement($0) }.get()
     }
 
     /// Wait for the promise to complete, returning its result or exception as a Result.
     public var result: JSPromise.Result {
         get async {
-            await withUnsafeContinuation { [self] continuation in
-                self.then(
-                    success: {
-                        continuation.resume(returning: .success($0))
-                        return JSValue.undefined
-                    },
-                    failure: {
-                        continuation.resume(returning: .failure($0))
-                        return JSValue.undefined
-                    }
-                )
+            await withUnsafeContinuation { continuation in
+                observe { continuation.resume(returning: $0) }
             }
         }
     }

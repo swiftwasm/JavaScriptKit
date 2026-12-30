@@ -1,3 +1,4 @@
+import JavaScriptEventLoop
 import XCTest
 
 @testable import JavaScriptKit
@@ -94,5 +95,20 @@ final class JSPromiseTests: XCTestCase {
             }
         }
         withExtendedLifetime(timer) {}
+    }
+}
+
+extension JSPromiseTests {
+    @MainActor
+    func testIsolatedPromiseSettlement() async throws {
+        let object = JSObject()
+        let value = try await JSPromise.resolve(object).value(isolation: MainActor.shared)
+        XCTAssertEqual(value.object, object)
+        do {
+            _ = try await JSPromise.reject(JSValue.undefined).value(isolation: MainActor.shared)
+            XCTFail("Expected rejection")
+        } catch {
+            XCTAssertEqual(error.thrownValue, .undefined)
+        }
     }
 }

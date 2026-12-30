@@ -37,7 +37,14 @@ enum CoreImports {
             js += "        bjs_core_\(name): scheduler.\(name),\n"
         }
 
-        func emit(_ name: String, _ result: BridgeType, property: Bool = false, arguments: [BridgeType] = []) {
+        func emit(
+            _ name: String,
+            _ result: BridgeType,
+            property: Bool = false,
+            arguments: [BridgeType] = [],
+            packageAccess: Bool = false,
+            helper: Bool = false
+        ) {
             let suffix = arguments.count > 1 ? String(arguments.count) : ""
             let symbol = "bjs_core_" + name + suffix
             let names = arguments.indices.map { "arg" + String($0) }
@@ -48,7 +55,9 @@ enum CoreImports {
             let jsParameters = names.map { ", " + $0 + ": number" }.joined()
             let jsArguments = zip(names, arguments).map { $1 == .double ? $0 : "memory.getObject(" + $0 + ")" }
             let access =
-                "memory.getObject(id)." + name + (property ? "" : "(" + jsArguments.joined(separator: ", ") + ")")
+                helper
+                ? "\(name)(memory.getObject(id), \(jsArguments.joined(separator: ", ")))"
+                : "memory.getObject(id)." + name + (property ? "" : "(" + jsArguments.joined(separator: ", ") + ")")
             let owners = (["receiver"] + names).joined(separator: ", ")
             let traceArguments = names.map { $0 + ".jsValue" }.joined(separator: ", ")
             let returnType: String
@@ -91,7 +100,7 @@ enum CoreImports {
                 \(signature) { _onlyAvailableOnWasm() }
                 #endif
 
-                \(name == "setTimeout" ? "package " : "")func core_\(name)\(suffix)(_ receiver: JSObject\(parameter)) -> \(returnType) {
+                \(packageAccess ? "package " : "")func core_\(name)\(suffix)(_ receiver: JSObject\(parameter)) -> \(returnType) {
                     receiver.assertOnOwnerThread(hint: "\(name)")
                     #if Tracing
                     let end = JSTracingHooks.beginJSCall(\(trace))
@@ -121,12 +130,18 @@ enum CoreImports {
             emit(name, .jsObject(nil), arguments: [.jsObject(nil)])
         }
         emit("then", .jsObject(nil), arguments: [.jsObject(nil), .jsObject(nil)])
-        emit("setTimeout", .void, arguments: [.jsObject(nil), .double])
+        emit("setTimeout", .void, arguments: [.jsObject(nil), .double], packageAccess: true)
+        emit("observePromise", .void, arguments: [.jsObject(nil)], packageAccess: true, helper: true)
         emit("length", .double, property: true)
         emit("byteLength", .double, property: true)
         for name in ["message", "name"] { emit(name, .string, property: true) }
         js += """
                 };
+            }
+
+            // Both reactions share one Swift registration. Do not retain the unused child Promise.
+            function observePromise(promise: Promise<unknown>, resume: (ok: boolean, value: unknown) => void) {
+                promise.then(value => resume(true, value), error => resume(false, error));
             }
 
             function objectResult(value: unknown): object {
