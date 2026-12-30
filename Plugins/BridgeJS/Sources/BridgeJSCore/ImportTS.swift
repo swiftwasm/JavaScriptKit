@@ -1063,10 +1063,13 @@ extension BridgeType {
         case .namespaceEnum:
             throw BridgeJSCoreError("Namespace enums cannot be used as return values")
         case .nullable(let wrappedType, _):
-            // jsObject uses the stack ABI for optionals — the thunk returns void and the
-            // value (plus isSome discriminator) flows through the stacks.
+            // jsObject and 64-bit integers use the stack ABI for optionals: the thunk returns
+            // void and the value (plus isSome discriminator) flows through the stacks.
             switch wrappedType {
             case .jsObject, .jsUniqueRef: return LiftingReturnInfo(valueToLift: nil)
+            case .integer(let integerType) where integerType.is64Bit,
+                .rawValueEnum(_, .integer(let integerType)) where integerType.is64Bit:
+                return LiftingReturnInfo(valueToLift: nil)
             default: break
             }
             let wrappedInfo = try wrappedType.liftingReturnInfo(context: context)
