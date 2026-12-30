@@ -14,10 +14,11 @@ jobs:
         entry:
           - os: ubuntu-24.04
             toolchain:
-              download-url: https://download.swift.org/development/ubuntu2404/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a-ubuntu24.04.tar.gz
+              download-url: https://download.swift.org/development/ubuntu2404/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a-ubuntu24.04.tar.gz
             wasi-backend: Node
             target: "wasm32-unknown-wasip1"
             build-system: swiftbuild
+            prebuilt-swift-syntax: true
             test-release: true
             env: |
               JAVASCRIPTKIT_DISABLE_TRACING_TRAIT=1
@@ -29,10 +30,11 @@ jobs:
             build-system: native
           - os: ubuntu-22.04
             toolchain:
-              download-url: https://download.swift.org/development/ubuntu2204/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a-ubuntu22.04.tar.gz
+              download-url: https://download.swift.org/development/ubuntu2204/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a-ubuntu22.04.tar.gz
             wasi-backend: Node
             target: "wasm32-unknown-wasip1-threads"
             build-system: swiftbuild
+            prebuilt-swift-syntax: true
 
     runs-on: ${{ matrix.entry.os }}
     env:
@@ -57,21 +59,36 @@ jobs:
         run: |
           echo "SWIFT_SDK_ID=${{ steps.setup-swiftwasm.outputs.swift-sdk-id }}" >> $GITHUB_ENV
           echo "SWIFT_BIN_PATH=$(dirname $(which swiftc))" >> $GITHUB_ENV
+      # Compiling swift-syntax takes most of the time of these jobs, so use prebuilt libraries.
+      # SwiftPM uses them for the tools of plugins since the snapshots of 2026-11-12, and only
+      # with the swiftbuild build system.
+      - name: Resolve the version of swift-syntax
+        if: ${{ matrix.entry.prebuilt-swift-syntax }}
+        run: swift package --disable-experimental-prebuilts resolve
+      - uses: swiftwasm/setup-swift-syntax-prebuilts@3593b7657da49c1edab201f250f2a543c1022279
+        if: ${{ matrix.entry.prebuilt-swift-syntax }}
+        id: swift-syntax
       - run: make bootstrap
       - run: npm run test:runtime
       - run: make unittest BUILD_SYSTEM=${{ matrix.entry.build-system }}
+        env:
+          SWIFT_PACKAGE_FLAGS: ${{ steps.swift-syntax.outputs.swift-flags }}
         # Skip unit tests with uwasi because its proc_exit throws
         # unhandled promise rejection.
         if: ${{ matrix.entry.wasi-backend != 'MicroWASI' }}
       - name: Run unit tests in release configuration
         if: ${{ matrix.entry.test-release }}
         run: make unittest BUILD_SYSTEM=${{ matrix.entry.build-system }} CONFIGURATION=release
+        env:
+          SWIFT_PACKAGE_FLAGS: ${{ steps.swift-syntax.outputs.swift-flags }}
       - name: Check if SwiftPM resources are stale
         run: |
           make regenerate_swiftpm_resources
           git diff --exit-code Sources/JavaScriptKit/Runtime
       - run: swift test --package-path ./Plugins/PackageToJS
-      - run: swift test --package-path ./Plugins/BridgeJS
+        env:
+          SWIFT_PACKAGE_FLAGS: --build-system ${{ matrix.entry.build-system }} ${{ steps.swift-syntax.outputs.swift-flags }}
+      - run: swift test ${{ steps.swift-syntax.outputs.swift-flags }} --package-path ./Plugins/BridgeJS
       - name: Validate BridgeJS TypeScript declarations
         run: npm run check:bridgejs-dts
 

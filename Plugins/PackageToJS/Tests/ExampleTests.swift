@@ -122,6 +122,13 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
         ProcessInfo.processInfo.environment["SWIFT_BIN_PATH"]
     }
 
+    /// The options of every `swift package` invocation, such as the build system and the location of
+    /// prebuilt swift-syntax libraries.
+    static let swiftPackageFlags: [String] = {
+        let flags = ProcessInfo.processInfo.environment["SWIFT_PACKAGE_FLAGS"] ?? "--build-system native"
+        return flags.split(separator: " ").map(String.init)
+    }()
+
     static func getEmbeddedSwiftSDKID() -> String? {
         guard let swiftSDKID = getSwiftSDKID() else { return nil }
         return "\(swiftSDKID)-embedded"
@@ -244,7 +251,8 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
                     fileURLWithPath: "swift",
                     relativeTo: URL(fileURLWithPath: try #require(Self.getSwiftPath()))
                 )
-                try runProcess(swiftExecutable, args, env)
+                try #require(args.first == "package")
+                try runProcess(swiftExecutable, ["package"] + Self.swiftPackageFlags + args.dropFirst(), env)
             }
             try body(destination.appending(path: path), runProcess, runSwift)
         }
@@ -263,24 +271,24 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
     func basic() throws {
         let swiftSDKID = try #require(Self.getSwiftSDKID())
         try withPackage(at: "Examples/Basic") { packageDir, _, runSwift in
-            try runSwift(["package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js"], [:])
+            try runSwift(["package", "--swift-sdk", swiftSDKID, "js"], [:])
             try runSwift(
                 [
-                    "package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js", "--debug-info-format",
+                    "package", "--swift-sdk", swiftSDKID, "js", "--debug-info-format",
                     "dwarf",
                 ],
                 [:]
             )
             try runSwift(
                 [
-                    "package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js", "--debug-info-format",
+                    "package", "--swift-sdk", swiftSDKID, "js", "--debug-info-format",
                     "name",
                 ],
                 [:]
             )
             try runSwift(
                 [
-                    "package", "--build-system", "native", "--swift-sdk", swiftSDKID, "-Xswiftc",
+                    "package", "--swift-sdk", swiftSDKID, "-Xswiftc",
                     "-DJAVASCRIPTKIT_WITHOUT_WEAKREFS", "js",
                 ],
                 [:]
@@ -299,7 +307,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
             try runProcess(which("npx"), ["playwright", "install", "chromium-headless-shell"], [:])
 
             try runSwift(
-                ["package", "--build-system", "native", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test"],
+                ["package", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test"],
                 [:]
             )
             try withTemporaryDirectory(body: { tempDir, _ in
@@ -313,7 +321,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
                 let scriptPath = tempDir.appending(path: "script.js")
                 try runSwift(
                     [
-                        "package", "--build-system", "native", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js",
+                        "package", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js",
                         "test",
                         "-Xnode=--require=\(scriptPath.path)",
                     ],
@@ -328,7 +336,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
             })
             try runSwift(
                 [
-                    "package", "--build-system", "native", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test",
+                    "package", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test",
                     "--environment", "browser",
                 ],
                 [:]
@@ -343,7 +351,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
         try withPackage(at: "Examples/Testing") { packageDir, runProcess, runSwift in
             try runSwift(
                 [
-                    "package", "--build-system", "native", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test",
+                    "package", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test",
                     "--enable-code-coverage",
                 ],
                 [
@@ -372,7 +380,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
     func multithreading() throws {
         let swiftSDKID = try #require(Self.getSwiftSDKID())
         try withPackage(at: "Examples/Multithreading") { packageDir, _, runSwift in
-            try runSwift(["package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js"], [:])
+            try runSwift(["package", "--swift-sdk", swiftSDKID, "js"], [:])
         }
     }
 
@@ -380,7 +388,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
     func offscreenCanvas() throws {
         let swiftSDKID = try #require(Self.getSwiftSDKID())
         try withPackage(at: "Examples/OffscrenCanvas") { packageDir, _, runSwift in
-            try runSwift(["package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js"], [:])
+            try runSwift(["package", "--swift-sdk", swiftSDKID, "js"], [:])
         }
     }
 
@@ -388,7 +396,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
     func actorOnWebWorker() throws {
         let swiftSDKID = try #require(Self.getSwiftSDKID())
         try withPackage(at: "Examples/ActorOnWebWorker") { packageDir, _, runSwift in
-            try runSwift(["package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js"], [:])
+            try runSwift(["package", "--swift-sdk", swiftSDKID, "js"], [:])
         }
     }
 
@@ -399,7 +407,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
         let swiftSDKID = try #require(Self.getEmbeddedSwiftSDKID())
         try withPackage(at: "Examples/Embedded") { packageDir, _, runSwift in
             try runSwift(
-                ["package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js", "-c", "release"],
+                ["package", "--swift-sdk", swiftSDKID, "js", "-c", "release"],
                 [
                     "JAVASCRIPTKIT_EXPERIMENTAL_EMBEDDED_WASM": "true"
                 ]
@@ -416,7 +424,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
             assertTerminationStatus: { $0 != 0 }
         ) { packageDir, _, runSwift in
             try runSwift(
-                ["package", "--build-system", "native", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test"],
+                ["package", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test"],
                 [:]
             )
         }
@@ -431,7 +439,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
             assertTerminationStatus: { $0 != 0 }
         ) { packageDir, _, runSwift in
             try runSwift(
-                ["package", "--build-system", "native", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test"],
+                ["package", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test"],
                 [:]
             )
         }
@@ -448,7 +456,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
 
             try runSwift(
                 ["package", "--disable-sandbox"] + Self.stackSizeLinkerFlags + [
-                    "--build-system", "native", "--swift-sdk", swiftSDKID, "js", "test", "--environment", "browser",
+                    "--swift-sdk", swiftSDKID, "js", "test", "--environment", "browser",
                     "--playwright-expose", "../expose.js",
                 ],
                 [:]
@@ -469,7 +477,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
 
             try runSwift(
                 [
-                    "package", "--build-system", "native", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test",
+                    "package", "--disable-sandbox", "--swift-sdk", swiftSDKID, "js", "test",
                     "--environment", "browser",
                     "--playwright-expose", "../expose.js",
                 ],
@@ -484,8 +492,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
         try withPackage(at: "Plugins/PackageToJS/Fixtures/InstantiateHooks") { _, runProcess, runSwift in
             try runSwift(
                 [
-                    "package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js", "--default-platform",
-                    "node",
+                    "package", "--swift-sdk", swiftSDKID, "js", "--default-platform", "node",
                 ],
                 [:]
             )
@@ -506,7 +513,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
                 let output = ".build/plugins/PackageToJS/outputs/\(product)-\(platform)"
                 try runSwift(
                     [
-                        "package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js", "--product", product,
+                        "package", "--swift-sdk", swiftSDKID, "js", "--product", product,
                         "--default-platform", platform, "--output", output,
                     ],
                     [:]
@@ -522,15 +529,14 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
         let swiftSDKID = try #require(Self.getEmbeddedSwiftSDKID())
         try withPackage(at: "Plugins/PackageToJS/Fixtures/WASIShim") { packageDir, runProcess, runSwift in
             let output = ".build/plugins/PackageToJS/outputs/App-embedded"
-            // Not `-c release`, which since Swift 6.4 also builds swift-syntax with optimizations.
             try runSwift(
                 [
-                    "package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js",
+                    "package", "--swift-sdk", swiftSDKID, "js", "-c", "release",
                     "--product", "App", "--default-platform", "node", "--output", output,
                 ],
                 ["JAVASCRIPTKIT_EXPERIMENTAL_EMBEDDED_WASM": "true"]
             )
-            try Self.checkWASIShimImports(packageDir.appending(path: ".build/debug/App.wasm"))
+            try Self.checkWASIShimImports(packageDir.appending(path: ".build/release/App.wasm"))
             try Self.runWASIShimCheck(output: output, platform: "node", scenario: "app", runProcess)
         }
     }
