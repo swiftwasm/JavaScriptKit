@@ -69,6 +69,10 @@ async function createInstantiator(options, swift) {
                 swift_js_pop_i64: unexpectedBjsCall,
                 swift_js_closure_unregister: unexpectedBjsCall,
                 swift_js_push_typed_array: unexpectedBjsCall,
+                swift_js_take_jsvalue: unexpectedBjsCall,
+                swift_js_push_jsvalue: unexpectedBjsCall,
+                swift_js_push_jsvalues: unexpectedBjsCall,
+                swift_js_pop_jsvalues: unexpectedBjsCall,
                 swift_js_make_promise: unexpectedBjsCall,
                 bjs_core_register_type_handles: unexpectedBjsCall,
             };
