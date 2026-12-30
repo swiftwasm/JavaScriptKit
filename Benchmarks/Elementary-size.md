@@ -56,7 +56,9 @@ BridgeJS glue handles exceptions in each function and is larger than the custom 
 Median of two alternating processes per build on a quiet machine, Swift
 DEVELOPMENT-SNAPSHOT-2026-08-11-a, Node 24.24.0. Seven rounds per process for the
 scheduler (ns per operation) and five for the wrappers (ms per run). The baseline
-wrapper column has one process. Baseline scheduler values come from Scheduler-results.json.
+wrapper column has one process and matches main. The baseline scheduler values come
+from Scheduler-results.json. They were measured at 1994e355, after the first core
+refactor, so they are not measurements of main.
 
 | Case | Baseline | Custom table | `@JS` |
 | --- | ---: | ---: | ---: |

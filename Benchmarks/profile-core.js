@@ -20,12 +20,15 @@ const { exports } = await instantiate({
         benchmarkHelperNoop() {},
         benchmarkHelperNoopWithNumber() {},
     }),
-    addToCoreImports({ javascript_kit }, { _swift }) {
-        for (const [name, fn] of Object.entries(javascript_kit)) {
-            if (typeof fn !== "function") continue
-            javascript_kit[name] = (...args) => {
-                if (sample) sample.imports[name] = (sample.imports[name] ?? 0) + 1
-                return fn(...args)
+    addToCoreImports(importObject, { _swift }) {
+        for (const [module, functions] of Object.entries(importObject)) {
+            if (module === "env" || module.startsWith("wasi")) continue
+            for (const [name, fn] of Object.entries(functions)) {
+                if (typeof fn !== "function") continue
+                functions[name] = (...args) => {
+                    if (sample) sample.imports[name] = (sample.imports[name] ?? 0) + 1
+                    return fn(...args)
+                }
             }
         }
         // Count reference acquisitions, including retains of an existing slot.
