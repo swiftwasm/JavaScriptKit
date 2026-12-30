@@ -21,10 +21,11 @@ function inspect(dir) {
     if (!js.length || wasm.length !== 1) throw Error("Expected Vite JS and one Wasm asset")
     const imports = WebAssembly.Module.imports(new WebAssembly.Module(wasm[0]))
     const runtime = readFileSync(join(dir, "release", "runtime.js"))
-    const bindings = new Set(runtime.toString().match(/\bbjs_core_\w+/g) ?? [])
-    const core = name => bindings.has(name)
+    // bjs_core_* came from the runtime's own table. bjs_Host* come from the @JS declarations in Host.swift.
+    const pattern = /\bbjs_(?:core_(?!register_type_handles)|Host|scheduleHostTimeout|observePromise|makeScheduler)\w*/g
+    const core = name => name.match(pattern)?.[0] === name
     const coreImports = imports.map(i => i.name).filter(core).sort()
-    const bundledCore = new Set(js.flatMap(file => file.toString().match(/\bbjs_core_\w+/g) ?? []).filter(core))
+    const bundledCore = new Set(js.flatMap(file => file.toString().match(pattern) ?? []))
     const modules = {}
     for (const entry of imports) modules[entry.module] = (modules[entry.module] ?? 0) + 1
     const glue = readFileSync(join(dir, "release", "bridge-js.js"))

@@ -2,8 +2,8 @@
 
 [Simon’s PR #836](https://github.com/swiftwasm/JavaScriptKit/pull/836) measured Swiftle
 and PerformanceBenchmarks. These builds start with [graph DCE #837](https://github.com/swiftwasm/JavaScriptKit/pull/837)
-already active. Within each app, bridge-js.js was byte-identical across the three
-revisions. Swiftle emitted 23,534 bytes (3,517 gzip), PerformanceBenchmarks
+already active. Within each app, bridge-js.js was byte-identical across the
+first three revisions. Swiftle emitted 23,534 bytes (3,517 gzip), PerformanceBenchmarks
 22,382 (3,411 gzip). Swiftle matches the raw size in #837.
 
 | App and build | Minified JS | JS gzip | Wasm | Wasm gzip | Combined gzip |
@@ -12,13 +12,70 @@ revisions. Swiftle emitted 23,534 bytes (3,517 gzip), PerformanceBenchmarks
 | Swiftle core | 43,449 | 12,381 | 455,197 | 165,886 | 178,267 |
 | Swiftle scheduler | 44,227 | 12,630 | 455,197 | 165,885 | 178,515 |
 | Swiftle control | 40,384 | 11,859 | 455,197 | 165,885 | 177,744 |
+| Swiftle `@JS` | 40,377 | 11,855 | 455,197 | 165,885 | 177,740 |
 | PerformanceBenchmarks baseline | 40,207 | 11,772 | 343,698 | 127,243 | 139,015 |
 | PerformanceBenchmarks core | 43,111 | 12,338 | 333,896 | 123,203 | 135,541 |
 | PerformanceBenchmarks scheduler | 43,889 | 12,587 | 333,896 | 123,204 | 135,791 |
 | PerformanceBenchmarks control | 40,046 | 11,820 | 333,896 | 123,204 | 135,024 |
+| PerformanceBenchmarks `@JS` | 40,039 | 11,814 | 333,896 | 123,204 | 135,018 |
 
 Bytes from dist, gzip level 6 per asset with Node 24.24.0. Combined totals
 exclude CSS and HTML. The JS bundle already includes runtime and generated glue.
+
+## `@JS` declarations
+
+The last row of each app replaces the custom binding table with `@JS` declarations
+in Sources/JavaScriptKit/Host.swift and Sources/JavaScriptEventLoop/Host.swift.
+Their glue is generated ahead of time and checked in, like that of WASIShim.
+PackageToJS links it into bridge-js.js with the glue of the app and keeps only
+what the Wasm imports. runtime.js no longer registers any host API.
+
+Neither app imports a core binding, and none is left in either bundle.
+bridge-js.js is byte-identical to the baseline and the Wasm SHA-256 matches the
+scheduler build. The result is 7 and 6 gzip bytes smaller than the control below,
+without a Vite transform.
+
+### A full Swift app without its own bridge
+
+Examples/Basic, Swift.org 2026-12-11-a non-Embedded SDK, `js -c release` with
+wasm-opt. JS is index.js bundled and minified by esbuild with browser_wasi_shim external.
+
+| Build | Minified JS | JS gzip | Wasm | Wasm gzip |
+| --- | ---: | ---: | ---: | ---: |
+| baseline | 19,411 | 5,606 | 3,838,903 | 1,398,310 |
+| scheduler | 23,091 | 6,481 | 3,828,873 | 1,394,369 |
+| `@JS` | 30,905 | 8,245 | 3,838,868 | 1,398,202 |
+
+Here the Wasm still imports 47 host functions (45 before), mostly for JSDate, which
+the app does not use. The Wasm keeps them, so PackageToJS must keep their glue.
+BridgeJS glue handles exceptions in each function and is larger than the custom table.
+
+### Speed
+
+`@JS` calls also check for a JS exception, which the custom table did not.
+Median of two alternating processes per build on a quiet machine, Swift
+DEVELOPMENT-SNAPSHOT-2026-08-11-a, Node 24.24.0. Seven rounds per process for the
+scheduler (ns per operation) and five for the wrappers (ms per run). The baseline
+wrapper column has one process. Baseline scheduler values come from Scheduler-results.json.
+
+| Case | Baseline | Custom table | `@JS` |
+| --- | ---: | ---: | ---: |
+| Microtask chain | 1,587 | 186 | 232 |
+| Promise resume | 5,337 | 2,785 | 3,022 |
+| Task.yield | 460 | 486 | 476 |
+| Threaded microtask chain | | 279 | 288 |
+| Threaded Promise resume | | 3,802 | 3,833 |
+| Date getter | 55.57 | 2.51 | 2.96 |
+| Date setter | 74.86 | 3.34 | 3.95 |
+| Array length | 37.15 | 1.64 | 1.60 |
+| Typed array byte length | 56.83 | 1.45 | 2.21 |
+| Date string | 175.54 | 111.16 | 96.43 |
+| Error message | 100.60 | 53.56 | 43.03 |
+| Promise then registration | 2.85 | 1.69 | 1.83 |
+
+## Custom binding table
+
+This describes the core, scheduler and control rows.
 
 The packager uses the linked import list to prune generated app glue.
 The new coreImports factory in runtime.js registers a whole object through
@@ -31,7 +88,7 @@ a Vite transform before minification on the scheduler build. This let Vite
 remove all 50 names and saved 3,843 JS bytes per app (771 and 767 gzip).
 Wasm SHA-256 matched the scheduler build in each case. This simulation only
 applies when the entire group is unused. It is not a general implementation
-of import filtering. Builds were measured without browser execution.
+of import filtering, which the `@JS` declarations now provide. Builds were measured without browser execution.
 
 ## Reproduction
 
@@ -43,7 +100,7 @@ because JSObject no longer conforms to Hashable. In InteractorTypes.swift
 use `hasher.combine(ObjectIdentifier(ref))` and `lhs.ref === rhs.ref`.
 
 Build each app with JavaScriptKit 1e9819c6 (base), d2821bce (core), then
-29abd736 (sched). Use Swift.org main snapshot 2026-12-11-a (6.6-dev),
+29abd736 (sched) and 7f04dc3c (`@JS`). Use Swift.org main snapshot 2026-12-11-a (6.6-dev),
 SWIFT_SDK_ID=swift-DEVELOPMENT-SNAPSHOT-2026-12-11-a_wasm-embedded,
 Binaryen 134 (-Os --strip-debug), Vite 8.2.2 and the checked-in plugin
 configuration (uwasi, no Embedded Unicode tables). SwiftPM resolved Elementary
