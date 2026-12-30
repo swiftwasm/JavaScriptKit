@@ -49,10 +49,17 @@ import Foundation
                 "USE_UWASI_FILESYSTEM": runtime == "uwasi" && filesystem,
                 "HAS_BRIDGE": false,
                 "HAS_IMPORTS": false,
+                "HAS_INSTANTIATE_HOOKS": true,
                 "TARGET_DEFAULT_PLATFORM_NODE": platform == "node",
                 "TARGET_DEFAULT_PLATFORM_BROWSER": platform == "browser",
             ]
             try Self.preprocessTemplates(at: destination, conditions: conditions)
+
+            try InstantiateHooksInput.aggregateModule([]).write(
+                to: destination.appending(path: "instantiate-hooks.js"),
+                atomically: true,
+                encoding: .utf8
+            )
 
             // Run TypeScript on the preprocessed files
             #expect(try Self.runTsc(at: destination) == 0)

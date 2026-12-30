@@ -2132,6 +2132,23 @@ extension UInt16: _BridgedSwiftOptionalInt32SideChannelBridge {}
 extension Int32: _BridgedSwiftOptionalInt32SideChannelBridge {}
 extension UInt32: _BridgedSwiftOptionalInt32SideChannelBridge {}
 
+/// Optional 64-bit integers are returned through the bridge stack instead of a side channel.
+private protocol _BridgedSwiftOptionalInt64Bridge: _BridgedSwiftOptionalScalarBridge where WasmCoreType == Int64 {}
+
+extension _BridgedSwiftOptionalInt64Bridge {
+    @_spi(BridgeJS) public static func bridgeJSPopOptionalScalarPayload() -> Int64 { _swift_js_pop_i64() }
+    @_spi(BridgeJS) public static var bridgeJSOptionalScalarNonePayload: Int64 { 0 }
+    @_spi(BridgeJS) public static func bridgeJSWriteOptionalReturn(_ isSome: Int32, _ value: Int64) {
+        if isSome != 0 {
+            _swift_js_push_i64(value)
+        }
+        _swift_js_push_i32(isSome)
+    }
+}
+
+extension Int64: _BridgedSwiftOptionalInt64Bridge {}
+extension UInt64: _BridgedSwiftOptionalInt64Bridge {}
+
 extension Float: _BridgedSwiftOptionalScalarSideChannelBridge {
     @_spi(BridgeJS) public static func bridgeJSPopOptionalScalarPayload() -> Float32 { _swift_js_pop_f32() }
     @_spi(BridgeJS) public static var bridgeJSOptionalScalarNonePayload: Float32 { 0.0 }
@@ -2568,36 +2585,6 @@ where
     @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() -> Void {
         let optionalRawValue: Wrapped.RawValue? = asOptional?.rawValue
         optionalRawValue.bridgeJSLowerReturn()
-    }
-}
-
-extension _BridgedAsOptional
-where
-    Wrapped: _BridgedSwiftEnumNoPayload, Wrapped: _BridgedSwiftRawValueEnum, Wrapped: RawRepresentable,
-    Wrapped.RawValue: _BridgedSwiftStackType,
-    Wrapped.RawValue: _BridgedSwiftTypeLoweredIntoSingleWasmCoreType,
-    Wrapped.RawValue.WasmCoreType == Int64
-{
-    @_spi(BridgeJS) public consuming func bridgeJSLowerParameter() -> (
-        isSome: Int32, value: Int64
-    ) {
-        switch asOptional {
-        case .none:
-            return (isSome: 0, value: 0)
-        case .some(let wrapped):
-            return (isSome: 1, value: wrapped.bridgeJSLowerParameter())
-        }
-    }
-
-    @_spi(BridgeJS) public static func bridgeJSLiftParameter(_ isSome: Int32, _ wrappedValue: Int64) -> Self {
-        if isSome == 0 {
-            return Self(optional: nil)
-        }
-        return Self(optional: Wrapped(rawValue: Wrapped.RawValue.bridgeJSLiftParameter(wrappedValue)))
-    }
-
-    @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() -> Void {
-        Wrapped.bridgeJSStackPushAsOptional(asOptional)
     }
 }
 

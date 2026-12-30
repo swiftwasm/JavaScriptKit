@@ -228,6 +228,7 @@ struct PackageToJSPlugin: CommandPlugin {
             context: context,
             selfPackage: selfPackage,
             skeletons: skeletons,
+            instantiateHooks: try skeletonCollector.loadInstantiateHooks(),
             outputDir: outputDir,
             wasmProductArtifact: productArtifact,
             wasmFilename: productArtifact.lastPathComponent
@@ -339,18 +340,20 @@ struct PackageToJSPlugin: CommandPlugin {
                 explain: testOptions.packageOptions.explain,
                 printProgress: self.printProgress
             )
+            // Generate the glue from what this binary actually links in: the combined
+            // binary holds every test target, while a per-target runner holds one.
+            let runnerCollector = runnerSkeletonCollector(
+                runnerName: runnerName,
+                isCombinedBinary: !hasSharedArtifacts,
+                context: context,
+                aggregated: skeletonCollector
+            )
             let planner = PackagingPlanner(
                 options: testOptions.packageOptions,
                 context: context,
                 selfPackage: selfPackage,
-                // Generate the glue from what this binary actually links in: the combined
-                // binary holds every test target, while a per-target runner holds one.
-                skeletons: runnerSkeletons(
-                    runnerName: runnerName,
-                    isCombinedBinary: !hasSharedArtifacts,
-                    context: context,
-                    aggregated: skeletons
-                ),
+                skeletons: runnerCollector.skeletons,
+                instantiateHooks: try runnerCollector.loadInstantiateHooks(),
                 outputDir: outputDir,
                 wasmProductArtifact: productArtifact,
                 // If the product artifact doesn't have a .wasm extension, add it
@@ -402,23 +405,25 @@ struct PackageToJSPlugin: CommandPlugin {
         }
     }
 
-    /// The skeletons describing the API a single test binary exposes.
+    /// The collector that visited the targets a single test binary links in.
     ///
     /// The native build system links every test target into one binary, so it gets the
-    /// skeletons of all of them. SwiftBuild produces a `<TestTarget>-test-runner` per test
+    /// collector of all of them. SwiftBuild produces a `<TestTarget>-test-runner` per test
     /// target, which only exposes that target and its dependencies.
-    private func runnerSkeletons(
+    private func runnerSkeletonCollector(
         runnerName: String,
         isCombinedBinary: Bool,
         context: PluginContext,
-        aggregated: [BridgeJSSkeletonInput]
-    ) -> [BridgeJSSkeletonInput] {
+        aggregated: SkeletonCollector
+    ) -> SkeletonCollector {
         let testRunnerSuffix = "-test-runner"
         guard !isCombinedBinary, runnerName.hasSuffix(testRunnerSuffix) else {
             return aggregated
         }
         let targetName = String(runnerName.dropLast(testRunnerSuffix.count))
-        return SkeletonCollector(context: context).collectFromTest(targetName: targetName)
+        let collector = SkeletonCollector(context: context)
+        _ = collector.collectFromTest(targetName: targetName)
+        return collector
     }
 
     /// Locate the test product artifact(s) to run.
@@ -867,6 +872,8 @@ class SkeletonCollector {
     private var visitedTargets: Set<Target.ID> = []
 
     var skeletons: [BridgeJSSkeletonInput] = []
+    /// The visited Swift targets, each one after its dependencies
+    private var swiftTargets: [SwiftSourceModuleTarget] = []
     let skeletonFile = "BridgeJS.json"
     let context: PluginContext
 
@@ -896,6 +903,13 @@ class SkeletonCollector {
         }
         visit(target: test, package: context.package)
         return skeletons
+    }
+
+    /// Load the instantiate hooks of the visited targets, in the order they are called.
+    func loadInstantiateHooks() throws -> [InstantiateHooksInput] {
+        try swiftTargets.compactMap {
+            try InstantiateHooksInput.load(targetName: $0.name, targetDirectory: $0.directoryURL)
+        }
     }
 
     private var testTargets: [Target] {
@@ -959,6 +973,10 @@ class SkeletonCollector {
                 continue
             }
         }
+
+        if let target = target as? SwiftSourceModuleTarget {
+            swiftTargets.append(target)
+        }
     }
 }
 
@@ -968,6 +986,7 @@ extension PackagingPlanner {
         context: PluginContext,
         selfPackage: Package,
         skeletons: [BridgeJSSkeletonInput],
+        instantiateHooks: [InstantiateHooksInput] = [],
         outputDir: URL,
         wasmProductArtifact: URL,
         wasmFilename: String
@@ -983,6 +1002,7 @@ extension PackagingPlanner {
             ),
             selfPackageDir: BuildPath(absolute: selfPackage.directoryURL.path),
             skeletons: skeletons,
+            instantiateHooks: instantiateHooks,
             outputDir: BuildPath(absolute: outputDir.path),
             wasmProductArtifact: BuildPath(absolute: wasmProductArtifact.path),
             wasmFilename: wasmFilename,

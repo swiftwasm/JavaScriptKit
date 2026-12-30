@@ -158,16 +158,25 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     }
 
     internal func enqueue(_ job: UnownedJob, withDelay milliseconds: Double) {
-        setTimeout(
-            milliseconds,
-            {
-                #if compiler(>=5.9)
-                job.runSynchronously(on: self.asUnownedSerialExecutor())
-                #else
-                job._runSynchronously(on: self.asUnownedSerialExecutor())
-                #endif
+        schedule(afterMilliseconds: milliseconds) {
+            #if compiler(>=5.9)
+            job.runSynchronously(on: self.asUnownedSerialExecutor())
+            #else
+            job._runSynchronously(on: self.asUnownedSerialExecutor())
+            #endif
+        }
+    }
+
+    internal func schedule(afterMilliseconds delay: Double, _ action: @escaping () -> Void) {
+        // Browsers and Node.js use signed 32-bit millisecond delays for setTimeout.
+        let maximumDelay = Double(Int32.max)
+        if delay > maximumDelay {
+            setTimeout(maximumDelay) {
+                self.schedule(afterMilliseconds: delay - maximumDelay, action)
             }
-        )
+        } else {
+            setTimeout(delay, action)
+        }
     }
 
     internal func unsafeEnqueue(_ job: UnownedJob) {
