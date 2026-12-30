@@ -225,6 +225,55 @@
                 "useJSTypedClosure" : false
               }
             }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "applyParser",
+            "parameters" : [
+              {
+                "name" : "parse",
+                "type" : {
+                  "closure" : {
+                    "_0" : {
+                      "isAsync" : false,
+                      "isThrows" : true,
+                      "mangleName" : "10TestModuleKSS_Si",
+                      "moduleName" : "TestModule",
+                      "parameters" : [
+                        {
+                          "string" : {
+
+                          }
+                        }
+                      ],
+                      "returnType" : {
+                        "integer" : {
+                          "_0" : {
+                            "isSigned" : true,
+                            "width" : "word"
+                          }
+                        }
+                      },
+                      "sendingParameters" : false
+                    },
+                    "useJSTypedClosure" : true
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "integer" : {
+                "_0" : {
+                  "isSigned" : true,
+                  "width" : "word"
+                }
+              }
+            }
           }
         ],
         "types" : [
