@@ -1,6 +1,6 @@
 # JavaScriptKit on BridgeJS, compared with main
 
-main is 94274dbb. The harness was added to it for these measurements.
+For speed, main is 94274dbb with the harness added.
 
 ## Speed
 
@@ -36,19 +36,63 @@ wasm-opt, Node 24.24.0, Ryzen 9 5900HX. Lower is better.
 Run `js -c release` in this directory, then `node run.js --filter Core/` and
 `node scheduler.js 7`. `node profile-core.js` counts the calls into JavaScript.
 
-## Size
+## ElementaryUI: size
 
-Bytes, gzip level 6. Swift.org 2026-12-11-a snapshot and SDK, Binaryen 134.
-The first two apps are the ElementaryUI examples of #836, built with Vite at
-fcb3fbb plus the DOM.Node identity change of bfa86c1. `elementary-size.mjs`
-measures them. Examples/Basic uses the full standard library and is bundled by
-esbuild without the WASI shim.
+The two apps used in #836, built for production with Vite and Embedded Swift. Bytes, gzip in parentheses.
 
-| App | JS main | JS | Wasm main | Wasm | Total change |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Swiftle | 11,811 | 10,925 | 169,632 | 163,055 | −7,463 (−4.1%) |
-| PerformanceBenchmarks | 11,772 | 10,936 | 127,243 | 121,063 | −7,016 (−5.0%) |
-| Examples/Basic | 5,606 | 8,881 | 1,398,310 | 1,393,202 | −1,833 (−0.1%) |
+**Swiftle**
 
-runtime.mjs shrinks from 45,763 to 30,235 bytes. Basic ships more JS because
-non-Embedded builds keep unused wrapper code such as JSDate, and therefore its glue.
+| | main | This branch | Change from main |
+| --- | ---: | ---: | ---: |
+| JavaScript bundle, minified | 40,545 (11,811) | 37,186 (10,922) | −7.5% |
+| – `runtime.js` before bundling | 45,763 (8,448) | 30,235 (5,807) | −31.3% |
+| – `bridge-js.js` before bundling | 23,534 (3,517) | 31,911 (4,607) | +31.0% |
+| Wasm | 465,554 (169,632) | 448,502 (162,970) | −3.9% |
+| – code section | 448,334 | 432,930 | −3.4% |
+| – data section | 10,955 | 9,882 | −9.8% |
+| **Total download, gzip** | **181,443** | **173,892** | **−4.2%** |
+
+**PerformanceBenchmarks**
+
+| | main | This branch | Change from main |
+| --- | ---: | ---: | ---: |
+| JavaScript bundle, minified | 40,207 (11,772) | 36,980 (10,929) | −7.2% |
+| – `runtime.js` before bundling | 45,763 (8,448) | 30,235 (5,807) | −31.3% |
+| – `bridge-js.js` before bundling | 22,382 (3,411) | 31,085 (4,589) | +34.5% |
+| Wasm | 343,698 (127,243) | 328,178 (121,057) | −4.9% |
+| – code section | 332,281 | 318,359 | −4.2% |
+| – data section | 5,807 | 4,731 | −18.5% |
+| **Total download, gzip** | **139,015** | **131,986** | **−5.1%** |
+
+**`Examples/Basic`**, which uses the full standard library
+
+| | main | This branch | Change from main |
+| --- | ---: | ---: | ---: |
+| JavaScript bundle, minified | 19,411 (5,608) | 37,539 (8,883) | +58.4% |
+| Wasm | 3,837,178 (1,397,630) | 3,831,642 (1,392,947) | −0.3% |
+| **Total download, gzip** | **1,403,238** | **1,401,830** | **−0.1%** |
+
+## ElementaryUI: speed
+
+Its js-framework-benchmark app in headless Chromium, median of 5 runs in ms (15 for "select row"). The versions were run alternately. The differences are within the noise. "Append rows" varies between about 92 and 125 ms from run to run.
+
+| Operation | main | This branch |
+| --- | ---: | ---: |
+| Create rows | 81.6 | 78.8 |
+| Replace all rows | 88.4 | 89.2 |
+| Partial update | 170.0 | 170.2 |
+| Select row | 20.3 | 20.0 |
+| Swap rows | 47.1 | 47.0 |
+| Remove row | 34.2 | 32.8 |
+| Create many rows | 828.0 | 814.6 |
+| Append rows to large table | 122.5 | 95.9 |
+| Clear rows | 42.4 | 42.5 |
+
+Memory use does not change either, for example 1.7 MB with 1,000 rows.
+
+## Setup
+
+main is 6eecc57d. Swift.org 2026-12-11-a snapshot and SDK, Binaryen 134, gzip level 6.
+The ElementaryUI apps are at fcb3fbb plus the DOM.Node identity change of bfa86c1.
+`elementary-size.mjs` measures them. Examples/Basic is bundled by esbuild without the WASI shim.
+The speed test is ElementaryUI's own `measure-perf.mjs`, changed to serve a saved build.
