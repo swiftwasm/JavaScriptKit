@@ -1,6 +1,6 @@
 # Combinations that BridgeJS should support or reject, but generates broken code for.
 #
-# Each line is a position and a type, in which `*` stands for any text. Lines may overlap.
+# See "Combination format" in README.md for how to write a line.
 # The test fails if one of these works or is rejected, so remove lines when you fix a bug.
 # What BridgeJS rejects on purpose is in rejected.txt.
 

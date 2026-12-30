@@ -1,7 +1,7 @@
 # Combinations that BridgeJS rejects with an error.
 #
-# Each line is a position and a type, in which `*` stands for any text. Lines may overlap.
-# Broken combinations are in xfail.txt. One that is in both files has to be rejected.
+# See "Combination format" in README.md for how to write a line.
+# Broken combinations are in xfail.txt.
 
 # A namespace enum has no values.
 export.parameter* namespaceEnum

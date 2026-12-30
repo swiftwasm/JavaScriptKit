@@ -2,284 +2,154 @@
 // Compiles a declaration for every combination of a type and a position, and compares
 // what happens with xfail.txt and rejected.txt. See README.md.
 
-import { execFile } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
-import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import ts from "typescript";
+import { Compiler } from "./compiler.mjs";
 import { Expectations } from "./expectations.mjs";
 
 /** @typedef {import("./expectations.mjs").Combination} Combination */
-/** @typedef {{ status: "supported" | "rejected" | "broken", detail: string }} Outcome */
+/** @typedef {import("./compiler.mjs").Outcome} Outcome */
 
-const { values: options } = parseArgs({
-    options: {
-        "swift-sdk": { type: "string", default: process.env.SWIFT_SDK_ID },
-        isolated: { type: "boolean", default: false },
-        shard: { type: "string", default: "1/1" },
-        filter: { type: "string", default: "" },
-        jobs: { type: "string", default: String(Math.max(1, Math.floor(availableParallelism() * 0.75))) },
-        report: { type: "string" },
-    },
-});
-if (!options["swift-sdk"]) {
-    console.error("Pass --swift-sdk <id> or set SWIFT_SDK_ID. `swift sdk list` prints the installed ones.");
-    process.exit(2);
-}
-
-const suiteDirectory = fileURLToPath(new URL(".", import.meta.url));
-const pluginDirectory = fileURLToPath(new URL("../../Plugins/BridgeJS/", import.meta.url));
-const modulesDirectory = `${suiteDirectory}.build/generated-modules/`;
-
-/**
- * @param {string} command
- * @param {string[]} args
- * @returns {Promise<{ ok: boolean, crashed: boolean, stdout: string, stderr: string }>}
- */
-function run(command, args) {
-    // Without this, a crash spends seconds on printing a backtrace.
-    const env = { ...process.env, SWIFT_BACKTRACE: "enable=no" };
-    return new Promise((resolve) => {
-        execFile(command, args, { env, maxBuffer: 1 << 28 }, (error, stdout, stderr) => {
-            const crashed = error != null && (error.signal != null || stderr.includes("Fatal error"));
-            resolve({ ok: error == null, crashed, stdout, stderr });
-        });
+function parseOptions() {
+    const { values } = parseArgs({
+        options: {
+            "swift-sdk": { type: "string", default: process.env.SWIFT_SDK_ID },
+            isolated: { type: "boolean", default: false },
+            shard: { type: "string", default: "1/1" },
+            filter: { type: "string", default: "" },
+            jobs: { type: "string", default: String(Math.max(1, Math.floor(availableParallelism() * 0.75))) },
+            report: { type: "string" },
+        },
     });
+    return values;
 }
 
-/** @param {string[]} args */
-async function swiftBuild(args) {
-    const result = await run("swift", ["build", ...args]);
-    if (!result.ok)
-        throw new Error(`swift build ${args.join(" ")} failed:\n${result.stdout}${result.stderr}`);
-    return result.stdout.trim();
-}
-
-/** Builds what the test needs and returns how to call it. */
-async function prepare() {
-    const wasm = [
-        ...["--package-path", suiteDirectory, "--build-system", "native", "--disable-sandbox"],
-        ...["--swift-sdk", /** @type {string} */ (options["swift-sdk"])],
-    ];
-    const tools = ["--package-path", pluginDirectory];
-    await Promise.all([swiftBuild(wasm), swiftBuild(tools)]);
-    const toolsPath = await swiftBuild([...tools, "--show-bin-path"]);
-
-    // Reuse the arguments SwiftPM compiled Probe with. Its build manifest has them as a JSON array.
-    const manifest = readFileSync(`${suiteDirectory}.build/debug.yaml`, "utf8");
-    const line = manifest.split("\n").find((line) => line.includes('"-module-name","Probe"'));
-    if (!line) throw new Error("Couldn't find how SwiftPM compiled Probe in .build/debug.yaml");
-    const [swiftc, ...probeArguments] = JSON.parse(line.slice(line.indexOf("[")));
-    const withValue = new Set([
-        ...["-I", "-target", "-sdk", "-resource-dir", "-tools-directory", "-swift-version"],
-        ...["-enable-experimental-feature", "-Xcc", "-Xfrontend", "-load-plugin-executable", "-plugin-path"],
-    ]);
-    const compilerArguments = [];
-    for (let i = 0; i < probeArguments.length; i++) {
-        if (withValue.has(probeArguments[i])) compilerArguments.push(probeArguments[i], probeArguments[++i]);
-    }
-    return { toolsPath, swiftc, compilerArguments };
-}
-
-const firstError = (/** @type {string} */ text) => {
-    const plain = text.replace(/\u001b\[[\d;]*m/g, "");
-    const line = plain.split("\n").find((line) => /error:/i.test(line)) ?? plain.trim().split("\n")[0];
-    return line.replaceAll(modulesDirectory, "").trim();
-};
-
-/** @param {string} source @param {string} fileName */
-function syntaxError(source, fileName) {
-    const { diagnostics = [] } = ts.transpileModule(source, {
-        fileName,
-        reportDiagnostics: true,
-        compilerOptions: { allowJs: true, target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext },
-    });
-    return diagnostics.length ? ts.flattenDiagnosticMessageText(diagnostics[0].messageText, " ") : undefined;
+/** @param {Combination} combination */
+function label({ position, type }) {
+    return `${position} ${type}`;
 }
 
 /**
- * Runs one module through BridgeJS, the Swift compiler and a JavaScript parser.
- *
- * @param {Awaited<ReturnType<typeof prepare>>} tools
- * @param {Record<string, string>} support
- * @param {string} name
  * @param {Combination[]} combinations
- * @returns {Promise<Outcome & { declarationFile?: string }>}
+ * @param {string} filter
+ * @param {string} shard Such as `1/4`.
  */
-async function compileModule(tools, support, name, combinations) {
-    const directory = `${modulesDirectory}${name}/`;
-    const source = `${directory}Module.swift`;
-    mkdirSync(directory, { recursive: true });
-    const needed = new Set(combinations.flatMap((combination) => combination.support));
-    const declarations = [
-        ...[...needed].map((name) => support[name]),
-        ...combinations.map((c) => c.declaration),
-    ];
-    writeFileSync(
-        source,
-        ["import JavaScriptEventLoop", "import JavaScriptKit", "", ...declarations, ""].join("\n"),
-    );
-
-    const generate = await run(`${tools.toolsPath}/BridgeJSTool`, [
-        ...["generate", "--module-name", "Module", "--always-write", "true"],
-        ...["--target-dir", directory, "--output-dir", `${directory}output`, source],
-    ]);
-    if (!generate.ok) {
-        const detail = firstError(generate.stderr);
-        return { status: !generate.crashed && /error:/i.test(detail) ? "rejected" : "broken", detail };
-    }
-
-    const skeleton = `${directory}output/JavaScript/BridgeJS.json`;
-    const [swift, js, dts] = await Promise.all([
-        run(tools.swiftc, [
-            ...["-typecheck", "-parse-as-library", "-module-name", "Module"],
-            ...[...tools.compilerArguments, source, `${directory}output/BridgeJS.swift`],
-        ]),
-        run(`${tools.toolsPath}/BridgeJSToolInternal`, ["emit-js", skeleton]),
-        run(`${tools.toolsPath}/BridgeJSToolInternal`, ["emit-dts", skeleton]),
-    ]);
-    if (!js.ok) return { status: "broken", detail: `JavaScript glue: ${firstError(js.stderr)}` };
-    if (!dts.ok) return { status: "broken", detail: `TypeScript declarations: ${firstError(dts.stderr)}` };
-    if (!swift.ok) return { status: "broken", detail: `Swift glue: ${firstError(swift.stderr)}` };
-    const error = syntaxError(js.stdout, "bridge-js.js");
-    if (error) return { status: "broken", detail: `JavaScript glue: ${error}` };
-
-    const declarationFile = `${directory}output/bridge-js.d.ts`;
-    writeFileSync(declarationFile, dts.stdout);
-    return { status: "supported", detail: "", declarationFile };
+function select(combinations, filter, shard) {
+    const [index, count] = shard.split("/").map(Number);
+    return combinations
+        .filter((combination) => label(combination).includes(filter))
+        .filter((_, i) => i % count === index - 1);
 }
 
 /**
- * Type-checks all generated TypeScript declarations in one go.
- * @param {string[]} files
- * @returns {Map<string, string>} The first error by file.
+ * Decides which combinations share a module.
+ *
+ * Those that should work share one with the others in the same position, because that is much
+ * faster. Imports and exports stay apart, because each has to work without the other.
+ *
+ * @param {Combination[]} combinations
+ * @param {Expectations} expectations
+ * @param {boolean} isolated
  */
-function checkDeclarations(files) {
-    const program = ts.createProgram(files, {
-        strict: true,
-        noEmit: true,
-        types: [],
-        target: ts.ScriptTarget.ES2020,
-        module: ts.ModuleKind.ES2020,
-        lib: ["lib.es2020.d.ts", "lib.dom.d.ts"],
-    });
-    const errors = new Map();
-    for (const file of files) {
-        const sourceFile = program.getSourceFile(file);
-        const [error] = [
-            ...program.getSyntacticDiagnostics(sourceFile),
-            ...program.getSemanticDiagnostics(sourceFile),
-        ];
-        if (error) errors.set(file, ts.flattenDiagnosticMessageText(error.messageText, " "));
+function planModules(combinations, expectations, isolated) {
+    if (isolated) return combinations.map((combination) => [combination]);
+    /** @type {Map<string, Combination[]>} */
+    const batches = new Map();
+    const rest = [];
+    for (const combination of combinations) {
+        const { position } = combination;
+        if (expectations.of(combination).status !== "supported") rest.push(combination);
+        else batches.set(position, [...(batches.get(position) ?? []), combination]);
     }
-    return errors;
+    // Batches take the longest, so they go first.
+    return [...batches.values(), ...rest.map((combination) => [combination])];
 }
 
 /**
- * @template T
- * @param {T[]} items
- * @param {(item: T) => Promise<void>} body
+ * Compiles the modules, and the combinations of a batch that fails again one by one.
+ *
+ * @param {Compiler} compiler
+ * @param {Combination[][]} modules
  */
-async function forEachConcurrently(items, body) {
-    const iterator = items.values();
-    const workers = Array.from({ length: Number(options.jobs) }, async () => {
-        for (const item of iterator) await body(item);
-    });
-    await Promise.all(workers);
-}
-
-const label = (/** @type {Combination} */ { position, type }) => `${position} ${type}`;
-
-const start = Date.now();
-const tools = await prepare();
-const generated = await run(`${tools.toolsPath}/BridgeJSTestGen`, []);
-if (!generated.ok) throw new Error(generated.stderr);
-/** @type {{ support: Record<string, string>, combinations: Combination[] }} */
-const { support, combinations: all } = JSON.parse(generated.stdout);
-const expectations = new Expectations();
-const failures = expectations.unusedLines(all);
-console.log(`Prepared in ${((Date.now() - start) / 1000).toFixed(0)}s`);
-
-const [shard, shardCount] = options.shard.split("/").map(Number);
-const selected = all
-    .filter((combination) => label(combination).includes(options.filter))
-    .filter((_, index) => index % shardCount === shard - 1);
-
-rmSync(modulesDirectory, { recursive: true, force: true });
-/** @type {Map<Combination, Outcome>} */
-const outcomes = new Map();
-let modules = 0;
-
-/** @type {Map<string, Combination[]>} */
-const batches = new Map();
-/** @type {Combination[][]} */
-const work = [];
-for (const combination of selected) {
-    if (options.isolated || expectations.of(combination).status !== "supported") {
-        work.push([combination]);
-    } else {
-        // Imports and exports stay apart, because each has to work without the other.
-        const batch = batches.get(combination.position) ?? [];
-        batches.set(combination.position, [...batch, combination]);
+async function compileCombinations(compiler, modules) {
+    /** @type {Map<Combination, Outcome>} */
+    const outcomes = new Map();
+    /** @type {string[]} */
+    const batchFailures = [];
+    /** @type {Combination[][]} */
+    const retries = [];
+    for (const [combinations, outcome] of await compiler.compile(modules)) {
+        if (combinations.length > 1 && outcome.status !== "supported") {
+            const { position } = combinations[0];
+            batchFailures.push(`A module with every ${position} is ${outcome.status}: ${outcome.detail}`);
+            retries.push(...combinations.map((combination) => [combination]));
+        } else {
+            for (const combination of combinations) outcomes.set(combination, outcome);
+        }
     }
+    for (const [[combination], outcome] of await compiler.compile(retries))
+        outcomes.set(combination, outcome);
+    return { outcomes, batchFailures };
 }
-// Batches take the longest, so they go first.
-work.unshift(...batches.values());
 
-/** @param {Combination[][]} work */
-async function compileAll(work) {
-    /** @type {Map<Combination[], Awaited<ReturnType<typeof compileModule>>>} */
-    const results = new Map();
-    await forEachConcurrently(work, async (combinations) => {
-        const name = `${combinations.length === 1 ? "one" : "batch"}-${modules++}`;
-        results.set(combinations, await compileModule(tools, support, name, combinations));
+/**
+ * @param {Map<Combination, Outcome>} outcomes
+ * @param {Expectations} expectations
+ */
+function findMismatches(outcomes, expectations) {
+    return [...outcomes].flatMap(([combination, { status, detail }]) => {
+        const expected = expectations.of(combination);
+        if (status === expected.status) return [];
+        if (expected.status === "broken") {
+            return [`${label(combination)}: no longer broken but ${status}. Update ${expected.location}.`];
+        }
+        return [`${label(combination)}: expected ${expected.status}, but it is ${status}. ${detail}`];
     });
-    const files = [...results.values()].flatMap(({ declarationFile }) => declarationFile ?? []);
-    const errors = checkDeclarations(files);
-    for (const [combinations, { declarationFile }] of results) {
-        const error = declarationFile && errors.get(declarationFile);
-        if (error)
-            results.set(combinations, { status: "broken", detail: `TypeScript declarations: ${error}` });
-    }
-    return results;
 }
 
-/** @type {Combination[]} */
-const retries = [];
-for (const [combinations, outcome] of await compileAll(work)) {
-    if (combinations.length > 1 && outcome.status !== "supported") {
-        failures.push(
-            `A module with every ${combinations[0].position} is ${outcome.status}: ${outcome.detail}`,
+/** @param {Map<Combination, Outcome>} outcomes */
+function summarize(outcomes) {
+    const counts = { supported: 0, rejected: 0, broken: 0 };
+    for (const { status } of outcomes.values()) counts[status]++;
+    return `${counts.supported} supported, ${counts.rejected} rejected, ${counts.broken} broken`;
+}
+
+/** @returns {Promise<number>} The exit code. */
+async function main() {
+    const options = parseOptions();
+    if (!options["swift-sdk"]) {
+        console.error(
+            "Pass --swift-sdk <id> or set SWIFT_SDK_ID. `swift sdk list` prints the installed ones.",
         );
-        retries.push(...combinations);
-    } else {
-        for (const combination of combinations) outcomes.set(combination, outcome);
+        return 2;
     }
-}
-// Find out which ones break a batch.
-for (const [[combination], outcome] of await compileAll(retries.map((combination) => [combination]))) {
-    outcomes.set(combination, outcome);
-}
+    const start = Date.now();
+    const seconds = () => `${((Date.now() - start) / 1000).toFixed(0)}s`;
 
-const counts = { supported: 0, rejected: 0, broken: 0 };
-for (const [combination, { status, detail }] of outcomes) {
-    counts[status]++;
-    const expected = expectations.of(combination);
-    if (status === expected.status) continue;
-    failures.push(
-        expected.status === "broken"
-            ? `${label(combination)}: no longer broken but ${status}. Update ${expected.location}.`
-            : `${label(combination)}: expected ${expected.status}, but it is ${status}. ${detail}`,
+    const compiler = await Compiler.prepare(options["swift-sdk"], Number(options.jobs));
+    console.log(`Prepared in ${seconds()}`);
+
+    const expectations = new Expectations();
+    const selected = select(compiler.combinations, options.filter, options.shard);
+    const modules = planModules(selected, expectations, options.isolated);
+    const { outcomes, batchFailures } = await compileCombinations(compiler, modules);
+    const failures = [
+        ...expectations.unusedLines(compiler.combinations),
+        ...batchFailures,
+        ...findMismatches(outcomes, expectations),
+    ];
+
+    if (options.report) {
+        const rows = [...outcomes].map(([combination, outcome]) => ({ ...combination, ...outcome }));
+        writeFileSync(options.report, JSON.stringify(rows, null, 1));
+    }
+    for (const failure of failures) console.error(failure);
+    console.log(
+        `${outcomes.size} combinations in ${compiler.moduleCount} modules, ${seconds()}: ${summarize(outcomes)}`,
     );
-}
-if (options.report) {
-    const rows = [...outcomes].map(([combination, outcome]) => ({ ...combination, ...outcome }));
-    writeFileSync(options.report, JSON.stringify(rows, null, 1));
+    console.log(failures.length ? `${failures.length} failures` : "All as expected");
+    return failures.length ? 1 : 0;
 }
 
-for (const failure of failures) console.error(failure);
-const seconds = ((Date.now() - start) / 1000).toFixed(0);
-console.log(`${outcomes.size} combinations in ${modules} modules, ${seconds}s: ${JSON.stringify(counts)}`);
-console.log(failures.length ? `${failures.length} failures` : "All as expected");
-process.exitCode = failures.length ? 1 : 0;
+process.exitCode = await main();
