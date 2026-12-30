@@ -84,3 +84,55 @@ struct _JSPromiseResolvers {
     @JSFunction func resolve(_ value: JSValue) throws(JSException)
     @JSFunction func reject(_ reason: JSValue) throws(JSException)
 }
+
+// MARK: - Dynamic operations
+
+@JSClass(jsName: "Reflect", from: .global)
+struct _JSReflect {
+    @JSFunction static func apply(
+        _ function: JSObject,
+        _ this: JSValue,
+        _ arguments: [JSValue]
+    ) throws(JSException) -> JSValue
+    @JSFunction static func construct(
+        _ constructor: JSObject,
+        _ arguments: [JSValue]
+    ) throws(JSException) -> JSObject
+}
+
+@JSFunction(jsName: "get", from: .snippet("/JavaScript/support.js"))
+func getProperty(_ object: JSObject, _ name: String) throws(JSException) -> JSValue
+/// Reads the property named by a reference to a string or symbol.
+@JSFunction(jsName: "get", from: .snippet("/JavaScript/support.js"))
+func getKeyedProperty(_ object: JSObject, _ key: JSObject) throws(JSException) -> JSValue
+@JSFunction(jsName: "get", from: .snippet("/JavaScript/support.js"))
+func getElement(_ object: JSObject, _ index: Int32) throws(JSException) -> JSValue
+
+@JSFunction(jsName: "set", from: .snippet("/JavaScript/support.js"))
+func setProperty(_ object: JSObject, _ name: String, _ value: JSValue) throws(JSException)
+@JSFunction(jsName: "set", from: .snippet("/JavaScript/support.js"))
+func setKeyedProperty(_ object: JSObject, _ key: JSObject, _ value: JSValue) throws(JSException)
+@JSFunction(jsName: "set", from: .snippet("/JavaScript/support.js"))
+func setElement(_ object: JSObject, _ index: Int32, _ value: JSValue) throws(JSException)
+
+@JSFunction(from: .snippet("/JavaScript/support.js"))
+func isInstance(_ object: JSObject, _ constructor: JSObject) throws(JSException) -> Bool
+@JSFunction(from: .snippet("/JavaScript/support.js"))
+func strictEquals(_ lhs: JSObject, _ rhs: JSObject) throws(JSException) -> Bool
+@JSFunction(from: .snippet("/JavaScript/support.js"))
+func looseEquals(_ lhs: JSObject, _ rhs: JSObject) throws(JSException) -> Bool
+@JSFunction(from: .snippet("/JavaScript/support.js"))
+func createObject() throws(JSException) -> JSUniqueRef
+
+// MARK: - Conversions
+
+@JSFunction(jsName: "identity", from: .snippet("/JavaScript/support.js"))
+func makeJSString(_ string: String) throws(JSException) -> JSObject
+@JSFunction(jsName: "identity", from: .snippet("/JavaScript/support.js"))
+func makeSwiftString(_ string: JSObject) throws(JSException) -> String
+@JSFunction(jsName: "identity", from: .snippet("/JavaScript/support.js"))
+func makeJSArray(_ values: [JSValue]) throws(JSException) -> JSObject
+@JSFunction(jsName: "identity", from: .snippet("/JavaScript/support.js"))
+func makeSwiftArray(_ array: JSObject) throws(JSException) -> [JSValue]
+@JSFunction(from: .snippet("/JavaScript/support.js"))
+func bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) throws(JSException) -> JSUniqueRef

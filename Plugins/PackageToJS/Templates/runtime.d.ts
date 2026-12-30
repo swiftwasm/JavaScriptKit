@@ -183,8 +183,6 @@ declare class SwiftRuntime {
     private _closureDeallocator;
     private options;
     private version;
-    private textDecoder;
-    private textEncoder;
     /** The thread ID of the current thread. */
     private tid;
     private getDataView;

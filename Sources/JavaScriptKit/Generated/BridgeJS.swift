@@ -1513,6 +1513,336 @@ func _$makePromiseWithResolvers() throws(JSException) -> _JSPromiseResolvers {
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_getProperty")
+fileprivate func bjs_getProperty_extern(_ object: Int32, _ nameWord0: Int32, _ nameWord1: Int32, _ nameWord2: Int32) -> Void
+#else
+fileprivate func bjs_getProperty_extern(_ object: Int32, _ nameWord0: Int32, _ nameWord1: Int32, _ nameWord2: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_getProperty(_ object: Int32, _ nameWord0: Int32, _ nameWord1: Int32, _ nameWord2: Int32) -> Void {
+    return bjs_getProperty_extern(object, nameWord0, nameWord1, nameWord2)
+}
+
+func _$getProperty(_ object: JSObject, _ name: String) throws(JSException) -> JSValue {
+    name.bridgeJSWithLoweredParameter { (nameWord0, nameWord1, nameWord2) in
+        let objectValue = object.bridgeJSLowerParameter()
+        bjs_getProperty(objectValue, nameWord0, nameWord1, nameWord2)
+    }
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSValue.bridgeJSLiftReturn()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_getKeyedProperty")
+fileprivate func bjs_getKeyedProperty_extern(_ object: Int32, _ key: Int32) -> Void
+#else
+fileprivate func bjs_getKeyedProperty_extern(_ object: Int32, _ key: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_getKeyedProperty(_ object: Int32, _ key: Int32) -> Void {
+    return bjs_getKeyedProperty_extern(object, key)
+}
+
+func _$getKeyedProperty(_ object: JSObject, _ key: JSObject) throws(JSException) -> JSValue {
+    let keyValue = key.bridgeJSLowerParameter()
+    let objectValue = object.bridgeJSLowerParameter()
+    bjs_getKeyedProperty(objectValue, keyValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSValue.bridgeJSLiftReturn()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_getElement")
+fileprivate func bjs_getElement_extern(_ object: Int32, _ index: Int32) -> Void
+#else
+fileprivate func bjs_getElement_extern(_ object: Int32, _ index: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_getElement(_ object: Int32, _ index: Int32) -> Void {
+    return bjs_getElement_extern(object, index)
+}
+
+func _$getElement(_ object: JSObject, _ index: Int32) throws(JSException) -> JSValue {
+    let indexValue = index.bridgeJSLowerParameter()
+    let objectValue = object.bridgeJSLowerParameter()
+    bjs_getElement(objectValue, indexValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSValue.bridgeJSLiftReturn()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_setProperty")
+fileprivate func bjs_setProperty_extern(_ object: Int32, _ nameWord0: Int32, _ nameWord1: Int32, _ nameWord2: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+#else
+fileprivate func bjs_setProperty_extern(_ object: Int32, _ nameWord0: Int32, _ nameWord1: Int32, _ nameWord2: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_setProperty(_ object: Int32, _ nameWord0: Int32, _ nameWord1: Int32, _ nameWord2: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    return bjs_setProperty_extern(object, nameWord0, nameWord1, nameWord2, valueKind, valuePayload1, valuePayload2)
+}
+
+func _$setProperty(_ object: JSObject, _ name: String, _ value: JSValue) throws(JSException) -> Void {
+    name.bridgeJSWithLoweredParameter { (nameWord0, nameWord1, nameWord2) in
+        let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+        let objectValue = object.bridgeJSLowerParameter()
+        bjs_setProperty(objectValue, nameWord0, nameWord1, nameWord2, valueKind, valuePayload1, valuePayload2)
+    }
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_setKeyedProperty")
+fileprivate func bjs_setKeyedProperty_extern(_ object: Int32, _ key: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+#else
+fileprivate func bjs_setKeyedProperty_extern(_ object: Int32, _ key: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_setKeyedProperty(_ object: Int32, _ key: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    return bjs_setKeyedProperty_extern(object, key, valueKind, valuePayload1, valuePayload2)
+}
+
+func _$setKeyedProperty(_ object: JSObject, _ key: JSObject, _ value: JSValue) throws(JSException) -> Void {
+    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+    let keyValue = key.bridgeJSLowerParameter()
+    let objectValue = object.bridgeJSLowerParameter()
+    bjs_setKeyedProperty(objectValue, keyValue, valueKind, valuePayload1, valuePayload2)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_setElement")
+fileprivate func bjs_setElement_extern(_ object: Int32, _ index: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+#else
+fileprivate func bjs_setElement_extern(_ object: Int32, _ index: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_setElement(_ object: Int32, _ index: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    return bjs_setElement_extern(object, index, valueKind, valuePayload1, valuePayload2)
+}
+
+func _$setElement(_ object: JSObject, _ index: Int32, _ value: JSValue) throws(JSException) -> Void {
+    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+    let indexValue = index.bridgeJSLowerParameter()
+    let objectValue = object.bridgeJSLowerParameter()
+    bjs_setElement(objectValue, indexValue, valueKind, valuePayload1, valuePayload2)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_isInstance")
+fileprivate func bjs_isInstance_extern(_ object: Int32, _ constructor: Int32) -> Int32
+#else
+fileprivate func bjs_isInstance_extern(_ object: Int32, _ constructor: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_isInstance(_ object: Int32, _ constructor: Int32) -> Int32 {
+    return bjs_isInstance_extern(object, constructor)
+}
+
+func _$isInstance(_ object: JSObject, _ constructor: JSObject) throws(JSException) -> Bool {
+    let constructorValue = constructor.bridgeJSLowerParameter()
+    let objectValue = object.bridgeJSLowerParameter()
+    let ret = bjs_isInstance(objectValue, constructorValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Bool.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_strictEquals")
+fileprivate func bjs_strictEquals_extern(_ lhs: Int32, _ rhs: Int32) -> Int32
+#else
+fileprivate func bjs_strictEquals_extern(_ lhs: Int32, _ rhs: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_strictEquals(_ lhs: Int32, _ rhs: Int32) -> Int32 {
+    return bjs_strictEquals_extern(lhs, rhs)
+}
+
+func _$strictEquals(_ lhs: JSObject, _ rhs: JSObject) throws(JSException) -> Bool {
+    let rhsValue = rhs.bridgeJSLowerParameter()
+    let lhsValue = lhs.bridgeJSLowerParameter()
+    let ret = bjs_strictEquals(lhsValue, rhsValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Bool.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_looseEquals")
+fileprivate func bjs_looseEquals_extern(_ lhs: Int32, _ rhs: Int32) -> Int32
+#else
+fileprivate func bjs_looseEquals_extern(_ lhs: Int32, _ rhs: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_looseEquals(_ lhs: Int32, _ rhs: Int32) -> Int32 {
+    return bjs_looseEquals_extern(lhs, rhs)
+}
+
+func _$looseEquals(_ lhs: JSObject, _ rhs: JSObject) throws(JSException) -> Bool {
+    let rhsValue = rhs.bridgeJSLowerParameter()
+    let lhsValue = lhs.bridgeJSLowerParameter()
+    let ret = bjs_looseEquals(lhsValue, rhsValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Bool.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_createObject")
+fileprivate func bjs_createObject_extern() -> Int32
+#else
+fileprivate func bjs_createObject_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_createObject() -> Int32 {
+    return bjs_createObject_extern()
+}
+
+func _$createObject() throws(JSException) -> JSUniqueRef {
+    let ret = bjs_createObject()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_makeJSString")
+fileprivate func bjs_makeJSString_extern(_ stringWord0: Int32, _ stringWord1: Int32, _ stringWord2: Int32) -> Int32
+#else
+fileprivate func bjs_makeJSString_extern(_ stringWord0: Int32, _ stringWord1: Int32, _ stringWord2: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_makeJSString(_ stringWord0: Int32, _ stringWord1: Int32, _ stringWord2: Int32) -> Int32 {
+    return bjs_makeJSString_extern(stringWord0, stringWord1, stringWord2)
+}
+
+func _$makeJSString(_ string: String) throws(JSException) -> JSObject {
+    let ret0 = string.bridgeJSWithLoweredParameter { (stringWord0, stringWord1, stringWord2) in
+        let ret = bjs_makeJSString(stringWord0, stringWord1, stringWord2)
+        return ret
+    }
+    let ret = ret0
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_makeSwiftString")
+fileprivate func bjs_makeSwiftString_extern(_ string: Int32) -> Int32
+#else
+fileprivate func bjs_makeSwiftString_extern(_ string: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_makeSwiftString(_ string: Int32) -> Int32 {
+    return bjs_makeSwiftString_extern(string)
+}
+
+func _$makeSwiftString(_ string: JSObject) throws(JSException) -> String {
+    let stringValue = string.bridgeJSLowerParameter()
+    let ret = bjs_makeSwiftString(stringValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_makeJSArray")
+fileprivate func bjs_makeJSArray_extern() -> Int32
+#else
+fileprivate func bjs_makeJSArray_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_makeJSArray() -> Int32 {
+    return bjs_makeJSArray_extern()
+}
+
+func _$makeJSArray(_ values: [JSValue]) throws(JSException) -> JSObject {
+    let _ = values.bridgeJSLowerParameter()
+    let ret = bjs_makeJSArray()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_makeSwiftArray")
+fileprivate func bjs_makeSwiftArray_extern(_ array: Int32) -> Void
+#else
+fileprivate func bjs_makeSwiftArray_extern(_ array: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_makeSwiftArray(_ array: Int32) -> Void {
+    return bjs_makeSwiftArray_extern(array)
+}
+
+func _$makeSwiftArray(_ array: JSObject) throws(JSException) -> [JSValue] {
+    let arrayValue = array.bridgeJSLowerParameter()
+    bjs_makeSwiftArray(arrayValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return [JSValue].bridgeJSLiftReturn()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_bigIntFromParts")
+fileprivate func bjs_bigIntFromParts_extern(_ lower: Int32, _ upper: Int32, _ isSigned: Int32) -> Int32
+#else
+fileprivate func bjs_bigIntFromParts_extern(_ lower: Int32, _ upper: Int32, _ isSigned: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_bigIntFromParts(_ lower: Int32, _ upper: Int32, _ isSigned: Int32) -> Int32 {
+    return bjs_bigIntFromParts_extern(lower, upper, isSigned)
+}
+
+func _$bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) throws(JSException) -> JSUniqueRef {
+    let isSignedValue = isSigned.bridgeJSLowerParameter()
+    let upperValue = upper.bridgeJSLowerParameter()
+    let lowerValue = lower.bridgeJSLowerParameter()
+    let ret = bjs_bigIntFromParts(lowerValue, upperValue, isSignedValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "JavaScriptKit", name: "bjs__JSObject_keys_static")
 fileprivate func bjs__JSObject_keys_static_extern(_ object: Int32) -> Void
 #else
@@ -1997,4 +2327,49 @@ func _$_JSPromiseResolvers_reject(_ self: JSObject, _ reason: JSValue) throws(JS
     if let error = _swift_js_take_exception() {
         throw error
     }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSReflect_apply_static")
+fileprivate func bjs__JSReflect_apply_static_extern(_ function: Int32, _ thisKind: Int32, _ thisPayload1: Int32, _ thisPayload2: Float64) -> Void
+#else
+fileprivate func bjs__JSReflect_apply_static_extern(_ function: Int32, _ thisKind: Int32, _ thisPayload1: Int32, _ thisPayload2: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs__JSReflect_apply_static(_ function: Int32, _ thisKind: Int32, _ thisPayload1: Int32, _ thisPayload2: Float64) -> Void {
+    return bjs__JSReflect_apply_static_extern(function, thisKind, thisPayload1, thisPayload2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSReflect_construct_static")
+fileprivate func bjs__JSReflect_construct_static_extern(_ constructor: Int32) -> Int32
+#else
+fileprivate func bjs__JSReflect_construct_static_extern(_ constructor: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs__JSReflect_construct_static(_ constructor: Int32) -> Int32 {
+    return bjs__JSReflect_construct_static_extern(constructor)
+}
+
+func _$_JSReflect_apply(_ function: JSObject, _ this: JSValue, _ arguments: [JSValue]) throws(JSException) -> JSValue {
+    let _ = arguments.bridgeJSLowerParameter()
+    let (thisKind, thisPayload1, thisPayload2) = this.bridgeJSLowerParameter()
+    let functionValue = function.bridgeJSLowerParameter()
+    bjs__JSReflect_apply_static(functionValue, thisKind, thisPayload1, thisPayload2)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSValue.bridgeJSLiftReturn()
+}
+
+func _$_JSReflect_construct(_ constructor: JSObject, _ arguments: [JSValue]) throws(JSException) -> JSObject {
+    let _ = arguments.bridgeJSLowerParameter()
+    let constructorValue = constructor.bridgeJSLowerParameter()
+    let ret = bjs__JSReflect_construct_static(constructorValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
 }

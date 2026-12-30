@@ -1,5 +1,3 @@
-import _CJavaScriptKit
-
 /// `JSValue` represents a value in JavaScript.
 @dynamicMemberLookup
 public struct JSValue: Equatable {
@@ -238,71 +236,27 @@ extension JSValue: ExpressibleByNilLiteral {
 }
 
 public func getJSValue(this: JSObject, name: JSString) -> JSValue {
-    var rawValue = RawJSValue()
-    // `asInternalJSRef()` reads a reference the JSString releases when it is destroyed, and an
-    // optimized build may destroy a temporary JSString right after that read.
-    let rawBitPattern = withExtendedLifetime((this, name)) {
-        swjs_get_prop(
-            this.id,
-            name.asInternalJSRef(),
-            &rawValue.payload1,
-            &rawValue.payload2
-        )
-    }
-    rawValue.kind = unsafeBitCast(rawBitPattern, to: JavaScriptValueKind.self)
-    return rawValue.jsValue
+    try! getKeyedProperty(this, name.guts.jsObject)
 }
 
 public func setJSValue(this: JSObject, name: JSString, value: JSValue) {
-    // `asInternalJSRef()` reads a reference the JSString releases when it is destroyed, and an
-    // optimized build may destroy a temporary JSString right after that read.
-    withExtendedLifetime((this, name)) {
-        value.withRawJSValue { rawValue in
-            swjs_set_prop(this.id, name.asInternalJSRef(), rawValue.kind, rawValue.payload1, rawValue.payload2)
-        }
-    }
+    try! setKeyedProperty(this, name.guts.jsObject, value)
 }
 
 public func getJSValue(this: JSObject, index: Int32) -> JSValue {
-    var rawValue = RawJSValue()
-    let rawBitPattern = swjs_get_subscript(
-        this.id,
-        index,
-        &rawValue.payload1,
-        &rawValue.payload2
-    )
-    rawValue.kind = unsafeBitCast(rawBitPattern, to: JavaScriptValueKind.self)
-    return rawValue.jsValue
+    try! getElement(this, index)
 }
 
 public func setJSValue(this: JSObject, index: Int32, value: JSValue) {
-    value.withRawJSValue { rawValue in
-        swjs_set_subscript(
-            this.id,
-            index,
-            rawValue.kind,
-            rawValue.payload1,
-            rawValue.payload2
-        )
-    }
+    try! setElement(this, index, value)
 }
 
 public func getJSValue(this: JSObject, symbol: JSSymbol) -> JSValue {
-    var rawValue = RawJSValue()
-    let rawBitPattern = swjs_get_prop(
-        this.id,
-        symbol.id,
-        &rawValue.payload1,
-        &rawValue.payload2
-    )
-    rawValue.kind = unsafeBitCast(rawBitPattern, to: JavaScriptValueKind.self)
-    return rawValue.jsValue
+    try! getKeyedProperty(this, symbol)
 }
 
 public func setJSValue(this: JSObject, symbol: JSSymbol, value: JSValue) {
-    value.withRawJSValue { rawValue in
-        swjs_set_prop(this.id, symbol.id, rawValue.kind, rawValue.payload1, rawValue.payload2)
-    }
+    try! setKeyedProperty(this, symbol, value)
 }
 
 extension JSValue {

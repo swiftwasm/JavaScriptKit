@@ -506,3 +506,24 @@ func growMemory(_ memory: Int32, _ pages: Int32) -> Int32
 #else
 func growMemory(_ memory: Int32, _ pages: Int32) -> Int32 { return 0 }
 #endif
+extension JavaScriptKitTests {
+    func testBorrowedCallArguments() throws {
+        let function = JSObject.global.Function.object!
+        let identity = function.new("return arguments[arguments.length - 1]")
+        let symbol = JSSymbol("argument")
+        let values: [JSValue] = [
+            .undefined, .null, .boolean(false), .number(-0.0), .string("temporary"),
+            symbol.jsValue, JSBigInt(_slowBridge: Int64(-23)).jsValue, JSObject().jsValue,
+        ]
+        for value in values {
+            let arguments = Array(repeating: value, count: 300)
+            XCTAssertEqual(identity(arguments: arguments), value)
+            XCTAssertEqual(try identity.throws(arguments: arguments), value)
+        }
+        XCTAssertEqual(identity(arguments: [JSValue]()), .undefined)
+        let thrower = function.new("throw arguments[0]")
+        XCTAssertThrowsError(try thrower.throws(this: identity, arguments: [JSValue.number(7)])) {
+            XCTAssertEqual(($0 as? JSException)?.thrownValue, .number(7))
+        }
+    }
+}

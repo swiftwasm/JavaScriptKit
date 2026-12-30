@@ -1,20 +1,19 @@
-@_spi(JSObject_id) import JavaScriptKit
-import _CJavaScriptBigIntSupport
+import JavaScriptKit
 
 extension JSBigInt: JavaScriptKit.JSBigIntExtended {
     public var int64Value: Int64 {
-        swjs_bigint_to_i64(id, true)
+        try! makeInt64(self)
     }
 
     public var uInt64Value: UInt64 {
-        UInt64(bitPattern: swjs_bigint_to_i64(id, false))
+        try! makeUInt64(self)
     }
 
     public convenience init(_ value: Int64) {
-        self.init(id: swjs_i64_to_bigint(value, true))
+        try! self.init(makeBigInt(value))
     }
 
     public convenience init(unsigned value: UInt64) {
-        self.init(id: swjs_i64_to_bigint(Int64(bitPattern: value), false))
+        try! self.init(makeUnsignedBigInt(value))
     }
 }
