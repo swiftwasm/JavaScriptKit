@@ -27,7 +27,8 @@ final class JSTimerTests: XCTestCase {
                 XCTAssertNotNil(interval)
                 // verify that at least `timeoutMilliseconds * count` passed since the `timeout`
                 // timer started
-                XCTAssertGreaterThanOrEqual(try! JSDate.now(), start + timeoutMilliseconds * count)
+                // `Date` drops fractions of a millisecond, so a timer can seem to fire up to 1 ms early
+                XCTAssertGreaterThan(try! JSDate.now(), start + timeoutMilliseconds * count - 1.5)
 
                 guard count < maxCount else {
                     // stop the timer after `maxCount` reached
