@@ -24,6 +24,10 @@ unittest:
 	    $(if $(filter release,$(CONFIGURATION)),-Xswiftc -enable-testing) \
 	    js test -c "$(CONFIGURATION)" --prelude ./Tests/prelude.mjs -Xnode --expose-gc
 
+.PHONY: test-generated
+test-generated:
+	node Tests/BridgeJSGeneratedTests/compile.mjs --swift-sdk "$(SWIFT_SDK_ID)"
+
 .PHONY: regenerate_swiftpm_resources
 regenerate_swiftpm_resources:
 	npm run build

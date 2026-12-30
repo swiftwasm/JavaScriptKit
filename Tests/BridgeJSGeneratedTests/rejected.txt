@@ -1,0 +1,71 @@
+# Combinations that BridgeJS rejects with an error.
+#
+# See "Combination format" in README.md for how to write a line.
+# Broken combinations are in xfail.txt.
+
+# A namespace enum has no values.
+export.parameter* namespaceEnum
+export.result* namespaceEnum
+export.property namespaceEnum
+export.enumPayload namespaceEnum
+protocol.* namespaceEnum
+import.* namespaceEnum
+*Closure.* namespaceEnum
+
+# Spans are only supported as parameters of imported functions.
+export.* span
+export.* mutableSpan
+protocol.* span
+protocol.* mutableSpan
+import.result* span
+import.result* mutableSpan
+import.getter span
+import.getter mutableSpan
+import.setter span
+import.setter mutableSpan
+*Closure.* span
+*Closure.* mutableSpan
+
+# Noncopyable references are only supported as parameters and results, optional or not.
+* array(unique*)
+* dictionary(unique*)
+* undefinedOr(unique*)
+export.property *unique*
+export.structField *unique*
+export.enumPayload *unique*
+protocol.* *unique*
+import.getter *unique*
+
+# Generic values are only supported in imported functions that aren't async, as `T`, `T?`,
+# `[T]` and `[String: T]`.
+export.* *generic*
+import.result.async *generic*
+* undefinedOr(generic)
+
+# Imported functions can't use exported protocols.
+import.* protocol
+import.* optional(protocol)
+import.* undefinedOr(protocol)
+
+# Async functions can't return exported protocols yet.
+export.result.async* *protocol*
+*Closure.result.async *protocol*
+
+# Enum payloads of these types aren't supported yet.
+export.enumPayload void
+export.enumPayload dictionary(*)
+export.enumPayload jsValue
+export.enumPayload optional(jsValue)
+export.enumPayload undefinedOr(jsValue)
+export.enumPayload *Pointer
+export.enumPayload optional(*Pointer)
+export.enumPayload undefinedOr(*Pointer)
+export.enumPayload closure
+export.enumPayload optional(closure)
+export.enumPayload undefinedOr(closure)
+export.enumPayload typedClosure
+export.enumPayload optional(typedClosure)
+export.enumPayload undefinedOr(typedClosure)
+export.enumPayload protocol
+export.enumPayload optional(protocol)
+export.enumPayload undefinedOr(protocol)

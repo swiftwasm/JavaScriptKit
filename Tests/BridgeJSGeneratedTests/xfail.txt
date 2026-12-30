@@ -1,0 +1,119 @@
+# Combinations that BridgeJS should support or reject, but generates broken code for.
+#
+# See "Combination format" in README.md for how to write a line.
+# The test fails if one of these works or is rejected, so remove lines when you fix a bug.
+# What BridgeJS rejects on purpose is in rejected.txt.
+
+# Async closures need helpers that are only generated for exports.
+# https://github.com/swiftwasm/JavaScriptKit/issues/871
+swiftClosure.result.async *
+
+# `throws(JSException)` in the type of an imported closure is generated as `throws`.
+swiftClosure.result.throwing *
+
+# There is no conversion for an optional 64-bit integer, except in struct fields and enum
+# payloads. Supported-Types.md lists it as supported.
+export.parameter* optional(*int64)
+export.parameter* undefinedOr(*int64)
+export.result* optional(*int64)
+export.result* undefinedOr(*int64)
+export.property optional(*int64)
+export.property undefinedOr(*int64)
+protocol.* optional(*int64)
+protocol.* undefinedOr(*int64)
+import.* optional(*int64)
+import.* undefinedOr(*int64)
+*Closure.* optional(*int64)
+*Closure.* undefinedOr(*int64)
+
+# The same for enums with a 64-bit raw value, but only for results.
+protocol.result optional(rawEnumInt64)
+protocol.result undefinedOr(rawEnumInt64)
+protocol.property optional(rawEnumInt64)
+protocol.property undefinedOr(rawEnumInt64)
+import.result optional(rawEnumInt64)
+import.result undefinedOr(rawEnumInt64)
+import.getter optional(rawEnumInt64)
+import.getter undefinedOr(rawEnumInt64)
+*Closure.result optional(rawEnumInt64)
+*Closure.result undefinedOr(rawEnumInt64)
+
+# There is no conversion for an optional pointer.
+* optional(*Pointer)
+* undefinedOr(*Pointer)
+
+# There is no conversion for an optional closure.
+* optional(closure)
+* undefinedOr(closure)
+* undefinedOr(typedClosure)
+export.parameter* optional(typedClosure)
+export.result optional(typedClosure)
+export.result.method optional(typedClosure)
+export.result.throwing optional(typedClosure)
+export.property optional(typedClosure)
+export.structField optional(typedClosure)
+protocol.result optional(typedClosure)
+protocol.property optional(typedClosure)
+import.result* optional(typedClosure)
+import.getter optional(typedClosure)
+*Closure.* optional(typedClosure)
+
+# There is no conversion for a closure in an array or dictionary.
+* array(closure)
+* array(typedClosure)
+* dictionary(closure)
+* dictionary(typedClosure)
+
+# The generated code lets a closure escape, or confuses it with a `JSTypedClosure`.
+export.result.async* closure
+export.structField closure
+import.result.async closure
+*Closure.argument closure
+*Closure.result.async closure
+export.parameter* typedClosure
+export.property typedClosure
+export.structField typedClosure
+protocol.result typedClosure
+protocol.property typedClosure
+import.result* typedClosure
+import.getter typedClosure
+*Closure.* typedClosure
+
+# The generated code uses the wrapper `AnyP` where the declaration says `any P`.
+export.structField protocol
+export.structField optional(protocol)
+protocol.* *protocol*
+import.parameter* array(protocol)
+import.parameter* dictionary(protocol)
+import.setter array(protocol)
+import.setter dictionary(protocol)
+jsClosure.argument array(protocol)
+jsClosure.argument dictionary(protocol)
+jsClosure.result optional(protocol)
+swiftClosure.argument *protocol*
+swiftClosure.result *protocol*
+returnedClosure.result array(protocol)
+returnedClosure.result dictionary(protocol)
+returnedClosure.result optional(protocol)
+
+# `JSUndefinedOr` of a protocol is treated like `Optional`.
+* undefinedOr(protocol)
+
+# There is no stack conversion for these.
+export.structField undefinedOr(jsClass)
+export.structField undefinedOr(typedArray)
+export.enumPayload undefinedOr(jsClass)
+export.enumPayload undefinedOr(typedArray)
+
+# The generator crashes.
+export.structField jsValue
+
+# `Void` and namespace enums have no values, so these should be rejected.
+export.parameter* void
+export.property void
+protocol.parameter void
+protocol.property void
+import.parameter* void
+import.setter void
+*Closure.argument void
+export.structField namespaceEnum
