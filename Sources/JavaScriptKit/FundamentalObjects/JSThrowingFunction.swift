@@ -36,33 +36,31 @@ public class JSThrowingFunction {
     /// - Parameter arguments: Arguments to be passed to this constructor function.
     /// - Returns: A new instance of this constructor.
     public func new(arguments: [ConvertibleToJSValue]) throws -> JSObject {
-        try arguments.withRawJSValues { rawValues -> Result<JSObject, JSException> in
-            rawValues.withUnsafeBufferPointer { bufferPointer in
-                let argv = bufferPointer.baseAddress
-                let argc = bufferPointer.count
+        try arguments.withRawJSValues { bufferPointer -> Result<JSObject, JSException> in
+            let argv = bufferPointer.baseAddress
+            let argc = bufferPointer.count
 
-                var exceptionRawKind = JavaScriptRawValueKindAndFlags()
-                var exceptionPayload1 = JavaScriptPayload1()
-                var exceptionPayload2 = JavaScriptPayload2()
-                let resultObj = swjs_call_throwing_new(
-                    self.base.id,
-                    argv,
-                    Int32(argc),
-                    &exceptionRawKind,
-                    &exceptionPayload1,
-                    &exceptionPayload2
+            var exceptionRawKind = JavaScriptRawValueKindAndFlags()
+            var exceptionPayload1 = JavaScriptPayload1()
+            var exceptionPayload2 = JavaScriptPayload2()
+            let resultObj = swjs_call_throwing_new(
+                self.base.id,
+                argv,
+                Int32(argc),
+                &exceptionRawKind,
+                &exceptionPayload1,
+                &exceptionPayload2
+            )
+            let exceptionKind = JavaScriptValueKindAndFlags(bitPattern: exceptionRawKind)
+            if exceptionKind.isException {
+                let exception = RawJSValue(
+                    kind: exceptionKind.kind,
+                    payload1: exceptionPayload1,
+                    payload2: exceptionPayload2
                 )
-                let exceptionKind = JavaScriptValueKindAndFlags(bitPattern: exceptionRawKind)
-                if exceptionKind.isException {
-                    let exception = RawJSValue(
-                        kind: exceptionKind.kind,
-                        payload1: exceptionPayload1,
-                        payload2: exceptionPayload2
-                    )
-                    return .failure(JSException(exception.jsValue))
-                }
-                return .success(JSObject(id: resultObj))
+                return .failure(JSException(exception.jsValue))
             }
+            return .success(JSObject(id: resultObj))
         }.get()
     }
 
@@ -77,8 +75,8 @@ private func invokeJSFunction(
     arguments: [ConvertibleToJSValue],
     this: JSObject?
 ) throws -> JSValue {
-    #if Tracing
     let jsValues = arguments.map { $0.jsValue }
+    #if Tracing
     let traceEnd = JSTracingHooks.beginJSCall(
         this.map {
             .method(receiver: $0, methodName: nil, arguments: jsValues)
@@ -86,41 +84,12 @@ private func invokeJSFunction(
     )
     defer { traceEnd?() }
     #endif
-    let id = jsFunc.id
-    let (result, isException) = arguments.withRawJSValues { rawValues in
-        rawValues.withUnsafeBufferPointer { bufferPointer -> (JSValue, Bool) in
-            let argv = bufferPointer.baseAddress
-            let argc = bufferPointer.count
-            let kindAndFlags: JavaScriptValueKindAndFlags
-            var payload1 = JavaScriptPayload1()
-            var payload2 = JavaScriptPayload2()
-            if let thisId = this?.id {
-                let resultBitPattern = swjs_call_function_with_this(
-                    thisId,
-                    id,
-                    argv,
-                    Int32(argc),
-                    &payload1,
-                    &payload2
-                )
-                kindAndFlags = JavaScriptValueKindAndFlags(bitPattern: resultBitPattern)
-            } else {
-                let resultBitPattern = swjs_call_function(
-                    id,
-                    argv,
-                    Int32(argc),
-                    &payload1,
-                    &payload2
-                )
-                kindAndFlags = JavaScriptValueKindAndFlags(bitPattern: resultBitPattern)
-            }
-            let result = RawJSValue(kind: kindAndFlags.kind, payload1: payload1, payload2: payload2)
-            return (result.jsValue, kindAndFlags.isException)
-        }
+    let (result, isException) = jsValues.withRawJSValues {
+        jsFunc.invokeRaw($0, this: this, catching: true)
     }
     if isException {
-        throw JSException(result)
+        throw JSException(result.jsValue)
     }
-    return result
+    return result.jsValue
 }
 #endif

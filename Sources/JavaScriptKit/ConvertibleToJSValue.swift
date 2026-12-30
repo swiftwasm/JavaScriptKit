@@ -255,24 +255,25 @@ extension JSValue {
     }
 }
 
-extension Array where Element: ConvertibleToJSValue {
-    func withRawJSValues<T>(_ body: ([RawJSValue]) -> T) -> T {
-        let jsValues = map { $0.jsValue }
-        // Ensure the jsValues live longer than the temporary raw JS values
-        return withExtendedLifetime(jsValues) {
-            body(jsValues.map { $0.convertToRawJSValue() })
+extension Array where Element == JSValue {
+    /// Borrow every handle until the import returns. Small calls need no heap buffer.
+    func withRawJSValues<T>(_ body: (UnsafeBufferPointer<RawJSValue>) -> T) -> T {
+        withExtendedLifetime(self) {
+            withUnsafeTemporaryAllocation(of: RawJSValue.self, capacity: count) { buffer in
+                for i in indices {
+                    buffer.baseAddress!.advanced(by: i).initialize(to: self[i].convertToRawJSValue())
+                }
+                defer { buffer.deinitialize() }
+                return body(UnsafeBufferPointer(buffer))
+            }
         }
     }
 }
 
 #if !hasFeature(Embedded) || compiler(>=6.4)
 extension Array where Element == ConvertibleToJSValue {
-    func withRawJSValues<T>(_ body: ([RawJSValue]) -> T) -> T {
-        let jsValues = map { $0.jsValue }
-        // Ensure the jsValues live longer than the temporary raw JS values
-        return withExtendedLifetime(jsValues) {
-            body(jsValues.map { $0.convertToRawJSValue() })
-        }
+    func withRawJSValues<T>(_ body: (UnsafeBufferPointer<RawJSValue>) -> T) -> T {
+        map { $0.jsValue }.withRawJSValues(body)
     }
 }
 #endif

@@ -56,10 +56,8 @@ extension JSObject {
         let jsValues = arguments.map { $0.jsValue }
         return new(arguments: jsValues)
         #else
-        return arguments.withRawJSValues { rawValues in
-            rawValues.withUnsafeBufferPointer { bufferPointer in
-                JSObject(id: swjs_call_new(self.id, bufferPointer.baseAddress!, Int32(bufferPointer.count)))
-            }
+        return arguments.withRawJSValues { buffer in
+            JSObject(id: swjs_call_new(self.id, buffer.baseAddress, Int32(buffer.count)))
         }
         #endif
     }
@@ -109,10 +107,8 @@ extension JSObject {
         let traceEnd = JSTracingHooks.beginJSCall(.function(function: self, arguments: arguments))
         defer { traceEnd?() }
         #endif
-        return arguments.withRawJSValues { rawValues in
-            rawValues.withUnsafeBufferPointer { bufferPointer in
-                JSObject(id: swjs_call_new(self.id, bufferPointer.baseAddress!, Int32(bufferPointer.count)))
-            }
+        return arguments.withRawJSValues { buffer in
+            JSObject(id: swjs_call_new(self.id, buffer.baseAddress, Int32(buffer.count)))
         }
     }
 
@@ -197,46 +193,48 @@ extension JSObject {
     #endif
     #endif
 
-    final private func invokeNonThrowingJSFunction(rawValues: [RawJSValue]) -> RawJSValue {
-        rawValues.withUnsafeBufferPointer { [id] bufferPointer in
-            let argv = bufferPointer.baseAddress
-            let argc = bufferPointer.count
-            var payload1 = JavaScriptPayload1()
-            var payload2 = JavaScriptPayload2()
-            let resultBitPattern = swjs_call_function_no_catch(
-                id,
-                argv,
-                Int32(argc),
-                &payload1,
-                &payload2
-            )
-            let kindAndFlags = JavaScriptValueKindAndFlags(bitPattern: resultBitPattern)
-            assert(!kindAndFlags.isException)
-            let result = RawJSValue(kind: kindAndFlags.kind, payload1: payload1, payload2: payload2)
-            return result
-        }
+    private func invokeNonThrowingJSFunction(
+        rawValues: UnsafeBufferPointer<RawJSValue>,
+        this: JSObject? = nil
+    ) -> RawJSValue {
+        let (value, exception) = invokeRaw(rawValues, this: this, catching: false)
+        assert(!exception)
+        return value
     }
 
-    final private func invokeNonThrowingJSFunction(rawValues: [RawJSValue], this: JSObject) -> RawJSValue {
-        rawValues.withUnsafeBufferPointer { [id] bufferPointer in
-            let argv = bufferPointer.baseAddress
-            let argc = bufferPointer.count
-            var payload1 = JavaScriptPayload1()
-            var payload2 = JavaScriptPayload2()
-            let resultBitPattern = swjs_call_function_with_this_no_catch(
-                this.id,
-                id,
-                argv,
-                Int32(argc),
-                &payload1,
-                &payload2
-            )
-            let kindAndFlags = JavaScriptValueKindAndFlags(bitPattern: resultBitPattern)
-            #if !hasFeature(Embedded)
-            assert(!kindAndFlags.isException)
-            #endif
-            let result = RawJSValue(kind: kindAndFlags.kind, payload1: payload1, payload2: payload2)
-            return result
+    /// Keep catch and no-catch imports distinct. The constant flag specializes at the call site.
+    @inline(__always)
+    func invokeRaw(
+        _ arguments: UnsafeBufferPointer<RawJSValue>,
+        this: JSObject?,
+        catching: Bool
+    ) -> (RawJSValue, Bool) {
+        withExtendedLifetime((self, this)) {
+            let argv = arguments.baseAddress
+            let argc = Int32(arguments.count)
+            var result = RawJSValue()
+            let bits: UInt32
+            if let receiver = this {
+                bits =
+                    catching
+                    ? swjs_call_function_with_this(receiver.id, id, argv, argc, &result.payload1, &result.payload2)
+                    : swjs_call_function_with_this_no_catch(
+                        receiver.id,
+                        id,
+                        argv,
+                        argc,
+                        &result.payload1,
+                        &result.payload2
+                    )
+            } else {
+                bits =
+                    catching
+                    ? swjs_call_function(id, argv, argc, &result.payload1, &result.payload2)
+                    : swjs_call_function_no_catch(id, argv, argc, &result.payload1, &result.payload2)
+            }
+            let flags = JavaScriptValueKindAndFlags(bitPattern: bits)
+            result.kind = flags.kind
+            return (result, flags.isException)
         }
     }
 }
