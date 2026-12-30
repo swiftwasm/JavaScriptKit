@@ -403,8 +403,8 @@
                   "closure" : {
                     "_0" : {
                       "isAsync" : false,
-                      "isThrows" : true,
-                      "mangleName" : "13JavaScriptKitKSa7JSValueV_7JSValueV",
+                      "isThrows" : false,
+                      "mangleName" : "13JavaScriptKitSa7JSValueV_Sa7JSValueV",
                       "moduleName" : "JavaScriptKit",
                       "parameters" : [
                         {
@@ -418,8 +418,12 @@
                         }
                       ],
                       "returnType" : {
-                        "jsValue" : {
+                        "array" : {
+                          "_0" : {
+                            "jsValue" : {
 
+                            }
+                          }
                         }
                       },
                       "sendingParameters" : false

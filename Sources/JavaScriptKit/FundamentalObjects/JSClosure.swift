@@ -34,6 +34,9 @@ extension JSClosureProtocol {
 ///
 /// BridgeJS owns the JavaScript function and its lifetime. This only adds what `JSTypedClosure`
 /// does not have: variadic arguments, bodies that run once, and tracing.
+///
+/// The bridged signature does not throw because typed throws in a generic argument needs macOS 15.
+/// A released body reports that through its result, which `variadic` in `dynamic.js` turns into an error.
 private final class JSClosureBody {
     private var body: ((sending [JSValue]) -> JSValue)?
     private let isOneshot: Bool
@@ -41,7 +44,7 @@ private final class JSClosureBody {
     private let line: UInt32
     #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
     /// There may be no finalizer, so `release()` or the only call has to free the function.
-    private var function: JSTypedClosure<([JSValue]) throws(JSException) -> JSValue>?
+    private var function: JSTypedClosure<([JSValue]) -> [JSValue]>?
     #endif
 
     init(_ body: @escaping (sending [JSValue]) -> JSValue, isOneshot: Bool, fileID: StaticString, line: UInt32) {
@@ -53,21 +56,18 @@ private final class JSClosureBody {
 
     /// Creates the JavaScript function, which owns this body.
     func makeFunction() -> JSObject {
-        let function = JSTypedClosure<([JSValue]) throws(JSException) -> JSValue>(fileID: fileID, line: line) {
-            (arguments: [JSValue]) throws(JSException) -> JSValue in
-            try self.call(arguments)
-        }
+        let function = JSTypedClosure<([JSValue]) -> [JSValue]>(fileID: fileID, line: line) { self.call($0) }
         #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
         self.function = function
         #endif
         return try! variadic(function)
     }
 
-    private func call(_ arguments: [JSValue]) throws(JSException) -> JSValue {
+    /// Returns the result, or `undefined` and an error message if the body has been released.
+    private func call(_ arguments: [JSValue]) -> [JSValue] {
         guard let body else {
-            throw JSException(
-                message: "The closure has already been released by Swift. It was created at \(fileID):\(line)"
-            )
+            let message = "The closure has already been released by Swift. It was created at \(fileID):\(line)"
+            return [.undefined, .string(message)]
         }
         // The function may be called again by the body, even by a tracing hook.
         if isOneshot { release() }
@@ -79,7 +79,7 @@ private final class JSClosureBody {
         #endif
         // JavaScript made the array for this call, so nothing else refers to it.
         nonisolated(unsafe) let arguments = arguments
-        return body(arguments)
+        return [body(arguments)]
     }
 
     func release() {

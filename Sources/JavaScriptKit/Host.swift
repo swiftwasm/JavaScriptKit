@@ -40,7 +40,7 @@ func looseEquals(_ lhs: JSObject, _ rhs: JSObject) throws(JSException) -> Bool
 func createObject() throws(JSException) -> JSUniqueRef
 
 @JSFunction(from: .snippet("/JavaScript/dynamic.js"))
-func variadic(_ body: JSTypedClosure<([JSValue]) throws(JSException) -> JSValue>) throws(JSException) -> JSObject
+func variadic(_ body: JSTypedClosure<([JSValue]) -> [JSValue]>) throws(JSException) -> JSObject
 
 // MARK: - Conversions
 

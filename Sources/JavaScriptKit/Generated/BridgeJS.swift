@@ -7,41 +7,39 @@
 // `swift package bridge-js`.
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "invoke_js_callback_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV")
-fileprivate func invoke_js_callback_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV_extern(_ callback: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV")
+fileprivate func invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV_extern(_ callback: Int32) -> Void
 #else
-fileprivate func invoke_js_callback_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV_extern(_ callback: Int32) -> Void {
+fileprivate func invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV_extern(_ callback: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func invoke_js_callback_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV(_ callback: Int32) -> Void {
-    return invoke_js_callback_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV_extern(callback)
+@inline(never) fileprivate func invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV(_ callback: Int32) -> Void {
+    return invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV_extern(callback)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "make_swift_closure_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV")
-fileprivate func make_swift_closure_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+@_extern(wasm, module: "bjs", name: "make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV")
+fileprivate func make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
 #else
-fileprivate func make_swift_closure_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+fileprivate func make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func make_swift_closure_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
-    return make_swift_closure_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV_extern(boxPtr, file, line)
+@inline(never) fileprivate func make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV_extern(boxPtr, file, line)
 }
 
-private enum _BJS_Closure_13JavaScriptKitKSa7JSValueV_7JSValueV {
-    static func bridgeJSLift(_ callbackId: Int32) -> ([JSValue]) throws(JSException) -> JSValue {
+private enum _BJS_Closure_13JavaScriptKitSa7JSValueV_Sa7JSValueV {
+    static func bridgeJSLift(_ callbackId: Int32) -> ([JSValue]) -> [JSValue] {
         let callback = JSObject.bridgeJSLiftParameter(callbackId)
-        return { [callback] (param0: [JSValue]) throws(JSException) -> JSValue in
+        return { [callback] param0 in
             #if arch(wasm32)
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
-            invoke_js_callback_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV(callbackValue)
-            if let error = _swift_js_take_exception() {
-                throw error
-            }
-            return JSValue.bridgeJSLiftReturn()
+            invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV(callbackValue)
+            _swift_js_trap_on_exception()
+            return [JSValue].bridgeJSLiftReturn()
             #else
             fatalError("Only available on WebAssembly")
             #endif
@@ -49,10 +47,10 @@ private enum _BJS_Closure_13JavaScriptKitKSa7JSValueV_7JSValueV {
     }
 }
 
-extension JSTypedClosure where Signature == ([JSValue]) throws(JSException) -> JSValue {
-    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping ([JSValue]) throws(JSException) -> JSValue) {
+extension JSTypedClosure where Signature == ([JSValue]) -> [JSValue] {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping ([JSValue]) -> [JSValue]) {
         self.init(
-            makeClosure: make_swift_closure_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV,
+            makeClosure: make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV,
             body: body,
             fileID: fileID,
             line: line
@@ -60,28 +58,14 @@ extension JSTypedClosure where Signature == ([JSValue]) throws(JSException) -> J
     }
 }
 
-@_expose(wasm, "invoke_swift_closure_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV")
-@_cdecl("invoke_swift_closure_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV")
-public func _invoke_swift_closure_JavaScriptKit_13JavaScriptKitKSa7JSValueV_7JSValueV(_ boxPtr: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "invoke_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV")
+@_cdecl("invoke_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV")
+public func _invoke_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_Sa7JSValueV(_ boxPtr: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let param0 = [JSValue].bridgeJSStackPop()
-    let closure = Unmanaged<_BridgeJSTypedClosureBox<([JSValue]) throws(JSException) -> JSValue>>.fromOpaque(boxPtr).takeUnretainedValue().closure
-    do {
-        let ret = try closure(param0)
-        return ret.bridgeJSLowerReturn()
-    } catch let error {
-        if let error = error.thrownValue.object {
-            withExtendedLifetime(error) {
-                _swift_js_throw(Int32(bitPattern: $0.id))
-            }
-        } else {
-            let jsError = JSError(message: error.description)
-            withExtendedLifetime(jsError.jsObject) {
-                _swift_js_throw(Int32(bitPattern: $0.id))
-            }
-        }
-        return
-    }
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<([JSValue]) -> [JSValue]>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    let ret = closure(param0)
+    ret.bridgeJSStackPush()
     #else
     fatalError("Only available on WebAssembly")
     #endif
@@ -599,7 +583,7 @@ fileprivate func bjs_variadic_extern(_ body: Int32) -> Int32 {
     return bjs_variadic_extern(body)
 }
 
-func _$variadic(_ body: JSTypedClosure<([JSValue]) throws(JSException) -> JSValue>) throws(JSException) -> JSObject {
+func _$variadic(_ body: JSTypedClosure<([JSValue]) -> [JSValue]>) throws(JSException) -> JSObject {
     let bodyFuncRef = body.bridgeJSLowerParameter()
     let ret = bjs_variadic(bodyFuncRef)
     if let error = _swift_js_take_exception() {

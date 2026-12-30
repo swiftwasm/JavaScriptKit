@@ -20,5 +20,14 @@ export const bigIntFromParts = (lower, upper, isSigned) =>
         (BigInt(upper) << BigInt(32)) | BigInt(lower),
     );
 
-/** Swift receives the arguments as one array. */
-export const variadic = (body) => (...args) => body(args);
+/**
+ * Makes a function that passes its arguments to `body` as one array.
+ * `body` returns the result, or `undefined` and an error message.
+ */
+export const variadic =
+    (body) =>
+    (...args) => {
+        const [result, message] = body(args);
+        if (message !== undefined) throw new Error(message);
+        return result;
+    };
