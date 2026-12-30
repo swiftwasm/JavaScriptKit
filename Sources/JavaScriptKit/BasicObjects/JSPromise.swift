@@ -13,7 +13,7 @@ public final class JSPromise: JSBridgedClass {
     }
 
     public static var constructor: JSObject? {
-        JSObject.global.Promise.object!
+        try! promiseConstructor
     }
 
     /// This private initializer assumes that the passed object is a JavaScript `Promise`
@@ -67,7 +67,7 @@ public final class JSPromise: JSBridgedClass {
             }
             return .undefined
         }
-        self.init(unsafelyWrapping: Self.constructor!.new(closure))
+        self.init(unsafelyWrapping: try! HostPromise(closure).jsObject)
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
@@ -110,19 +110,19 @@ public final class JSPromise: JSBridgedClass {
 
     #if !hasFeature(Embedded)
     public static func resolve(_ value: ConvertibleToJSValue) -> JSPromise {
-        self.init(unsafelyWrapping: Self.constructor!.resolve!(value).object!)
+        self.init(unsafelyWrapping: try! HostPromise.resolve(value.jsValue))
     }
 
     public static func reject(_ reason: ConvertibleToJSValue) -> JSPromise {
-        self.init(unsafelyWrapping: Self.constructor!.reject!(reason).object!)
+        self.init(unsafelyWrapping: try! HostPromise.reject(reason.jsValue))
     }
     #else
     public static func resolve(_ value: some ConvertibleToJSValue) -> JSPromise {
-        self.init(unsafelyWrapping: constructor!.resolve!(value).object!)
+        self.init(unsafelyWrapping: try! HostPromise.resolve(value.jsValue))
     }
 
     public static func reject(_ reason: some ConvertibleToJSValue) -> JSPromise {
-        self.init(unsafelyWrapping: constructor!.reject!(reason).object!)
+        self.init(unsafelyWrapping: try! HostPromise.reject(reason.jsValue))
     }
     #endif
 
@@ -132,7 +132,7 @@ public final class JSPromise: JSBridgedClass {
         let closure = JSOneshotClosure {
             success($0[0]).jsValue
         }
-        return JSPromise(unsafelyWrapping: jsObject.then!(closure).object!)
+        return JSPromise(unsafelyWrapping: try! HostPromise(unsafelyWrapping: jsObject).then(closure))
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
@@ -145,7 +145,7 @@ public final class JSPromise: JSBridgedClass {
         let closure = JSOneshotClosure.async { arguments throws(JSException) -> JSValue in
             return try await success(arguments[0])
         }
-        return JSPromise(unsafelyWrapping: jsObject.then!(closure).object!)
+        return JSPromise(unsafelyWrapping: try! HostPromise(unsafelyWrapping: jsObject).then(closure))
     }
     #endif
 
@@ -161,7 +161,12 @@ public final class JSPromise: JSBridgedClass {
         let failureClosure = JSOneshotClosure {
             failure($0[0]).jsValue
         }
-        return JSPromise(unsafelyWrapping: jsObject.then!(successClosure, failureClosure).object!)
+        return JSPromise(
+            unsafelyWrapping: try! HostPromise(unsafelyWrapping: jsObject).thenEither(
+                successClosure,
+                failureClosure
+            )
+        )
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
@@ -178,7 +183,12 @@ public final class JSPromise: JSBridgedClass {
         let failureClosure = JSOneshotClosure.async { arguments throws(JSException) -> JSValue in
             try await failure(arguments[0]).jsValue
         }
-        return JSPromise(unsafelyWrapping: jsObject.then!(successClosure, failureClosure).object!)
+        return JSPromise(
+            unsafelyWrapping: try! HostPromise(unsafelyWrapping: jsObject).thenEither(
+                successClosure,
+                failureClosure
+            )
+        )
     }
     #endif
 
@@ -192,7 +202,7 @@ public final class JSPromise: JSBridgedClass {
         let closure = JSOneshotClosure {
             failure($0[0]).jsValue
         }
-        return .init(unsafelyWrapping: jsObject.catch!(closure).object!)
+        return .init(unsafelyWrapping: try! HostPromise(unsafelyWrapping: jsObject).onFailure(closure))
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
@@ -205,7 +215,7 @@ public final class JSPromise: JSBridgedClass {
         let closure = JSOneshotClosure.async { arguments throws(JSException) -> JSValue in
             try await failure(arguments[0]).jsValue
         }
-        return .init(unsafelyWrapping: jsObject.catch!(closure).object!)
+        return .init(unsafelyWrapping: try! HostPromise(unsafelyWrapping: jsObject).onFailure(closure))
     }
     #endif
 
@@ -217,6 +227,6 @@ public final class JSPromise: JSBridgedClass {
             successOrFailure()
             return .undefined
         }
-        return .init(unsafelyWrapping: jsObject.finally!(closure).object!)
+        return .init(unsafelyWrapping: try! HostPromise(unsafelyWrapping: jsObject).finally(closure))
     }
 }

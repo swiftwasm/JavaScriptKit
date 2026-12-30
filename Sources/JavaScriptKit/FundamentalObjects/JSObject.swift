@@ -16,9 +16,6 @@ import _CJavaScriptKit
 /// reference counting system.
 @dynamicMemberLookup
 public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
-    internal static var constructor: JSObject { _constructor.wrappedValue }
-    private static let _constructor = LazyThreadLocal(initialize: { JSObject.global.Object.object! })
-
     /// The reference this object owns. Releasing it is left to `JSUniqueRef`'s `deinit`.
     @usableFromInline
     internal var _ref: JSUniqueRef

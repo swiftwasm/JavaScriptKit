@@ -2,11 +2,10 @@
 /// class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
 /// that exposes its properties in a type-safe and Swifty way.
 public class JSArray: JSBridgedClass {
-    public static var constructor: JSObject? { _constructor.wrappedValue }
-    private static let _constructor = LazyThreadLocal(initialize: { JSObject.global.Array.object })
+    public static var constructor: JSObject? { try! arrayConstructor }
 
     static func isArray(_ object: JSObject) -> Bool {
-        constructor!.isArray!(object).boolean!
+        try! HostArray.isArray(object)
     }
 
     public let jsObject: JSObject
@@ -48,11 +47,11 @@ extension JSArray: RandomAccessCollection {
 
         public func next() -> Element? {
             let currentIndex = index
-            guard currentIndex < Int(jsObject.length.number!) else {
+            guard currentIndex < Int(try! HostArray(unsafelyWrapping: jsObject).length) else {
                 return nil
             }
             index += 1
-            guard jsObject.hasOwnProperty!(currentIndex).boolean! else {
+            guard try! HostArray(unsafelyWrapping: jsObject).hasOwnProperty(currentIndex) else {
                 return next()
             }
             let value = jsObject[currentIndex]
@@ -81,7 +80,7 @@ extension JSArray: RandomAccessCollection {
     /// array.count  // 2
     /// ```
     public var length: Int {
-        Int(jsObject.length.number!)
+        Int(try! HostArray(unsafelyWrapping: jsObject).length)
     }
 
     /// The number of elements in that array **not** including empty hole.
@@ -94,8 +93,8 @@ extension JSArray: RandomAccessCollection {
 
 private let alwaysTrue = LazyThreadLocal(initialize: { JSClosure { _ in .boolean(true) } })
 private func getObjectValuesLength(_ object: JSObject) -> Int {
-    let values = object.filter!(alwaysTrue.wrappedValue).object!
-    return Int(values.length.number!)
+    let values = try! HostArray(unsafelyWrapping: object).filter(alwaysTrue.wrappedValue)
+    return Int(try! HostArray(unsafelyWrapping: values).length)
 }
 
 extension JSValue {

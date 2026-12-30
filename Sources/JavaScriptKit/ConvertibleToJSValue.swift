@@ -81,15 +81,10 @@ extension JSString: ConvertibleToJSValue {
 
 extension JSObject: JSValueCompatible {}
 
-private let _objectConstructor = LazyThreadLocal(initialize: { JSObject.global.Object.object! })
-private var objectConstructor: JSObject { _objectConstructor.wrappedValue }
-private let _arrayConstructor = LazyThreadLocal(initialize: { JSObject.global.Array.object! })
-private var arrayConstructor: JSObject { _arrayConstructor.wrappedValue }
-
 #if !hasFeature(Embedded) || compiler(>=6.4)
 extension Dictionary where Value == ConvertibleToJSValue, Key == String {
     public var jsValue: JSValue {
-        let object = objectConstructor.new()
+        let object = JSObject()
         for (key, value) in self {
             object[key] = value.jsValue
         }
@@ -100,7 +95,7 @@ extension Dictionary where Value == ConvertibleToJSValue, Key == String {
 
 extension Dictionary: ConvertibleToJSValue where Value: ConvertibleToJSValue, Key == String {
     public var jsValue: JSValue {
-        let object = objectConstructor.new()
+        let object = JSObject()
         for (key, value) in self {
             object[key] = value.jsValue
         }
@@ -111,9 +106,9 @@ extension Dictionary: ConvertibleToJSValue where Value: ConvertibleToJSValue, Ke
 extension Dictionary: ConstructibleFromJSValue where Value: ConstructibleFromJSValue, Key == String {
     public static func construct(from value: JSValue) -> Self? {
         guard
-            let objectRef = value.object,
-            let keys: [String] = objectConstructor.keys!(objectRef.jsValue).fromJSValue()
+            let objectRef = value.object
         else { return nil }
+        let keys = try! HostObject.keys(objectRef)
 
         var entries = [(String, Value)]()
         entries.reserveCapacity(keys.count)
@@ -150,7 +145,7 @@ extension Optional: ConvertibleToJSValue where Wrapped: ConvertibleToJSValue {
 
 extension Array: ConvertibleToJSValue where Element: ConvertibleToJSValue {
     public var jsValue: JSValue {
-        let array = arrayConstructor.new(count)
+        let array = try! arrayConstructor.new(count)
         for (index, element) in enumerated() {
             array[index] = element.jsValue
         }
@@ -161,7 +156,7 @@ extension Array: ConvertibleToJSValue where Element: ConvertibleToJSValue {
 #if !hasFeature(Embedded) || compiler(>=6.4)
 extension Array where Element == ConvertibleToJSValue {
     public var jsValue: JSValue {
-        let array = arrayConstructor.new(count)
+        let array = try! arrayConstructor.new(count)
         for (index, element) in enumerated() {
             array[index] = element.jsValue
         }
@@ -174,7 +169,7 @@ extension Array: ConstructibleFromJSValue where Element: ConstructibleFromJSValu
     public static func construct(from value: JSValue) -> [Element]? {
         guard
             let objectRef = value.object,
-            objectRef.isInstanceOf(JSObject.global.Array.object!)
+            try! HostArray.isArray(objectRef)
         else { return nil }
 
         let count: Int = objectRef.length.fromJSValue()!

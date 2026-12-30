@@ -1,7 +1,5 @@
 import _CJavaScriptKit
 
-private var constructor: JSObject { JSObject.global.BigInt.object! }
-
 /// A wrapper around [the JavaScript `BigInt`
 /// class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
 /// that exposes its properties in a type-safe and Swifty way.
@@ -31,9 +29,9 @@ public final class JSBigInt: JSObject {
 
     public func clamped(bitSize: Int, signed: Bool) -> JSBigInt {
         if signed {
-            return constructor.asIntN(bitSize, self).bigInt!
+            return try! HostBigInt.asIntN(bitSize, jsValue).bigInt!
         } else {
-            return constructor.asUintN(bitSize, self).bigInt!
+            return try! HostBigInt.asUintN(bitSize, jsValue).bigInt!
         }
     }
 }

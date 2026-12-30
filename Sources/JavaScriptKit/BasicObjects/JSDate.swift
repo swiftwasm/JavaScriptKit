@@ -7,8 +7,7 @@
 /// property if you need those.
 public final class JSDate: JSBridgedClass {
     /// The constructor function used to create new `Date` objects.
-    public static var constructor: JSObject? { _constructor.wrappedValue }
-    private static let _constructor = LazyThreadLocal(initialize: { JSObject.global.Date.object })
+    public static var constructor: JSObject? { try! dateConstructor }
 
     /// The underlying JavaScript `Date` object.
     public let jsObject: JSObject
@@ -17,11 +16,7 @@ public final class JSDate: JSBridgedClass {
      that passed since midnight 01 January 1970 UTC.
      */
     public init(millisecondsSinceEpoch: Double? = nil) {
-        if let milliseconds = millisecondsSinceEpoch {
-            jsObject = Self.constructor!.new(milliseconds)
-        } else {
-            jsObject = Self.constructor!.new()
-        }
+        jsObject = try! HostDate(millisecondsSinceEpoch ?? HostDate.now()).jsObject
     }
 
     /** According to the standard, `monthIndex` is zero-indexed, where `11` is December. `day`
@@ -46,172 +41,172 @@ public final class JSDate: JSBridgedClass {
     /// Year of this date in local time zone.
     public var fullYear: Int {
         get {
-            Int(jsObject.getFullYear!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getFullYear())
         }
         set {
-            _ = jsObject.setFullYear!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setFullYear(Double(newValue))
         }
     }
 
     /// Month of this date in `0–11` range in local time zone.
     public var month: Int {
         get {
-            Int(jsObject.getMonth!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getMonth())
         }
         set {
-            _ = jsObject.setMonth!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setMonth(Double(newValue))
         }
     }
 
     /// The day of the month in `1..31` range in local time zone.
     public var date: Int {
         get {
-            Int(jsObject.getDate!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getDate())
         }
         set {
-            _ = jsObject.setDate!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setDate(Double(newValue))
         }
     }
 
     /// The day of the week in `0..6` range in local time zone.
     public var day: Int {
-        Int(jsObject.getDay!().number!)
+        Int(try! HostDate(unsafelyWrapping: jsObject).getDay())
     }
 
     /// The amount of hours in this day from `0..23` range in local time zone.
     public var hours: Int {
         get {
-            Int(jsObject.getHours!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getHours())
         }
         set {
-            _ = jsObject.setHours!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setHours(Double(newValue))
         }
     }
 
     /// The amount of minutes in this hours from `0..59` range in local time zone.
     public var minutes: Int {
         get {
-            Int(jsObject.getMinutes!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getMinutes())
         }
         set {
-            _ = jsObject.setMinutes!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setMinutes(Double(newValue))
         }
     }
 
     /// The amount of seconds in this minute from `0..59` range in local time zone.
     public var seconds: Int {
         get {
-            Int(jsObject.getSeconds!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getSeconds())
         }
         set {
-            _ = jsObject.setSeconds!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setSeconds(Double(newValue))
         }
     }
 
     /// The amount of milliseconds in this second `0..999` range in local time zone.
     public var milliseconds: Int {
         get {
-            Int(jsObject.getMilliseconds!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getMilliseconds())
         }
         set {
-            _ = jsObject.setMilliseconds!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setMilliseconds(Double(newValue))
         }
     }
 
     /// Year of this date in the UTC time zone.
     public var utcFullYear: Int {
         get {
-            Int(jsObject.getUTCFullYear!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getUTCFullYear())
         }
         set {
-            _ = jsObject.setUTCFullYear!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setUTCFullYear(Double(newValue))
         }
     }
 
     /// Month of this date in `0–11` range in the UTC time zone.
     public var utcMonth: Int {
         get {
-            Int(jsObject.getUTCMonth!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getUTCMonth())
         }
         set {
-            _ = jsObject.setUTCMonth!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setUTCMonth(Double(newValue))
         }
     }
 
     /// The day of the month in `1..31` range in the UTC time zone.
     public var utcDate: Int {
         get {
-            Int(jsObject.getUTCDate!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getUTCDate())
         }
         set {
-            _ = jsObject.setUTCDate!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setUTCDate(Double(newValue))
         }
     }
 
     /// The day of the week in `0..6` range in the UTC time zone.
     public var utcDay: Int {
-        Int(jsObject.getUTCDay!().number!)
+        Int(try! HostDate(unsafelyWrapping: jsObject).getUTCDay())
     }
 
     /// The amount of hours in this day from `0..23` range in the UTC time zone.
     public var utcHours: Int {
         get {
-            Int(jsObject.getUTCHours!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getUTCHours())
         }
         set {
-            _ = jsObject.setUTCHours!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setUTCHours(Double(newValue))
         }
     }
 
     /// The amount of minutes in this hours from `0..59` range in the UTC time zone.
     public var utcMinutes: Int {
         get {
-            Int(jsObject.getUTCMinutes!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getUTCMinutes())
         }
         set {
-            _ = jsObject.setUTCMinutes!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setUTCMinutes(Double(newValue))
         }
     }
 
     /// The amount of seconds in this minute from `0..59` range in the UTC time zone.
     public var utcSeconds: Int {
         get {
-            Int(jsObject.getUTCSeconds!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getUTCSeconds())
         }
         set {
-            _ = jsObject.setUTCSeconds!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setUTCSeconds(Double(newValue))
         }
     }
 
     /// The amount of milliseconds in this second `0..999` range in the UTC time zone.
     public var utcMilliseconds: Int {
         get {
-            Int(jsObject.getUTCMilliseconds!().number!)
+            Int(try! HostDate(unsafelyWrapping: jsObject).getUTCMilliseconds())
         }
         set {
-            _ = jsObject.setUTCMilliseconds!(newValue)
+            try! HostDate(unsafelyWrapping: jsObject).setUTCMilliseconds(Double(newValue))
         }
     }
 
     /// Offset in minutes between the local time zone and UTC.
     public var timezoneOffset: Int {
-        Int(jsObject.getTimezoneOffset!().number!)
+        Int(try! HostDate(unsafelyWrapping: jsObject).getTimezoneOffset())
     }
 
     /// Returns a string conforming to ISO 8601 that contains date and time, e.g.
     /// `"2020-09-15T08:56:54.811Z"`.
     public func toISOString() -> String {
-        jsObject.toISOString!().string!
+        try! HostDate(unsafelyWrapping: jsObject).toISOString()
     }
 
     /// Returns a string with date parts in a format defined by user's locale, e.g. `"9/15/2020"`.
     public func toLocaleDateString() -> String {
-        jsObject.toLocaleDateString!().string!
+        try! HostDate(unsafelyWrapping: jsObject).toLocaleDateString()
     }
 
     /// Returns a string with time parts in a format defined by user's locale, e.g. `"10:04:14"`.
     public func toLocaleTimeString() -> String {
-        jsObject.toLocaleTimeString!().string!
+        try! HostDate(unsafelyWrapping: jsObject).toLocaleTimeString()
     }
 
     /** Returns a string formatted according to
@@ -220,21 +215,21 @@ public final class JSDate: JSBridgedClass {
      e.g. `Tue, 15 Sep 2020 09:04:40 GMT`.
      */
     public func toUTCString() -> String {
-        jsObject.toUTCString!().string!
+        try! HostDate(unsafelyWrapping: jsObject).toUTCString()
     }
 
     /** Number of milliseconds since midnight 01 January 1970 UTC to the present moment ignoring
      leap seconds.
      */
     public static func now() -> Double {
-        constructor!.now!().number!
+        try! HostDate.now()
     }
 
     /** Number of milliseconds since midnight 01 January 1970 UTC to the given date ignoring leap
      seconds.
      */
     public func valueOf() -> Double {
-        jsObject.valueOf!().number!
+        try! HostDate(unsafelyWrapping: jsObject).valueOf()
     }
 }
 

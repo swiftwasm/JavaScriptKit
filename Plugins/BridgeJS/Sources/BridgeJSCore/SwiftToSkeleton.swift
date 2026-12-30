@@ -796,7 +796,11 @@ final class LoweringContext {
             )
         }
 
-        if decl.moduleName == "JavaScriptKit" {
+        // When JavaScriptKit itself is being processed, it also declares `@JSClass` types of its own.
+        let isLocalBridgedType =
+            decl.moduleName == moduleName
+            && SwiftToSkeleton.jsAttributeNames.contains { decl.syntax.attributes.hasAttribute(name: $0) }
+        if decl.moduleName == "JavaScriptKit", !isLocalBridgedType {
             return bridgeType(
                 forJavaScriptKit: decl.name,
                 genericArguments: nominal.genericArguments,
