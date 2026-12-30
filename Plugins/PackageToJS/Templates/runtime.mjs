@@ -154,118 +154,6 @@ function dynamicCalls(memory, view) {
     };
 }
 
-// Capture each instance's exports lazily. Its imports exist before instantiation.
-function makeScheduler(exports$1) {
-    const microtask = () => exports$1().swjs_run_microtask();
-    const resume = () => exports$1().swjs_continue_job_drain();
-    let post;
-    let resolved;
-    return {
-        enqueueMicrotask() {
-            if (typeof queueMicrotask === "function") {
-                queueMicrotask(microtask);
-            }
-            else {
-                (resolved !== null && resolved !== void 0 ? resolved : (resolved = Promise.resolve())).then(microtask);
-            }
-        },
-        continueJobDrain() {
-            post !== null && post !== void 0 ? post : (post = hostTaskScheduler(resume));
-            post();
-        },
-    };
-}
-function hostTaskScheduler(resume) {
-    const immediate = globalThis.setImmediate;
-    if (typeof immediate === "function")
-        return () => immediate(resume);
-    if (typeof MessageChannel === "function") {
-        const { port1, port2 } = new MessageChannel();
-        port2.onmessage = resume;
-        return () => port1.postMessage(undefined);
-    }
-    return () => setTimeout(resume, 0);
-}
-
-function coreImports(memory, exports$1) {
-    const scheduler = makeScheduler(exports$1);
-    return {
-        bjs_core_enqueueMicrotask: scheduler.enqueueMicrotask,
-        bjs_core_continueJobDrain: scheduler.continueJobDrain,
-        bjs_core_getFullYear: (id) => numberResult(memory.getObject(id).getFullYear()),
-        bjs_core_setFullYear: (id, arg0) => memory.getObject(id).setFullYear(arg0),
-        bjs_core_getMonth: (id) => numberResult(memory.getObject(id).getMonth()),
-        bjs_core_setMonth: (id, arg0) => memory.getObject(id).setMonth(arg0),
-        bjs_core_getDate: (id) => numberResult(memory.getObject(id).getDate()),
-        bjs_core_setDate: (id, arg0) => memory.getObject(id).setDate(arg0),
-        bjs_core_getHours: (id) => numberResult(memory.getObject(id).getHours()),
-        bjs_core_setHours: (id, arg0) => memory.getObject(id).setHours(arg0),
-        bjs_core_getMinutes: (id) => numberResult(memory.getObject(id).getMinutes()),
-        bjs_core_setMinutes: (id, arg0) => memory.getObject(id).setMinutes(arg0),
-        bjs_core_getSeconds: (id) => numberResult(memory.getObject(id).getSeconds()),
-        bjs_core_setSeconds: (id, arg0) => memory.getObject(id).setSeconds(arg0),
-        bjs_core_getMilliseconds: (id) => numberResult(memory.getObject(id).getMilliseconds()),
-        bjs_core_setMilliseconds: (id, arg0) => memory.getObject(id).setMilliseconds(arg0),
-        bjs_core_getDay: (id) => numberResult(memory.getObject(id).getDay()),
-        bjs_core_getUTCFullYear: (id) => numberResult(memory.getObject(id).getUTCFullYear()),
-        bjs_core_setUTCFullYear: (id, arg0) => memory.getObject(id).setUTCFullYear(arg0),
-        bjs_core_getUTCMonth: (id) => numberResult(memory.getObject(id).getUTCMonth()),
-        bjs_core_setUTCMonth: (id, arg0) => memory.getObject(id).setUTCMonth(arg0),
-        bjs_core_getUTCDate: (id) => numberResult(memory.getObject(id).getUTCDate()),
-        bjs_core_setUTCDate: (id, arg0) => memory.getObject(id).setUTCDate(arg0),
-        bjs_core_getUTCHours: (id) => numberResult(memory.getObject(id).getUTCHours()),
-        bjs_core_setUTCHours: (id, arg0) => memory.getObject(id).setUTCHours(arg0),
-        bjs_core_getUTCMinutes: (id) => numberResult(memory.getObject(id).getUTCMinutes()),
-        bjs_core_setUTCMinutes: (id, arg0) => memory.getObject(id).setUTCMinutes(arg0),
-        bjs_core_getUTCSeconds: (id) => numberResult(memory.getObject(id).getUTCSeconds()),
-        bjs_core_setUTCSeconds: (id, arg0) => memory.getObject(id).setUTCSeconds(arg0),
-        bjs_core_getUTCMilliseconds: (id) => numberResult(memory.getObject(id).getUTCMilliseconds()),
-        bjs_core_setUTCMilliseconds: (id, arg0) => memory.getObject(id).setUTCMilliseconds(arg0),
-        bjs_core_getUTCDay: (id) => numberResult(memory.getObject(id).getUTCDay()),
-        bjs_core_getTimezoneOffset: (id) => numberResult(memory.getObject(id).getTimezoneOffset()),
-        bjs_core_now: (id) => numberResult(memory.getObject(id).now()),
-        bjs_core_valueOf: (id) => numberResult(memory.getObject(id).valueOf()),
-        bjs_core_toISOString: (id) => memory.retain(stringResult(memory.getObject(id).toISOString())),
-        bjs_core_toLocaleDateString: (id) => memory.retain(stringResult(memory.getObject(id).toLocaleDateString())),
-        bjs_core_toLocaleTimeString: (id) => memory.retain(stringResult(memory.getObject(id).toLocaleTimeString())),
-        bjs_core_toUTCString: (id) => memory.retain(stringResult(memory.getObject(id).toUTCString())),
-        bjs_core_then: (id, arg0) => memory.retain(objectResult(memory.getObject(id).then(memory.getObject(arg0)))),
-        bjs_core_catch: (id, arg0) => memory.retain(objectResult(memory.getObject(id).catch(memory.getObject(arg0)))),
-        bjs_core_finally: (id, arg0) => memory.retain(objectResult(memory.getObject(id).finally(memory.getObject(arg0)))),
-        bjs_core_filter: (id, arg0) => memory.retain(objectResult(memory.getObject(id).filter(memory.getObject(arg0)))),
-        bjs_core_then2: (id, arg0, arg1) => memory.retain(objectResult(memory
-            .getObject(id)
-            .then(memory.getObject(arg0), memory.getObject(arg1)))),
-        bjs_core_setTimeout2: (id, arg0, arg1) => memory.getObject(id).setTimeout(memory.getObject(arg0), arg1),
-        bjs_core_observePromise: (id, arg0) => observePromise(memory.getObject(id), memory.getObject(arg0)),
-        bjs_core_length: (id) => numberResult(memory.getObject(id).length),
-        bjs_core_byteLength: (id) => numberResult(memory.getObject(id).byteLength),
-        bjs_core_message: (id) => memory.retain(stringResult(memory.getObject(id).message)),
-        bjs_core_name: (id) => memory.retain(stringResult(memory.getObject(id).name)),
-    };
-}
-// Both reactions share one Swift registration. Do not retain the unused child Promise.
-function observePromise(promise, resume) {
-    promise.then((value) => resume(true, value), (error) => resume(false, error));
-}
-function objectResult(value) {
-    if (value === null ||
-        (typeof value !== "object" && typeof value !== "function")) {
-        throw new TypeError("Expected an object");
-    }
-    return value;
-}
-function numberResult(value) {
-    if (typeof value !== "number")
-        throw new TypeError("Expected a number");
-    return value;
-}
-function stringResult(value) {
-    if (typeof value !== "string")
-        throw new TypeError("Expected a string");
-    return value;
-}
-
 /// Memory lifetime of closures in Swift are managed by Swift side
 class SwiftClosureDeallocator {
     constructor(exports$1) {
@@ -737,9 +625,8 @@ class SwiftRuntime {
             broker = newBroker;
             return newBroker;
         };
-        const imports = coreImports(this.memory, () => this.exports);
         const calls = dynamicCalls(this.memory, () => this.getDataView());
-        return Object.assign(imports, calls, {
+        return Object.assign(calls, {
             swjs_set_prop: (ref, name, kind, payload1, payload2) => {
                 const memory = this.memory;
                 const obj = memory.getObject(ref);

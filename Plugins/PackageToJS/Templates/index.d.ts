@@ -1,4 +1,4 @@
-import type { Exports, Imports, ModuleSource } from './instantiate.js'
+import type { Exports, Imports, ModuleSource/* #if HAS_IMPORTS */, GetImportsOption/* #endif */ } from './instantiate.js'
 
 export type Options = {
 /* #if TARGET_DEFAULT_PLATFORM_BROWSER */
@@ -9,13 +9,7 @@ export type Options = {
      */
     module?: ModuleSource
 /* #endif */
-/* #if HAS_IMPORTS */
-    /**
-     * The imports to use for the module
-     */
-    getImports: () => Imports
-/* #endif */
-}
+}/* #if HAS_IMPORTS */ & GetImportsOption<() => Imports>/* #endif */
 
 /**
  * Instantiate and initialize the module

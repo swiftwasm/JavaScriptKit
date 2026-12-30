@@ -89,7 +89,7 @@ extension JavaScriptEventLoop {
                     let elapsed = drainElapsed(since: start)
                     if elapsed >= yieldInterval {
                         // Keep `isSpinning` set so new jobs wait for the continuation.
-                        core_continueJobDrain()
+                        try! scheduler.continueJobDrain()
                         return
                     }
                     if elapsed * 4 < yieldInterval {

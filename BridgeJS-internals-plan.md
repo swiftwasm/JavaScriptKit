@@ -12,9 +12,9 @@ Use release Wasm, pin the SDK and Node versions, warm up, repeat adaptive runs a
 
 JSDate already stores a JSObject. Its fullYear getter currently looks up getFullYear, obtains a function object, calls it with a receiver and extracts a number. Generate an internal receiver binding equivalent to `receiver.getFullYear()` returning Double. Keep the existing Swift Int conversion, including invalid-date behavior. Check the emitted JS for a single receiver call with no intermediate function handle or argument buffer. Preserve overrides, receiver identity and exception behavior. Do not cache the prototype method.
 
-First prove the call in Benchmarks, which already consumes BridgeJS. Then add a core generation mode to BridgeJSTool. Normal generated Swift imports JavaScriptKit through SPI. Inside JavaScriptKit, emit module-local declarations without that self-import. Generate matching JS for inclusion in the shipped Runtime, using its existing heap and per-instance state. Give core imports a reserved namespace or prefix and test coexistence with application bindings. Avoid requiring consumers to enable the plugin or supply application metadata.
+First prove the call in Benchmarks, which already consumes BridgeJS. Then declare the bindings in `Host.swift` with the public `@JSClass`, `@JSFunction` and `@JSGetter` macros and generate them ahead of time, as WASIShim already does. The only generator change is to omit the self-import inside JavaScriptKit. PackageToJS finds the checked-in skeleton through the target dependency graph, links the glue into `bridge-js.js` and drops the bindings that the Wasm does not import. Consumers need no plugin or metadata of their own.
 
-Check in generated core files, regenerate via a maintainer command and fail CI on drift. Build from a clean checkout with generation disabled. Test a plain JavaScriptKit app and a BridgeJS app, including two runtime instances. Check runtime version negotiation before retiring imports. If the measured gain disappears after integration, inspect generated glue and code size before expanding coverage.
+Check in the generated files, regenerate them with `Utilities/bridge-js-generate.sh` and fail CI on drift. Build from a clean checkout with generation disabled. Test a plain JavaScriptKit app and a BridgeJS app, including two runtime instances. Check runtime version negotiation before retiring imports. If the measured gain disappears after integration, inspect generated glue and code size before expanding coverage.
 
 ## 3. Migrate wrappers operation by operation
 
@@ -57,7 +57,7 @@ The [measurements](Benchmarks/Core-results.md) cover the local series. The main 
 ### Suggested PR boundaries
 
 1. Benchmarks and transitional `jsObject` accessors. Downstream code can migrate while inheritance still works.
-2. Core import generation, packaged runtime and typed wrappers. Rebuild the Wasm module and ship the matching runtime together (709 for the original core series, 710 with the scheduler bindings). Run `make regenerate_core` after editing the generator. Consumers need no new build plugin.
+2. `@JS` declarations for the host APIs in JavaScriptKit and JavaScriptEventLoop, their generated glue and typed wrappers. Run `Utilities/bridge-js-generate.sh` after editing a `Host.swift`. Consumers need no new build plugin, but every app now has a `bridge-js.js`. `getImports` stays optional in the TypeScript API unless the app has imports to inject. A loader that uses only the npm runtime must also provide these imports.
 3. Shared dynamic invocation and the throwing overload for preconverted arrays.
 4. Generated tags and dynamic imports. Keep the existing variable-length buffer ABI for arbitrary calls.
 5. Primitive composition and shared property lifting.

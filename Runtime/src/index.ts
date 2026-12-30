@@ -1,5 +1,4 @@
 import { dynamicCalls } from "./dynamic-calls.js";
-import { coreImports } from "./core-imports.js";
 import { SwiftClosureDeallocator } from "./closure-heap.js";
 import {
     LibraryFeatures,
@@ -384,9 +383,8 @@ export class SwiftRuntime {
             broker = newBroker;
             return newBroker;
         };
-        const imports = coreImports(this.memory, () => this.exports);
         const calls = dynamicCalls(this.memory, () => this.getDataView());
-        return Object.assign(imports, calls, {
+        return Object.assign(calls, {
             swjs_set_prop: (
                 ref: ref,
                 name: ref,

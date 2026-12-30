@@ -1,16 +1,13 @@
-import type { ExportedFunctions } from "./types.js";
+export function observePromise(promise, resume) {
+    promise.then(
+        (value) => resume(true, value),
+        (error) => resume(false, error),
+    );
+}
 
-// Capture each instance's exports lazily. Its imports exist before instantiation.
-export function makeScheduler(
-    exports: () => Pick<
-        ExportedFunctions,
-        "swjs_run_microtask" | "swjs_continue_job_drain"
-    >,
-) {
-    const microtask = () => exports().swjs_run_microtask();
-    const resume = () => exports().swjs_continue_job_drain();
-    let post: (() => void) | undefined;
-    let resolved: Promise<void> | undefined;
+export function makeScheduler(microtask, resume) {
+    let post;
+    let resolved;
     return {
         enqueueMicrotask() {
             if (typeof queueMicrotask === "function") {
@@ -26,10 +23,8 @@ export function makeScheduler(
     };
 }
 
-function hostTaskScheduler(resume: () => void) {
-    const immediate = (
-        globalThis as { setImmediate?: (fn: () => void) => unknown }
-    ).setImmediate;
+function hostTaskScheduler(resume) {
+    const immediate = globalThis.setImmediate;
     if (typeof immediate === "function") return () => immediate(resume);
     if (typeof MessageChannel === "function") {
         const { port1, port2 } = new MessageChannel();

@@ -1,0 +1,174 @@
+// bridge-js: skip
+// swift-format-ignore-file
+// NOTICE: This is auto-generated code by BridgeJS from JavaScriptKit,
+// DO NOT EDIT.
+//
+// To update this file, just rebuild your project or run
+// `swift package bridge-js`.
+
+@_spi(BridgeJS) import JavaScriptKit
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_JavaScriptEventLoop_19JavaScriptEventLoopy_y")
+fileprivate func invoke_js_callback_JavaScriptEventLoop_19JavaScriptEventLoopy_y_extern(_ callback: Int32) -> Void
+#else
+fileprivate func invoke_js_callback_JavaScriptEventLoop_19JavaScriptEventLoopy_y_extern(_ callback: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_JavaScriptEventLoop_19JavaScriptEventLoopy_y(_ callback: Int32) -> Void {
+    return invoke_js_callback_JavaScriptEventLoop_19JavaScriptEventLoopy_y_extern(callback)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_JavaScriptEventLoop_19JavaScriptEventLoopy_y")
+fileprivate func make_swift_closure_JavaScriptEventLoop_19JavaScriptEventLoopy_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_JavaScriptEventLoop_19JavaScriptEventLoopy_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_JavaScriptEventLoop_19JavaScriptEventLoopy_y(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_JavaScriptEventLoop_19JavaScriptEventLoopy_y_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_19JavaScriptEventLoopy_y {
+    static func bridgeJSLift(_ callbackId: Int32) -> () -> Void {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] in
+            #if arch(wasm32)
+            let callbackValue = callback.bridgeJSLowerParameter()
+            invoke_js_callback_JavaScriptEventLoop_19JavaScriptEventLoopy_y(callbackValue)
+            _swift_js_trap_on_exception()
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == () -> Void {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping () -> Void) {
+        self.init(
+            makeClosure: make_swift_closure_JavaScriptEventLoop_19JavaScriptEventLoopy_y,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_JavaScriptEventLoop_19JavaScriptEventLoopy_y")
+@_cdecl("invoke_swift_closure_JavaScriptEventLoop_19JavaScriptEventLoopy_y")
+public func _invoke_swift_closure_JavaScriptEventLoop_19JavaScriptEventLoopy_y(_ boxPtr: UnsafeMutableRawPointer) -> Void {
+    #if arch(wasm32)
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<() -> Void>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    closure()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptEventLoop", name: "bjs_scheduleHostTimeout")
+fileprivate func bjs_scheduleHostTimeout_extern(_ callback: Int32, _ delay: Float64) -> Void
+#else
+fileprivate func bjs_scheduleHostTimeout_extern(_ callback: Int32, _ delay: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_scheduleHostTimeout(_ callback: Int32, _ delay: Float64) -> Void {
+    return bjs_scheduleHostTimeout_extern(callback, delay)
+}
+
+func _$scheduleHostTimeout(_ callback: JSObject, _ delay: Double) throws(JSException) -> Void {
+    let delayValue = delay.bridgeJSLowerParameter()
+    let callbackValue = callback.bridgeJSLowerParameter()
+    bjs_scheduleHostTimeout(callbackValue, delayValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptEventLoop", name: "bjs_observePromise")
+fileprivate func bjs_observePromise_extern(_ promise: Int32, _ resume: Int32) -> Void
+#else
+fileprivate func bjs_observePromise_extern(_ promise: Int32, _ resume: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_observePromise(_ promise: Int32, _ resume: Int32) -> Void {
+    return bjs_observePromise_extern(promise, resume)
+}
+
+func _$observePromise(_ promise: JSObject, _ resume: JSObject) throws(JSException) -> Void {
+    let resumeValue = resume.bridgeJSLowerParameter()
+    let promiseValue = promise.bridgeJSLowerParameter()
+    bjs_observePromise(promiseValue, resumeValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptEventLoop", name: "bjs_makeScheduler")
+fileprivate func bjs_makeScheduler_extern(_ microtask: Int32, _ resume: Int32) -> Int32
+#else
+fileprivate func bjs_makeScheduler_extern(_ microtask: Int32, _ resume: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_makeScheduler(_ microtask: Int32, _ resume: Int32) -> Int32 {
+    return bjs_makeScheduler_extern(microtask, resume)
+}
+
+func _$makeScheduler(_ microtask: JSTypedClosure<() -> Void>, _ resume: JSTypedClosure<() -> Void>) throws(JSException) -> JSObject {
+    let resumeFuncRef = resume.bridgeJSLowerParameter()
+    let microtaskFuncRef = microtask.bridgeJSLowerParameter()
+    let ret = bjs_makeScheduler(microtaskFuncRef, resumeFuncRef)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptEventLoop", name: "bjs_HostScheduler_enqueueMicrotask")
+fileprivate func bjs_HostScheduler_enqueueMicrotask_extern(_ self: Int32) -> Void
+#else
+fileprivate func bjs_HostScheduler_enqueueMicrotask_extern(_ self: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_HostScheduler_enqueueMicrotask(_ self: Int32) -> Void {
+    return bjs_HostScheduler_enqueueMicrotask_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptEventLoop", name: "bjs_HostScheduler_continueJobDrain")
+fileprivate func bjs_HostScheduler_continueJobDrain_extern(_ self: Int32) -> Void
+#else
+fileprivate func bjs_HostScheduler_continueJobDrain_extern(_ self: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_HostScheduler_continueJobDrain(_ self: Int32) -> Void {
+    return bjs_HostScheduler_continueJobDrain_extern(self)
+}
+
+func _$HostScheduler_enqueueMicrotask(_ self: JSObject) throws(JSException) -> Void {
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_HostScheduler_enqueueMicrotask(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$HostScheduler_continueJobDrain(_ self: JSObject) throws(JSException) -> Void {
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_HostScheduler_continueJobDrain(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}

@@ -60,6 +60,14 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     /// ```
     public var yieldInterval: Duration?
 
+    // Keep one callback pair per event loop, independent of the number of scheduled jobs.
+    lazy var scheduler = try! HostScheduler(
+        unsafelyWrapping: makeScheduler(
+            JSTypedClosure<() -> Void> { JavaScriptEventLoop.shared.runMicrotask() },
+            JSTypedClosure<() -> Void> { JavaScriptEventLoop.shared.runAllJobs() }
+        )
+    )
+
     // Retain each callback until its own host microtask fires.
     private var microtasks = EventLoopFIFO<() -> Void>()
 
@@ -110,7 +118,7 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
                     job()
                     return .undefined
                 }
-                core_setTimeout2(JSObject.global, callback.jsObject, delay)
+                try! scheduleHostTimeout(callback.jsObject, delay)
             }
         )
     }
@@ -118,7 +126,7 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     static func scheduleMicrotask(_ body: @escaping () -> Void) {
         shared.microtasks.append(body)
         // One notification per callback preserves ordering with unrelated JS microtasks.
-        core_enqueueMicrotask()
+        try! shared.scheduler.enqueueMicrotask()
     }
 
     fileprivate func runMicrotask() {
@@ -202,18 +210,6 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     }
 }
 
-@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
-@_expose(wasm, "swjs_run_microtask")
-func _swjs_run_microtask() {
-    JavaScriptEventLoop.shared.runMicrotask()
-}
-
-@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
-@_expose(wasm, "swjs_continue_job_drain")
-func _swjs_continue_job_drain() {
-    JavaScriptEventLoop.shared.runAllJobs()
-}
-
 @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
 extension JSPromise {
     // A Promise settles once, so its success and failure reactions can share a
@@ -227,7 +223,7 @@ extension JSPromise {
             }
             return .undefined
         }
-        core_observePromise(jsObject, callback.jsObject)
+        try! observePromise(jsObject, callback.jsObject)
     }
 
     private func resumeOnSettlement(_ continuation: UnsafeContinuation<Swift.Result<JSValue, JSException>, Never>) {

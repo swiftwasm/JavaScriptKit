@@ -1,13 +1,16 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { makeScheduler } from "../src/scheduler.js";
+import {
+    makeScheduler,
+    observePromise,
+} from "../../Sources/JavaScriptEventLoop/JavaScript/scheduler.js";
 
 afterEach(() => vi.unstubAllGlobals());
 
 function scheduler(log: string[], name = "microtask") {
-    return makeScheduler(() => ({
-        swjs_run_microtask: () => log.push(name),
-        swjs_continue_job_drain: () => log.push("drain"),
-    }));
+    return makeScheduler(
+        () => log.push(name),
+        () => log.push("drain"),
+    );
 }
 
 test("each runtime keeps its own callback and JS microtask order", async () => {
@@ -68,4 +71,19 @@ test("host tasks fall back to timers", () => {
     expect(schedule).toHaveBeenCalledWith(expect.any(Function), 0);
     schedule.mock.calls[0][0]();
     expect(log).toEqual(["drain"]);
+});
+
+test("Promise reactions share a callback and discard the child Promise", async () => {
+    const outcomes: unknown[] = [];
+    const callback = (ok: boolean, value: unknown) =>
+        outcomes.push([ok, value]);
+    const value = {};
+    for (const promise of [Promise.resolve(value), Promise.reject(value)]) {
+        expect(observePromise(promise, callback)).toBeUndefined();
+    }
+    await Promise.resolve();
+    expect(outcomes).toEqual([
+        [true, value],
+        [false, value],
+    ]);
 });
