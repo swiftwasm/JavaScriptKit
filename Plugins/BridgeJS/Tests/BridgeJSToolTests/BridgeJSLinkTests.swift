@@ -207,4 +207,122 @@ import Testing
         let bridgeJSLink = BridgeJSLink(skeletons: [outputSkeleton])
         try snapshot(bridgeJSLink: bridgeJSLink, name: "IdentityModeClass.ConfigPointer")
     }
+
+    private func skeleton(
+        moduleName: String,
+        source: String,
+        dependencies: [BridgeJSSkeleton] = []
+    ) throws -> BridgeJSSkeleton {
+        let swiftAPI = SwiftToSkeleton(
+            progress: .silent,
+            moduleName: moduleName,
+            exposeToGlobal: false,
+            externalModuleIndex: ExternalModuleIndex(dependencies: dependencies.map { ($0.moduleName, $0) })
+        )
+        swiftAPI.addSourceFile(Parser.parse(source: source), inputFilePath: "\(moduleName).swift")
+        return try swiftAPI.finalize()
+    }
+
+    @Test
+    func sameNamedTypesUseTheirOwnCodecs() throws {
+        let core = try skeleton(
+            moduleName: "Core",
+            source: """
+                @JS("CorePoint") public struct Point { public var x: Int }
+                """
+        )
+        let app = try skeleton(
+            moduleName: "App",
+            source: """
+                import Core
+                @JS("AppPoint") struct Point { var label: String }
+                @JS func pointConverter() -> (Core.Point) -> Point { fatalError() }
+                """,
+            dependencies: [core]
+        )
+        let (js, dts) = try BridgeJSLink(skeletons: [core, app]).link()
+        #expect(dts.contains("pointConverter(): (arg0: CorePoint) => AppPoint;"))
+        #expect(js.contains("structHelpers.M4CoreT5Point.lower(param0);"))
+        #expect(js.contains("const structValue = structHelpers.M3AppT5Point.lift();"))
+    }
+
+    @Test
+    func aliasTargetIsNotConfusedWithNestedTypeOfSameSpelling() throws {
+        let core = try skeleton(
+            moduleName: "Core",
+            source: "@JS(\"CorePoint\") public struct Point { public var x: Int }"
+        )
+        let facade = try skeleton(
+            moduleName: "Facade",
+            source: """
+                import Core
+                @JS(as: Point.self) public struct Wrapper {
+                    public consuming func bridgeToJS() -> Point { fatalError() }
+                    public static func bridgeFromJS(_ value: consuming Point) -> Wrapper { fatalError() }
+                }
+                """,
+            dependencies: [core]
+        )
+        let app = try skeleton(
+            moduleName: "App",
+            source: """
+                import Facade
+                @JS("AppPoint") struct Point { var label: String }
+                @JS enum Core { @JS("NestedPoint") struct Point { var flag: Bool } }
+                @JS func unwrap(_ wrapper: Wrapper) {}
+                """,
+            dependencies: [core, facade]
+        )
+        let (_, dts) = try BridgeJSLink(skeletons: [core, facade, app]).link()
+        #expect(dts.contains("unwrap(wrapper: CorePoint): void;"))
+    }
+
+    /// Joining the module and namespace with `_` gives both classes the same name in the first case. The
+    /// second case is the glue that separate test binaries share.
+    @Test(arguments: [("C", "B_C", false), (nil, nil, true)])
+    func flatClassNamesAreUnique(first: String?, second: String?, allowsRepeatedNames: Bool) throws {
+        func counter(_ namespace: String?) -> String {
+            "@JS\(namespace.map { "(namespace: \"\($0)\")" } ?? "") final class Counter { @JS init() {} }"
+        }
+        let skeletons = [
+            try skeleton(moduleName: "A_B", source: counter(first)),
+            try skeleton(moduleName: "A", source: counter(second)),
+        ]
+        let (js, dts) = try BridgeJSLink(skeletons: skeletons).link(allowsRepeatedNames: allowsRepeatedNames)
+        let declarations = js.split(separator: "\n").filter { $0.contains("class ") && $0.contains("Counter") }
+        #expect(declarations.count == 2)
+        #expect(Set(declarations).count == 2)
+        for namespace in [first, second].compactMap({ $0 }) {
+            #expect(dts.contains("export namespace \(namespace) {\n    export type Counter = "))
+        }
+    }
+
+    private static let toolsClass = "@JS class Tools { @JS static func run() {} }"
+
+    private func link(_ first: String, _ second: String) throws -> (outputJs: String, outputDts: String) {
+        try BridgeJSLink(skeletons: [
+            skeleton(moduleName: "First", source: first), skeleton(moduleName: "Second", source: second),
+        ]).link()
+    }
+
+    @Test(arguments: [
+        ("@JS struct Point { var x: Int }", "@JS struct Point { var y: Int }", "Point"),
+        (toolsClass, "@JS enum Tools { @JS static func run() {} }", "Tools.run"),
+    ])
+    func rejectsNamesRepeatedByAnotherModule(first: String, second: String, name: String) throws {
+        let error = try #require(throws: BridgeJSLinkError.self) { try link(first, second) }
+        #expect(error.message.contains("'\(name)' in modules 'First', 'Second'"))
+    }
+
+    @Test(arguments: [
+        (toolsClass, "@JS enum Tools { @JS static func stop() {} }", "Tools: Object.assign(Tools, {"),
+        ("@JS(enumStyle: .tsEnum) enum Mode { case on }", "@JS(\"Mode\") func makeMode() {}", "export const Mode = {"),
+        (
+            "@JS(namespace: \"Settings\") enum Mode { case on }", "@JS(\"ModeValues\") protocol Values { func run() }",
+            "export const ModeValues = {"
+        ),
+    ])
+    func keepsSameNamesInDifferentScopes(first: String, second: String, expectedJs: String) throws {
+        #expect(try link(first, second).outputJs.contains(expectedJs))
+    }
 }
