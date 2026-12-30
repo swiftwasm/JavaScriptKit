@@ -237,71 +237,57 @@ extension JSValue: ExpressibleByNilLiteral {
     }
 }
 
+/// Property imports return a tag directly and write the two payloads through pointers.
+/// Like BridgeJS parameters, reference payloads arrive with one owned retain.
+@inline(__always)
+private func readProperty(
+    _ read: (UnsafeMutablePointer<JavaScriptPayload1>, UnsafeMutablePointer<JavaScriptPayload2>) -> UInt32
+) -> JSValue {
+    var payload1: JavaScriptPayload1 = 0
+    var payload2: JavaScriptPayload2 = 0
+    let kind = read(&payload1, &payload2)
+    return JSValue.bridgeJSLiftParameter(Int32(bitPattern: kind), Int32(bitPattern: payload1), payload2)
+}
+
 public func getJSValue(this: JSObject, name: JSString) -> JSValue {
-    var rawValue = RawJSValue()
-    // `asInternalJSRef()` reads a reference the JSString releases when it is destroyed, and an
-    // optimized build may destroy a temporary JSString right after that read.
-    let rawBitPattern = withExtendedLifetime((this, name)) {
-        swjs_get_prop(
-            this.id,
-            name.asInternalJSRef(),
-            &rawValue.payload1,
-            &rawValue.payload2
-        )
+    withExtendedLifetime((this, name)) {
+        readProperty { swjs_get_prop(this.id, name.asInternalJSRef(), $0, $1) }
     }
-    rawValue.kind = unsafeBitCast(rawBitPattern, to: JavaScriptValueKind.self)
-    return rawValue.jsValue
 }
 
 public func setJSValue(this: JSObject, name: JSString, value: JSValue) {
-    // `asInternalJSRef()` reads a reference the JSString releases when it is destroyed, and an
-    // optimized build may destroy a temporary JSString right after that read.
     withExtendedLifetime((this, name)) {
-        value.withRawJSValue { rawValue in
-            swjs_set_prop(this.id, name.asInternalJSRef(), rawValue.kind, rawValue.payload1, rawValue.payload2)
+        value.withRawJSValue {
+            swjs_set_prop(this.id, name.asInternalJSRef(), $0.kind, $0.payload1, $0.payload2)
         }
     }
 }
 
 public func getJSValue(this: JSObject, index: Int32) -> JSValue {
-    var rawValue = RawJSValue()
-    let rawBitPattern = swjs_get_subscript(
-        this.id,
-        index,
-        &rawValue.payload1,
-        &rawValue.payload2
-    )
-    rawValue.kind = unsafeBitCast(rawBitPattern, to: JavaScriptValueKind.self)
-    return rawValue.jsValue
+    withExtendedLifetime(this) {
+        readProperty { swjs_get_subscript(this.id, index, $0, $1) }
+    }
 }
 
 public func setJSValue(this: JSObject, index: Int32, value: JSValue) {
-    value.withRawJSValue { rawValue in
-        swjs_set_subscript(
-            this.id,
-            index,
-            rawValue.kind,
-            rawValue.payload1,
-            rawValue.payload2
-        )
+    withExtendedLifetime(this) {
+        value.withRawJSValue {
+            swjs_set_subscript(this.id, index, $0.kind, $0.payload1, $0.payload2)
+        }
     }
 }
 
 public func getJSValue(this: JSObject, symbol: JSSymbol) -> JSValue {
-    var rawValue = RawJSValue()
-    let rawBitPattern = swjs_get_prop(
-        this.id,
-        symbol.jsObject.id,
-        &rawValue.payload1,
-        &rawValue.payload2
-    )
-    rawValue.kind = unsafeBitCast(rawBitPattern, to: JavaScriptValueKind.self)
-    return rawValue.jsValue
+    withExtendedLifetime((this, symbol)) {
+        readProperty { swjs_get_prop(this.id, symbol.jsObject.id, $0, $1) }
+    }
 }
 
 public func setJSValue(this: JSObject, symbol: JSSymbol, value: JSValue) {
-    value.withRawJSValue { rawValue in
-        swjs_set_prop(this.id, symbol.jsObject.id, rawValue.kind, rawValue.payload1, rawValue.payload2)
+    withExtendedLifetime((this, symbol)) {
+        value.withRawJSValue {
+            swjs_set_prop(this.id, symbol.jsObject.id, $0.kind, $0.payload1, $0.payload2)
+        }
     }
 }
 
