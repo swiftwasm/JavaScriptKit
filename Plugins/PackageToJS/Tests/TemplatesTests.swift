@@ -145,6 +145,7 @@ import Foundation
                     "USE_UWASI_FILESYSTEM": false,
                     "HAS_BRIDGE": true,
                     "HAS_IMPORTS": true,
+                    "HAS_INSTANTIATE_HOOKS": false,
                     "TARGET_DEFAULT_PLATFORM_NODE": false,
                     "TARGET_DEFAULT_PLATFORM_BROWSER": true,
                 ]
