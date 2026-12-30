@@ -69,7 +69,7 @@ jobs:
       - name: Check if SwiftPM resources are stale
         run: |
           make regenerate_core
-          git diff --exit-code Sources/JavaScriptKit/CoreImports.swift Runtime/src Plugins/PackageToJS/Templates
+          git diff --exit-code Sources/JavaScriptKit/CoreImports.swift Sources/_CJavaScriptKit/include Runtime/src Plugins/PackageToJS/Templates
       - run: swift test --package-path ./Plugins/PackageToJS
       - run: swift test --package-path ./Plugins/BridgeJS
       - name: Validate BridgeJS TypeScript declarations

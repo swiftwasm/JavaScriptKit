@@ -6,16 +6,8 @@ import {
     ref,
 } from "./types.js";
 
-export const enum Kind {
-    Boolean = 0,
-    String = 1,
-    Number = 2,
-    Object = 3,
-    Null = 4,
-    Undefined = 5,
-    Symbol = 7,
-    BigInt = 8,
-}
+import { Kind } from "./value-kinds.js";
+export { Kind };
 
 export const decode = (
     kind: Kind,

@@ -1,3 +1,4 @@
+import { dynamicCalls } from "./dynamic-calls.js";
 import { coreImports } from "./core-imports.js";
 import { SwiftClosureDeallocator } from "./closure-heap.js";
 import {
@@ -383,7 +384,9 @@ export class SwiftRuntime {
             broker = newBroker;
             return newBroker;
         };
-        return Object.assign(coreImports(this.memory), {
+        const imports = coreImports(this.memory);
+        const calls = dynamicCalls(this.memory, () => this.getDataView());
+        return Object.assign(imports, calls, {
             swjs_set_prop: (
                 ref: ref,
                 name: ref,
@@ -484,136 +487,6 @@ export class SwiftRuntime {
             swjs_load_string: (ref: ref, buffer: pointer) => {
                 const bytes = this.memory.getObject(ref);
                 this.getUint8Array().set(bytes, buffer >>> 0);
-            },
-
-            swjs_call_function: (
-                ref: ref,
-                argv: pointer,
-                argc: number,
-                payload1_ptr: pointer,
-                payload2_ptr: pointer,
-            ) => {
-                const memory = this.memory;
-                const func = memory.getObject(ref);
-                let result: any;
-                try {
-                    const args = JSValue.decodeArray(
-                        argv,
-                        argc,
-                        this.getDataView(),
-                        memory,
-                    );
-                    result = func(...args);
-                } catch (error) {
-                    return JSValue.writeAndReturnKindBits(
-                        error,
-                        payload1_ptr,
-                        payload2_ptr,
-                        true,
-                        this.getDataView(),
-                        this.memory,
-                    );
-                }
-                return JSValue.writeAndReturnKindBits(
-                    result,
-                    payload1_ptr,
-                    payload2_ptr,
-                    false,
-                    this.getDataView(),
-                    this.memory,
-                );
-            },
-            swjs_call_function_no_catch: (
-                ref: ref,
-                argv: pointer,
-                argc: number,
-                payload1_ptr: pointer,
-                payload2_ptr: pointer,
-            ) => {
-                const memory = this.memory;
-                const func = memory.getObject(ref);
-                const args = JSValue.decodeArray(
-                    argv,
-                    argc,
-                    this.getDataView(),
-                    memory,
-                );
-                const result = func(...args);
-                return JSValue.writeAndReturnKindBits(
-                    result,
-                    payload1_ptr,
-                    payload2_ptr,
-                    false,
-                    this.getDataView(),
-                    this.memory,
-                );
-            },
-
-            swjs_call_function_with_this: (
-                obj_ref: ref,
-                func_ref: ref,
-                argv: pointer,
-                argc: number,
-                payload1_ptr: pointer,
-                payload2_ptr: pointer,
-            ) => {
-                const memory = this.memory;
-                const obj = memory.getObject(obj_ref);
-                const func = memory.getObject(func_ref);
-                let result: any;
-                try {
-                    const args = JSValue.decodeArray(
-                        argv,
-                        argc,
-                        this.getDataView(),
-                        memory,
-                    );
-                    result = func.apply(obj, args);
-                } catch (error) {
-                    return JSValue.writeAndReturnKindBits(
-                        error,
-                        payload1_ptr,
-                        payload2_ptr,
-                        true,
-                        this.getDataView(),
-                        this.memory,
-                    );
-                }
-                return JSValue.writeAndReturnKindBits(
-                    result,
-                    payload1_ptr,
-                    payload2_ptr,
-                    false,
-                    this.getDataView(),
-                    this.memory,
-                );
-            },
-            swjs_call_function_with_this_no_catch: (
-                obj_ref: ref,
-                func_ref: ref,
-                argv: pointer,
-                argc: number,
-                payload1_ptr: pointer,
-                payload2_ptr: pointer,
-            ) => {
-                const memory = this.memory;
-                const obj = memory.getObject(obj_ref);
-                const func = memory.getObject(func_ref);
-                const args = JSValue.decodeArray(
-                    argv,
-                    argc,
-                    this.getDataView(),
-                    memory,
-                );
-                const result = func.apply(obj, args);
-                return JSValue.writeAndReturnKindBits(
-                    result,
-                    payload1_ptr,
-                    payload2_ptr,
-                    false,
-                    this.getDataView(),
-                    this.memory,
-                );
             },
 
             swjs_call_new: (ref: ref, argv: pointer, argc: number) => {

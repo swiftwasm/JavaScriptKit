@@ -33,5 +33,5 @@ regenerate_swiftpm_resources:
 .PHONY: regenerate_core
 regenerate_core:
 	swift run BridgeJSTool generate-core
-	npx prettier --write Runtime/src/core-imports.ts
+	npx prettier --write Runtime/src/core-imports.ts Runtime/src/dynamic-calls.ts Runtime/src/value-kinds.ts
 	$(MAKE) regenerate_swiftpm_resources

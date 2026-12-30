@@ -18,14 +18,7 @@ typedef uintptr_t JavaScriptHostFuncRef;
 
 /// `JavaScriptValueKind` represents the kind of JavaScript primitive value.
 typedef enum __attribute__((enum_extensibility(closed))) {
-  JavaScriptValueKindBoolean = 0,
-  JavaScriptValueKindString = 1,
-  JavaScriptValueKindNumber = 2,
-  JavaScriptValueKindObject = 3,
-  JavaScriptValueKindNull = 4,
-  JavaScriptValueKindUndefined = 5,
-  JavaScriptValueKindSymbol = 7,
-  JavaScriptValueKindBigInt = 8,
+#include "JSValueKinds.inc"
 } JavaScriptValueKind;
 
 typedef uint32_t JavaScriptRawValueKindAndFlags;
