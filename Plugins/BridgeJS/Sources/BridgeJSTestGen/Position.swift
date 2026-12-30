@@ -1,14 +1,14 @@
 /// A place in a declaration where a type crosses between Swift and JavaScript.
 ///
-/// The raw value is the name used by `expected.json`.
+/// The raw value is the name used by `xfail.txt` and `rejected.txt`.
 enum Position: String, CaseIterable {
     case exportParameter = "export.parameter"
     case exportResult = "export.result"
-    case exportThrowingResult = "export.throwingResult"
-    case exportAsyncResult = "export.asyncResult"
-    case exportAsyncThrowingResult = "export.asyncThrowingResult"
-    case exportInitParameter = "export.initParameter"
-    case exportMethodResult = "export.methodResult"
+    case exportThrowingResult = "export.result.throwing"
+    case exportAsyncResult = "export.result.async"
+    case exportAsyncThrowingResult = "export.result.asyncThrowing"
+    case exportInitParameter = "export.parameter.init"
+    case exportMethodResult = "export.result.method"
     case exportProperty = "export.property"
     case exportStructField = "export.structField"
     case exportEnumPayload = "export.enumPayload"
@@ -17,8 +17,8 @@ enum Position: String, CaseIterable {
     case protocolProperty = "protocol.property"
     case importParameter = "import.parameter"
     case importResult = "import.result"
-    case importAsyncResult = "import.asyncResult"
-    case importInitParameter = "import.initParameter"
+    case importAsyncResult = "import.result.async"
+    case importInitParameter = "import.parameter.init"
     case importGetter = "import.getter"
     case importSetter = "import.setter"
     /// A closure implemented in JavaScript and called by Swift.
@@ -27,12 +27,12 @@ enum Position: String, CaseIterable {
     /// A closure implemented in Swift and called by JavaScript, in an imported declaration.
     case swiftClosureArgument = "swiftClosure.argument"
     case swiftClosureResult = "swiftClosure.result"
-    case swiftClosureThrowingResult = "swiftClosure.throwingResult"
-    case swiftClosureAsyncResult = "swiftClosure.asyncResult"
+    case swiftClosureThrowingResult = "swiftClosure.result.throwing"
+    case swiftClosureAsyncResult = "swiftClosure.result.async"
     /// The same, returned from an exported function.
     case returnedClosureArgument = "returnedClosure.argument"
     case returnedClosureResult = "returnedClosure.result"
-    case returnedClosureAsyncResult = "returnedClosure.asyncResult"
+    case returnedClosureAsyncResult = "returnedClosure.result.async"
 
     /// Whether the position is part of a function that could declare a generic parameter.
     private var allowsGenericClause: Bool {

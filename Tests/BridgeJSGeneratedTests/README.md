@@ -9,15 +9,14 @@ $ make test-generated SWIFT_SDK_ID=<id>
 
 This only compiles. What the generated code does at run time is tested in `Tests/BridgeJSRuntimeTests`.
 
-## expected.json
+## Expected results
 
-A combination has to work unless a rule in `expected.json` says otherwise. The first matching rule wins, and `*` in a type or position stands for any text.
+A combination has to work unless it is in one of these files:
 
-- `supported`: It works. Only needed as an exception to a later rule.
-- `rejected`: BridgeJS reports an error, for the reason in `why`.
-- `known-bug`: It is broken, because of the entry in `bugs`.
+- `xfail.txt`: Known bugs. BridgeJS accepts the declaration, but crashes or generates broken code.
+- `rejected.txt`: Limits of BridgeJS. It reports an error.
 
-The test also fails if a known bug no longer happens or a rule is unused, so remove rules when you fix something. Change this file by hand. It says what BridgeJS should do, so don't derive it from what BridgeJS does.
+The test also fails if a combination in `xfail.txt` is no longer broken or a line matches nothing, so remove lines when you fix something. Change the files by hand. They say what BridgeJS should do, so don't derive them from what it does.
 
 ## Adding a type or position
 

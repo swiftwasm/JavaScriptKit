@@ -2,7 +2,7 @@ import BridgeJSSkeleton
 
 /// A Swift type to put in every `Position`.
 struct TypeSample {
-    /// Stable name used by `expected.json`, such as `optional(int64)`.
+    /// Stable name used by `xfail.txt` and `rejected.txt`, such as `optional(int64)`.
     var name: String
     var spelling: String
     /// Names of the `SupportDeclaration`s the spelling refers to.

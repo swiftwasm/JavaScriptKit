@@ -1,6 +1,6 @@
 // @ts-check
 // Compiles a declaration for every combination of a type and a position, and compares
-// what happens with expected.json. See README.md.
+// what happens with xfail.txt and rejected.txt. See README.md.
 
 import { execFile } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -197,8 +197,8 @@ const generated = await run(`${tools.toolsPath}/BridgeJSTestGen`, []);
 if (!generated.ok) throw new Error(generated.stderr);
 /** @type {{ support: Record<string, string>, combinations: Combination[] }} */
 const { support, combinations: all } = JSON.parse(generated.stdout);
-const expectations = new Expectations(new URL("expected.json", import.meta.url));
-const failures = expectations.problems(all);
+const expectations = new Expectations();
+const failures = expectations.unusedLines(all);
 console.log(`Prepared in ${((Date.now() - start) / 1000).toFixed(0)}s`);
 
 const [shard, shardCount] = options.shard.split("/").map(Number);
@@ -216,7 +216,7 @@ const batches = new Map();
 /** @type {Combination[][]} */
 const work = [];
 for (const combination of selected) {
-    if (options.isolated || expectations.of(combination) !== "supported") {
+    if (options.isolated || expectations.of(combination).status !== "supported") {
         work.push([combination]);
     } else {
         // Imports and exports stay apart, because each has to work without the other.
@@ -262,17 +262,15 @@ for (const [[combination], outcome] of await compileAll(retries.map((combination
     outcomes.set(combination, outcome);
 }
 
-const wanted = { supported: "supported", rejected: "rejected", "known-bug": "broken" };
 const counts = { supported: 0, rejected: 0, broken: 0 };
 for (const [combination, { status, detail }] of outcomes) {
     counts[status]++;
-    const rule = expectations.ruleFor(combination);
-    const expected = rule?.expect ?? "supported";
-    if (status === wanted[expected]) continue;
+    const expected = expectations.of(combination);
+    if (status === expected.status) continue;
     failures.push(
-        expected === "known-bug"
-            ? `${label(combination)}: the bug "${rule?.bug}" no longer happens (${status}). Update expected.json.`
-            : `${label(combination)}: expected ${expected}, but it is ${status}. ${detail}`,
+        expected.status === "broken"
+            ? `${label(combination)}: no longer broken but ${status}. Update ${expected.location}.`
+            : `${label(combination)}: expected ${expected.status}, but it is ${status}. ${detail}`,
     );
 }
 if (options.report) {
