@@ -1054,12 +1054,7 @@ extension JSValue: _BridgedSwiftStackType {
         guard let kindEnum = JavaScriptValueKind(rawValue: UInt32(kind)) else {
             return payload1
         }
-        switch kindEnum {
-        case .string, .object, .symbol, .bigInt:
-            return _swift_js_retain(payload1)
-        default:
-            return payload1
-        }
+        return kindEnum.ownsReference ? _swift_js_retain(payload1) : payload1
     }
 
     @_spi(BridgeJS) public static func bridgeJSStackPop() -> JSValue {
