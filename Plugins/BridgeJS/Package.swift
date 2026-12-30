@@ -92,5 +92,9 @@ let package = Package(
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ]
         ),
+        .executableTarget(
+            name: "BridgeJSTestGen",
+            dependencies: ["BridgeJSSkeleton"]
+        ),
     ]
 )

@@ -32,240 +32,6 @@ export async function createInstantiator(options, swift) {
     let bjs = null;
 
     let _exports = null;
-    const __bjs_arrayCodecCache = new WeakMap();
-    function __bjs_arrayCodec(elementCodec) {
-        let codec = __bjs_arrayCodecCache.get(elementCodec);
-        if (codec !== undefined) {
-            return codec;
-        }
-        codec = {
-            lower(value) {
-                for (let i = 0; i < value.length; i++) {
-                    elementCodec.lower(value[i]);
-                }
-                i32Stack.push(value.length);
-            },
-            lift() {
-                const count = i32Stack.pop();
-                if (count === -1) {
-                    return taStack.pop();
-                }
-                const result = new Array(count);
-                for (let i = count - 1; i >= 0; i--) {
-                    result[i] = elementCodec.lift();
-                }
-                return result;
-            },
-        };
-        __bjs_arrayCodecCache.set(elementCodec, codec);
-        return codec;
-    }
-    const __bjs_optionalCodecCache = new WeakMap();
-    const __bjs_optionalCodecUndefinedOrCache = new WeakMap();
-    function __bjs_optionalCodec(elementCodec, isUndefinedOr = false) {
-        const cache = isUndefinedOr ? __bjs_optionalCodecUndefinedOrCache : __bjs_optionalCodecCache;
-        let codec = cache.get(elementCodec);
-        if (codec !== undefined) {
-            return codec;
-        }
-        codec = {
-            lower(value) {
-                const isSome = isUndefinedOr ? value !== undefined : value != null;
-                if (isSome) {
-                    elementCodec.lower(value);
-                    i32Stack.push(1);
-                } else {
-                    i32Stack.push(0);
-                }
-            },
-            lift() {
-                if (i32Stack.pop() === 0) {
-                    return isUndefinedOr ? undefined : null;
-                }
-                return elementCodec.lift();
-            },
-        };
-        cache.set(elementCodec, codec);
-        return codec;
-    }
-    const __bjs_dictCodecCache = new WeakMap();
-    function __bjs_dictCodec(valueCodec) {
-        let codec = __bjs_dictCodecCache.get(valueCodec);
-        if (codec !== undefined) {
-            return codec;
-        }
-        codec = {
-            lower(value) {
-                const keys = Object.keys(value);
-                for (let i = 0; i < keys.length; i++) {
-                    __bjs_stringCodec.lower(keys[i]);
-                    valueCodec.lower(value[keys[i]]);
-                }
-                i32Stack.push(keys.length);
-            },
-            lift() {
-                const count = i32Stack.pop();
-                const result = {};
-                for (let i = 0; i < count; i++) {
-                    const value = valueCodec.lift();
-                    const key = __bjs_stringCodec.lift();
-                    result[key] = value;
-                }
-                return result;
-            },
-        };
-        __bjs_dictCodecCache.set(valueCodec, codec);
-        return codec;
-    }
-
-    const __bjs_stringCodec = {
-        lower: (v) => {
-            const bytes = textEncoder.encode(v);
-            const id = swift.memory.retain(bytes);
-            i32Stack.push(bytes.length);
-            i32Stack.push(id);
-        },
-        lift: () => {
-            const string = strStack.pop();
-            return string;
-        },
-    };
-    const __bjs_primitiveCodecs = {
-        Bool: {
-            lower: (v) => {
-                i32Stack.push(v ? 1 : 0);
-            },
-            lift: () => {
-                const bool = i32Stack.pop() !== 0;
-                return bool;
-            },
-        },
-        Int: {
-            lower: (v) => {
-                i32Stack.push((v | 0));
-            },
-            lift: () => {
-                const int = i32Stack.pop();
-                return int;
-            },
-        },
-        Int8: {
-            lower: (v) => {
-                i32Stack.push((v | 0));
-            },
-            lift: () => {
-                const int = i32Stack.pop();
-                return int;
-            },
-        },
-        UInt8: {
-            lower: (v) => {
-                i32Stack.push((v | 0));
-            },
-            lift: () => {
-                const int = i32Stack.pop() >>> 0;
-                return int;
-            },
-        },
-        Int16: {
-            lower: (v) => {
-                i32Stack.push((v | 0));
-            },
-            lift: () => {
-                const int = i32Stack.pop();
-                return int;
-            },
-        },
-        UInt16: {
-            lower: (v) => {
-                i32Stack.push((v | 0));
-            },
-            lift: () => {
-                const int = i32Stack.pop() >>> 0;
-                return int;
-            },
-        },
-        Int32: {
-            lower: (v) => {
-                i32Stack.push((v | 0));
-            },
-            lift: () => {
-                const int = i32Stack.pop();
-                return int;
-            },
-        },
-        UInt32: {
-            lower: (v) => {
-                i32Stack.push((v | 0));
-            },
-            lift: () => {
-                const int = i32Stack.pop() >>> 0;
-                return int;
-            },
-        },
-        UInt: {
-            lower: (v) => {
-                i32Stack.push((v | 0));
-            },
-            lift: () => {
-                const int = i32Stack.pop() >>> 0;
-                return int;
-            },
-        },
-        Int64: {
-            lower: (v) => {
-                i64Stack.push(v);
-            },
-            lift: () => {
-                const int = i64Stack.pop();
-                return int;
-            },
-        },
-        UInt64: {
-            lower: (v) => {
-                i64Stack.push(v);
-            },
-            lift: () => {
-                const int = BigInt.asUintN(64, i64Stack.pop());
-                return int;
-            },
-        },
-        Float: {
-            lower: (v) => {
-                f32Stack.push(Math.fround(v));
-            },
-            lift: () => {
-                const f32 = f32Stack.pop();
-                return f32;
-            },
-        },
-        Double: {
-            lower: (v) => {
-                f64Stack.push(v);
-            },
-            lift: () => {
-                const f64 = f64Stack.pop();
-                return f64;
-            },
-        },
-        String: __bjs_stringCodec,
-        JSValue: {
-            lower: (v) => {
-                const [vKind, vPayload1, vPayload2] = __bjs_jsValueLower(v);
-                i32Stack.push(vKind);
-                i32Stack.push(vPayload1);
-                f64Stack.push(vPayload2);
-            },
-            lift: () => {
-                const jsValuePayload2 = f64Stack.pop();
-                const jsValuePayload1 = i32Stack.pop();
-                const jsValueKind = i32Stack.pop();
-                const jsValue = __bjs_jsValueTake(jsValueKind, jsValuePayload1, jsValuePayload2);
-                return jsValue;
-            },
-        },
-    };
-
     function __bjs_jsValueLower(value) {
         let kind;
         let payload1;
@@ -386,8 +152,6 @@ export async function createInstantiator(options, swift) {
         swiftClosureRegistry.register(real, state, state);
         return swift.memory.retain(real);
     };
-
-    const __bjs_codec_Array_JSValue = __bjs_arrayCodec(__bjs_primitiveCodecs.JSValue);
 
 
     return {
@@ -663,33 +427,31 @@ export async function createInstantiator(options, swift) {
                 };
                 return makeClosure(boxPtr, file, line, lower_closure_TestModule_10TestModuleKSS_Sb);
             }
-            bjs["invoke_js_callback_TestModule_10TestModuleKSa7JSValueV_7JSValueV"] = function(callbackId) {
+            bjs["invoke_js_callback_TestModule_10TestModuleKSS_Si"] = function(callbackId, param0Word0, param0Word1, param0Word2) {
                 try {
                     const callback = swift.memory.getObject(callbackId);
-                    const arrayResult = __bjs_codec_Array_JSValue.lift();
-                    let ret = callback(arrayResult);
-                    tmpRetJSValue = ret;
+                    const string = decodeString(param0Word0, param0Word1, param0Word2);
+                    let ret = callback(string);
+                    return ret;
                 } catch (error) {
                     setException(error);
+                    return 0
                 }
             }
-            bjs["make_swift_closure_TestModule_10TestModuleKSa7JSValueV_7JSValueV"] = function(boxPtr, file, line) {
-                const lower_closure_TestModule_10TestModuleKSa7JSValueV_7JSValueV = function(param0) {
-                    __bjs_codec_Array_JSValue.lower(param0);
-                    instance.exports.invoke_swift_closure_TestModule_10TestModuleKSa7JSValueV_7JSValueV(boxPtr);
+            bjs["make_swift_closure_TestModule_10TestModuleKSS_Si"] = function(boxPtr, file, line) {
+                const lower_closure_TestModule_10TestModuleKSS_Si = function(param0) {
+                    const param0Bytes = textEncoder.encode(param0);
+                    const param0Id = swift.memory.retain(param0Bytes);
+                    const ret = instance.exports.invoke_swift_closure_TestModule_10TestModuleKSS_Si(boxPtr, param0Id, param0Bytes.length);
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
                         tmpRetException = undefined;
                         throw error;
                     }
-                    const jsValuePayload2 = f64Stack.pop();
-                    const jsValuePayload1 = i32Stack.pop();
-                    const jsValueKind = i32Stack.pop();
-                    const jsValue = __bjs_jsValueTake(jsValueKind, jsValuePayload1, jsValuePayload2);
-                    return jsValue;
+                    return ret;
                 };
-                return makeClosure(boxPtr, file, line, lower_closure_TestModule_10TestModuleKSa7JSValueV_7JSValueV);
+                return makeClosure(boxPtr, file, line, lower_closure_TestModule_10TestModuleKSS_Si);
             }
             bjs["invoke_js_callback_TestModule_10TestModuleSi_Si"] = function(callbackId, param0) {
                 try {
@@ -809,10 +571,10 @@ export async function createInstantiator(options, swift) {
                     return 0
                 }
             }
-            TestModule["bjs_applyThrowing"] = function bjs_applyThrowing(body) {
+            TestModule["bjs_applyParser"] = function bjs_applyParser(parse) {
                 try {
-                    let ret = imports.applyThrowing(swift.memory.getObject(body));
-                    return swift.memory.retain(ret);
+                    let ret = imports.applyParser(swift.memory.getObject(parse));
+                    return ret;
                 } catch (error) {
                     setException(error);
                     return 0

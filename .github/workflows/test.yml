@@ -75,6 +75,21 @@ jobs:
       - name: Validate BridgeJS TypeScript declarations
         run: npm run check:bridgejs-dts
 
+  test-bridgejs-generated:
+    name: Test BridgeJS with every combination of types and positions
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/install-swift
+        with:
+          download-url: https://download.swift.org/swift-6.3.2-release/ubuntu2404/swift-6.3.2-RELEASE/swift-6.3.2-RELEASE-ubuntu24.04.tar.gz
+      - uses: swiftwasm/setup-swiftwasm@v2
+        id: setup-swiftwasm
+        with:
+          target: wasm32-unknown-wasip1
+      - run: make bootstrap
+      - run: make test-generated SWIFT_SDK_ID=${{ steps.setup-swiftwasm.outputs.swift-sdk-id }}
+
   test-bridgejs-against-swift-versions:
     name: Test BridgeJS against Swift versions
     strategy:

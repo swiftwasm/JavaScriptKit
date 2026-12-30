@@ -233,31 +233,30 @@
               "isStatic" : false,
               "isThrows" : true
             },
-            "name" : "applyThrowing",
+            "name" : "applyParser",
             "parameters" : [
               {
-                "name" : "body",
+                "name" : "parse",
                 "type" : {
                   "closure" : {
                     "_0" : {
                       "isAsync" : false,
                       "isThrows" : true,
-                      "mangleName" : "10TestModuleKSa7JSValueV_7JSValueV",
+                      "mangleName" : "10TestModuleKSS_Si",
                       "moduleName" : "TestModule",
                       "parameters" : [
                         {
-                          "array" : {
-                            "_0" : {
-                              "jsValue" : {
+                          "string" : {
 
-                              }
-                            }
                           }
                         }
                       ],
                       "returnType" : {
-                        "jsValue" : {
-
+                        "integer" : {
+                          "_0" : {
+                            "isSigned" : true,
+                            "width" : "word"
+                          }
                         }
                       },
                       "sendingParameters" : false
@@ -268,8 +267,11 @@
               }
             ],
             "returnType" : {
-              "jsObject" : {
-
+              "integer" : {
+                "_0" : {
+                  "isSigned" : true,
+                  "width" : "word"
+                }
               }
             }
           }

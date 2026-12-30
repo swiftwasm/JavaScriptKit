@@ -11,7 +11,7 @@ export type Exports = {
 export type Imports = {
     applyInt(value: number, transform: (arg0: number) => number): number;
     makeAdder(base: number): (arg0: number) => number;
-    applyThrowing(body: (arg0: any[]) => any): any;
+    applyParser(parse: (arg0: string) => number): number;
 }
 export function createInstantiator(options: {
     imports: Imports;

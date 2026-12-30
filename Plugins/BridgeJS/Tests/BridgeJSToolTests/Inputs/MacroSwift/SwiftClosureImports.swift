@@ -6,6 +6,4 @@
 
 @JS func loadEach(_ fetch: (String) async throws(JSException) -> String)
 
-@JSFunction func applyThrowing(
-    _ body: JSTypedClosure<([JSValue]) throws(JSException) -> JSValue>
-) throws(JSException) -> JSObject
+@JSFunction func applyParser(_ parse: JSTypedClosure<(String) throws(JSException) -> Int>) throws(JSException) -> Int
