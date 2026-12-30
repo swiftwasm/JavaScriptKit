@@ -72,6 +72,17 @@ func runSchedulerBenchmarks() {
                     precondition(result == i)
                 }
             }
+            // Hold the only worker while filling its queue, then drain the entire burst.
+            await measure("Worker burst", 8_000) { n in
+                let producer = Task(executorPreference: worker) {
+                    let tasks = (0..<n).map { i in Task(executorPreference: worker) { i } }
+                    for (i, task) in tasks.enumerated() {
+                        let result = await task.value
+                        precondition(result == i)
+                    }
+                }
+                await producer.value
+            }
             let task = Task(executorPreference: worker) {
                 let promise = JSPromise.resolve(42)
                 let start = ContinuousClock.now
