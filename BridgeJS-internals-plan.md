@@ -49,3 +49,33 @@ Once all subclasses are gone, make JSObject final and revisit its explicit Stack
 ## Release criteria
 
 Run JavaScriptKitTests, BridgeJSRuntimeTests, BridgeJSGlobalTests, BridgeJSIdentityTests and the BigInt, Foundation and event-loop suites on applicable configurations. Include Embedded Swift, threaded builds, worker ownership and closure cleanup modes. Verify generated artifacts, plain runtime startup, source migration examples and benchmark deltas per stage. Keep each wrapper migration independently revertible until the old ABI is retired. Start with the benchmark and Date experiment before committing to generator or public API changes.
+
+## Implementation and migration
+
+The [measurements](Benchmarks/Core-results.md) cover the local series. The main speedups came from direct typed imports and avoiding argument conversions. The callback and primitive representation changes are a separate source-compatibility decision.
+
+### Suggested PR boundaries
+
+1. Benchmarks and transitional `jsObject` accessors. Downstream code can migrate while inheritance still works.
+2. Core import generation, packaged runtime and typed wrappers. Rebuild the Wasm module and ship runtime version 709 together. Run `make regenerate_core` after editing the generator. Consumers need no new build plugin.
+3. Shared dynamic invocation and the throwing overload for preconverted arrays.
+4. Generated tags and dynamic imports. Keep the existing variable-length buffer ABI for arbitrary calls.
+5. Primitive composition and shared property lifting.
+6. Closure composition, one-shot reentry handling and final JSObject.
+7. Generated Swift payload conversions and benchmark artifacts.
+
+### Source changes for a major release
+
+| Previous use | Migration |
+| --- | --- |
+| Pass a callback where JSObject is required | Pass `callback.jsObject`. APIs accepting ConvertibleToJSValue still accept the callback itself. |
+| `button.onclick = .object(callback)` | `button.onclick = callback.jsValue` |
+| Call an inherited dynamic member or throwing function | Use `wrapper.jsObject` as the receiver, for example `try callback.jsObject.throws()`. |
+| Pass a Symbol or BigInt through JSValue | Use `symbol.jsValue` or `bigInt.jsValue` to preserve the primitive tag. JSObject.construct now accepts only object values. |
+| Compare wrapper identity | Use `==` for JS equality. Compare `jsObject` references with `===` only to test whether copies share the same Swift owner. Struct wrappers cannot be held weakly. |
+| Require JSValueCompatible on a callback | Require ConvertibleToJSValue for passing a callback. Use JSObject for a function received from JS. A Swift registration cannot be reconstructed from an arbitrary JS function. |
+| Rely on the JSBigIntExtended superclass constraint | Use JSBigInt explicitly for concrete wrapper operations. The protocol now requires JSValueCompatible and its integer conversions. |
+
+Copies of a one-shot callback share one registration, including during reentry. In manual cleanup builds, releasing a copy releases the shared registration. Tracing reports a generated method as one method call. There is no intermediate dynamic property lookup to trace.
+
+The direct bindings cover Date methods, array lengths and filtering, typed-array lengths, Error name and message, and Promise callback registration. Constructors, dynamic keys, sparse-array membership checks, optional error stacks, Promise resolution and rejection, bulk typed-array copies, and host callback buffers still use the generic or specialized runtime paths. This keeps omitted arguments, exception behavior and memory ownership explicit.

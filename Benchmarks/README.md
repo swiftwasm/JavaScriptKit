@@ -52,3 +52,9 @@ node --expose-gc run.js --filter=Identity/none
 | `churnObjects` | Create, roundtrip, release cycle (FinalizationRegistry cleanup pressure) |
 | `swiftConsumesSameObject` | JS passes same object to Swift repeatedly |
 | `swiftCreatesObject` | Fresh object creation overhead (cache miss path) |
+
+## JavaScriptKit core
+
+Run `node run.js --filter Core/ --runs 9 --output=core.json` after the release build. Run `node profile-core.js` separately to count imports, reference acquisitions, releases and peak outstanding references without perturbing the timed runner. The profiler uses the packaged runtime's internal heap and should be updated when its API changes.
+
+See [the BridgeJS series measurements](Core-results.md) for the environment, per-commit comparisons, sample distributions and size changes.
