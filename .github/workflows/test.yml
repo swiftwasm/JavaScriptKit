@@ -182,6 +182,9 @@ jobs:
   # Pull requests: compile every example in parallel just to catch breakage.
   # One job per example avoids rebuilding JavaScriptKit + swift-syntax 6x in series,
   # which collapses the wall-clock time from ~1h to that of the slowest single example.
+  #
+  # Use Swift 6.3 for the examples: since 6.4, a release build requested by a SwiftPM plugin
+  # also optimizes the host tools, which compiles swift-syntax with -O twice per example.
   build-examples:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-22.04
@@ -199,7 +202,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/install-swift
         with:
-          download-url: https://download.swift.org/development/ubuntu2204/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a-ubuntu22.04.tar.gz
+          download-url: https://download.swift.org/swift-6.3.2-release/ubuntu2204/swift-6.3.2-RELEASE/swift-6.3.2-RELEASE-ubuntu22.04.tar.gz
       - uses: swiftwasm/setup-swiftwasm@v2
         id: setup-wasm32-unknown-wasip1
         with: { target: wasm32-unknown-wasip1 }
@@ -208,7 +211,8 @@ jobs:
         with: { target: wasm32-unknown-wasip1-threads }
       # build.sh resolves the package relative to the working directory, so run it
       # from the example directory (mirroring Utilities/build-examples.sh's `cd`).
-      - run: ./build.sh release
+      # PlayBridgeJS compiles swift-syntax to Wasm, which is slow with optimizations.
+      - run: ./build.sh ${{ matrix.example == 'PlayBridgeJS' && 'debug' || 'release' }}
         working-directory: Examples/${{ matrix.example }}
         env:
           SWIFT_SDK_ID_wasm32_unknown_wasip1_threads: ${{ steps.setup-wasm32-unknown-wasip1-threads.outputs.swift-sdk-id }}
@@ -222,7 +226,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/install-swift
         with:
-          download-url: https://download.swift.org/development/ubuntu2204/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a-ubuntu22.04.tar.gz
+          download-url: https://download.swift.org/swift-6.3.2-release/ubuntu2204/swift-6.3.2-RELEASE/swift-6.3.2-RELEASE-ubuntu22.04.tar.gz
       - uses: swiftwasm/setup-swiftwasm@v2
         id: setup-wasm32-unknown-wasip1
         with: { target: wasm32-unknown-wasip1 }

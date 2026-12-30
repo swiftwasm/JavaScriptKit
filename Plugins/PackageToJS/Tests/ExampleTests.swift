@@ -522,14 +522,15 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
         let swiftSDKID = try #require(Self.getEmbeddedSwiftSDKID())
         try withPackage(at: "Plugins/PackageToJS/Fixtures/WASIShim") { packageDir, runProcess, runSwift in
             let output = ".build/plugins/PackageToJS/outputs/App-embedded"
+            // Not `-c release`, which since Swift 6.4 also builds swift-syntax with optimizations.
             try runSwift(
                 [
-                    "package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js", "-c", "release",
+                    "package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js",
                     "--product", "App", "--default-platform", "node", "--output", output,
                 ],
                 ["JAVASCRIPTKIT_EXPERIMENTAL_EMBEDDED_WASM": "true"]
             )
-            try Self.checkWASIShimImports(packageDir.appending(path: ".build/release/App.wasm"))
+            try Self.checkWASIShimImports(packageDir.appending(path: ".build/debug/App.wasm"))
             try Self.runWASIShimCheck(output: output, platform: "node", scenario: "app", runProcess)
         }
     }
