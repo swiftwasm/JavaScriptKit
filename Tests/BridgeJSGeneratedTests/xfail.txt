@@ -8,9 +8,6 @@
 # https://github.com/swiftwasm/JavaScriptKit/issues/871
 swiftClosure.result.async *
 
-# `throws(JSException)` in the type of an imported closure is generated as `throws`.
-swiftClosure.result.throwing *
-
 # There is no conversion for an optional 64-bit integer, except in struct fields and enum
 # payloads. Supported-Types.md lists it as supported.
 export.parameter* optional(*int64)
@@ -37,6 +34,8 @@ import.getter optional(rawEnumInt64)
 import.getter undefinedOr(rawEnumInt64)
 *Closure.result optional(rawEnumInt64)
 *Closure.result undefinedOr(rawEnumInt64)
+swiftClosure.result.throwing optional(rawEnumInt64)
+swiftClosure.result.throwing undefinedOr(rawEnumInt64)
 
 # There is no conversion for an optional pointer.
 * optional(*Pointer)
@@ -92,6 +91,7 @@ jsClosure.argument dictionary(protocol)
 jsClosure.result optional(protocol)
 swiftClosure.argument *protocol*
 swiftClosure.result *protocol*
+swiftClosure.result.throwing *protocol*
 returnedClosure.result array(protocol)
 returnedClosure.result dictionary(protocol)
 returnedClosure.result optional(protocol)

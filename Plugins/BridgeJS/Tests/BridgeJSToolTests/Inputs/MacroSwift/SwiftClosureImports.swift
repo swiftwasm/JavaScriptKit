@@ -5,3 +5,5 @@
 @JS func runValidator(_ cb: (String) throws(JSException) -> Bool)
 
 @JS func loadEach(_ fetch: (String) async throws(JSException) -> String)
+
+@JSFunction func applyParser(_ parse: JSTypedClosure<(String) throws(JSException) -> Int>) throws(JSException) -> Int
