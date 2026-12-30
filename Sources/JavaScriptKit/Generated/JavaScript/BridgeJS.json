@@ -50,31 +50,6 @@
 
                   }
                 }
-              },
-              {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "jsName" : "filter",
-                "name" : "_filter",
-                "parameters" : [
-                  {
-                    "name" : "callback",
-                    "type" : {
-                      "jsObject" : {
-
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "jsObject" : {
-
-                  }
-                }
               }
             ],
             "name" : "JSArray",
@@ -948,19 +923,6 @@
         "types" : [
           {
             "accessLevel" : "public",
-            "constructor" : {
-              "accessLevel" : "public",
-              "parameters" : [
-                {
-                  "name" : "executor",
-                  "type" : {
-                    "jsObject" : {
-
-                    }
-                  }
-                }
-              ]
-            },
             "from" : "global",
             "getters" : [
 
@@ -1302,6 +1264,58 @@
             "returnType" : {
               "void" : {
 
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "countElements",
+            "parameters" : [
+              {
+                "name" : "array",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSArray"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "integer" : {
+                "_0" : {
+                  "isSigned" : true,
+                  "width" : "word"
+                }
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "makePromiseWithResolvers",
+            "parameters" : [
+
+            ],
+            "returnType" : {
+              "jsObject" : {
+                "_0" : "_JSPromiseResolvers"
               }
             }
           }
@@ -1793,6 +1807,77 @@
 
             ],
             "name" : "_JSTypedArray",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+              {
+                "accessLevel" : "internal",
+                "name" : "promise",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSPromise"
+                  }
+                }
+              }
+            ],
+            "methods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "resolve",
+                "parameters" : [
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "jsValue" : {
+
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "void" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "reject",
+                "parameters" : [
+                  {
+                    "name" : "reason",
+                    "type" : {
+                      "jsValue" : {
+
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "void" : {
+
+                  }
+                }
+              }
+            ],
+            "name" : "_JSPromiseResolvers",
             "setters" : [
 
             ],

@@ -5,7 +5,6 @@
 public struct JSArray: JSBridgedClass {
     @JSFunction(jsName: "isArray") static func _isArray(_ value: JSObject) throws(JSException) -> Bool
     @JSFunction(jsName: "hasOwnProperty") func _hasOwnProperty(_ index: Int) throws(JSException) -> Bool
-    @JSFunction(jsName: "filter") func _filter(_ callback: JSObject) throws(JSException) -> JSObject
     @JSGetter(jsName: "length") var _length: Double
 }
 
@@ -89,11 +88,9 @@ extension JSArray: RandomAccessCollection {
     /// Note that `count` syncs with the number that `Iterator` can iterate.
     /// See also: `JSArray.length`
     public var count: Int {
-        JSArray(unsafelyWrapping: try! _filter(alwaysTrue.wrappedValue)).length
+        try! countElements(self)
     }
 }
-
-private let alwaysTrue = LazyThreadLocal(initialize: { JSClosure { _ in .boolean(true) } })
 
 extension JSValue {
     public var array: JSArray? {

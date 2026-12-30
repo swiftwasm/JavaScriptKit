@@ -69,3 +69,18 @@ struct _JSTypedArray {
     @JSGetter var byteLength: Double
     @JSGetter var length: Double
 }
+
+// MARK: - JavaScript/support.js
+
+@JSFunction(from: .snippet("/JavaScript/support.js"))
+func countElements(_ array: JSArray) throws(JSException) -> Int
+
+@JSFunction(from: .snippet("/JavaScript/support.js"))
+func makePromiseWithResolvers() throws(JSException) -> _JSPromiseResolvers
+
+@JSClass
+struct _JSPromiseResolvers {
+    @JSGetter var promise: JSPromise
+    @JSFunction func resolve(_ value: JSValue) throws(JSException)
+    @JSFunction func reject(_ reason: JSValue) throws(JSException)
+}

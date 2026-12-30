@@ -5,7 +5,6 @@ import _Concurrency
 /// A wrapper around [the JavaScript `Promise` class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 @JSClass(jsName: "Promise", from: .global)
 public struct JSPromise: JSBridgedClass {
-    @JSFunction init(executor: JSObject) throws(JSException)
     @JSFunction(jsName: "resolve") static func _resolve(_ value: JSValue) throws(JSException) -> JSPromise
     @JSFunction(jsName: "reject") static func _reject(_ reason: JSValue) throws(JSException) -> JSPromise
     @JSFunction(jsName: "then") func _then(_ success: JSObject) throws(JSException) -> JSPromise
@@ -55,23 +54,14 @@ extension JSPromise {
     /// Calling the completion handler more than once will have no effect
     /// (per the JavaScript specification).
     public init(resolver: @escaping (@escaping (Result) -> Void) -> Void) {
-        let closure = JSOneshotClosure { arguments in
-            // The arguments are always coming from the `Promise` constructor, so we should be
-            // safe to assume their type here
-            let resolve = arguments[0].object!
-            let reject = arguments[1].object!
-
-            resolver {
-                switch $0 {
-                case .success(let success):
-                    resolve(success)
-                case .failure(let error):
-                    reject(error)
-                }
+        let resolvers = try! makePromiseWithResolvers()
+        self = try! resolvers.promise
+        resolver {
+            switch $0 {
+            case .success(let value): try! resolvers.resolve(value)
+            case .failure(let reason): try! resolvers.reject(reason)
             }
-            return .undefined
         }
-        try! self.init(executor: closure)
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
