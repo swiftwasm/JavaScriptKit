@@ -168,6 +168,7 @@ For detailed semantics, see the [How It Works sections](https://swiftpackageinde
 ## Testing
 
 - **Full BridgeJS tests** (Swift + TS2Swift Vitest): `swift test --package-path ./Plugins/BridgeJS`
+- **Every combination of types and positions**: `make test-generated SWIFT_SDK_ID=<id>`, see `Tests/BridgeJSGeneratedTests/README.md`
 - **TS2Swift only** (fast iteration on `.d.ts` -> Swift): `npm -C Sources/TS2Swift/JavaScript test`
 - **Regenerate snapshot artifacts**: `UPDATE_SNAPSHOTS=1 swift test --package-path ./Plugins/BridgeJS`
 
