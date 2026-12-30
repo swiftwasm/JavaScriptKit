@@ -89,6 +89,9 @@ jobs:
         env:
           SWIFT_PACKAGE_FLAGS: --build-system ${{ matrix.entry.build-system }} ${{ steps.swift-syntax.outputs.swift-flags }}
       - run: swift test ${{ steps.swift-syntax.outputs.swift-flags }} --package-path ./Plugins/BridgeJS
+        env:
+          # Use the version that the prebuilt libraries were built from.
+          BRIDGEJS_OVERRIDE_SWIFT_SYNTAX_VERSION: ${{ steps.swift-syntax.outputs.swift-syntax-version || '603.0.0' }}
       - name: Validate BridgeJS TypeScript declarations
         run: npm run check:bridgejs-dts
 
