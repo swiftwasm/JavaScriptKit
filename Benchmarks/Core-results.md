@@ -92,3 +92,5 @@ Counts per operation after subtracting one benchmark callback's fixed overhead o
 | Promise then registration | 10 → 6 | 5 → 3 |
 
 The unstripped benchmark Wasm grew from 54,387,897 to 54,389,463 bytes (+1,566). The packaged runtime grew from 45,763 to 50,116 bytes (+4,353). These are local artifact sizes including debug information where present.
+
+[Follow-up on Promise registration, Swift ARC and Wasm allocations](Promise-profile.md)
