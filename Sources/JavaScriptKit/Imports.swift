@@ -4,6 +4,7 @@
 // MARK: - Constructors
 
 @JSGetter(jsName: "Array", from: .global) var arrayConstructor: JSObject
+@JSGetter(jsName: "Date", from: .global) var dateConstructor: JSObject
 @JSGetter(jsName: "Error", from: .global) var errorConstructor: JSObject
 @JSGetter(jsName: "Promise", from: .global) var promiseConstructor: JSObject
 @JSGetter(jsName: "Int8Array", from: .global) var int8ArrayConstructor: JSObject
@@ -22,9 +23,6 @@
 struct _JSObject {
     @JSFunction static func keys(_ object: JSObject) throws(JSException) -> [String]
 }
-
-@JSFunction(jsName: "String", from: .global)
-func describe(_ value: JSValue) throws(JSException) -> String
 
 @JSFunction(jsName: "Symbol", from: .global)
 func makeSymbol(_ description: JSValue) throws(JSException) -> JSUniqueRef
@@ -71,6 +69,10 @@ struct _JSTypedArray {
 }
 
 // MARK: - JavaScript/support.js
+
+/// `String(value)`, but works for every value.
+@JSFunction(from: .snippet("/JavaScript/support.js"))
+func describe(_ value: JSValue) throws(JSException) -> String
 
 @JSFunction(from: .snippet("/JavaScript/support.js"))
 func countElements(_ array: JSArray) throws(JSException) -> Int

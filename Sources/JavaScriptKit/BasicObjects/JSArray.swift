@@ -3,6 +3,7 @@
 /// that exposes its properties in a type-safe and Swifty way.
 @JSClass(jsName: "Array", from: .global)
 public struct JSArray: JSBridgedClass {
+    @JSFunction init(_ length: Int) throws(JSException)
     @JSFunction(jsName: "isArray") static func _isArray(_ value: JSObject) throws(JSException) -> Bool
     @JSFunction(jsName: "hasOwnProperty") func _hasOwnProperty(_ index: Int) throws(JSException) -> Bool
     @JSGetter(jsName: "length") var _length: Double

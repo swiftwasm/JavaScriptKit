@@ -145,7 +145,7 @@ extension Optional: ConvertibleToJSValue where Wrapped: ConvertibleToJSValue {
 
 extension Array: ConvertibleToJSValue where Element: ConvertibleToJSValue {
     public var jsValue: JSValue {
-        let array = try! arrayConstructor.new(count)
+        let array = try! JSArray(count).jsObject
         for (index, element) in enumerated() {
             array[index] = element.jsValue
         }
@@ -156,7 +156,7 @@ extension Array: ConvertibleToJSValue where Element: ConvertibleToJSValue {
 #if !hasFeature(Embedded) || compiler(>=6.4)
 extension Array where Element == ConvertibleToJSValue {
     public var jsValue: JSValue {
-        let array = try! arrayConstructor.new(count)
+        let array = try! JSArray(count).jsObject
         for (index, element) in enumerated() {
             array[index] = element.jsValue
         }
