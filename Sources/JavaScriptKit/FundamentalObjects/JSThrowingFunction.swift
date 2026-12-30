@@ -16,6 +16,12 @@ public class JSThrowingFunction {
     /// - Returns: The result of this call.
     @discardableResult
     public func callAsFunction(this: JSObject? = nil, arguments: [ConvertibleToJSValue]) throws -> JSValue {
+        try invokeJSFunction(base, arguments: arguments.map { $0.jsValue }, this: this)
+    }
+
+    /// Calls with already converted values need no existential argument array.
+    @discardableResult
+    public func callAsFunction(this: JSObject? = nil, arguments: [JSValue]) throws -> JSValue {
         try invokeJSFunction(base, arguments: arguments, this: this)
     }
 
@@ -72,10 +78,9 @@ public class JSThrowingFunction {
 
 private func invokeJSFunction(
     _ jsFunc: JSObject,
-    arguments: [ConvertibleToJSValue],
+    arguments jsValues: [JSValue],
     this: JSObject?
 ) throws -> JSValue {
-    let jsValues = arguments.map { $0.jsValue }
     #if Tracing
     let traceEnd = JSTracingHooks.beginJSCall(
         this.map {
