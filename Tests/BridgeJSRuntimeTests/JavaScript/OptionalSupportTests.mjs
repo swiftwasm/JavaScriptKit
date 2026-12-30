@@ -18,6 +18,14 @@ import {
 import { ImportedFoo } from './Types.mjs';
 
 /**
+ * @param {string | null} digits
+ * @returns {any}
+ */
+function parseOptionalBigInt(digits) {
+    return digits === null ? null : BigInt(digits);
+}
+
+/**
  * @returns {import('../../../.build/plugins/PackageToJS/outputs/PackageTests/bridge-js.d.ts').Imports["OptionalSupportImports"]}
  */
 export function getImports(importsContext) {
@@ -34,6 +42,13 @@ export function getImports(importsContext) {
         jsRoundTripOptionalBoolUndefined: (v) => {
             return v === undefined ? undefined : v;
         },
+        jsDescribeOptionalInt64: (v) => String(v),
+        jsDescribeOptionalUInt64: (v) => String(v),
+        jsParseOptionalInt64: parseOptionalBigInt,
+        jsParseOptionalUInt64: parseOptionalBigInt,
+        jsParseOptionalInt64RawValueEnum: parseOptionalBigInt,
+        jsParseOptionalUInt64RawValueEnum: parseOptionalBigInt,
+        jsWrapOptionalInt64Closure: (closure) => (v) => closure(v),
         jsMakeOptionalBoolHolder: (value) => {
             return { value };
         },
@@ -84,6 +99,13 @@ export function runJsOptionalSupportTests(rootExports) {
     assert.equal(exports.roundTripOptionalBool(true), true);
     assert.equal(exports.roundTripOptionalFloat(3.141592502593994), 3.141592502593994); // Float32 precision
     assert.equal(exports.roundTripOptionalDouble(2.718), 2.718);
+
+    const int64Min = -(2n ** 63n);
+    const uint64Max = 2n ** 64n - 1n;
+    assert.equal(exports.roundTripOptionalInt64(null), null);
+    assert.equal(exports.roundTripOptionalInt64(int64Min), int64Min);
+    assert.equal(exports.roundTripOptionalUInt64(null), null);
+    assert.equal(exports.roundTripOptionalUInt64(uint64Max), uint64Max);
 
     assert.equal(exports.roundTripOptionalSyntax(null), null);
     assert.equal(exports.roundTripOptionalSyntax('Test'), 'Test');
