@@ -3022,6 +3022,71 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqS
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64_extern(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int64) -> Void
+#else
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64_extern(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64(_ callback: Int32, _ param0IsSome: Int32, _ param0Value: Int64) -> Void {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64_extern(callback, param0IsSome, param0Value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_20BridgeJSRuntimeTestsSqs64_Sqs64 {
+    static func bridgeJSLift(_ callbackId: Int32) -> (Optional<Int64>) -> Optional<Int64> {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] param0 in
+            #if arch(wasm32)
+            let (param0IsSome, param0Value) = param0.bridgeJSLowerParameter()
+            let callbackValue = callback.bridgeJSLowerParameter()
+            invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64(callbackValue, param0IsSome, param0Value)
+            _swift_js_trap_on_exception()
+            return Optional<Int64>.bridgeJSLiftReturn()
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == (Optional<Int64>) -> Optional<Int64> {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (Optional<Int64>) -> Optional<Int64>) {
+        self.init(
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSqs64_Sqs64(_ boxPtr: UnsafeMutableRawPointer, _ param0IsSome: Int32, _ param0Value: Int64) -> Void {
+    #if arch(wasm32)
+    let param0 = Optional<Int64>.bridgeJSLiftParameter(param0IsSome, param0Value)
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<(Optional<Int64>) -> Optional<Int64>>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    let ret = closure(param0)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV")
 fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsYa11JSUniqueRefVn_11JSUniqueRefV_extern(_ resolveRef: Int32, _ rejectRef: Int32, _ callback: Int32, _ param0: Int32) -> Void
 #else
@@ -8359,6 +8424,30 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalIntRawValueEnum(
     #if arch(wasm32)
     let v = Optional<HttpStatus>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalIntRawValueEnum(_: v)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalInt64")
+@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalInt64")
+public func _bjs_OptionalSupportExports_static_roundTripOptionalInt64(_ vIsSome: Int32, _ vValue: Int64) -> Void {
+    #if arch(wasm32)
+    let v = Optional<Int64>.bridgeJSLiftParameter(vIsSome, vValue)
+    let ret = OptionalSupportExports.roundTripOptionalInt64(_: v)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalUInt64")
+@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalUInt64")
+public func _bjs_OptionalSupportExports_static_roundTripOptionalUInt64(_ vIsSome: Int32, _ vValue: Int64) -> Void {
+    #if arch(wasm32)
+    let v = Optional<UInt64>.bridgeJSLiftParameter(vIsSome, vValue)
+    let ret = OptionalSupportExports.roundTripOptionalUInt64(_: v)
     return ret.bridgeJSLowerReturn()
     #else
     fatalError("Only available on WebAssembly")
@@ -23901,6 +23990,90 @@ fileprivate func bjs_OptionalSupportImports_jsRoundTripOptionalBoolUndefined_sta
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_OptionalSupportImports_jsDescribeOptionalInt64_static")
+fileprivate func bjs_OptionalSupportImports_jsDescribeOptionalInt64_static_extern(_ valueIsSome: Int32, _ valueValue: Int64) -> Int32
+#else
+fileprivate func bjs_OptionalSupportImports_jsDescribeOptionalInt64_static_extern(_ valueIsSome: Int32, _ valueValue: Int64) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_OptionalSupportImports_jsDescribeOptionalInt64_static(_ valueIsSome: Int32, _ valueValue: Int64) -> Int32 {
+    return bjs_OptionalSupportImports_jsDescribeOptionalInt64_static_extern(valueIsSome, valueValue)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_OptionalSupportImports_jsDescribeOptionalUInt64_static")
+fileprivate func bjs_OptionalSupportImports_jsDescribeOptionalUInt64_static_extern(_ valueIsSome: Int32, _ valueValue: Int64) -> Int32
+#else
+fileprivate func bjs_OptionalSupportImports_jsDescribeOptionalUInt64_static_extern(_ valueIsSome: Int32, _ valueValue: Int64) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_OptionalSupportImports_jsDescribeOptionalUInt64_static(_ valueIsSome: Int32, _ valueValue: Int64) -> Int32 {
+    return bjs_OptionalSupportImports_jsDescribeOptionalUInt64_static_extern(valueIsSome, valueValue)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_OptionalSupportImports_jsParseOptionalInt64_static")
+fileprivate func bjs_OptionalSupportImports_jsParseOptionalInt64_static_extern(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void
+#else
+fileprivate func bjs_OptionalSupportImports_jsParseOptionalInt64_static_extern(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_OptionalSupportImports_jsParseOptionalInt64_static(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void {
+    return bjs_OptionalSupportImports_jsParseOptionalInt64_static_extern(digitsIsSome, digitsWord0, digitsWord1, digitsWord2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_OptionalSupportImports_jsParseOptionalUInt64_static")
+fileprivate func bjs_OptionalSupportImports_jsParseOptionalUInt64_static_extern(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void
+#else
+fileprivate func bjs_OptionalSupportImports_jsParseOptionalUInt64_static_extern(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_OptionalSupportImports_jsParseOptionalUInt64_static(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void {
+    return bjs_OptionalSupportImports_jsParseOptionalUInt64_static_extern(digitsIsSome, digitsWord0, digitsWord1, digitsWord2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_OptionalSupportImports_jsParseOptionalInt64RawValueEnum_static")
+fileprivate func bjs_OptionalSupportImports_jsParseOptionalInt64RawValueEnum_static_extern(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void
+#else
+fileprivate func bjs_OptionalSupportImports_jsParseOptionalInt64RawValueEnum_static_extern(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_OptionalSupportImports_jsParseOptionalInt64RawValueEnum_static(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void {
+    return bjs_OptionalSupportImports_jsParseOptionalInt64RawValueEnum_static_extern(digitsIsSome, digitsWord0, digitsWord1, digitsWord2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_OptionalSupportImports_jsParseOptionalUInt64RawValueEnum_static")
+fileprivate func bjs_OptionalSupportImports_jsParseOptionalUInt64RawValueEnum_static_extern(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void
+#else
+fileprivate func bjs_OptionalSupportImports_jsParseOptionalUInt64RawValueEnum_static_extern(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_OptionalSupportImports_jsParseOptionalUInt64RawValueEnum_static(_ digitsIsSome: Int32, _ digitsWord0: Int32, _ digitsWord1: Int32, _ digitsWord2: Int32) -> Void {
+    return bjs_OptionalSupportImports_jsParseOptionalUInt64RawValueEnum_static_extern(digitsIsSome, digitsWord0, digitsWord1, digitsWord2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_OptionalSupportImports_jsWrapOptionalInt64Closure_static")
+fileprivate func bjs_OptionalSupportImports_jsWrapOptionalInt64Closure_static_extern(_ closure: Int32) -> Int32
+#else
+fileprivate func bjs_OptionalSupportImports_jsWrapOptionalInt64Closure_static_extern(_ closure: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_OptionalSupportImports_jsWrapOptionalInt64Closure_static(_ closure: Int32) -> Int32 {
+    return bjs_OptionalSupportImports_jsWrapOptionalInt64Closure_static_extern(closure)
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_OptionalSupportImports_jsMakeOptionalBoolHolder_static")
 fileprivate func bjs_OptionalSupportImports_jsMakeOptionalBoolHolder_static_extern(_ valueIsSome: Int32, _ valueValue: Int32) -> Int32
 #else
@@ -24042,6 +24215,73 @@ func _$OptionalSupportImports_jsRoundTripOptionalBoolUndefined(_ value: JSUndefi
         throw error
     }
     return JSUndefinedOr<Bool>.bridgeJSLiftReturn(ret)
+}
+
+func _$OptionalSupportImports_jsDescribeOptionalInt64(_ value: Optional<Int64>) throws(JSException) -> String {
+    let (valueIsSome, valueValue) = value.bridgeJSLowerParameter()
+    let ret = bjs_OptionalSupportImports_jsDescribeOptionalInt64_static(valueIsSome, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$OptionalSupportImports_jsDescribeOptionalUInt64(_ value: Optional<UInt64>) throws(JSException) -> String {
+    let (valueIsSome, valueValue) = value.bridgeJSLowerParameter()
+    let ret = bjs_OptionalSupportImports_jsDescribeOptionalUInt64_static(valueIsSome, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$OptionalSupportImports_jsParseOptionalInt64(_ digits: Optional<String>) throws(JSException) -> Optional<Int64> {
+    digits.bridgeJSWithLoweredParameter { (digitsIsSome, digitsWord0, digitsWord1, digitsWord2) in
+        bjs_OptionalSupportImports_jsParseOptionalInt64_static(digitsIsSome, digitsWord0, digitsWord1, digitsWord2)
+    }
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Optional<Int64>.bridgeJSLiftReturn()
+}
+
+func _$OptionalSupportImports_jsParseOptionalUInt64(_ digits: Optional<String>) throws(JSException) -> Optional<UInt64> {
+    digits.bridgeJSWithLoweredParameter { (digitsIsSome, digitsWord0, digitsWord1, digitsWord2) in
+        bjs_OptionalSupportImports_jsParseOptionalUInt64_static(digitsIsSome, digitsWord0, digitsWord1, digitsWord2)
+    }
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Optional<UInt64>.bridgeJSLiftReturn()
+}
+
+func _$OptionalSupportImports_jsParseOptionalInt64RawValueEnum(_ digits: Optional<String>) throws(JSException) -> Optional<FileSize> {
+    digits.bridgeJSWithLoweredParameter { (digitsIsSome, digitsWord0, digitsWord1, digitsWord2) in
+        bjs_OptionalSupportImports_jsParseOptionalInt64RawValueEnum_static(digitsIsSome, digitsWord0, digitsWord1, digitsWord2)
+    }
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Optional<FileSize>.bridgeJSLiftReturn()
+}
+
+func _$OptionalSupportImports_jsParseOptionalUInt64RawValueEnum(_ digits: Optional<String>) throws(JSException) -> Optional<SessionId> {
+    digits.bridgeJSWithLoweredParameter { (digitsIsSome, digitsWord0, digitsWord1, digitsWord2) in
+        bjs_OptionalSupportImports_jsParseOptionalUInt64RawValueEnum_static(digitsIsSome, digitsWord0, digitsWord1, digitsWord2)
+    }
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Optional<SessionId>.bridgeJSLiftReturn()
+}
+
+func _$OptionalSupportImports_jsWrapOptionalInt64Closure(_ closure: JSTypedClosure<(Optional<Int64>) -> Optional<Int64>>) throws(JSException) -> (Optional<Int64>) -> Optional<Int64> {
+    let closureFuncRef = closure.bridgeJSLowerParameter()
+    let ret = bjs_OptionalSupportImports_jsWrapOptionalInt64Closure_static(closureFuncRef)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return _BJS_Closure_20BridgeJSRuntimeTestsSqs64_Sqs64.bridgeJSLift(ret)
 }
 
 func _$OptionalSupportImports_jsMakeOptionalBoolHolder(_ value: Optional<Bool>) throws(JSException) -> OptionalBoolHolder {
