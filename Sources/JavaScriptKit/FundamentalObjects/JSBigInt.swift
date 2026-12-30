@@ -29,9 +29,9 @@ public final class JSBigInt: JSObject {
 
     public func clamped(bitSize: Int, signed: Bool) -> JSBigInt {
         if signed {
-            return try! HostBigInt.asIntN(bitSize, jsValue).bigInt!
+            return try! _JSBigInt.asIntN(bitSize, jsValue).bigInt!
         } else {
-            return try! HostBigInt.asUintN(bitSize, jsValue).bigInt!
+            return try! _JSBigInt.asUintN(bitSize, jsValue).bigInt!
         }
     }
 }

@@ -77,12 +77,12 @@ public final class JSTypedArray<Traits>: JSBridgedClass, ExpressibleByArrayLiter
     /// The value is established when a TypedArray is constructed and cannot be changed.
     /// If the TypedArray is not specifying a `byteOffset` or a `length`, the `length` of the referenced `ArrayBuffer` will be returned.
     public var lengthInBytes: Int {
-        Int(try! HostTypedArray(unsafelyWrapping: jsObject).byteLength)
+        Int(try! _JSTypedArray(unsafelyWrapping: jsObject).byteLength)
     }
 
     /// Length (in elements) of the typed array.
     public var length: Int {
-        Int(try! HostTypedArray(unsafelyWrapping: jsObject).length)
+        Int(try! _JSTypedArray(unsafelyWrapping: jsObject).length)
     }
 
     /// Calls the given closure with a pointer to a copy of the underlying bytes of the

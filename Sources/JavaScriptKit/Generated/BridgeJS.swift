@@ -7,23 +7,1125 @@
 // `swift package bridge-js`.
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_dateConstructor_get")
-fileprivate func bjs_dateConstructor_get_extern() -> Int32
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSArray__isArray_static")
+fileprivate func bjs_JSArray__isArray_static_extern(_ value: Int32) -> Int32
 #else
-fileprivate func bjs_dateConstructor_get_extern() -> Int32 {
+fileprivate func bjs_JSArray__isArray_static_extern(_ value: Int32) -> Int32 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_dateConstructor_get() -> Int32 {
-    return bjs_dateConstructor_get_extern()
+@inline(never) fileprivate func bjs_JSArray__isArray_static(_ value: Int32) -> Int32 {
+    return bjs_JSArray__isArray_static_extern(value)
 }
 
-func _$dateConstructor_get() throws(JSException) -> JSObject {
-    let ret = bjs_dateConstructor_get()
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSArray__length_get")
+fileprivate func bjs_JSArray__length_get_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSArray__length_get_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSArray__length_get(_ self: Int32) -> Float64 {
+    return bjs_JSArray__length_get_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSArray__hasOwnProperty")
+fileprivate func bjs_JSArray__hasOwnProperty_extern(_ self: Int32, _ index: Int32) -> Int32
+#else
+fileprivate func bjs_JSArray__hasOwnProperty_extern(_ self: Int32, _ index: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSArray__hasOwnProperty(_ self: Int32, _ index: Int32) -> Int32 {
+    return bjs_JSArray__hasOwnProperty_extern(self, index)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSArray__filter")
+fileprivate func bjs_JSArray__filter_extern(_ self: Int32, _ callback: Int32) -> Int32
+#else
+fileprivate func bjs_JSArray__filter_extern(_ self: Int32, _ callback: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSArray__filter(_ self: Int32, _ callback: Int32) -> Int32 {
+    return bjs_JSArray__filter_extern(self, callback)
+}
+
+func _$JSArray__isArray(_ value: JSObject) throws(JSException) -> Bool {
+    let valueValue = value.bridgeJSLowerParameter()
+    let ret = bjs_JSArray__isArray_static(valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Bool.bridgeJSLiftReturn(ret)
+}
+
+func _$JSArray__length_get(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSArray__length_get(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSArray__hasOwnProperty(_ self: JSObject, _ index: Int) throws(JSException) -> Bool {
+    let indexValue = index.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSArray__hasOwnProperty(selfValue, indexValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Bool.bridgeJSLiftReturn(ret)
+}
+
+func _$JSArray__filter(_ self: JSObject, _ callback: JSObject) throws(JSException) -> JSObject {
+    let callbackValue = callback.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSArray__filter(selfValue, callbackValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSObject.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_init")
+fileprivate func bjs_JSDate_init_extern(_ millisecondsSinceEpoch: Float64) -> Int32
+#else
+fileprivate func bjs_JSDate_init_extern(_ millisecondsSinceEpoch: Float64) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_init(_ millisecondsSinceEpoch: Float64) -> Int32 {
+    return bjs_JSDate_init_extern(millisecondsSinceEpoch)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_now_static")
+fileprivate func bjs_JSDate_now_static_extern() -> Float64
+#else
+fileprivate func bjs_JSDate_now_static_extern() -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_now_static() -> Float64 {
+    return bjs_JSDate_now_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getFullYear")
+fileprivate func bjs_JSDate_getFullYear_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getFullYear_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getFullYear(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getFullYear_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setFullYear")
+fileprivate func bjs_JSDate_setFullYear_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setFullYear_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setFullYear(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setFullYear_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getMonth")
+fileprivate func bjs_JSDate_getMonth_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getMonth_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getMonth(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getMonth_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setMonth")
+fileprivate func bjs_JSDate_setMonth_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setMonth_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setMonth(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setMonth_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getDate")
+fileprivate func bjs_JSDate_getDate_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getDate_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getDate(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getDate_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setDate")
+fileprivate func bjs_JSDate_setDate_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setDate_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setDate(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setDate_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getDay")
+fileprivate func bjs_JSDate_getDay_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getDay_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getDay(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getDay_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getHours")
+fileprivate func bjs_JSDate_getHours_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getHours_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getHours(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getHours_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setHours")
+fileprivate func bjs_JSDate_setHours_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setHours_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setHours(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setHours_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getMinutes")
+fileprivate func bjs_JSDate_getMinutes_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getMinutes_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getMinutes(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getMinutes_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setMinutes")
+fileprivate func bjs_JSDate_setMinutes_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setMinutes_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setMinutes(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setMinutes_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getSeconds")
+fileprivate func bjs_JSDate_getSeconds_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getSeconds_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getSeconds(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getSeconds_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setSeconds")
+fileprivate func bjs_JSDate_setSeconds_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setSeconds_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setSeconds(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setSeconds_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getMilliseconds")
+fileprivate func bjs_JSDate_getMilliseconds_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getMilliseconds_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getMilliseconds(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getMilliseconds_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setMilliseconds")
+fileprivate func bjs_JSDate_setMilliseconds_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setMilliseconds_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setMilliseconds(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setMilliseconds_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getUTCFullYear")
+fileprivate func bjs_JSDate_getUTCFullYear_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getUTCFullYear_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getUTCFullYear(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getUTCFullYear_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setUTCFullYear")
+fileprivate func bjs_JSDate_setUTCFullYear_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setUTCFullYear_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setUTCFullYear(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setUTCFullYear_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getUTCMonth")
+fileprivate func bjs_JSDate_getUTCMonth_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getUTCMonth_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getUTCMonth(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getUTCMonth_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setUTCMonth")
+fileprivate func bjs_JSDate_setUTCMonth_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setUTCMonth_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setUTCMonth(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setUTCMonth_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getUTCDate")
+fileprivate func bjs_JSDate_getUTCDate_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getUTCDate_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getUTCDate(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getUTCDate_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setUTCDate")
+fileprivate func bjs_JSDate_setUTCDate_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setUTCDate_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setUTCDate(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setUTCDate_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getUTCDay")
+fileprivate func bjs_JSDate_getUTCDay_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getUTCDay_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getUTCDay(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getUTCDay_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getUTCHours")
+fileprivate func bjs_JSDate_getUTCHours_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getUTCHours_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getUTCHours(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getUTCHours_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setUTCHours")
+fileprivate func bjs_JSDate_setUTCHours_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setUTCHours_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setUTCHours(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setUTCHours_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getUTCMinutes")
+fileprivate func bjs_JSDate_getUTCMinutes_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getUTCMinutes_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getUTCMinutes(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getUTCMinutes_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setUTCMinutes")
+fileprivate func bjs_JSDate_setUTCMinutes_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setUTCMinutes_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setUTCMinutes(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setUTCMinutes_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getUTCSeconds")
+fileprivate func bjs_JSDate_getUTCSeconds_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getUTCSeconds_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getUTCSeconds(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getUTCSeconds_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setUTCSeconds")
+fileprivate func bjs_JSDate_setUTCSeconds_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setUTCSeconds_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setUTCSeconds(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setUTCSeconds_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getUTCMilliseconds")
+fileprivate func bjs_JSDate_getUTCMilliseconds_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getUTCMilliseconds_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getUTCMilliseconds(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getUTCMilliseconds_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_setUTCMilliseconds")
+fileprivate func bjs_JSDate_setUTCMilliseconds_extern(_ self: Int32, _ value: Float64) -> Void
+#else
+fileprivate func bjs_JSDate_setUTCMilliseconds_extern(_ self: Int32, _ value: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_setUTCMilliseconds(_ self: Int32, _ value: Float64) -> Void {
+    return bjs_JSDate_setUTCMilliseconds_extern(self, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_getTimezoneOffset")
+fileprivate func bjs_JSDate_getTimezoneOffset_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_getTimezoneOffset_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_getTimezoneOffset(_ self: Int32) -> Float64 {
+    return bjs_JSDate_getTimezoneOffset_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_toISOString")
+fileprivate func bjs_JSDate_toISOString_extern(_ self: Int32) -> Int32
+#else
+fileprivate func bjs_JSDate_toISOString_extern(_ self: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_toISOString(_ self: Int32) -> Int32 {
+    return bjs_JSDate_toISOString_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_toLocaleDateString")
+fileprivate func bjs_JSDate_toLocaleDateString_extern(_ self: Int32) -> Int32
+#else
+fileprivate func bjs_JSDate_toLocaleDateString_extern(_ self: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_toLocaleDateString(_ self: Int32) -> Int32 {
+    return bjs_JSDate_toLocaleDateString_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_toLocaleTimeString")
+fileprivate func bjs_JSDate_toLocaleTimeString_extern(_ self: Int32) -> Int32
+#else
+fileprivate func bjs_JSDate_toLocaleTimeString_extern(_ self: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_toLocaleTimeString(_ self: Int32) -> Int32 {
+    return bjs_JSDate_toLocaleTimeString_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_toUTCString")
+fileprivate func bjs_JSDate_toUTCString_extern(_ self: Int32) -> Int32
+#else
+fileprivate func bjs_JSDate_toUTCString_extern(_ self: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_toUTCString(_ self: Int32) -> Int32 {
+    return bjs_JSDate_toUTCString_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSDate_valueOf")
+fileprivate func bjs_JSDate_valueOf_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_JSDate_valueOf_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSDate_valueOf(_ self: Int32) -> Float64 {
+    return bjs_JSDate_valueOf_extern(self)
+}
+
+func _$JSDate_init(_ millisecondsSinceEpoch: Double) throws(JSException) -> JSObject {
+    let millisecondsSinceEpochValue = millisecondsSinceEpoch.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_init(millisecondsSinceEpochValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_now() throws(JSException) -> Double {
+    let ret = bjs_JSDate_now_static()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_getFullYear(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getFullYear(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setFullYear(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setFullYear(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getMonth(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getMonth(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setMonth(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setMonth(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getDate(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getDate(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setDate(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setDate(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getDay(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getDay(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_getHours(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getHours(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setHours(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setHours(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getMinutes(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getMinutes(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setMinutes(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setMinutes(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getSeconds(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getSeconds(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setSeconds(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setSeconds(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getMilliseconds(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getMilliseconds(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setMilliseconds(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setMilliseconds(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getUTCFullYear(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getUTCFullYear(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setUTCFullYear(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setUTCFullYear(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getUTCMonth(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getUTCMonth(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setUTCMonth(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setUTCMonth(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getUTCDate(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getUTCDate(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setUTCDate(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setUTCDate(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getUTCDay(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getUTCDay(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_getUTCHours(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getUTCHours(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setUTCHours(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setUTCHours(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getUTCMinutes(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getUTCMinutes(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setUTCMinutes(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setUTCMinutes(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getUTCSeconds(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getUTCSeconds(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setUTCSeconds(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setUTCSeconds(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getUTCMilliseconds(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getUTCMilliseconds(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_setUTCMilliseconds(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
+    let valueValue = value.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSDate_setUTCMilliseconds(selfValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+func _$JSDate_getTimezoneOffset(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_getTimezoneOffset(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_toISOString(_ self: JSObject) throws(JSException) -> String {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_toISOString(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_toLocaleDateString(_ self: JSObject) throws(JSException) -> String {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_toLocaleDateString(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_toLocaleTimeString(_ self: JSObject) throws(JSException) -> String {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_toLocaleTimeString(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_toUTCString(_ self: JSObject) throws(JSException) -> String {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_toUTCString(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$JSDate_valueOf(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSDate_valueOf(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSError_init")
+fileprivate func bjs_JSError_init_extern(_ messageWord0: Int32, _ messageWord1: Int32, _ messageWord2: Int32) -> Int32
+#else
+fileprivate func bjs_JSError_init_extern(_ messageWord0: Int32, _ messageWord1: Int32, _ messageWord2: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSError_init(_ messageWord0: Int32, _ messageWord1: Int32, _ messageWord2: Int32) -> Int32 {
+    return bjs_JSError_init_extern(messageWord0, messageWord1, messageWord2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSError__message_get")
+fileprivate func bjs_JSError__message_get_extern(_ self: Int32) -> Int32
+#else
+fileprivate func bjs_JSError__message_get_extern(_ self: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSError__message_get(_ self: Int32) -> Int32 {
+    return bjs_JSError__message_get_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSError__name_get")
+fileprivate func bjs_JSError__name_get_extern(_ self: Int32) -> Int32
+#else
+fileprivate func bjs_JSError__name_get_extern(_ self: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSError__name_get(_ self: Int32) -> Int32 {
+    return bjs_JSError__name_get_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSError__stack_get")
+fileprivate func bjs_JSError__stack_get_extern(_ self: Int32) -> Void
+#else
+fileprivate func bjs_JSError__stack_get_extern(_ self: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSError__stack_get(_ self: Int32) -> Void {
+    return bjs_JSError__stack_get_extern(self)
+}
+
+func _$JSError_init(_ message: String) throws(JSException) -> JSObject {
+    let ret0 = message.bridgeJSWithLoweredParameter { (messageWord0, messageWord1, messageWord2) in
+        let ret = bjs_JSError_init(messageWord0, messageWord1, messageWord2)
+        return ret
+    }
+    let ret = ret0
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+func _$JSError__message_get(_ self: JSObject) throws(JSException) -> String {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSError__message_get(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$JSError__name_get(_ self: JSObject) throws(JSException) -> String {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSError__name_get(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$JSError__stack_get(_ self: JSObject) throws(JSException) -> JSValue {
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSError__stack_get(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSValue.bridgeJSLiftReturn()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSPromise_init")
+fileprivate func bjs_JSPromise_init_extern(_ executor: Int32) -> Int32
+#else
+fileprivate func bjs_JSPromise_init_extern(_ executor: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSPromise_init(_ executor: Int32) -> Int32 {
+    return bjs_JSPromise_init_extern(executor)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSPromise__resolve_static")
+fileprivate func bjs_JSPromise__resolve_static_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32
+#else
+fileprivate func bjs_JSPromise__resolve_static_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSPromise__resolve_static(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32 {
+    return bjs_JSPromise__resolve_static_extern(valueKind, valuePayload1, valuePayload2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSPromise__reject_static")
+fileprivate func bjs_JSPromise__reject_static_extern(_ reasonKind: Int32, _ reasonPayload1: Int32, _ reasonPayload2: Float64) -> Int32
+#else
+fileprivate func bjs_JSPromise__reject_static_extern(_ reasonKind: Int32, _ reasonPayload1: Int32, _ reasonPayload2: Float64) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSPromise__reject_static(_ reasonKind: Int32, _ reasonPayload1: Int32, _ reasonPayload2: Float64) -> Int32 {
+    return bjs_JSPromise__reject_static_extern(reasonKind, reasonPayload1, reasonPayload2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSPromise__then")
+fileprivate func bjs_JSPromise__then_extern(_ self: Int32, _ success: Int32) -> Int32
+#else
+fileprivate func bjs_JSPromise__then_extern(_ self: Int32, _ success: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSPromise__then(_ self: Int32, _ success: Int32) -> Int32 {
+    return bjs_JSPromise__then_extern(self, success)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSPromise__thenEither")
+fileprivate func bjs_JSPromise__thenEither_extern(_ self: Int32, _ success: Int32, _ failure: Int32) -> Int32
+#else
+fileprivate func bjs_JSPromise__thenEither_extern(_ self: Int32, _ success: Int32, _ failure: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSPromise__thenEither(_ self: Int32, _ success: Int32, _ failure: Int32) -> Int32 {
+    return bjs_JSPromise__thenEither_extern(self, success, failure)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSPromise__catch")
+fileprivate func bjs_JSPromise__catch_extern(_ self: Int32, _ failure: Int32) -> Int32
+#else
+fileprivate func bjs_JSPromise__catch_extern(_ self: Int32, _ failure: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSPromise__catch(_ self: Int32, _ failure: Int32) -> Int32 {
+    return bjs_JSPromise__catch_extern(self, failure)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSPromise__finally")
+fileprivate func bjs_JSPromise__finally_extern(_ self: Int32, _ body: Int32) -> Int32
+#else
+fileprivate func bjs_JSPromise__finally_extern(_ self: Int32, _ body: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSPromise__finally(_ self: Int32, _ body: Int32) -> Int32 {
+    return bjs_JSPromise__finally_extern(self, body)
+}
+
+func _$JSPromise_init(_ executor: JSObject) throws(JSException) -> JSObject {
+    let executorValue = executor.bridgeJSLowerParameter()
+    let ret = bjs_JSPromise_init(executorValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+func _$JSPromise__resolve(_ value: JSValue) throws(JSException) -> JSPromise {
+    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+    let ret = bjs_JSPromise__resolve_static(valueKind, valuePayload1, valuePayload2)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSPromise.bridgeJSLiftReturn(ret)
+}
+
+func _$JSPromise__reject(_ reason: JSValue) throws(JSException) -> JSPromise {
+    let (reasonKind, reasonPayload1, reasonPayload2) = reason.bridgeJSLowerParameter()
+    let ret = bjs_JSPromise__reject_static(reasonKind, reasonPayload1, reasonPayload2)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSPromise.bridgeJSLiftReturn(ret)
+}
+
+func _$JSPromise__then(_ self: JSObject, _ success: JSObject) throws(JSException) -> JSPromise {
+    let successValue = success.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSPromise__then(selfValue, successValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSPromise.bridgeJSLiftReturn(ret)
+}
+
+func _$JSPromise__thenEither(_ self: JSObject, _ success: JSObject, _ failure: JSObject) throws(JSException) -> JSPromise {
+    let failureValue = failure.bridgeJSLowerParameter()
+    let successValue = success.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSPromise__thenEither(selfValue, successValue, failureValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSPromise.bridgeJSLiftReturn(ret)
+}
+
+func _$JSPromise__catch(_ self: JSObject, _ failure: JSObject) throws(JSException) -> JSPromise {
+    let failureValue = failure.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSPromise__catch(selfValue, failureValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSPromise.bridgeJSLiftReturn(ret)
+}
+
+func _$JSPromise__finally(_ self: JSObject, _ body: JSObject) throws(JSException) -> JSPromise {
+    let bodyValue = body.bridgeJSLowerParameter()
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_JSPromise__finally(selfValue, bodyValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSPromise.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
@@ -278,12 +1380,12 @@ fileprivate func bjs_symbolConstructor_get_extern() -> Int32 {
     return bjs_symbolConstructor_get_extern()
 }
 
-func _$symbolConstructor_get() throws(JSException) -> HostSymbolConstructor {
+func _$symbolConstructor_get() throws(JSException) -> _JSSymbolConstructor {
     let ret = bjs_symbolConstructor_get()
     if let error = _swift_js_take_exception() {
         throw error
     }
-    return HostSymbolConstructor.bridgeJSLiftReturn(ret)
+    return _JSSymbolConstructor.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
@@ -413,20 +1515,20 @@ func _$clearInterval(_ timer: JSValue) throws(JSException) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostObject_keys_static")
-fileprivate func bjs_HostObject_keys_static_extern(_ object: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSObject_keys_static")
+fileprivate func bjs__JSObject_keys_static_extern(_ object: Int32) -> Void
 #else
-fileprivate func bjs_HostObject_keys_static_extern(_ object: Int32) -> Void {
+fileprivate func bjs__JSObject_keys_static_extern(_ object: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostObject_keys_static(_ object: Int32) -> Void {
-    return bjs_HostObject_keys_static_extern(object)
+@inline(never) fileprivate func bjs__JSObject_keys_static(_ object: Int32) -> Void {
+    return bjs__JSObject_keys_static_extern(object)
 }
 
-func _$HostObject_keys(_ object: JSObject) throws(JSException) -> [String] {
+func _$_JSObject_keys(_ object: JSObject) throws(JSException) -> [String] {
     let objectValue = object.bridgeJSLowerParameter()
-    bjs_HostObject_keys_static(objectValue)
+    bjs__JSObject_keys_static(objectValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
@@ -434,316 +1536,316 @@ func _$HostObject_keys(_ object: JSObject) throws(JSException) -> [String] {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_asyncIterator_get")
-fileprivate func bjs_HostSymbolConstructor_asyncIterator_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_asyncIterator_get")
+fileprivate func bjs__JSSymbolConstructor_asyncIterator_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_asyncIterator_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_asyncIterator_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_asyncIterator_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_asyncIterator_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_asyncIterator_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_asyncIterator_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_hasInstance_get")
-fileprivate func bjs_HostSymbolConstructor_hasInstance_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_hasInstance_get")
+fileprivate func bjs__JSSymbolConstructor_hasInstance_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_hasInstance_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_hasInstance_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_hasInstance_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_hasInstance_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_hasInstance_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_hasInstance_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_isConcatSpreadable_get")
-fileprivate func bjs_HostSymbolConstructor_isConcatSpreadable_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_isConcatSpreadable_get")
+fileprivate func bjs__JSSymbolConstructor_isConcatSpreadable_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_isConcatSpreadable_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_isConcatSpreadable_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_isConcatSpreadable_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_isConcatSpreadable_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_isConcatSpreadable_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_isConcatSpreadable_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_iterator_get")
-fileprivate func bjs_HostSymbolConstructor_iterator_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_iterator_get")
+fileprivate func bjs__JSSymbolConstructor_iterator_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_iterator_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_iterator_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_iterator_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_iterator_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_iterator_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_iterator_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_match_get")
-fileprivate func bjs_HostSymbolConstructor_match_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_match_get")
+fileprivate func bjs__JSSymbolConstructor_match_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_match_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_match_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_match_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_match_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_match_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_match_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_matchAll_get")
-fileprivate func bjs_HostSymbolConstructor_matchAll_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_matchAll_get")
+fileprivate func bjs__JSSymbolConstructor_matchAll_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_matchAll_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_matchAll_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_matchAll_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_matchAll_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_matchAll_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_matchAll_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_replace_get")
-fileprivate func bjs_HostSymbolConstructor_replace_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_replace_get")
+fileprivate func bjs__JSSymbolConstructor_replace_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_replace_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_replace_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_replace_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_replace_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_replace_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_replace_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_search_get")
-fileprivate func bjs_HostSymbolConstructor_search_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_search_get")
+fileprivate func bjs__JSSymbolConstructor_search_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_search_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_search_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_search_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_search_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_search_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_search_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_species_get")
-fileprivate func bjs_HostSymbolConstructor_species_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_species_get")
+fileprivate func bjs__JSSymbolConstructor_species_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_species_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_species_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_species_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_species_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_species_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_species_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_split_get")
-fileprivate func bjs_HostSymbolConstructor_split_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_split_get")
+fileprivate func bjs__JSSymbolConstructor_split_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_split_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_split_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_split_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_split_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_split_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_split_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_toPrimitive_get")
-fileprivate func bjs_HostSymbolConstructor_toPrimitive_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_toPrimitive_get")
+fileprivate func bjs__JSSymbolConstructor_toPrimitive_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_toPrimitive_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_toPrimitive_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_toPrimitive_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_toPrimitive_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_toPrimitive_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_toPrimitive_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_toStringTag_get")
-fileprivate func bjs_HostSymbolConstructor_toStringTag_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_toStringTag_get")
+fileprivate func bjs__JSSymbolConstructor_toStringTag_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_toStringTag_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_toStringTag_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_toStringTag_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_toStringTag_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_toStringTag_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_toStringTag_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_unscopables_get")
-fileprivate func bjs_HostSymbolConstructor_unscopables_get_extern(_ self: Int32) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_unscopables_get")
+fileprivate func bjs__JSSymbolConstructor_unscopables_get_extern(_ self: Int32) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_unscopables_get_extern(_ self: Int32) -> Void {
+fileprivate func bjs__JSSymbolConstructor_unscopables_get_extern(_ self: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_unscopables_get(_ self: Int32) -> Void {
-    return bjs_HostSymbolConstructor_unscopables_get_extern(self)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_unscopables_get(_ self: Int32) -> Void {
+    return bjs__JSSymbolConstructor_unscopables_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_symbol")
-fileprivate func bjs_HostSymbolConstructor_symbol_extern(_ self: Int32, _ keyKind: Int32, _ keyPayload1: Int32, _ keyPayload2: Float64) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_symbol")
+fileprivate func bjs__JSSymbolConstructor_symbol_extern(_ self: Int32, _ keyKind: Int32, _ keyPayload1: Int32, _ keyPayload2: Float64) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_symbol_extern(_ self: Int32, _ keyKind: Int32, _ keyPayload1: Int32, _ keyPayload2: Float64) -> Void {
+fileprivate func bjs__JSSymbolConstructor_symbol_extern(_ self: Int32, _ keyKind: Int32, _ keyPayload1: Int32, _ keyPayload2: Float64) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_symbol(_ self: Int32, _ keyKind: Int32, _ keyPayload1: Int32, _ keyPayload2: Float64) -> Void {
-    return bjs_HostSymbolConstructor_symbol_extern(self, keyKind, keyPayload1, keyPayload2)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_symbol(_ self: Int32, _ keyKind: Int32, _ keyPayload1: Int32, _ keyPayload2: Float64) -> Void {
+    return bjs__JSSymbolConstructor_symbol_extern(self, keyKind, keyPayload1, keyPayload2)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostSymbolConstructor_keyFor")
-fileprivate func bjs_HostSymbolConstructor_keyFor_extern(_ self: Int32, _ symbolKind: Int32, _ symbolPayload1: Int32, _ symbolPayload2: Float64) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_keyFor")
+fileprivate func bjs__JSSymbolConstructor_keyFor_extern(_ self: Int32, _ symbolKind: Int32, _ symbolPayload1: Int32, _ symbolPayload2: Float64) -> Void
 #else
-fileprivate func bjs_HostSymbolConstructor_keyFor_extern(_ self: Int32, _ symbolKind: Int32, _ symbolPayload1: Int32, _ symbolPayload2: Float64) -> Void {
+fileprivate func bjs__JSSymbolConstructor_keyFor_extern(_ self: Int32, _ symbolKind: Int32, _ symbolPayload1: Int32, _ symbolPayload2: Float64) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostSymbolConstructor_keyFor(_ self: Int32, _ symbolKind: Int32, _ symbolPayload1: Int32, _ symbolPayload2: Float64) -> Void {
-    return bjs_HostSymbolConstructor_keyFor_extern(self, symbolKind, symbolPayload1, symbolPayload2)
+@inline(never) fileprivate func bjs__JSSymbolConstructor_keyFor(_ self: Int32, _ symbolKind: Int32, _ symbolPayload1: Int32, _ symbolPayload2: Float64) -> Void {
+    return bjs__JSSymbolConstructor_keyFor_extern(self, symbolKind, symbolPayload1, symbolPayload2)
 }
 
-func _$HostSymbolConstructor_asyncIterator_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_asyncIterator_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_asyncIterator_get(selfValue)
+    bjs__JSSymbolConstructor_asyncIterator_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_hasInstance_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_hasInstance_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_hasInstance_get(selfValue)
+    bjs__JSSymbolConstructor_hasInstance_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_isConcatSpreadable_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_isConcatSpreadable_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_isConcatSpreadable_get(selfValue)
+    bjs__JSSymbolConstructor_isConcatSpreadable_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_iterator_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_iterator_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_iterator_get(selfValue)
+    bjs__JSSymbolConstructor_iterator_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_match_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_match_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_match_get(selfValue)
+    bjs__JSSymbolConstructor_match_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_matchAll_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_matchAll_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_matchAll_get(selfValue)
+    bjs__JSSymbolConstructor_matchAll_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_replace_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_replace_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_replace_get(selfValue)
+    bjs__JSSymbolConstructor_replace_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_search_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_search_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_search_get(selfValue)
+    bjs__JSSymbolConstructor_search_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_species_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_species_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_species_get(selfValue)
+    bjs__JSSymbolConstructor_species_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_split_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_split_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_split_get(selfValue)
+    bjs__JSSymbolConstructor_split_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_toPrimitive_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_toPrimitive_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_toPrimitive_get(selfValue)
+    bjs__JSSymbolConstructor_toPrimitive_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_toStringTag_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_toStringTag_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_toStringTag_get(selfValue)
+    bjs__JSSymbolConstructor_toStringTag_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_unscopables_get(_ self: JSObject) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_unscopables_get(_ self: JSObject) throws(JSException) -> JSValue {
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_unscopables_get(selfValue)
+    bjs__JSSymbolConstructor_unscopables_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_symbol(_ self: JSObject, _ key: JSValue) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_symbol(_ self: JSObject, _ key: JSValue) throws(JSException) -> JSValue {
     let (keyKind, keyPayload1, keyPayload2) = key.bridgeJSLowerParameter()
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_symbol(selfValue, keyKind, keyPayload1, keyPayload2)
+    bjs__JSSymbolConstructor_symbol(selfValue, keyKind, keyPayload1, keyPayload2)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostSymbolConstructor_keyFor(_ self: JSObject, _ symbol: JSValue) throws(JSException) -> JSValue {
+func _$_JSSymbolConstructor_keyFor(_ self: JSObject, _ symbol: JSValue) throws(JSException) -> JSValue {
     let (symbolKind, symbolPayload1, symbolPayload2) = symbol.bridgeJSLowerParameter()
     let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostSymbolConstructor_keyFor(selfValue, symbolKind, symbolPayload1, symbolPayload2)
+    bjs__JSSymbolConstructor_keyFor(selfValue, symbolKind, symbolPayload1, symbolPayload2)
     if let error = _swift_js_take_exception() {
         throw error
     }
@@ -751,43 +1853,43 @@ func _$HostSymbolConstructor_keyFor(_ self: JSObject, _ symbol: JSValue) throws(
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostBigInt_asIntN_static")
-fileprivate func bjs_HostBigInt_asIntN_static_extern(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSBigInt_asIntN_static")
+fileprivate func bjs__JSBigInt_asIntN_static_extern(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
 #else
-fileprivate func bjs_HostBigInt_asIntN_static_extern(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+fileprivate func bjs__JSBigInt_asIntN_static_extern(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostBigInt_asIntN_static(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
-    return bjs_HostBigInt_asIntN_static_extern(bits, valueKind, valuePayload1, valuePayload2)
+@inline(never) fileprivate func bjs__JSBigInt_asIntN_static(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    return bjs__JSBigInt_asIntN_static_extern(bits, valueKind, valuePayload1, valuePayload2)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostBigInt_asUintN_static")
-fileprivate func bjs_HostBigInt_asUintN_static_extern(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSBigInt_asUintN_static")
+fileprivate func bjs__JSBigInt_asUintN_static_extern(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
 #else
-fileprivate func bjs_HostBigInt_asUintN_static_extern(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+fileprivate func bjs__JSBigInt_asUintN_static_extern(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostBigInt_asUintN_static(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
-    return bjs_HostBigInt_asUintN_static_extern(bits, valueKind, valuePayload1, valuePayload2)
+@inline(never) fileprivate func bjs__JSBigInt_asUintN_static(_ bits: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    return bjs__JSBigInt_asUintN_static_extern(bits, valueKind, valuePayload1, valuePayload2)
 }
 
-func _$HostBigInt_asIntN(_ bits: Int, _ value: JSValue) throws(JSException) -> JSValue {
+func _$_JSBigInt_asIntN(_ bits: Int, _ value: JSValue) throws(JSException) -> JSValue {
     let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
     let bitsValue = bits.bridgeJSLowerParameter()
-    bjs_HostBigInt_asIntN_static(bitsValue, valueKind, valuePayload1, valuePayload2)
+    bjs__JSBigInt_asIntN_static(bitsValue, valueKind, valuePayload1, valuePayload2)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return JSValue.bridgeJSLiftReturn()
 }
 
-func _$HostBigInt_asUintN(_ bits: Int, _ value: JSValue) throws(JSException) -> JSValue {
+func _$_JSBigInt_asUintN(_ bits: Int, _ value: JSValue) throws(JSException) -> JSValue {
     let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
     let bitsValue = bits.bridgeJSLowerParameter()
-    bjs_HostBigInt_asUintN_static(bitsValue, valueKind, valuePayload1, valuePayload2)
+    bjs__JSBigInt_asUintN_static(bitsValue, valueKind, valuePayload1, valuePayload2)
     if let error = _swift_js_take_exception() {
         throw error
     }
@@ -795,1165 +1897,43 @@ func _$HostBigInt_asUintN(_ bits: Int, _ value: JSValue) throws(JSException) -> 
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_init")
-fileprivate func bjs_HostDate_init_extern(_ milliseconds: Float64) -> Int32
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSTypedArray_byteLength_get")
+fileprivate func bjs__JSTypedArray_byteLength_get_extern(_ self: Int32) -> Float64
 #else
-fileprivate func bjs_HostDate_init_extern(_ milliseconds: Float64) -> Int32 {
+fileprivate func bjs__JSTypedArray_byteLength_get_extern(_ self: Int32) -> Float64 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostDate_init(_ milliseconds: Float64) -> Int32 {
-    return bjs_HostDate_init_extern(milliseconds)
+@inline(never) fileprivate func bjs__JSTypedArray_byteLength_get(_ self: Int32) -> Float64 {
+    return bjs__JSTypedArray_byteLength_get_extern(self)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_now_static")
-fileprivate func bjs_HostDate_now_static_extern() -> Float64
+@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSTypedArray_length_get")
+fileprivate func bjs__JSTypedArray_length_get_extern(_ self: Int32) -> Float64
 #else
-fileprivate func bjs_HostDate_now_static_extern() -> Float64 {
+fileprivate func bjs__JSTypedArray_length_get_extern(_ self: Int32) -> Float64 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_HostDate_now_static() -> Float64 {
-    return bjs_HostDate_now_static_extern()
+@inline(never) fileprivate func bjs__JSTypedArray_length_get(_ self: Int32) -> Float64 {
+    return bjs__JSTypedArray_length_get_extern(self)
 }
 
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getFullYear")
-fileprivate func bjs_HostDate_getFullYear_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getFullYear_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getFullYear(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getFullYear_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setFullYear")
-fileprivate func bjs_HostDate_setFullYear_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setFullYear_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setFullYear(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setFullYear_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getMonth")
-fileprivate func bjs_HostDate_getMonth_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getMonth_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getMonth(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getMonth_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setMonth")
-fileprivate func bjs_HostDate_setMonth_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setMonth_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setMonth(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setMonth_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getDate")
-fileprivate func bjs_HostDate_getDate_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getDate_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getDate(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getDate_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setDate")
-fileprivate func bjs_HostDate_setDate_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setDate_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setDate(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setDate_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getDay")
-fileprivate func bjs_HostDate_getDay_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getDay_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getDay(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getDay_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getHours")
-fileprivate func bjs_HostDate_getHours_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getHours_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getHours(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getHours_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setHours")
-fileprivate func bjs_HostDate_setHours_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setHours_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setHours(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setHours_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getMinutes")
-fileprivate func bjs_HostDate_getMinutes_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getMinutes_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getMinutes(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getMinutes_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setMinutes")
-fileprivate func bjs_HostDate_setMinutes_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setMinutes_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setMinutes(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setMinutes_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getSeconds")
-fileprivate func bjs_HostDate_getSeconds_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getSeconds_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getSeconds(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getSeconds_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setSeconds")
-fileprivate func bjs_HostDate_setSeconds_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setSeconds_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setSeconds(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setSeconds_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getMilliseconds")
-fileprivate func bjs_HostDate_getMilliseconds_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getMilliseconds_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getMilliseconds(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getMilliseconds_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setMilliseconds")
-fileprivate func bjs_HostDate_setMilliseconds_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setMilliseconds_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setMilliseconds(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setMilliseconds_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getUTCFullYear")
-fileprivate func bjs_HostDate_getUTCFullYear_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getUTCFullYear_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getUTCFullYear(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getUTCFullYear_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setUTCFullYear")
-fileprivate func bjs_HostDate_setUTCFullYear_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setUTCFullYear_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setUTCFullYear(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setUTCFullYear_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getUTCMonth")
-fileprivate func bjs_HostDate_getUTCMonth_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getUTCMonth_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getUTCMonth(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getUTCMonth_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setUTCMonth")
-fileprivate func bjs_HostDate_setUTCMonth_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setUTCMonth_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setUTCMonth(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setUTCMonth_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getUTCDate")
-fileprivate func bjs_HostDate_getUTCDate_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getUTCDate_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getUTCDate(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getUTCDate_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setUTCDate")
-fileprivate func bjs_HostDate_setUTCDate_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setUTCDate_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setUTCDate(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setUTCDate_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getUTCDay")
-fileprivate func bjs_HostDate_getUTCDay_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getUTCDay_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getUTCDay(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getUTCDay_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getUTCHours")
-fileprivate func bjs_HostDate_getUTCHours_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getUTCHours_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getUTCHours(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getUTCHours_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setUTCHours")
-fileprivate func bjs_HostDate_setUTCHours_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setUTCHours_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setUTCHours(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setUTCHours_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getUTCMinutes")
-fileprivate func bjs_HostDate_getUTCMinutes_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getUTCMinutes_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getUTCMinutes(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getUTCMinutes_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setUTCMinutes")
-fileprivate func bjs_HostDate_setUTCMinutes_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setUTCMinutes_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setUTCMinutes(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setUTCMinutes_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getUTCSeconds")
-fileprivate func bjs_HostDate_getUTCSeconds_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getUTCSeconds_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getUTCSeconds(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getUTCSeconds_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setUTCSeconds")
-fileprivate func bjs_HostDate_setUTCSeconds_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setUTCSeconds_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setUTCSeconds(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setUTCSeconds_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getUTCMilliseconds")
-fileprivate func bjs_HostDate_getUTCMilliseconds_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getUTCMilliseconds_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getUTCMilliseconds(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getUTCMilliseconds_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_setUTCMilliseconds")
-fileprivate func bjs_HostDate_setUTCMilliseconds_extern(_ self: Int32, _ value: Float64) -> Void
-#else
-fileprivate func bjs_HostDate_setUTCMilliseconds_extern(_ self: Int32, _ value: Float64) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_setUTCMilliseconds(_ self: Int32, _ value: Float64) -> Void {
-    return bjs_HostDate_setUTCMilliseconds_extern(self, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_getTimezoneOffset")
-fileprivate func bjs_HostDate_getTimezoneOffset_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_getTimezoneOffset_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_getTimezoneOffset(_ self: Int32) -> Float64 {
-    return bjs_HostDate_getTimezoneOffset_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_toISOString")
-fileprivate func bjs_HostDate_toISOString_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs_HostDate_toISOString_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_toISOString(_ self: Int32) -> Int32 {
-    return bjs_HostDate_toISOString_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_toLocaleDateString")
-fileprivate func bjs_HostDate_toLocaleDateString_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs_HostDate_toLocaleDateString_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_toLocaleDateString(_ self: Int32) -> Int32 {
-    return bjs_HostDate_toLocaleDateString_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_toLocaleTimeString")
-fileprivate func bjs_HostDate_toLocaleTimeString_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs_HostDate_toLocaleTimeString_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_toLocaleTimeString(_ self: Int32) -> Int32 {
-    return bjs_HostDate_toLocaleTimeString_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_toUTCString")
-fileprivate func bjs_HostDate_toUTCString_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs_HostDate_toUTCString_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_toUTCString(_ self: Int32) -> Int32 {
-    return bjs_HostDate_toUTCString_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostDate_valueOf")
-fileprivate func bjs_HostDate_valueOf_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostDate_valueOf_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostDate_valueOf(_ self: Int32) -> Float64 {
-    return bjs_HostDate_valueOf_extern(self)
-}
-
-func _$HostDate_init(_ milliseconds: Double) throws(JSException) -> JSObject {
-    let millisecondsValue = milliseconds.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_init(millisecondsValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_now() throws(JSException) -> Double {
-    let ret = bjs_HostDate_now_static()
+func _$_JSTypedArray_byteLength_get(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs__JSTypedArray_byteLength_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return Double.bridgeJSLiftReturn(ret)
 }
 
-func _$HostDate_getFullYear(_ self: JSObject) throws(JSException) -> Double {
+func _$_JSTypedArray_length_get(_ self: JSObject) throws(JSException) -> Double {
     let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getFullYear(selfValue)
+    let ret = bjs__JSTypedArray_length_get(selfValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
     return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setFullYear(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setFullYear(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getMonth(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getMonth(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setMonth(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setMonth(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getDate(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getDate(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setDate(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setDate(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getDay(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getDay(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_getHours(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getHours(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setHours(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setHours(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getMinutes(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getMinutes(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setMinutes(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setMinutes(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getSeconds(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getSeconds(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setSeconds(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setSeconds(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getMilliseconds(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getMilliseconds(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setMilliseconds(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setMilliseconds(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getUTCFullYear(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getUTCFullYear(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setUTCFullYear(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setUTCFullYear(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getUTCMonth(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getUTCMonth(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setUTCMonth(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setUTCMonth(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getUTCDate(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getUTCDate(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setUTCDate(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setUTCDate(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getUTCDay(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getUTCDay(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_getUTCHours(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getUTCHours(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setUTCHours(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setUTCHours(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getUTCMinutes(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getUTCMinutes(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setUTCMinutes(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setUTCMinutes(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getUTCSeconds(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getUTCSeconds(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setUTCSeconds(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setUTCSeconds(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getUTCMilliseconds(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getUTCMilliseconds(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_setUTCMilliseconds(_ self: JSObject, _ value: Double) throws(JSException) -> Void {
-    let valueValue = value.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostDate_setUTCMilliseconds(selfValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-}
-
-func _$HostDate_getTimezoneOffset(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_getTimezoneOffset(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_toISOString(_ self: JSObject) throws(JSException) -> String {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_toISOString(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return String.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_toLocaleDateString(_ self: JSObject) throws(JSException) -> String {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_toLocaleDateString(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return String.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_toLocaleTimeString(_ self: JSObject) throws(JSException) -> String {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_toLocaleTimeString(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return String.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_toUTCString(_ self: JSObject) throws(JSException) -> String {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_toUTCString(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return String.bridgeJSLiftReturn(ret)
-}
-
-func _$HostDate_valueOf(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostDate_valueOf(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostArray_isArray_static")
-fileprivate func bjs_HostArray_isArray_static_extern(_ value: Int32) -> Int32
-#else
-fileprivate func bjs_HostArray_isArray_static_extern(_ value: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostArray_isArray_static(_ value: Int32) -> Int32 {
-    return bjs_HostArray_isArray_static_extern(value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostArray_length_get")
-fileprivate func bjs_HostArray_length_get_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostArray_length_get_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostArray_length_get(_ self: Int32) -> Float64 {
-    return bjs_HostArray_length_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostArray_hasOwnProperty")
-fileprivate func bjs_HostArray_hasOwnProperty_extern(_ self: Int32, _ index: Int32) -> Int32
-#else
-fileprivate func bjs_HostArray_hasOwnProperty_extern(_ self: Int32, _ index: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostArray_hasOwnProperty(_ self: Int32, _ index: Int32) -> Int32 {
-    return bjs_HostArray_hasOwnProperty_extern(self, index)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostArray_filter")
-fileprivate func bjs_HostArray_filter_extern(_ self: Int32, _ callback: Int32) -> Int32
-#else
-fileprivate func bjs_HostArray_filter_extern(_ self: Int32, _ callback: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostArray_filter(_ self: Int32, _ callback: Int32) -> Int32 {
-    return bjs_HostArray_filter_extern(self, callback)
-}
-
-func _$HostArray_isArray(_ value: JSObject) throws(JSException) -> Bool {
-    let valueValue = value.bridgeJSLowerParameter()
-    let ret = bjs_HostArray_isArray_static(valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Bool.bridgeJSLiftReturn(ret)
-}
-
-func _$HostArray_length_get(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostArray_length_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostArray_hasOwnProperty(_ self: JSObject, _ index: Int) throws(JSException) -> Bool {
-    let indexValue = index.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostArray_hasOwnProperty(selfValue, indexValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Bool.bridgeJSLiftReturn(ret)
-}
-
-func _$HostArray_filter(_ self: JSObject, _ callback: JSObject) throws(JSException) -> JSObject {
-    let callbackValue = callback.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostArray_filter(selfValue, callbackValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostTypedArray_byteLength_get")
-fileprivate func bjs_HostTypedArray_byteLength_get_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostTypedArray_byteLength_get_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostTypedArray_byteLength_get(_ self: Int32) -> Float64 {
-    return bjs_HostTypedArray_byteLength_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostTypedArray_length_get")
-fileprivate func bjs_HostTypedArray_length_get_extern(_ self: Int32) -> Float64
-#else
-fileprivate func bjs_HostTypedArray_length_get_extern(_ self: Int32) -> Float64 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostTypedArray_length_get(_ self: Int32) -> Float64 {
-    return bjs_HostTypedArray_length_get_extern(self)
-}
-
-func _$HostTypedArray_byteLength_get(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostTypedArray_byteLength_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-func _$HostTypedArray_length_get(_ self: JSObject) throws(JSException) -> Double {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostTypedArray_length_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return Double.bridgeJSLiftReturn(ret)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostError_init")
-fileprivate func bjs_HostError_init_extern(_ messageWord0: Int32, _ messageWord1: Int32, _ messageWord2: Int32) -> Int32
-#else
-fileprivate func bjs_HostError_init_extern(_ messageWord0: Int32, _ messageWord1: Int32, _ messageWord2: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostError_init(_ messageWord0: Int32, _ messageWord1: Int32, _ messageWord2: Int32) -> Int32 {
-    return bjs_HostError_init_extern(messageWord0, messageWord1, messageWord2)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostError_stack_get")
-fileprivate func bjs_HostError_stack_get_extern(_ self: Int32) -> Void
-#else
-fileprivate func bjs_HostError_stack_get_extern(_ self: Int32) -> Void {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostError_stack_get(_ self: Int32) -> Void {
-    return bjs_HostError_stack_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostError_message_get")
-fileprivate func bjs_HostError_message_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs_HostError_message_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostError_message_get(_ self: Int32) -> Int32 {
-    return bjs_HostError_message_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostError_name_get")
-fileprivate func bjs_HostError_name_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs_HostError_name_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostError_name_get(_ self: Int32) -> Int32 {
-    return bjs_HostError_name_get_extern(self)
-}
-
-func _$HostError_init(_ message: String) throws(JSException) -> JSObject {
-    let ret0 = message.bridgeJSWithLoweredParameter { (messageWord0, messageWord1, messageWord2) in
-        let ret = bjs_HostError_init(messageWord0, messageWord1, messageWord2)
-        return ret
-    }
-    let ret = ret0
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
-}
-
-func _$HostError_stack_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    bjs_HostError_stack_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn()
-}
-
-func _$HostError_message_get(_ self: JSObject) throws(JSException) -> String {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostError_message_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return String.bridgeJSLiftReturn(ret)
-}
-
-func _$HostError_name_get(_ self: JSObject) throws(JSException) -> String {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostError_name_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return String.bridgeJSLiftReturn(ret)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostPromise_init")
-fileprivate func bjs_HostPromise_init_extern(_ executor: Int32) -> Int32
-#else
-fileprivate func bjs_HostPromise_init_extern(_ executor: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostPromise_init(_ executor: Int32) -> Int32 {
-    return bjs_HostPromise_init_extern(executor)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostPromise_resolve_static")
-fileprivate func bjs_HostPromise_resolve_static_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32
-#else
-fileprivate func bjs_HostPromise_resolve_static_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostPromise_resolve_static(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32 {
-    return bjs_HostPromise_resolve_static_extern(valueKind, valuePayload1, valuePayload2)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostPromise_reject_static")
-fileprivate func bjs_HostPromise_reject_static_extern(_ reasonKind: Int32, _ reasonPayload1: Int32, _ reasonPayload2: Float64) -> Int32
-#else
-fileprivate func bjs_HostPromise_reject_static_extern(_ reasonKind: Int32, _ reasonPayload1: Int32, _ reasonPayload2: Float64) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostPromise_reject_static(_ reasonKind: Int32, _ reasonPayload1: Int32, _ reasonPayload2: Float64) -> Int32 {
-    return bjs_HostPromise_reject_static_extern(reasonKind, reasonPayload1, reasonPayload2)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostPromise_then")
-fileprivate func bjs_HostPromise_then_extern(_ self: Int32, _ success: Int32) -> Int32
-#else
-fileprivate func bjs_HostPromise_then_extern(_ self: Int32, _ success: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostPromise_then(_ self: Int32, _ success: Int32) -> Int32 {
-    return bjs_HostPromise_then_extern(self, success)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostPromise_thenEither")
-fileprivate func bjs_HostPromise_thenEither_extern(_ self: Int32, _ success: Int32, _ failure: Int32) -> Int32
-#else
-fileprivate func bjs_HostPromise_thenEither_extern(_ self: Int32, _ success: Int32, _ failure: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostPromise_thenEither(_ self: Int32, _ success: Int32, _ failure: Int32) -> Int32 {
-    return bjs_HostPromise_thenEither_extern(self, success, failure)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostPromise_onFailure")
-fileprivate func bjs_HostPromise_onFailure_extern(_ self: Int32, _ failure: Int32) -> Int32
-#else
-fileprivate func bjs_HostPromise_onFailure_extern(_ self: Int32, _ failure: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostPromise_onFailure(_ self: Int32, _ failure: Int32) -> Int32 {
-    return bjs_HostPromise_onFailure_extern(self, failure)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_HostPromise_finally")
-fileprivate func bjs_HostPromise_finally_extern(_ self: Int32, _ body: Int32) -> Int32
-#else
-fileprivate func bjs_HostPromise_finally_extern(_ self: Int32, _ body: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_HostPromise_finally(_ self: Int32, _ body: Int32) -> Int32 {
-    return bjs_HostPromise_finally_extern(self, body)
-}
-
-func _$HostPromise_init(_ executor: JSObject) throws(JSException) -> JSObject {
-    let executorValue = executor.bridgeJSLowerParameter()
-    let ret = bjs_HostPromise_init(executorValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
-}
-
-func _$HostPromise_resolve(_ value: JSValue) throws(JSException) -> JSObject {
-    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
-    let ret = bjs_HostPromise_resolve_static(valueKind, valuePayload1, valuePayload2)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
-}
-
-func _$HostPromise_reject(_ reason: JSValue) throws(JSException) -> JSObject {
-    let (reasonKind, reasonPayload1, reasonPayload2) = reason.bridgeJSLowerParameter()
-    let ret = bjs_HostPromise_reject_static(reasonKind, reasonPayload1, reasonPayload2)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
-}
-
-func _$HostPromise_then(_ self: JSObject, _ success: JSObject) throws(JSException) -> JSObject {
-    let successValue = success.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostPromise_then(selfValue, successValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
-}
-
-func _$HostPromise_thenEither(_ self: JSObject, _ success: JSObject, _ failure: JSObject) throws(JSException) -> JSObject {
-    let failureValue = failure.bridgeJSLowerParameter()
-    let successValue = success.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostPromise_thenEither(selfValue, successValue, failureValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
-}
-
-func _$HostPromise_onFailure(_ self: JSObject, _ failure: JSObject) throws(JSException) -> JSObject {
-    let failureValue = failure.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostPromise_onFailure(selfValue, failureValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
-}
-
-func _$HostPromise_finally(_ self: JSObject, _ body: JSObject) throws(JSException) -> JSObject {
-    let bodyValue = body.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs_HostPromise_finally(selfValue, bodyValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSObject.bridgeJSLiftReturn(ret)
 }

@@ -36,7 +36,7 @@ private struct _Decoder: Decoder {
 
 private enum Object {
     static func keys(_ object: JSObject) -> [String] {
-        try! HostObject.keys(object)
+        try! _JSObject.keys(object)
     }
 }
 

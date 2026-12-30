@@ -64,7 +64,7 @@ final class JSPromiseTests: XCTestCase {
     }
 
     func testPromiseAndTimer() async throws {
-        let start = JSDate().valueOf()
+        let start = try JSDate.now()
         let timeoutMilliseconds = 5.0
         var timer: JSTimer?
 
@@ -80,7 +80,7 @@ final class JSPromiseTests: XCTestCase {
 
         await withCheckedContinuation { continuation in
             p3?.then { _ in
-                XCTAssertEqual(start + timeoutMilliseconds <= JSDate().valueOf(), true)
+                XCTAssertGreaterThanOrEqual(try! JSDate.now(), start + timeoutMilliseconds)
                 continuation.resume()
                 return JSValue.undefined
             }

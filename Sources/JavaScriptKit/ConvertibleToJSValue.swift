@@ -108,7 +108,7 @@ extension Dictionary: ConstructibleFromJSValue where Value: ConstructibleFromJSV
         guard
             let objectRef = value.object
         else { return nil }
-        let keys = try! HostObject.keys(objectRef)
+        let keys = try! _JSObject.keys(objectRef)
 
         var entries = [(String, Value)]()
         entries.reserveCapacity(keys.count)
@@ -169,7 +169,7 @@ extension Array: ConstructibleFromJSValue where Element: ConstructibleFromJSValu
     public static func construct(from value: JSValue) -> [Element]? {
         guard
             let objectRef = value.object,
-            try! HostArray.isArray(objectRef)
+            try! JSArray._isArray(objectRef)
         else { return nil }
 
         let count: Int = objectRef.length.fromJSValue()!

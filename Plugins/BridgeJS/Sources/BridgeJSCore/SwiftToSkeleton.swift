@@ -59,7 +59,7 @@ public final class SwiftToSkeleton {
         "public class JSObject {}",
         "public struct JSValue {}",
         "public struct JSException: Error {}",
-        "public class JSPromise {}",
+        "public struct JSPromise {}",
         "public struct JSUniqueRef: ~Copyable {}",
         "public class JSTypedArray<Traits> {}",
         "public typealias JSInt8Array = JSTypedArray<Int8>",

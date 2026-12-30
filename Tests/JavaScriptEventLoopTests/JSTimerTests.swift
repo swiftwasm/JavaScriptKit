@@ -18,7 +18,7 @@ final class JSTimerTests: XCTestCase {
         var count = 0.0
         let maxCount = 5.0
         var interval: JSTimer?
-        let start = JSDate().valueOf()
+        let start = try! JSDate.now()
         let timeoutMilliseconds = 5.0
 
         await withCheckedContinuation { continuation in
@@ -27,7 +27,7 @@ final class JSTimerTests: XCTestCase {
                 XCTAssertNotNil(interval)
                 // verify that at least `timeoutMilliseconds * count` passed since the `timeout`
                 // timer started
-                XCTAssertTrue(start + timeoutMilliseconds * count <= JSDate().valueOf())
+                XCTAssertGreaterThanOrEqual(try! JSDate.now(), start + timeoutMilliseconds * count)
 
                 guard count < maxCount else {
                     // stop the timer after `maxCount` reached
