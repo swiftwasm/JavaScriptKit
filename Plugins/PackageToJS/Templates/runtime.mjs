@@ -154,8 +154,44 @@ function dynamicCalls(memory, view) {
     };
 }
 
-function coreImports(memory) {
+// Capture each instance's exports lazily. Its imports exist before instantiation.
+function makeScheduler(exports$1) {
+    const microtask = () => exports$1().swjs_run_microtask();
+    const resume = () => exports$1().swjs_continue_job_drain();
+    let post;
+    let resolved;
     return {
+        enqueueMicrotask() {
+            if (typeof queueMicrotask === "function") {
+                queueMicrotask(microtask);
+            }
+            else {
+                (resolved !== null && resolved !== void 0 ? resolved : (resolved = Promise.resolve())).then(microtask);
+            }
+        },
+        continueJobDrain() {
+            post !== null && post !== void 0 ? post : (post = hostTaskScheduler(resume));
+            post();
+        },
+    };
+}
+function hostTaskScheduler(resume) {
+    const immediate = globalThis.setImmediate;
+    if (typeof immediate === "function")
+        return () => immediate(resume);
+    if (typeof MessageChannel === "function") {
+        const { port1, port2 } = new MessageChannel();
+        port2.onmessage = resume;
+        return () => port1.postMessage(undefined);
+    }
+    return () => setTimeout(resume, 0);
+}
+
+function coreImports(memory, exports$1) {
+    const scheduler = makeScheduler(exports$1);
+    return {
+        bjs_core_enqueueMicrotask: scheduler.enqueueMicrotask,
+        bjs_core_continueJobDrain: scheduler.continueJobDrain,
         bjs_core_getFullYear: (id) => numberResult(memory.getObject(id).getFullYear()),
         bjs_core_setFullYear: (id, arg0) => memory.getObject(id).setFullYear(arg0),
         bjs_core_getMonth: (id) => numberResult(memory.getObject(id).getMonth()),
@@ -200,6 +236,7 @@ function coreImports(memory) {
         bjs_core_then2: (id, arg0, arg1) => memory.retain(objectResult(memory
             .getObject(id)
             .then(memory.getObject(arg0), memory.getObject(arg1)))),
+        bjs_core_setTimeout2: (id, arg0, arg1) => memory.getObject(id).setTimeout(memory.getObject(arg0), arg1),
         bjs_core_length: (id) => numberResult(memory.getObject(id).length),
         bjs_core_byteLength: (id) => numberResult(memory.getObject(id).byteLength),
         bjs_core_message: (id) => memory.retain(stringResult(memory.getObject(id).message)),
@@ -439,7 +476,7 @@ class JSObjectSpace {
 
 class SwiftRuntime {
     constructor(options) {
-        this.version = 709;
+        this.version = 710;
         this.textDecoder = new TextDecoder("utf-8");
         this.textEncoder = new TextEncoder(); // Only support utf-8
         this.UnsafeEventLoopYield = UnsafeEventLoopYield;
@@ -695,7 +732,7 @@ class SwiftRuntime {
             broker = newBroker;
             return newBroker;
         };
-        const imports = coreImports(this.memory);
+        const imports = coreImports(this.memory, () => this.exports);
         const calls = dynamicCalls(this.memory, () => this.getDataView());
         return Object.assign(imports, calls, {
             swjs_set_prop: (ref, name, kind, payload1, payload2) => {

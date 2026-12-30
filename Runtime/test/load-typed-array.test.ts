@@ -14,7 +14,7 @@ function makeRuntime(): { runtime: SwiftRuntime; memory: WebAssembly.Memory } {
     runtime.setInstance({
         exports: {
             memory,
-            swjs_library_version: () => 709,
+            swjs_library_version: () => 710,
         },
     } as unknown as WebAssembly.Instance);
     return { runtime, memory };

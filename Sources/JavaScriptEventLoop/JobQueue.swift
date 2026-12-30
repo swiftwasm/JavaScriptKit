@@ -2,6 +2,7 @@
 // Jobs form runs, one per priority in descending order, FIFO within a run. The first job of each
 // run points to its last job, so an insert steps over whole runs.
 
+import JavaScriptKit
 import _Concurrency
 import _CJavaScriptEventLoop
 
@@ -66,7 +67,7 @@ extension JavaScriptEventLoop {
                     let elapsed = drainElapsed(since: start)
                     if elapsed >= yieldInterval {
                         // Keep `isSpinning` set so new jobs wait for the continuation.
-                        queueHostTask { self.runAllJobs() }
+                        core_continueJobDrain()
                         return
                     }
                     if elapsed * 4 < yieldInterval {

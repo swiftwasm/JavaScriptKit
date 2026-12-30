@@ -254,12 +254,7 @@ public final class WebWorkerTaskExecutor: TaskExecutor {
         }
 
         func scheduleRunWithinMacroTask() {
-            _ = JSObject.global.queueMicrotask!(
-                JSOneshotClosure { _ in
-                    self.run()
-                    return JSValue.undefined
-                }
-            )
+            JavaScriptEventLoop.scheduleMicrotask { self.run() }
         }
 
         /// Run the worker

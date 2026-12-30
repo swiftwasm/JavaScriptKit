@@ -60,8 +60,10 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     /// ```
     public var yieldInterval: Duration?
 
-    /// Continues a drain that stopped at ``yieldInterval``. Created lazily.
-    var hostTaskScheduler: ((@escaping () -> Void) -> Void)?
+    // Swift retains each callback until its own host microtask fires. Two stacks
+    // keep enqueue/dequeue amortized O(1) and release completed captures promptly.
+    private var incoming: [() -> Void] = []
+    private var ready: [() -> Void] = []
 
     #if hasFeature(Embedded)
     /// Cached `performance.now` used by ``yieldInterval`` in Embedded Swift.
@@ -103,30 +105,31 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     #endif
 
     private static func create() -> JavaScriptEventLoop {
-        let promise = JSPromise(resolver: { resolver -> Void in
-            resolver(.success(.undefined))
-        })
-        let setTimeout = JSObject.global.setTimeout.object!
-        let eventLoop = JavaScriptEventLoop(
-            queueTask: { job in
-                // TODO(katei): Should prefer `queueMicrotask` if available?
-                // We should measure if there is performance advantage.
-                promise.then { _ in
-                    job()
-                    return JSValue.undefined
-                }
-            },
+        JavaScriptEventLoop(
+            queueTask: scheduleMicrotask,
             setTimeout: { delay, job in
-                setTimeout(
-                    JSOneshotClosure { _ in
-                        job()
-                        return JSValue.undefined
-                    },
-                    delay
-                )
+                let callback = JSOneshotClosure { _ in
+                    job()
+                    return .undefined
+                }
+                core_setTimeout2(JSObject.global, callback.jsObject, delay)
             }
         )
-        return eventLoop
+    }
+
+    static func scheduleMicrotask(_ body: @escaping () -> Void) {
+        shared.incoming.append(body)
+        // One notification per callback preserves ordering with unrelated JS microtasks.
+        core_enqueueMicrotask()
+    }
+
+    fileprivate func runMicrotask() {
+        if ready.isEmpty {
+            swap(&ready, &incoming)
+            ready.reverse()
+        }
+        let callback = ready.removeLast()
+        callback()
     }
 
     private nonisolated(unsafe) static var didInstallGlobalExecutor = false
@@ -202,6 +205,18 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     public func asUnownedSerialExecutor() -> UnownedSerialExecutor {
         return UnownedSerialExecutor(ordinary: self)
     }
+}
+
+@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
+@_expose(wasm, "swjs_run_microtask")
+func _swjs_run_microtask() {
+    JavaScriptEventLoop.shared.runMicrotask()
+}
+
+@available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
+@_expose(wasm, "swjs_continue_job_drain")
+func _swjs_continue_job_drain() {
+    JavaScriptEventLoop.shared.runAllJobs()
 }
 
 @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)

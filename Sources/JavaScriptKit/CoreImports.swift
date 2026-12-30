@@ -2,6 +2,20 @@
 // swift-format-ignore-file
 
 #if arch(wasm32)
+@_extern(wasm, module: "javascript_kit", name: "bjs_core_enqueueMicrotask")
+package func core_enqueueMicrotask()
+#else
+package func core_enqueueMicrotask() { _onlyAvailableOnWasm() }
+#endif
+
+#if arch(wasm32)
+@_extern(wasm, module: "javascript_kit", name: "bjs_core_continueJobDrain")
+package func core_continueJobDrain()
+#else
+package func core_continueJobDrain() { _onlyAvailableOnWasm() }
+#endif
+
+#if arch(wasm32)
 @_extern(wasm, module: "javascript_kit", name: "bjs_core_getFullYear")
 private func bjs_core_getFullYear(_ id: Int32) -> Double
 #else
@@ -754,6 +768,24 @@ func core_then2(_ receiver: JSObject, _ arg0: JSObject, _ arg1: JSObject) -> JSO
     #endif
     return withExtendedLifetime((receiver, arg0, arg1)) {
         JSObject.bridgeJSLiftReturn(bjs_core_then2(receiver.bridgeJSLowerParameter(), arg0.bridgeJSLowerParameter(), arg1.bridgeJSLowerParameter()))
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "javascript_kit", name: "bjs_core_setTimeout2")
+private func bjs_core_setTimeout2(_ id: Int32, _ arg0: Int32, _ arg1: Double) -> Void
+#else
+private func bjs_core_setTimeout2(_ id: Int32, _ arg0: Int32, _ arg1: Double) -> Void { _onlyAvailableOnWasm() }
+#endif
+
+package func core_setTimeout2(_ receiver: JSObject, _ arg0: JSObject, _ arg1: Double) -> Void {
+    receiver.assertOnOwnerThread(hint: "setTimeout")
+    #if Tracing
+    let end = JSTracingHooks.beginJSCall(.method(receiver: receiver, methodName: "setTimeout", arguments: [arg0.jsValue, arg1.jsValue]))
+    defer { end?() }
+    #endif
+    return withExtendedLifetime((receiver, arg0, arg1)) {
+        bjs_core_setTimeout2(receiver.bridgeJSLowerParameter(), arg0.bridgeJSLowerParameter(), arg1.bridgeJSLowerParameter())
     }
 }
 

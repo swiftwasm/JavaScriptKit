@@ -42,7 +42,7 @@ export class SwiftRuntime {
     private readonly memory: JSObjectSpace;
     private _closureDeallocator: SwiftClosureDeallocator | null;
     private options: SwiftRuntimeOptions;
-    private version: number = 709;
+    private version: number = 710;
 
     private textDecoder = new TextDecoder("utf-8");
     private textEncoder = new TextEncoder(); // Only support utf-8
@@ -384,7 +384,7 @@ export class SwiftRuntime {
             broker = newBroker;
             return newBroker;
         };
-        const imports = coreImports(this.memory);
+        const imports = coreImports(this.memory, () => this.exports);
         const calls = dynamicCalls(this.memory, () => this.getDataView());
         return Object.assign(imports, calls, {
             swjs_set_prop: (

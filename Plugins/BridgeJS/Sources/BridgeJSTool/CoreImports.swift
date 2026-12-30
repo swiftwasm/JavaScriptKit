@@ -13,10 +13,29 @@ enum CoreImports {
             header + """
                 import type { JSObjectSpace } from "./object-heap.js";
 
-                export function coreImports(memory: JSObjectSpace) {
+                import { makeScheduler } from "./scheduler.js";
+                import type { ExportedFunctions } from "./types.js";
+
+                export function coreImports(memory: JSObjectSpace, exports: () => ExportedFunctions) {
+                    const scheduler = makeScheduler(exports);
                     return {
 
                 """
+
+        // Scheduler notifications carry no payload. Swift owns the pending work.
+        for name in ["enqueueMicrotask", "continueJobDrain"] {
+            swift += """
+
+                #if arch(wasm32)
+                @_extern(wasm, module: "javascript_kit", name: "bjs_core_\(name)")
+                package func core_\(name)()
+                #else
+                package func core_\(name)() { _onlyAvailableOnWasm() }
+                #endif
+
+                """
+            js += "        bjs_core_\(name): scheduler.\(name),\n"
+        }
 
         func emit(_ name: String, _ result: BridgeType, property: Bool = false, arguments: [BridgeType] = []) {
             let suffix = arguments.count > 1 ? String(arguments.count) : ""
@@ -72,7 +91,7 @@ enum CoreImports {
                 \(signature) { _onlyAvailableOnWasm() }
                 #endif
 
-                func core_\(name)\(suffix)(_ receiver: JSObject\(parameter)) -> \(returnType) {
+                \(name == "setTimeout" ? "package " : "")func core_\(name)\(suffix)(_ receiver: JSObject\(parameter)) -> \(returnType) {
                     receiver.assertOnOwnerThread(hint: "\(name)")
                     #if Tracing
                     let end = JSTracingHooks.beginJSCall(\(trace))
@@ -102,6 +121,7 @@ enum CoreImports {
             emit(name, .jsObject(nil), arguments: [.jsObject(nil)])
         }
         emit("then", .jsObject(nil), arguments: [.jsObject(nil), .jsObject(nil)])
+        emit("setTimeout", .void, arguments: [.jsObject(nil), .double])
         emit("length", .double, property: true)
         emit("byteLength", .double, property: true)
         for name in ["message", "name"] { emit(name, .string, property: true) }

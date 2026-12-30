@@ -5,8 +5,12 @@ import { JSObjectSpace } from "../src/object-heap.js";
 test("core imports use the receiver and the instance's own heap", () => {
     const first = new JSObjectSpace();
     const second = new JSObjectSpace();
-    const a = coreImports(first);
-    const b = coreImports(second);
+    const a = coreImports(first, () => {
+        throw Error("unexpected scheduler callback");
+    });
+    const b = coreImports(second, () => {
+        throw Error("unexpected scheduler callback");
+    });
     const receiver = {
         year: 1999,
         getFullYear() {
@@ -23,7 +27,9 @@ test("core imports use the receiver and the instance's own heap", () => {
 
 test("core imports preserve thrown values and reject coercion", () => {
     const heap = new JSObjectSpace();
-    const imports = coreImports(heap);
+    const imports = coreImports(heap, () => {
+        throw Error("unexpected scheduler callback");
+    });
     const id = heap.retain({
         get length() {
             throw new Error("getter");
