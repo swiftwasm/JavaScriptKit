@@ -6,28 +6,29 @@ private var Symbol: JSObject { _Symbol.wrappedValue }
 /// A wrapper around [the JavaScript `Symbol`
 /// class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
 /// that exposes its properties in a type-safe and Swifty way.
-public class JSSymbol: JSObject {
-    public var jsObject: JSObject { self }
-    public var name: String? { self["description"].string }
+public struct JSSymbol: JSValueCompatible, Equatable, CustomStringConvertible {
+    public let jsObject: JSObject
+
+    public static func construct(from value: JSValue) -> Self? { value.symbol }
+
+    public var description: String { jsObject.description }
+
+    internal init(id: JavaScriptObjectRef) {
+        self.init(JSUniqueRef(adopting: id))
+    }
+
+    public var name: String? { jsObject["description"].string }
 
     public init(_ description: JSString) {
-        // can’t do `self =` so we have to get the ID manually
-        let result = Symbol.invokeNonThrowingJSFunction(arguments: [description.jsValue])
-        precondition(result.kind == .symbol)
-        super.init(JSUniqueRef(adopting: result.payload1))
+        self = Symbol(description).symbol!
     }
     @_disfavoredOverload
-    public convenience init(_ description: String) {
+    public init(_ description: String) {
         self.init(JSString(description))
     }
 
-    override public init(_ ref: consuming JSUniqueRef) {
-        super.init(ref)
-    }
-
-    @available(*, unavailable, message: "JSSymbol does not support dictionary literal initialization")
-    public required init(dictionaryLiteral elements: (String, JSValue)...) {
-        fatalError("JSSymbol does not support dictionary literal initialization")
+    public init(_ ref: consuming JSUniqueRef) {
+        jsObject = JSObject(ref)
     }
 
     public static func `for`(key: JSString) -> JSSymbol {
@@ -48,7 +49,7 @@ public class JSSymbol: JSObject {
         Symbol.keyFor!(symbol).string
     }
 
-    override public var jsValue: JSValue {
+    public var jsValue: JSValue {
         .symbol(self)
     }
 }

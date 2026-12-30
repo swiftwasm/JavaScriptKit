@@ -243,8 +243,8 @@ class JavaScriptKitTests: XCTestCase {
         let bigInt: JSValue = js.bi
 
         XCTAssertNotNil(JSObject.construct(from: object))
-        XCTAssertEqual(JSObject.construct(from: symbol).map { $0 is JSSymbol }, .some(true))
-        XCTAssertEqual(JSObject.construct(from: bigInt).map { $0 is JSBigInt }, .some(true))
+        XCTAssertNil(JSObject.construct(from: symbol))
+        XCTAssertNil(JSObject.construct(from: bigInt))
 
         XCTAssertNil(JSSymbol.construct(from: object))
         XCTAssertNil(JSSymbol.construct(from: function))

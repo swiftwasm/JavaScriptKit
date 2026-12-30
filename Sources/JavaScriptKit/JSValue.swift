@@ -291,7 +291,7 @@ public func getJSValue(this: JSObject, symbol: JSSymbol) -> JSValue {
     var rawValue = RawJSValue()
     let rawBitPattern = swjs_get_prop(
         this.id,
-        symbol.id,
+        symbol.jsObject.id,
         &rawValue.payload1,
         &rawValue.payload2
     )
@@ -301,7 +301,7 @@ public func getJSValue(this: JSObject, symbol: JSSymbol) -> JSValue {
 
 public func setJSValue(this: JSObject, symbol: JSSymbol, value: JSValue) {
     value.withRawJSValue { rawValue in
-        swjs_set_prop(this.id, symbol.id, rawValue.kind, rawValue.payload1, rawValue.payload2)
+        swjs_set_prop(this.id, symbol.jsObject.id, rawValue.kind, rawValue.payload1, rawValue.payload2)
     }
 }
 

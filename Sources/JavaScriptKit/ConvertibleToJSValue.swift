@@ -246,10 +246,10 @@ extension JSValue {
             payload1 = 0
         case .symbol(let symbolRef):
             kind = .symbol
-            payload1 = JavaScriptPayload1(symbolRef.id)
+            payload1 = JavaScriptPayload1(symbolRef.jsObject.id)
         case .bigInt(let bigIntRef):
             kind = .bigInt
-            payload1 = JavaScriptPayload1(bigIntRef.id)
+            payload1 = JavaScriptPayload1(bigIntRef.jsObject.id)
         }
         return RawJSValue(kind: kind, payload1: payload1, payload2: payload2)
     }

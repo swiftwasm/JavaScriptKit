@@ -297,20 +297,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     }
 
     public static func construct(from value: JSValue) -> Self? {
-        switch value.storage {
-        case .boolean,
-            .string,
-            .number,
-            .null,
-            .undefined:
-            return nil
-        case .object(let object):
-            return object as? Self
-        case .symbol(let symbol):
-            return symbol as? Self
-        case .bigInt(let bigInt):
-            return bigInt as? Self
-        }
+        value.object as? Self
     }
 
     public var jsValue: JSValue {
