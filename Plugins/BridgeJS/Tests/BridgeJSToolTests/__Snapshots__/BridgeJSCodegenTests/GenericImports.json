@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_GenericImportBox_init",
+          "abiName" : "bjs_10TestModule_GenericImportBox_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -30,7 +30,7 @@
         "isFinal" : true,
         "methods" : [
           {
-            "abiName" : "bjs_GenericImportBox_get",
+            "abiName" : "bjs_10TestModule_GenericImportBox_get",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -55,6 +55,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "value",
             "type" : {
               "integer" : {
@@ -246,6 +247,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "x",
             "type" : {
               "integer" : {
@@ -259,6 +261,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "y",
             "type" : {
               "integer" : {

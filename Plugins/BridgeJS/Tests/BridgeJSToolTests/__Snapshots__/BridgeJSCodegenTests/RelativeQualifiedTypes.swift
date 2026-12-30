@@ -19,7 +19,7 @@ extension Library.Shelf: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Library_Shelf")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Library_Shelf")
 fileprivate func _bjs_struct_lower_Library_Shelf_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Library_Shelf_extern(_ objectId: Int32) -> Void {
@@ -31,7 +31,7 @@ fileprivate func _bjs_struct_lower_Library_Shelf_extern(_ objectId: Int32) -> Vo
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Library_Shelf")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Library_Shelf")
 fileprivate func _bjs_struct_lift_Library_Shelf_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Library_Shelf_extern() -> Int32 {
@@ -65,7 +65,7 @@ extension Library.Shelf.Divider: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Library_Shelf_Divider")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Library_Shelf_Divider")
 fileprivate func _bjs_struct_lower_Library_Shelf_Divider_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Library_Shelf_Divider_extern(_ objectId: Int32) -> Void {
@@ -77,7 +77,7 @@ fileprivate func _bjs_struct_lower_Library_Shelf_Divider_extern(_ objectId: Int3
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Library_Shelf_Divider")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Library_Shelf_Divider")
 fileprivate func _bjs_struct_lift_Library_Shelf_Divider_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Library_Shelf_Divider_extern() -> Int32 {
@@ -88,9 +88,9 @@ fileprivate func _bjs_struct_lift_Library_Shelf_Divider_extern() -> Int32 {
     return _bjs_struct_lift_Library_Shelf_Divider_extern()
 }
 
-@_expose(wasm, "bjs_Library_Shelf_Divider_init")
-@_cdecl("bjs_Library_Shelf_Divider_init")
-public func _bjs_Library_Shelf_Divider_init(_ slot: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_Shelf_Divider_init")
+@_cdecl("bjs_10TestModule_Library_Shelf_Divider_init")
+public func _bjs_10TestModule_Library_Shelf_Divider_init(_ slot: Int32) -> Void {
     #if arch(wasm32)
     let slot = Int.bridgeJSLiftParameter(slot)
     let ret = Library.Shelf.Divider(slot: slot)
@@ -121,7 +121,7 @@ extension Outer.Inner: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Outer_Inner")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Outer_Inner")
 fileprivate func _bjs_struct_lower_Outer_Inner_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Outer_Inner_extern(_ objectId: Int32) -> Void {
@@ -133,7 +133,7 @@ fileprivate func _bjs_struct_lower_Outer_Inner_extern(_ objectId: Int32) -> Void
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Outer_Inner")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Outer_Inner")
 fileprivate func _bjs_struct_lift_Outer_Inner_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Outer_Inner_extern() -> Int32 {
@@ -144,9 +144,9 @@ fileprivate func _bjs_struct_lift_Outer_Inner_extern() -> Int32 {
     return _bjs_struct_lift_Outer_Inner_extern()
 }
 
-@_expose(wasm, "bjs_Outer_Inner_init")
-@_cdecl("bjs_Outer_Inner_init")
-public func _bjs_Outer_Inner_init() -> Void {
+@_expose(wasm, "bjs_10TestModule_Outer_Inner_init")
+@_cdecl("bjs_10TestModule_Outer_Inner_init")
+public func _bjs_10TestModule_Outer_Inner_init() -> Void {
     #if arch(wasm32)
     let ret = Outer.Inner()
     return ret.bridgeJSLowerReturn()
@@ -155,9 +155,9 @@ public func _bjs_Outer_Inner_init() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Outer_Inner_marker")
-@_cdecl("bjs_Outer_Inner_marker")
-public func _bjs_Outer_Inner_marker() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Outer_Inner_marker")
+@_cdecl("bjs_10TestModule_Outer_Inner_marker")
+public func _bjs_10TestModule_Outer_Inner_marker() -> Int32 {
     #if arch(wasm32)
     let _self = Outer.Inner.bridgeJSLiftParameter()
     let ret = _self.marker()
@@ -188,7 +188,7 @@ extension Outer.Inner.Outer: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Outer_Inner_Outer")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Outer_Inner_Outer")
 fileprivate func _bjs_struct_lower_Outer_Inner_Outer_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Outer_Inner_Outer_extern(_ objectId: Int32) -> Void {
@@ -200,7 +200,7 @@ fileprivate func _bjs_struct_lower_Outer_Inner_Outer_extern(_ objectId: Int32) -
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Outer_Inner_Outer")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Outer_Inner_Outer")
 fileprivate func _bjs_struct_lift_Outer_Inner_Outer_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Outer_Inner_Outer_extern() -> Int32 {
@@ -232,7 +232,7 @@ extension Outer.Inner.Outer.Inner: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Outer_Inner_Outer_Inner")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Outer_Inner_Outer_Inner")
 fileprivate func _bjs_struct_lower_Outer_Inner_Outer_Inner_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Outer_Inner_Outer_Inner_extern(_ objectId: Int32) -> Void {
@@ -244,7 +244,7 @@ fileprivate func _bjs_struct_lower_Outer_Inner_Outer_Inner_extern(_ objectId: In
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Outer_Inner_Outer_Inner")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Outer_Inner_Outer_Inner")
 fileprivate func _bjs_struct_lift_Outer_Inner_Outer_Inner_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Outer_Inner_Outer_Inner_extern() -> Int32 {
@@ -255,9 +255,9 @@ fileprivate func _bjs_struct_lift_Outer_Inner_Outer_Inner_extern() -> Int32 {
     return _bjs_struct_lift_Outer_Inner_Outer_Inner_extern()
 }
 
-@_expose(wasm, "bjs_Outer_Inner_Outer_Inner_init")
-@_cdecl("bjs_Outer_Inner_Outer_Inner_init")
-public func _bjs_Outer_Inner_Outer_Inner_init() -> Void {
+@_expose(wasm, "bjs_10TestModule_Outer_Inner_Outer_Inner_init")
+@_cdecl("bjs_10TestModule_Outer_Inner_Outer_Inner_init")
+public func _bjs_10TestModule_Outer_Inner_Outer_Inner_init() -> Void {
     #if arch(wasm32)
     let ret = Outer.Inner.Outer.Inner()
     return ret.bridgeJSLowerReturn()
@@ -266,9 +266,9 @@ public func _bjs_Outer_Inner_Outer_Inner_init() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Library_init")
-@_cdecl("bjs_Library_init")
-public func _bjs_Library_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Library_init")
+@_cdecl("bjs_10TestModule_Library_init")
+public func _bjs_10TestModule_Library_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Library()
     return ret.bridgeJSLowerReturn()
@@ -277,9 +277,9 @@ public func _bjs_Library_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Library_divider")
-@_cdecl("bjs_Library_divider")
-public func _bjs_Library_divider(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_divider")
+@_cdecl("bjs_10TestModule_Library_divider")
+public func _bjs_10TestModule_Library_divider(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Library.Shelf.Divider.bridgeJSLiftParameter()
     let _self = Library.bridgeJSLiftParameter(_self)
@@ -290,9 +290,9 @@ public func _bjs_Library_divider(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Library_deinit")
-@_cdecl("bjs_Library_deinit")
-public func _bjs_Library_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_deinit")
+@_cdecl("bjs_10TestModule_Library_deinit")
+public func _bjs_10TestModule_Library_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Library>.fromOpaque(pointer).release()
     #else
@@ -321,9 +321,9 @@ fileprivate func _bjs_Library_wrap_extern(_ pointer: UnsafeMutableRawPointer) ->
     return _bjs_Library_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Outer_init")
-@_cdecl("bjs_Outer_init")
-public func _bjs_Outer_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Outer_init")
+@_cdecl("bjs_10TestModule_Outer_init")
+public func _bjs_10TestModule_Outer_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Outer()
     return ret.bridgeJSLowerReturn()
@@ -332,9 +332,9 @@ public func _bjs_Outer_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Outer_deinit")
-@_cdecl("bjs_Outer_deinit")
-public func _bjs_Outer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Outer_deinit")
+@_cdecl("bjs_10TestModule_Outer_deinit")
+public func _bjs_10TestModule_Outer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Outer>.fromOpaque(pointer).release()
     #else

@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_IdentityTestSubject_init",
+          "abiName" : "bjs_21BridgeJSIdentityTests_IdentityTestSubject_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -35,6 +35,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSIdentityTests",
             "name" : "value",
             "type" : {
               "integer" : {
@@ -48,6 +49,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSIdentityTests",
             "name" : "currentValue",
             "type" : {
               "integer" : {
@@ -63,7 +65,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_RetainLeakSubject_init",
+          "abiName" : "bjs_21BridgeJSIdentityTests_RetainLeakSubject_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -92,6 +94,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSIdentityTests",
             "name" : "tag",
             "type" : {
               "integer" : {
@@ -107,7 +110,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_ArrayIdentityElement_init",
+          "abiName" : "bjs_21BridgeJSIdentityTests_ArrayIdentityElement_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -136,6 +139,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSIdentityTests",
             "name" : "tag",
             "type" : {
               "integer" : {
@@ -156,7 +160,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_getSharedSubject",
+        "abiName" : "bjs_21BridgeJSIdentityTests_getSharedSubject",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -173,7 +177,7 @@
         }
       },
       {
-        "abiName" : "bjs_resetSharedSubject",
+        "abiName" : "bjs_21BridgeJSIdentityTests_resetSharedSubject",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -190,7 +194,7 @@
         }
       },
       {
-        "abiName" : "bjs_getRetainLeakSubject",
+        "abiName" : "bjs_21BridgeJSIdentityTests_getRetainLeakSubject",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -207,7 +211,7 @@
         }
       },
       {
-        "abiName" : "bjs_resetRetainLeakSubject",
+        "abiName" : "bjs_21BridgeJSIdentityTests_resetRetainLeakSubject",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -224,7 +228,7 @@
         }
       },
       {
-        "abiName" : "bjs_getRetainLeakDeinits",
+        "abiName" : "bjs_21BridgeJSIdentityTests_getRetainLeakDeinits",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -244,7 +248,7 @@
         }
       },
       {
-        "abiName" : "bjs_resetRetainLeakDeinits",
+        "abiName" : "bjs_21BridgeJSIdentityTests_resetRetainLeakDeinits",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -261,7 +265,7 @@
         }
       },
       {
-        "abiName" : "bjs_setupArrayPool",
+        "abiName" : "bjs_21BridgeJSIdentityTests_setupArrayPool",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -289,7 +293,7 @@
         }
       },
       {
-        "abiName" : "bjs_getArrayPool",
+        "abiName" : "bjs_21BridgeJSIdentityTests_getArrayPool",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -310,7 +314,7 @@
         }
       },
       {
-        "abiName" : "bjs_getArrayPoolElement",
+        "abiName" : "bjs_21BridgeJSIdentityTests_getArrayPoolElement",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -343,7 +347,7 @@
         }
       },
       {
-        "abiName" : "bjs_getArrayPoolDeinits",
+        "abiName" : "bjs_21BridgeJSIdentityTests_getArrayPoolDeinits",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -363,7 +367,7 @@
         }
       },
       {
-        "abiName" : "bjs_resetArrayPoolDeinits",
+        "abiName" : "bjs_21BridgeJSIdentityTests_resetArrayPoolDeinits",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -380,7 +384,7 @@
         }
       },
       {
-        "abiName" : "bjs_clearArrayPool",
+        "abiName" : "bjs_21BridgeJSIdentityTests_clearArrayPool",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

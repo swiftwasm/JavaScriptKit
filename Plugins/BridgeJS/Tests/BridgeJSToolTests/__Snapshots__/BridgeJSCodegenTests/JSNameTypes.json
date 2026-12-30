@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_SwiftBox_init",
+          "abiName" : "bjs_10TestModule_SwiftBox_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -20,7 +20,7 @@
         "jsName" : "PublicBox",
         "methods" : [
           {
-            "abiName" : "bjs_SwiftBox_copy",
+            "abiName" : "bjs_10TestModule_SwiftBox_copy",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -76,7 +76,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_renamedChoice",
+        "abiName" : "bjs_10TestModule_renamedChoice",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

@@ -21,7 +21,7 @@ extension Catalog.Entry: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Catalog_Entry")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Catalog_Entry")
 fileprivate func _bjs_struct_lower_Catalog_Entry_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Catalog_Entry_extern(_ objectId: Int32) -> Void {
@@ -33,7 +33,7 @@ fileprivate func _bjs_struct_lower_Catalog_Entry_extern(_ objectId: Int32) -> Vo
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Catalog_Entry")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Catalog_Entry")
 fileprivate func _bjs_struct_lift_Catalog_Entry_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Catalog_Entry_extern() -> Int32 {
@@ -44,9 +44,9 @@ fileprivate func _bjs_struct_lift_Catalog_Entry_extern() -> Int32 {
     return _bjs_struct_lift_Catalog_Entry_extern()
 }
 
-@_expose(wasm, "bjs_Catalog_Entry_init")
-@_cdecl("bjs_Catalog_Entry_init")
-public func _bjs_Catalog_Entry_init(_ titleBytes: Int32, _ titleLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Catalog_Entry_init")
+@_cdecl("bjs_10TestModule_Catalog_Entry_init")
+public func _bjs_10TestModule_Catalog_Entry_init(_ titleBytes: Int32, _ titleLength: Int32) -> Void {
     #if arch(wasm32)
     let title = String.bridgeJSLiftParameter(titleBytes, titleLength)
     let ret = Catalog.Entry(title: title)
@@ -79,7 +79,7 @@ extension Entry: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Entry")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Entry")
 fileprivate func _bjs_struct_lower_Entry_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Entry_extern(_ objectId: Int32) -> Void {
@@ -91,7 +91,7 @@ fileprivate func _bjs_struct_lower_Entry_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Entry")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Entry")
 fileprivate func _bjs_struct_lift_Entry_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Entry_extern() -> Int32 {
@@ -102,9 +102,9 @@ fileprivate func _bjs_struct_lift_Entry_extern() -> Int32 {
     return _bjs_struct_lift_Entry_extern()
 }
 
-@_expose(wasm, "bjs_Entry_init")
-@_cdecl("bjs_Entry_init")
-public func _bjs_Entry_init(_ identifier: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Entry_init")
+@_cdecl("bjs_10TestModule_Entry_init")
+public func _bjs_10TestModule_Entry_init(_ identifier: Int32) -> Void {
     #if arch(wasm32)
     let identifier = Int.bridgeJSLiftParameter(identifier)
     let ret = Entry(identifier: identifier)
@@ -114,9 +114,9 @@ public func _bjs_Entry_init(_ identifier: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_takeEntry")
-@_cdecl("bjs_takeEntry")
-public func _bjs_takeEntry() -> Void {
+@_expose(wasm, "bjs_10TestModule_takeEntry")
+@_cdecl("bjs_10TestModule_takeEntry")
+public func _bjs_10TestModule_takeEntry() -> Void {
     #if arch(wasm32)
     let entry = Entry.bridgeJSLiftParameter()
     let ret = takeEntry(_: entry)
@@ -126,9 +126,9 @@ public func _bjs_takeEntry() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_takeCatalogEntry")
-@_cdecl("bjs_takeCatalogEntry")
-public func _bjs_takeCatalogEntry() -> Void {
+@_expose(wasm, "bjs_10TestModule_takeCatalogEntry")
+@_cdecl("bjs_10TestModule_takeCatalogEntry")
+public func _bjs_10TestModule_takeCatalogEntry() -> Void {
     #if arch(wasm32)
     let entry = Catalog.Entry.bridgeJSLiftParameter()
     let ret = takeCatalogEntry(_: entry)

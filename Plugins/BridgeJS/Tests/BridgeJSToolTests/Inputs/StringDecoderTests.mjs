@@ -12,7 +12,7 @@ const imports = {};
 bridge.addImports(imports, {});
 let words;
 function instance(memory) {
-    return { exports: { memory, bjs_checkString: () => imports.bjs.swift_js_return_string(...words) } };
+    return { exports: { memory, bjs_10TestModule_checkString: () => imports.bjs.swift_js_return_string(...words) } };
 }
 let memory = new WebAssembly.Memory({ initial: 40, maximum: 41, shared });
 let wasm = instance(memory);

@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Account_init",
+          "abiName" : "bjs_10TestModule_Account_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -26,7 +26,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Account_describe",
+            "abiName" : "bjs_10TestModule_Account_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -48,6 +48,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -58,6 +59,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "role",
             "type" : {
               "rawValueEnum" : {
@@ -69,6 +71,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "defaultRole",
             "staticContext" : {
               "className" : {
@@ -128,7 +131,7 @@
     "structs" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Account_Credentials_init",
+          "abiName" : "bjs_10TestModule_Account_Credentials_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -148,7 +151,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Account_Credentials_static_empty",
+            "abiName" : "bjs_10TestModule_Account_Credentials_static_empty",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -178,6 +181,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "token",
             "namespace" : [
               "Account"
@@ -191,6 +195,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "maxLength",
             "staticContext" : {
               "structName" : {

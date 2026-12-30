@@ -1059,9 +1059,9 @@ extension Result: _BridgedSwiftAssociatedValueEnum {
 extension Priority: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
 }
 
-@_expose(wasm, "bjs_processDelegates")
-@_cdecl("bjs_processDelegates")
-public func _bjs_processDelegates() -> Void {
+@_expose(wasm, "bjs_10TestModule_processDelegates")
+@_cdecl("bjs_10TestModule_processDelegates")
+public func _bjs_10TestModule_processDelegates() -> Void {
     #if arch(wasm32)
     let delegates = [AnyMyViewControllerDelegate].bridgeJSStackPop()
     let ret = processDelegates(_: delegates)
@@ -1074,9 +1074,9 @@ public func _bjs_processDelegates() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processDelegatesByName")
-@_cdecl("bjs_processDelegatesByName")
-public func _bjs_processDelegatesByName() -> Void {
+@_expose(wasm, "bjs_10TestModule_processDelegatesByName")
+@_cdecl("bjs_10TestModule_processDelegatesByName")
+public func _bjs_10TestModule_processDelegatesByName() -> Void {
     #if arch(wasm32)
     let delegates = [String: AnyMyViewControllerDelegate].bridgeJSLiftParameter()
     let ret = processDelegatesByName(_: delegates)
@@ -1090,9 +1090,9 @@ public func _bjs_processDelegatesByName() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Helper_init")
-@_cdecl("bjs_Helper_init")
-public func _bjs_Helper_init(_ value: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Helper_init")
+@_cdecl("bjs_10TestModule_Helper_init")
+public func _bjs_10TestModule_Helper_init(_ value: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = Helper(value: value)
@@ -1102,9 +1102,9 @@ public func _bjs_Helper_init(_ value: Int32) -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Helper_increment")
-@_cdecl("bjs_Helper_increment")
-public func _bjs_Helper_increment(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Helper_increment")
+@_cdecl("bjs_10TestModule_Helper_increment")
+public func _bjs_10TestModule_Helper_increment(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Helper.bridgeJSLiftParameter(_self)
     _self.increment()
@@ -1113,9 +1113,9 @@ public func _bjs_Helper_increment(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Helper_value_get")
-@_cdecl("bjs_Helper_value_get")
-public func _bjs_Helper_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Helper_value_get")
+@_cdecl("bjs_10TestModule_Helper_value_get")
+public func _bjs_10TestModule_Helper_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = Helper.bridgeJSLiftParameter(_self)
     let ret = _self.value
@@ -1125,9 +1125,9 @@ public func _bjs_Helper_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_Helper_value_set")
-@_cdecl("bjs_Helper_value_set")
-public func _bjs_Helper_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Helper_value_set")
+@_cdecl("bjs_10TestModule_Helper_value_set")
+public func _bjs_10TestModule_Helper_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = Helper.bridgeJSLiftParameter(_self)
@@ -1137,9 +1137,9 @@ public func _bjs_Helper_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int
     #endif
 }
 
-@_expose(wasm, "bjs_Helper_deinit")
-@_cdecl("bjs_Helper_deinit")
-public func _bjs_Helper_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Helper_deinit")
+@_cdecl("bjs_10TestModule_Helper_deinit")
+public func _bjs_10TestModule_Helper_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Helper>.fromOpaque(pointer).release()
     #else
@@ -1168,9 +1168,9 @@ fileprivate func _bjs_Helper_wrap_extern(_ pointer: UnsafeMutableRawPointer) -> 
     return _bjs_Helper_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_MyViewController_init")
-@_cdecl("bjs_MyViewController_init")
-public func _bjs_MyViewController_init(_ delegate: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_MyViewController_init")
+@_cdecl("bjs_10TestModule_MyViewController_init")
+public func _bjs_10TestModule_MyViewController_init(_ delegate: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let delegate = AnyMyViewControllerDelegate.bridgeJSLiftParameter(delegate)
     let ret = MyViewController(delegate: delegate)
@@ -1180,9 +1180,9 @@ public func _bjs_MyViewController_init(_ delegate: Int32) -> UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_triggerEvent")
-@_cdecl("bjs_MyViewController_triggerEvent")
-public func _bjs_MyViewController_triggerEvent(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_MyViewController_triggerEvent")
+@_cdecl("bjs_10TestModule_MyViewController_triggerEvent")
+public func _bjs_10TestModule_MyViewController_triggerEvent(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
     _self.triggerEvent()
@@ -1191,9 +1191,9 @@ public func _bjs_MyViewController_triggerEvent(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_updateValue")
-@_cdecl("bjs_MyViewController_updateValue")
-public func _bjs_MyViewController_updateValue(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_MyViewController_updateValue")
+@_cdecl("bjs_10TestModule_MyViewController_updateValue")
+public func _bjs_10TestModule_MyViewController_updateValue(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
@@ -1203,9 +1203,9 @@ public func _bjs_MyViewController_updateValue(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_updateCount")
-@_cdecl("bjs_MyViewController_updateCount")
-public func _bjs_MyViewController_updateCount(_ _self: UnsafeMutableRawPointer, _ count: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MyViewController_updateCount")
+@_cdecl("bjs_10TestModule_MyViewController_updateCount")
+public func _bjs_10TestModule_MyViewController_updateCount(_ _self: UnsafeMutableRawPointer, _ count: Int32) -> Int32 {
     #if arch(wasm32)
     let count = Int.bridgeJSLiftParameter(count)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
@@ -1216,9 +1216,9 @@ public func _bjs_MyViewController_updateCount(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_updateLabel")
-@_cdecl("bjs_MyViewController_updateLabel")
-public func _bjs_MyViewController_updateLabel(_ _self: UnsafeMutableRawPointer, _ prefixBytes: Int32, _ prefixLength: Int32, _ suffixBytes: Int32, _ suffixLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_MyViewController_updateLabel")
+@_cdecl("bjs_10TestModule_MyViewController_updateLabel")
+public func _bjs_10TestModule_MyViewController_updateLabel(_ _self: UnsafeMutableRawPointer, _ prefixBytes: Int32, _ prefixLength: Int32, _ suffixBytes: Int32, _ suffixLength: Int32) -> Void {
     #if arch(wasm32)
     let suffix = String.bridgeJSLiftParameter(suffixBytes, suffixLength)
     let prefix = String.bridgeJSLiftParameter(prefixBytes, prefixLength)
@@ -1229,9 +1229,9 @@ public func _bjs_MyViewController_updateLabel(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_checkEvenCount")
-@_cdecl("bjs_MyViewController_checkEvenCount")
-public func _bjs_MyViewController_checkEvenCount(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MyViewController_checkEvenCount")
+@_cdecl("bjs_10TestModule_MyViewController_checkEvenCount")
+public func _bjs_10TestModule_MyViewController_checkEvenCount(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
     let ret = _self.checkEvenCount()
@@ -1241,9 +1241,9 @@ public func _bjs_MyViewController_checkEvenCount(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_sendHelper")
-@_cdecl("bjs_MyViewController_sendHelper")
-public func _bjs_MyViewController_sendHelper(_ _self: UnsafeMutableRawPointer, _ helper: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_MyViewController_sendHelper")
+@_cdecl("bjs_10TestModule_MyViewController_sendHelper")
+public func _bjs_10TestModule_MyViewController_sendHelper(_ _self: UnsafeMutableRawPointer, _ helper: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let helper = Helper.bridgeJSLiftParameter(helper)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
@@ -1253,9 +1253,9 @@ public func _bjs_MyViewController_sendHelper(_ _self: UnsafeMutableRawPointer, _
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_validateValue")
-@_cdecl("bjs_MyViewController_validateValue")
-public func _bjs_MyViewController_validateValue(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MyViewController_validateValue")
+@_cdecl("bjs_10TestModule_MyViewController_validateValue")
+public func _bjs_10TestModule_MyViewController_validateValue(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
@@ -1280,9 +1280,9 @@ public func _bjs_MyViewController_validateValue(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_loadLabel")
-@_cdecl("bjs_MyViewController_loadLabel")
-public func _bjs_MyViewController_loadLabel(_ _self: UnsafeMutableRawPointer, _ keyBytes: Int32, _ keyLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MyViewController_loadLabel")
+@_cdecl("bjs_10TestModule_MyViewController_loadLabel")
+public func _bjs_10TestModule_MyViewController_loadLabel(_ _self: UnsafeMutableRawPointer, _ keyBytes: Int32, _ keyLength: Int32) -> Int32 {
     #if arch(wasm32)
     let key = String.bridgeJSLiftParameter(keyBytes, keyLength)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
@@ -1294,9 +1294,9 @@ public func _bjs_MyViewController_loadLabel(_ _self: UnsafeMutableRawPointer, _ 
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_validatedDelegate")
-@_cdecl("bjs_MyViewController_validatedDelegate")
-public func _bjs_MyViewController_validatedDelegate(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MyViewController_validatedDelegate")
+@_cdecl("bjs_10TestModule_MyViewController_validatedDelegate")
+public func _bjs_10TestModule_MyViewController_validatedDelegate(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
     do {
@@ -1320,9 +1320,9 @@ public func _bjs_MyViewController_validatedDelegate(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_delegate_get")
-@_cdecl("bjs_MyViewController_delegate_get")
-public func _bjs_MyViewController_delegate_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MyViewController_delegate_get")
+@_cdecl("bjs_10TestModule_MyViewController_delegate_get")
+public func _bjs_10TestModule_MyViewController_delegate_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
     let ret = _bridgeJSUnwrapProtocolExportable(_self.delegate, "MyViewControllerDelegate")
@@ -1332,9 +1332,9 @@ public func _bjs_MyViewController_delegate_get(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_delegate_set")
-@_cdecl("bjs_MyViewController_delegate_set")
-public func _bjs_MyViewController_delegate_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_MyViewController_delegate_set")
+@_cdecl("bjs_10TestModule_MyViewController_delegate_set")
+public func _bjs_10TestModule_MyViewController_delegate_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = AnyMyViewControllerDelegate.bridgeJSLiftParameter(value)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
@@ -1344,9 +1344,9 @@ public func _bjs_MyViewController_delegate_set(_ _self: UnsafeMutableRawPointer,
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_secondDelegate_get")
-@_cdecl("bjs_MyViewController_secondDelegate_get")
-public func _bjs_MyViewController_secondDelegate_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_MyViewController_secondDelegate_get")
+@_cdecl("bjs_10TestModule_MyViewController_secondDelegate_get")
+public func _bjs_10TestModule_MyViewController_secondDelegate_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
     let ret = _self.secondDelegate
@@ -1360,9 +1360,9 @@ public func _bjs_MyViewController_secondDelegate_get(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_secondDelegate_set")
-@_cdecl("bjs_MyViewController_secondDelegate_set")
-public func _bjs_MyViewController_secondDelegate_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_MyViewController_secondDelegate_set")
+@_cdecl("bjs_10TestModule_MyViewController_secondDelegate_set")
+public func _bjs_10TestModule_MyViewController_secondDelegate_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<AnyMyViewControllerDelegate>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = MyViewController.bridgeJSLiftParameter(_self)
@@ -1372,9 +1372,9 @@ public func _bjs_MyViewController_secondDelegate_set(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_MyViewController_deinit")
-@_cdecl("bjs_MyViewController_deinit")
-public func _bjs_MyViewController_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_MyViewController_deinit")
+@_cdecl("bjs_10TestModule_MyViewController_deinit")
+public func _bjs_10TestModule_MyViewController_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<MyViewController>.fromOpaque(pointer).release()
     #else
@@ -1403,9 +1403,9 @@ fileprivate func _bjs_MyViewController_wrap_extern(_ pointer: UnsafeMutableRawPo
     return _bjs_MyViewController_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_DelegateManager_init")
-@_cdecl("bjs_DelegateManager_init")
-public func _bjs_DelegateManager_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_DelegateManager_init")
+@_cdecl("bjs_10TestModule_DelegateManager_init")
+public func _bjs_10TestModule_DelegateManager_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let delegates = [AnyMyViewControllerDelegate].bridgeJSStackPop()
     let ret = DelegateManager(delegates: delegates)
@@ -1415,9 +1415,9 @@ public func _bjs_DelegateManager_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_DelegateManager_notifyAll")
-@_cdecl("bjs_DelegateManager_notifyAll")
-public func _bjs_DelegateManager_notifyAll(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_DelegateManager_notifyAll")
+@_cdecl("bjs_10TestModule_DelegateManager_notifyAll")
+public func _bjs_10TestModule_DelegateManager_notifyAll(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DelegateManager.bridgeJSLiftParameter(_self)
     _self.notifyAll()
@@ -1426,9 +1426,9 @@ public func _bjs_DelegateManager_notifyAll(_ _self: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_DelegateManager_delegates_get")
-@_cdecl("bjs_DelegateManager_delegates_get")
-public func _bjs_DelegateManager_delegates_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_DelegateManager_delegates_get")
+@_cdecl("bjs_10TestModule_DelegateManager_delegates_get")
+public func _bjs_10TestModule_DelegateManager_delegates_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DelegateManager.bridgeJSLiftParameter(_self)
     let ret = _self.delegates
@@ -1441,9 +1441,9 @@ public func _bjs_DelegateManager_delegates_get(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_DelegateManager_delegates_set")
-@_cdecl("bjs_DelegateManager_delegates_set")
-public func _bjs_DelegateManager_delegates_set(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_DelegateManager_delegates_set")
+@_cdecl("bjs_10TestModule_DelegateManager_delegates_set")
+public func _bjs_10TestModule_DelegateManager_delegates_set(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = [AnyMyViewControllerDelegate].bridgeJSStackPop()
     let _self = DelegateManager.bridgeJSLiftParameter(_self)
@@ -1453,9 +1453,9 @@ public func _bjs_DelegateManager_delegates_set(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_DelegateManager_delegatesByName_get")
-@_cdecl("bjs_DelegateManager_delegatesByName_get")
-public func _bjs_DelegateManager_delegatesByName_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_DelegateManager_delegatesByName_get")
+@_cdecl("bjs_10TestModule_DelegateManager_delegatesByName_get")
+public func _bjs_10TestModule_DelegateManager_delegatesByName_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DelegateManager.bridgeJSLiftParameter(_self)
     let ret = _self.delegatesByName
@@ -1469,9 +1469,9 @@ public func _bjs_DelegateManager_delegatesByName_get(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_DelegateManager_delegatesByName_set")
-@_cdecl("bjs_DelegateManager_delegatesByName_set")
-public func _bjs_DelegateManager_delegatesByName_set(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_DelegateManager_delegatesByName_set")
+@_cdecl("bjs_10TestModule_DelegateManager_delegatesByName_set")
+public func _bjs_10TestModule_DelegateManager_delegatesByName_set(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = [String: AnyMyViewControllerDelegate].bridgeJSLiftParameter()
     let _self = DelegateManager.bridgeJSLiftParameter(_self)
@@ -1481,9 +1481,9 @@ public func _bjs_DelegateManager_delegatesByName_set(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_DelegateManager_deinit")
-@_cdecl("bjs_DelegateManager_deinit")
-public func _bjs_DelegateManager_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_DelegateManager_deinit")
+@_cdecl("bjs_10TestModule_DelegateManager_deinit")
+public func _bjs_10TestModule_DelegateManager_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<DelegateManager>.fromOpaque(pointer).release()
     #else
@@ -1552,21 +1552,21 @@ func _$Promise_reject(_ promise: JSObject, _ value: JSValue) throws(JSException)
 @JSFunction func Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_SS")
-fileprivate func promise_resolve_TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_SS")
+fileprivate func promise_resolve_10TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_SS(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
-    return promise_resolve_TestModule_SS_extern(promise, valueWord0, valueWord1, valueWord2)
+@inline(never) fileprivate func promise_resolve_10TestModule_SS(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+    return promise_resolve_10TestModule_SS_extern(promise, valueWord0, valueWord1, valueWord2)
 }
 
 func _$Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSException) -> Void {
     value.bridgeJSWithLoweredParameter { (valueWord0, valueWord1, valueWord2) in
         let promiseValue = promise.bridgeJSLowerParameter()
-        promise_resolve_TestModule_SS(promiseValue, valueWord0, valueWord1, valueWord2)
+        promise_resolve_10TestModule_SS(promiseValue, valueWord0, valueWord1, valueWord2)
     }
     if let error = _swift_js_take_exception() { throw error }
 }

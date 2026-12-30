@@ -123,10 +123,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Meta"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Meta"] = function(objectId) {
                 structHelpers.M10TestModuleT6SignalT4Meta.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Meta"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Meta"] = function() {
                 const value = structHelpers.M10TestModuleT6SignalT4Meta.lift();
                 return swift.memory.retain(value);
             }
@@ -453,21 +453,21 @@ export async function createInstantiator(options, swift) {
             }
             class Mallet extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_app_Toolbox_Mallet_deinit, Mallet.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_app_Toolbox_Mallet_deinit, Mallet.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_app_Toolbox_Mallet_init();
+                    const ret = instance.exports.bjs_10TestModule_app_Toolbox_Mallet_init();
                     return Mallet.__construct(ret);
                 }
             }
             class Hammer extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_app_Toolbox_Hammer_deinit, Hammer.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_app_Toolbox_Hammer_deinit, Hammer.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_app_Toolbox_Hammer_init();
+                    const ret = instance.exports.bjs_10TestModule_app_Toolbox_Hammer_init();
                     return Hammer.__construct(ret);
                 }
             }
@@ -480,7 +480,7 @@ export async function createInstantiator(options, swift) {
                     init: function(note) {
                         const noteBytes = textEncoder.encode(note);
                         const noteId = swift.memory.retain(noteBytes);
-                        instance.exports.bjs_Meta_init(noteId, noteBytes.length);
+                        instance.exports.bjs_10TestModule_Meta_init(noteId, noteBytes.length);
                         const structValue = structHelpers.M10TestModuleT6SignalT4Meta.lift();
                         return structValue;
                     },

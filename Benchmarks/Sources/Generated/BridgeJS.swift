@@ -145,7 +145,7 @@ extension SimpleStruct: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_SimpleStruct")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10Benchmarks_SimpleStruct")
 fileprivate func _bjs_struct_lower_SimpleStruct_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_SimpleStruct_extern(_ objectId: Int32) -> Void {
@@ -157,7 +157,7 @@ fileprivate func _bjs_struct_lower_SimpleStruct_extern(_ objectId: Int32) -> Voi
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_SimpleStruct")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10Benchmarks_SimpleStruct")
 fileprivate func _bjs_struct_lift_SimpleStruct_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_SimpleStruct_extern() -> Int32 {
@@ -195,7 +195,7 @@ extension Address: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Address")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10Benchmarks_Address")
 fileprivate func _bjs_struct_lower_Address_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Address_extern(_ objectId: Int32) -> Void {
@@ -207,7 +207,7 @@ fileprivate func _bjs_struct_lower_Address_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Address")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10Benchmarks_Address")
 fileprivate func _bjs_struct_lift_Address_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Address_extern() -> Int32 {
@@ -247,7 +247,7 @@ extension Person: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Person")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10Benchmarks_Person")
 fileprivate func _bjs_struct_lower_Person_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Person_extern(_ objectId: Int32) -> Void {
@@ -259,7 +259,7 @@ fileprivate func _bjs_struct_lower_Person_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Person")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10Benchmarks_Person")
 fileprivate func _bjs_struct_lift_Person_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Person_extern() -> Int32 {
@@ -303,7 +303,7 @@ extension ComplexStruct: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_ComplexStruct")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10Benchmarks_ComplexStruct")
 fileprivate func _bjs_struct_lower_ComplexStruct_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_ComplexStruct_extern(_ objectId: Int32) -> Void {
@@ -315,7 +315,7 @@ fileprivate func _bjs_struct_lower_ComplexStruct_extern(_ objectId: Int32) -> Vo
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_ComplexStruct")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10Benchmarks_ComplexStruct")
 fileprivate func _bjs_struct_lift_ComplexStruct_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_ComplexStruct_extern() -> Int32 {
@@ -351,7 +351,7 @@ extension Point: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10Benchmarks_Point")
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
@@ -363,7 +363,7 @@ fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10Benchmarks_Point")
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
@@ -374,9 +374,9 @@ fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
     return _bjs_struct_lift_Point_extern()
 }
 
-@_expose(wasm, "bjs_run")
-@_cdecl("bjs_run")
-public func _bjs_run() -> Void {
+@_expose(wasm, "bjs_10Benchmarks_run")
+@_cdecl("bjs_10Benchmarks_run")
+public func _bjs_10Benchmarks_run() -> Void {
     #if arch(wasm32)
     run()
     #else
@@ -384,9 +384,9 @@ public func _bjs_run() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_EnumRoundtrip_init")
-@_cdecl("bjs_EnumRoundtrip_init")
-public func _bjs_EnumRoundtrip_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_EnumRoundtrip_init")
+@_cdecl("bjs_10Benchmarks_EnumRoundtrip_init")
+public func _bjs_10Benchmarks_EnumRoundtrip_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = EnumRoundtrip()
     return ret.bridgeJSLowerReturn()
@@ -395,9 +395,9 @@ public func _bjs_EnumRoundtrip_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_EnumRoundtrip_take")
-@_cdecl("bjs_EnumRoundtrip_take")
-public func _bjs_EnumRoundtrip_take(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_EnumRoundtrip_take")
+@_cdecl("bjs_10Benchmarks_EnumRoundtrip_take")
+public func _bjs_10Benchmarks_EnumRoundtrip_take(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = APIResult.bridgeJSLiftParameter(value)
     let _self = EnumRoundtrip.bridgeJSLiftParameter(_self)
@@ -407,9 +407,9 @@ public func _bjs_EnumRoundtrip_take(_ _self: UnsafeMutableRawPointer, _ value: I
     #endif
 }
 
-@_expose(wasm, "bjs_EnumRoundtrip_makeSuccess")
-@_cdecl("bjs_EnumRoundtrip_makeSuccess")
-public func _bjs_EnumRoundtrip_makeSuccess(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_EnumRoundtrip_makeSuccess")
+@_cdecl("bjs_10Benchmarks_EnumRoundtrip_makeSuccess")
+public func _bjs_10Benchmarks_EnumRoundtrip_makeSuccess(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = EnumRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeSuccess()
@@ -419,9 +419,9 @@ public func _bjs_EnumRoundtrip_makeSuccess(_ _self: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_EnumRoundtrip_makeFailure")
-@_cdecl("bjs_EnumRoundtrip_makeFailure")
-public func _bjs_EnumRoundtrip_makeFailure(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_EnumRoundtrip_makeFailure")
+@_cdecl("bjs_10Benchmarks_EnumRoundtrip_makeFailure")
+public func _bjs_10Benchmarks_EnumRoundtrip_makeFailure(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = EnumRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeFailure()
@@ -431,9 +431,9 @@ public func _bjs_EnumRoundtrip_makeFailure(_ _self: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_EnumRoundtrip_makeFlag")
-@_cdecl("bjs_EnumRoundtrip_makeFlag")
-public func _bjs_EnumRoundtrip_makeFlag(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_EnumRoundtrip_makeFlag")
+@_cdecl("bjs_10Benchmarks_EnumRoundtrip_makeFlag")
+public func _bjs_10Benchmarks_EnumRoundtrip_makeFlag(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = EnumRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeFlag()
@@ -443,9 +443,9 @@ public func _bjs_EnumRoundtrip_makeFlag(_ _self: UnsafeMutableRawPointer) -> Voi
     #endif
 }
 
-@_expose(wasm, "bjs_EnumRoundtrip_makeRate")
-@_cdecl("bjs_EnumRoundtrip_makeRate")
-public func _bjs_EnumRoundtrip_makeRate(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_EnumRoundtrip_makeRate")
+@_cdecl("bjs_10Benchmarks_EnumRoundtrip_makeRate")
+public func _bjs_10Benchmarks_EnumRoundtrip_makeRate(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = EnumRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeRate()
@@ -455,9 +455,9 @@ public func _bjs_EnumRoundtrip_makeRate(_ _self: UnsafeMutableRawPointer) -> Voi
     #endif
 }
 
-@_expose(wasm, "bjs_EnumRoundtrip_makePrecise")
-@_cdecl("bjs_EnumRoundtrip_makePrecise")
-public func _bjs_EnumRoundtrip_makePrecise(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_EnumRoundtrip_makePrecise")
+@_cdecl("bjs_10Benchmarks_EnumRoundtrip_makePrecise")
+public func _bjs_10Benchmarks_EnumRoundtrip_makePrecise(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = EnumRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makePrecise()
@@ -467,9 +467,9 @@ public func _bjs_EnumRoundtrip_makePrecise(_ _self: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_EnumRoundtrip_makeInfo")
-@_cdecl("bjs_EnumRoundtrip_makeInfo")
-public func _bjs_EnumRoundtrip_makeInfo(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_EnumRoundtrip_makeInfo")
+@_cdecl("bjs_10Benchmarks_EnumRoundtrip_makeInfo")
+public func _bjs_10Benchmarks_EnumRoundtrip_makeInfo(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = EnumRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeInfo()
@@ -479,9 +479,9 @@ public func _bjs_EnumRoundtrip_makeInfo(_ _self: UnsafeMutableRawPointer) -> Voi
     #endif
 }
 
-@_expose(wasm, "bjs_EnumRoundtrip_roundtrip")
-@_cdecl("bjs_EnumRoundtrip_roundtrip")
-public func _bjs_EnumRoundtrip_roundtrip(_ _self: UnsafeMutableRawPointer, _ result: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_EnumRoundtrip_roundtrip")
+@_cdecl("bjs_10Benchmarks_EnumRoundtrip_roundtrip")
+public func _bjs_10Benchmarks_EnumRoundtrip_roundtrip(_ _self: UnsafeMutableRawPointer, _ result: Int32) -> Void {
     #if arch(wasm32)
     let result = APIResult.bridgeJSLiftParameter(result)
     let _self = EnumRoundtrip.bridgeJSLiftParameter(_self)
@@ -492,9 +492,9 @@ public func _bjs_EnumRoundtrip_roundtrip(_ _self: UnsafeMutableRawPointer, _ res
     #endif
 }
 
-@_expose(wasm, "bjs_EnumRoundtrip_deinit")
-@_cdecl("bjs_EnumRoundtrip_deinit")
-public func _bjs_EnumRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_EnumRoundtrip_deinit")
+@_cdecl("bjs_10Benchmarks_EnumRoundtrip_deinit")
+public func _bjs_10Benchmarks_EnumRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<EnumRoundtrip>.fromOpaque(pointer).release()
     #else
@@ -523,9 +523,9 @@ fileprivate func _bjs_EnumRoundtrip_wrap_extern(_ pointer: UnsafeMutableRawPoint
     return _bjs_EnumRoundtrip_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_init")
-@_cdecl("bjs_ComplexResultRoundtrip_init")
-public func _bjs_ComplexResultRoundtrip_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_init")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_init")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = ComplexResultRoundtrip()
     return ret.bridgeJSLowerReturn()
@@ -534,9 +534,9 @@ public func _bjs_ComplexResultRoundtrip_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_take")
-@_cdecl("bjs_ComplexResultRoundtrip_take")
-public func _bjs_ComplexResultRoundtrip_take(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_take")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_take")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_take(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = ComplexResult.bridgeJSLiftParameter(value)
     let _self = ComplexResultRoundtrip.bridgeJSLiftParameter(_self)
@@ -546,9 +546,9 @@ public func _bjs_ComplexResultRoundtrip_take(_ _self: UnsafeMutableRawPointer, _
     #endif
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_makeSuccess")
-@_cdecl("bjs_ComplexResultRoundtrip_makeSuccess")
-public func _bjs_ComplexResultRoundtrip_makeSuccess(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_makeSuccess")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_makeSuccess")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_makeSuccess(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ComplexResultRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeSuccess()
@@ -558,9 +558,9 @@ public func _bjs_ComplexResultRoundtrip_makeSuccess(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_makeError")
-@_cdecl("bjs_ComplexResultRoundtrip_makeError")
-public func _bjs_ComplexResultRoundtrip_makeError(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_makeError")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_makeError")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_makeError(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ComplexResultRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeError()
@@ -570,9 +570,9 @@ public func _bjs_ComplexResultRoundtrip_makeError(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_makeLocation")
-@_cdecl("bjs_ComplexResultRoundtrip_makeLocation")
-public func _bjs_ComplexResultRoundtrip_makeLocation(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_makeLocation")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_makeLocation")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_makeLocation(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ComplexResultRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeLocation()
@@ -582,9 +582,9 @@ public func _bjs_ComplexResultRoundtrip_makeLocation(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_makeStatus")
-@_cdecl("bjs_ComplexResultRoundtrip_makeStatus")
-public func _bjs_ComplexResultRoundtrip_makeStatus(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_makeStatus")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_makeStatus")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_makeStatus(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ComplexResultRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeStatus()
@@ -594,9 +594,9 @@ public func _bjs_ComplexResultRoundtrip_makeStatus(_ _self: UnsafeMutableRawPoin
     #endif
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_makeCoordinates")
-@_cdecl("bjs_ComplexResultRoundtrip_makeCoordinates")
-public func _bjs_ComplexResultRoundtrip_makeCoordinates(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_makeCoordinates")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_makeCoordinates")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_makeCoordinates(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ComplexResultRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeCoordinates()
@@ -606,9 +606,9 @@ public func _bjs_ComplexResultRoundtrip_makeCoordinates(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_makeComprehensive")
-@_cdecl("bjs_ComplexResultRoundtrip_makeComprehensive")
-public func _bjs_ComplexResultRoundtrip_makeComprehensive(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_makeComprehensive")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_makeComprehensive")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_makeComprehensive(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ComplexResultRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeComprehensive()
@@ -618,9 +618,9 @@ public func _bjs_ComplexResultRoundtrip_makeComprehensive(_ _self: UnsafeMutable
     #endif
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_makeInfo")
-@_cdecl("bjs_ComplexResultRoundtrip_makeInfo")
-public func _bjs_ComplexResultRoundtrip_makeInfo(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_makeInfo")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_makeInfo")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_makeInfo(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ComplexResultRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeInfo()
@@ -630,9 +630,9 @@ public func _bjs_ComplexResultRoundtrip_makeInfo(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_roundtrip")
-@_cdecl("bjs_ComplexResultRoundtrip_roundtrip")
-public func _bjs_ComplexResultRoundtrip_roundtrip(_ _self: UnsafeMutableRawPointer, _ result: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_roundtrip")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_roundtrip")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_roundtrip(_ _self: UnsafeMutableRawPointer, _ result: Int32) -> Void {
     #if arch(wasm32)
     let result = ComplexResult.bridgeJSLiftParameter(result)
     let _self = ComplexResultRoundtrip.bridgeJSLiftParameter(_self)
@@ -643,9 +643,9 @@ public func _bjs_ComplexResultRoundtrip_roundtrip(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_ComplexResultRoundtrip_deinit")
-@_cdecl("bjs_ComplexResultRoundtrip_deinit")
-public func _bjs_ComplexResultRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ComplexResultRoundtrip_deinit")
+@_cdecl("bjs_10Benchmarks_ComplexResultRoundtrip_deinit")
+public func _bjs_10Benchmarks_ComplexResultRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ComplexResultRoundtrip>.fromOpaque(pointer).release()
     #else
@@ -674,9 +674,9 @@ fileprivate func _bjs_ComplexResultRoundtrip_wrap_extern(_ pointer: UnsafeMutabl
     return _bjs_ComplexResultRoundtrip_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_StringRoundtrip_init")
-@_cdecl("bjs_StringRoundtrip_init")
-public func _bjs_StringRoundtrip_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_StringRoundtrip_init")
+@_cdecl("bjs_10Benchmarks_StringRoundtrip_init")
+public func _bjs_10Benchmarks_StringRoundtrip_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = StringRoundtrip()
     return ret.bridgeJSLowerReturn()
@@ -685,9 +685,9 @@ public func _bjs_StringRoundtrip_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_StringRoundtrip_take")
-@_cdecl("bjs_StringRoundtrip_take")
-public func _bjs_StringRoundtrip_take(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StringRoundtrip_take")
+@_cdecl("bjs_10Benchmarks_StringRoundtrip_take")
+public func _bjs_10Benchmarks_StringRoundtrip_take(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = StringRoundtrip.bridgeJSLiftParameter(_self)
@@ -697,9 +697,9 @@ public func _bjs_StringRoundtrip_take(_ _self: UnsafeMutableRawPointer, _ valueB
     #endif
 }
 
-@_expose(wasm, "bjs_StringRoundtrip_make")
-@_cdecl("bjs_StringRoundtrip_make")
-public func _bjs_StringRoundtrip_make(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StringRoundtrip_make")
+@_cdecl("bjs_10Benchmarks_StringRoundtrip_make")
+public func _bjs_10Benchmarks_StringRoundtrip_make(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = StringRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.make()
@@ -709,9 +709,9 @@ public func _bjs_StringRoundtrip_make(_ _self: UnsafeMutableRawPointer) -> Void 
     #endif
 }
 
-@_expose(wasm, "bjs_StringRoundtrip_deinit")
-@_cdecl("bjs_StringRoundtrip_deinit")
-public func _bjs_StringRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StringRoundtrip_deinit")
+@_cdecl("bjs_10Benchmarks_StringRoundtrip_deinit")
+public func _bjs_10Benchmarks_StringRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<StringRoundtrip>.fromOpaque(pointer).release()
     #else
@@ -740,9 +740,9 @@ fileprivate func _bjs_StringRoundtrip_wrap_extern(_ pointer: UnsafeMutableRawPoi
     return _bjs_StringRoundtrip_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_OptionalReturnRoundtrip_init")
-@_cdecl("bjs_OptionalReturnRoundtrip_init")
-public func _bjs_OptionalReturnRoundtrip_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_OptionalReturnRoundtrip_init")
+@_cdecl("bjs_10Benchmarks_OptionalReturnRoundtrip_init")
+public func _bjs_10Benchmarks_OptionalReturnRoundtrip_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = OptionalReturnRoundtrip()
     return ret.bridgeJSLowerReturn()
@@ -751,9 +751,9 @@ public func _bjs_OptionalReturnRoundtrip_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalReturnRoundtrip_makeIntSome")
-@_cdecl("bjs_OptionalReturnRoundtrip_makeIntSome")
-public func _bjs_OptionalReturnRoundtrip_makeIntSome(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_OptionalReturnRoundtrip_makeIntSome")
+@_cdecl("bjs_10Benchmarks_OptionalReturnRoundtrip_makeIntSome")
+public func _bjs_10Benchmarks_OptionalReturnRoundtrip_makeIntSome(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalReturnRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeIntSome()
@@ -763,9 +763,9 @@ public func _bjs_OptionalReturnRoundtrip_makeIntSome(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalReturnRoundtrip_makeIntNone")
-@_cdecl("bjs_OptionalReturnRoundtrip_makeIntNone")
-public func _bjs_OptionalReturnRoundtrip_makeIntNone(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_OptionalReturnRoundtrip_makeIntNone")
+@_cdecl("bjs_10Benchmarks_OptionalReturnRoundtrip_makeIntNone")
+public func _bjs_10Benchmarks_OptionalReturnRoundtrip_makeIntNone(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalReturnRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeIntNone()
@@ -775,9 +775,9 @@ public func _bjs_OptionalReturnRoundtrip_makeIntNone(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalReturnRoundtrip_makeBoolSome")
-@_cdecl("bjs_OptionalReturnRoundtrip_makeBoolSome")
-public func _bjs_OptionalReturnRoundtrip_makeBoolSome(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_OptionalReturnRoundtrip_makeBoolSome")
+@_cdecl("bjs_10Benchmarks_OptionalReturnRoundtrip_makeBoolSome")
+public func _bjs_10Benchmarks_OptionalReturnRoundtrip_makeBoolSome(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalReturnRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeBoolSome()
@@ -787,9 +787,9 @@ public func _bjs_OptionalReturnRoundtrip_makeBoolSome(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalReturnRoundtrip_makeBoolNone")
-@_cdecl("bjs_OptionalReturnRoundtrip_makeBoolNone")
-public func _bjs_OptionalReturnRoundtrip_makeBoolNone(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_OptionalReturnRoundtrip_makeBoolNone")
+@_cdecl("bjs_10Benchmarks_OptionalReturnRoundtrip_makeBoolNone")
+public func _bjs_10Benchmarks_OptionalReturnRoundtrip_makeBoolNone(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalReturnRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeBoolNone()
@@ -799,9 +799,9 @@ public func _bjs_OptionalReturnRoundtrip_makeBoolNone(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalReturnRoundtrip_makeDoubleSome")
-@_cdecl("bjs_OptionalReturnRoundtrip_makeDoubleSome")
-public func _bjs_OptionalReturnRoundtrip_makeDoubleSome(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_OptionalReturnRoundtrip_makeDoubleSome")
+@_cdecl("bjs_10Benchmarks_OptionalReturnRoundtrip_makeDoubleSome")
+public func _bjs_10Benchmarks_OptionalReturnRoundtrip_makeDoubleSome(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalReturnRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeDoubleSome()
@@ -811,9 +811,9 @@ public func _bjs_OptionalReturnRoundtrip_makeDoubleSome(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalReturnRoundtrip_makeDoubleNone")
-@_cdecl("bjs_OptionalReturnRoundtrip_makeDoubleNone")
-public func _bjs_OptionalReturnRoundtrip_makeDoubleNone(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_OptionalReturnRoundtrip_makeDoubleNone")
+@_cdecl("bjs_10Benchmarks_OptionalReturnRoundtrip_makeDoubleNone")
+public func _bjs_10Benchmarks_OptionalReturnRoundtrip_makeDoubleNone(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalReturnRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeDoubleNone()
@@ -823,9 +823,9 @@ public func _bjs_OptionalReturnRoundtrip_makeDoubleNone(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalReturnRoundtrip_makeStringSome")
-@_cdecl("bjs_OptionalReturnRoundtrip_makeStringSome")
-public func _bjs_OptionalReturnRoundtrip_makeStringSome(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_OptionalReturnRoundtrip_makeStringSome")
+@_cdecl("bjs_10Benchmarks_OptionalReturnRoundtrip_makeStringSome")
+public func _bjs_10Benchmarks_OptionalReturnRoundtrip_makeStringSome(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalReturnRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeStringSome()
@@ -835,9 +835,9 @@ public func _bjs_OptionalReturnRoundtrip_makeStringSome(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalReturnRoundtrip_makeStringNone")
-@_cdecl("bjs_OptionalReturnRoundtrip_makeStringNone")
-public func _bjs_OptionalReturnRoundtrip_makeStringNone(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_OptionalReturnRoundtrip_makeStringNone")
+@_cdecl("bjs_10Benchmarks_OptionalReturnRoundtrip_makeStringNone")
+public func _bjs_10Benchmarks_OptionalReturnRoundtrip_makeStringNone(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalReturnRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeStringNone()
@@ -847,9 +847,9 @@ public func _bjs_OptionalReturnRoundtrip_makeStringNone(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalReturnRoundtrip_deinit")
-@_cdecl("bjs_OptionalReturnRoundtrip_deinit")
-public func _bjs_OptionalReturnRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_OptionalReturnRoundtrip_deinit")
+@_cdecl("bjs_10Benchmarks_OptionalReturnRoundtrip_deinit")
+public func _bjs_10Benchmarks_OptionalReturnRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<OptionalReturnRoundtrip>.fromOpaque(pointer).release()
     #else
@@ -878,9 +878,9 @@ fileprivate func _bjs_OptionalReturnRoundtrip_wrap_extern(_ pointer: UnsafeMutab
     return _bjs_OptionalReturnRoundtrip_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_init")
-@_cdecl("bjs_StructRoundtrip_init")
-public func _bjs_StructRoundtrip_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_init")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_init")
+public func _bjs_10Benchmarks_StructRoundtrip_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = StructRoundtrip()
     return ret.bridgeJSLowerReturn()
@@ -889,9 +889,9 @@ public func _bjs_StructRoundtrip_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_takeSimple")
-@_cdecl("bjs_StructRoundtrip_takeSimple")
-public func _bjs_StructRoundtrip_takeSimple(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_takeSimple")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_takeSimple")
+public func _bjs_10Benchmarks_StructRoundtrip_takeSimple(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = SimpleStruct.bridgeJSLiftParameter()
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
@@ -901,9 +901,9 @@ public func _bjs_StructRoundtrip_takeSimple(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_makeSimple")
-@_cdecl("bjs_StructRoundtrip_makeSimple")
-public func _bjs_StructRoundtrip_makeSimple(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_makeSimple")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_makeSimple")
+public func _bjs_10Benchmarks_StructRoundtrip_makeSimple(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeSimple()
@@ -913,9 +913,9 @@ public func _bjs_StructRoundtrip_makeSimple(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_roundtripSimple")
-@_cdecl("bjs_StructRoundtrip_roundtripSimple")
-public func _bjs_StructRoundtrip_roundtripSimple(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_roundtripSimple")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_roundtripSimple")
+public func _bjs_10Benchmarks_StructRoundtrip_roundtripSimple(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = SimpleStruct.bridgeJSLiftParameter()
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
@@ -926,9 +926,9 @@ public func _bjs_StructRoundtrip_roundtripSimple(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_takeAddress")
-@_cdecl("bjs_StructRoundtrip_takeAddress")
-public func _bjs_StructRoundtrip_takeAddress(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_takeAddress")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_takeAddress")
+public func _bjs_10Benchmarks_StructRoundtrip_takeAddress(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Address.bridgeJSLiftParameter()
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
@@ -938,9 +938,9 @@ public func _bjs_StructRoundtrip_takeAddress(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_makeAddress")
-@_cdecl("bjs_StructRoundtrip_makeAddress")
-public func _bjs_StructRoundtrip_makeAddress(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_makeAddress")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_makeAddress")
+public func _bjs_10Benchmarks_StructRoundtrip_makeAddress(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeAddress()
@@ -950,9 +950,9 @@ public func _bjs_StructRoundtrip_makeAddress(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_roundtripAddress")
-@_cdecl("bjs_StructRoundtrip_roundtripAddress")
-public func _bjs_StructRoundtrip_roundtripAddress(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_roundtripAddress")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_roundtripAddress")
+public func _bjs_10Benchmarks_StructRoundtrip_roundtripAddress(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Address.bridgeJSLiftParameter()
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
@@ -963,9 +963,9 @@ public func _bjs_StructRoundtrip_roundtripAddress(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_takePerson")
-@_cdecl("bjs_StructRoundtrip_takePerson")
-public func _bjs_StructRoundtrip_takePerson(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_takePerson")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_takePerson")
+public func _bjs_10Benchmarks_StructRoundtrip_takePerson(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Person.bridgeJSLiftParameter()
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
@@ -975,9 +975,9 @@ public func _bjs_StructRoundtrip_takePerson(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_makePerson")
-@_cdecl("bjs_StructRoundtrip_makePerson")
-public func _bjs_StructRoundtrip_makePerson(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_makePerson")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_makePerson")
+public func _bjs_10Benchmarks_StructRoundtrip_makePerson(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makePerson()
@@ -987,9 +987,9 @@ public func _bjs_StructRoundtrip_makePerson(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_roundtripPerson")
-@_cdecl("bjs_StructRoundtrip_roundtripPerson")
-public func _bjs_StructRoundtrip_roundtripPerson(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_roundtripPerson")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_roundtripPerson")
+public func _bjs_10Benchmarks_StructRoundtrip_roundtripPerson(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Person.bridgeJSLiftParameter()
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
@@ -1000,9 +1000,9 @@ public func _bjs_StructRoundtrip_roundtripPerson(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_takeComplex")
-@_cdecl("bjs_StructRoundtrip_takeComplex")
-public func _bjs_StructRoundtrip_takeComplex(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_takeComplex")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_takeComplex")
+public func _bjs_10Benchmarks_StructRoundtrip_takeComplex(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = ComplexStruct.bridgeJSLiftParameter()
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
@@ -1012,9 +1012,9 @@ public func _bjs_StructRoundtrip_takeComplex(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_makeComplex")
-@_cdecl("bjs_StructRoundtrip_makeComplex")
-public func _bjs_StructRoundtrip_makeComplex(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_makeComplex")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_makeComplex")
+public func _bjs_10Benchmarks_StructRoundtrip_makeComplex(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeComplex()
@@ -1024,9 +1024,9 @@ public func _bjs_StructRoundtrip_makeComplex(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_roundtripComplex")
-@_cdecl("bjs_StructRoundtrip_roundtripComplex")
-public func _bjs_StructRoundtrip_roundtripComplex(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_roundtripComplex")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_roundtripComplex")
+public func _bjs_10Benchmarks_StructRoundtrip_roundtripComplex(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = ComplexStruct.bridgeJSLiftParameter()
     let _self = StructRoundtrip.bridgeJSLiftParameter(_self)
@@ -1037,9 +1037,9 @@ public func _bjs_StructRoundtrip_roundtripComplex(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_StructRoundtrip_deinit")
-@_cdecl("bjs_StructRoundtrip_deinit")
-public func _bjs_StructRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_StructRoundtrip_deinit")
+@_cdecl("bjs_10Benchmarks_StructRoundtrip_deinit")
+public func _bjs_10Benchmarks_StructRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<StructRoundtrip>.fromOpaque(pointer).release()
     #else
@@ -1068,9 +1068,9 @@ fileprivate func _bjs_StructRoundtrip_wrap_extern(_ pointer: UnsafeMutableRawPoi
     return _bjs_StructRoundtrip_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_SimpleClass_init")
-@_cdecl("bjs_SimpleClass_init")
-public func _bjs_SimpleClass_init(_ nameBytes: Int32, _ nameLength: Int32, _ count: Int32, _ flag: Int32, _ rate: Float32, _ precise: Float64) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_init")
+@_cdecl("bjs_10Benchmarks_SimpleClass_init")
+public func _bjs_10Benchmarks_SimpleClass_init(_ nameBytes: Int32, _ nameLength: Int32, _ count: Int32, _ flag: Int32, _ rate: Float32, _ precise: Float64) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let precise = Double.bridgeJSLiftParameter(precise)
     let rate = Float.bridgeJSLiftParameter(rate)
@@ -1084,9 +1084,9 @@ public func _bjs_SimpleClass_init(_ nameBytes: Int32, _ nameLength: Int32, _ cou
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_name_get")
-@_cdecl("bjs_SimpleClass_name_get")
-public func _bjs_SimpleClass_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_name_get")
+@_cdecl("bjs_10Benchmarks_SimpleClass_name_get")
+public func _bjs_10Benchmarks_SimpleClass_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SimpleClass.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -1096,9 +1096,9 @@ public func _bjs_SimpleClass_name_get(_ _self: UnsafeMutableRawPointer) -> Void 
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_name_set")
-@_cdecl("bjs_SimpleClass_name_set")
-public func _bjs_SimpleClass_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_name_set")
+@_cdecl("bjs_10Benchmarks_SimpleClass_name_set")
+public func _bjs_10Benchmarks_SimpleClass_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = SimpleClass.bridgeJSLiftParameter(_self)
@@ -1108,9 +1108,9 @@ public func _bjs_SimpleClass_name_set(_ _self: UnsafeMutableRawPointer, _ valueB
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_count_get")
-@_cdecl("bjs_SimpleClass_count_get")
-public func _bjs_SimpleClass_count_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_count_get")
+@_cdecl("bjs_10Benchmarks_SimpleClass_count_get")
+public func _bjs_10Benchmarks_SimpleClass_count_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = SimpleClass.bridgeJSLiftParameter(_self)
     let ret = _self.count
@@ -1120,9 +1120,9 @@ public func _bjs_SimpleClass_count_get(_ _self: UnsafeMutableRawPointer) -> Int3
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_count_set")
-@_cdecl("bjs_SimpleClass_count_set")
-public func _bjs_SimpleClass_count_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_count_set")
+@_cdecl("bjs_10Benchmarks_SimpleClass_count_set")
+public func _bjs_10Benchmarks_SimpleClass_count_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = SimpleClass.bridgeJSLiftParameter(_self)
@@ -1132,9 +1132,9 @@ public func _bjs_SimpleClass_count_set(_ _self: UnsafeMutableRawPointer, _ value
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_flag_get")
-@_cdecl("bjs_SimpleClass_flag_get")
-public func _bjs_SimpleClass_flag_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_flag_get")
+@_cdecl("bjs_10Benchmarks_SimpleClass_flag_get")
+public func _bjs_10Benchmarks_SimpleClass_flag_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = SimpleClass.bridgeJSLiftParameter(_self)
     let ret = _self.flag
@@ -1144,9 +1144,9 @@ public func _bjs_SimpleClass_flag_get(_ _self: UnsafeMutableRawPointer) -> Int32
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_flag_set")
-@_cdecl("bjs_SimpleClass_flag_set")
-public func _bjs_SimpleClass_flag_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_flag_set")
+@_cdecl("bjs_10Benchmarks_SimpleClass_flag_set")
+public func _bjs_10Benchmarks_SimpleClass_flag_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Bool.bridgeJSLiftParameter(value)
     let _self = SimpleClass.bridgeJSLiftParameter(_self)
@@ -1156,9 +1156,9 @@ public func _bjs_SimpleClass_flag_set(_ _self: UnsafeMutableRawPointer, _ value:
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_rate_get")
-@_cdecl("bjs_SimpleClass_rate_get")
-public func _bjs_SimpleClass_rate_get(_ _self: UnsafeMutableRawPointer) -> Float32 {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_rate_get")
+@_cdecl("bjs_10Benchmarks_SimpleClass_rate_get")
+public func _bjs_10Benchmarks_SimpleClass_rate_get(_ _self: UnsafeMutableRawPointer) -> Float32 {
     #if arch(wasm32)
     let _self = SimpleClass.bridgeJSLiftParameter(_self)
     let ret = _self.rate
@@ -1168,9 +1168,9 @@ public func _bjs_SimpleClass_rate_get(_ _self: UnsafeMutableRawPointer) -> Float
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_rate_set")
-@_cdecl("bjs_SimpleClass_rate_set")
-public func _bjs_SimpleClass_rate_set(_ _self: UnsafeMutableRawPointer, _ value: Float32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_rate_set")
+@_cdecl("bjs_10Benchmarks_SimpleClass_rate_set")
+public func _bjs_10Benchmarks_SimpleClass_rate_set(_ _self: UnsafeMutableRawPointer, _ value: Float32) -> Void {
     #if arch(wasm32)
     let value = Float.bridgeJSLiftParameter(value)
     let _self = SimpleClass.bridgeJSLiftParameter(_self)
@@ -1180,9 +1180,9 @@ public func _bjs_SimpleClass_rate_set(_ _self: UnsafeMutableRawPointer, _ value:
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_precise_get")
-@_cdecl("bjs_SimpleClass_precise_get")
-public func _bjs_SimpleClass_precise_get(_ _self: UnsafeMutableRawPointer) -> Float64 {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_precise_get")
+@_cdecl("bjs_10Benchmarks_SimpleClass_precise_get")
+public func _bjs_10Benchmarks_SimpleClass_precise_get(_ _self: UnsafeMutableRawPointer) -> Float64 {
     #if arch(wasm32)
     let _self = SimpleClass.bridgeJSLiftParameter(_self)
     let ret = _self.precise
@@ -1192,9 +1192,9 @@ public func _bjs_SimpleClass_precise_get(_ _self: UnsafeMutableRawPointer) -> Fl
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_precise_set")
-@_cdecl("bjs_SimpleClass_precise_set")
-public func _bjs_SimpleClass_precise_set(_ _self: UnsafeMutableRawPointer, _ value: Float64) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_precise_set")
+@_cdecl("bjs_10Benchmarks_SimpleClass_precise_set")
+public func _bjs_10Benchmarks_SimpleClass_precise_set(_ _self: UnsafeMutableRawPointer, _ value: Float64) -> Void {
     #if arch(wasm32)
     let value = Double.bridgeJSLiftParameter(value)
     let _self = SimpleClass.bridgeJSLiftParameter(_self)
@@ -1204,9 +1204,9 @@ public func _bjs_SimpleClass_precise_set(_ _self: UnsafeMutableRawPointer, _ val
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClass_deinit")
-@_cdecl("bjs_SimpleClass_deinit")
-public func _bjs_SimpleClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClass_deinit")
+@_cdecl("bjs_10Benchmarks_SimpleClass_deinit")
+public func _bjs_10Benchmarks_SimpleClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<SimpleClass>.fromOpaque(pointer).release()
     #else
@@ -1235,9 +1235,9 @@ fileprivate func _bjs_SimpleClass_wrap_extern(_ pointer: UnsafeMutableRawPointer
     return _bjs_SimpleClass_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_AddressClass_init")
-@_cdecl("bjs_AddressClass_init")
-public func _bjs_AddressClass_init(_ streetBytes: Int32, _ streetLength: Int32, _ cityBytes: Int32, _ cityLength: Int32, _ zipCode: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_AddressClass_init")
+@_cdecl("bjs_10Benchmarks_AddressClass_init")
+public func _bjs_10Benchmarks_AddressClass_init(_ streetBytes: Int32, _ streetLength: Int32, _ cityBytes: Int32, _ cityLength: Int32, _ zipCode: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let zipCode = Int.bridgeJSLiftParameter(zipCode)
     let city = String.bridgeJSLiftParameter(cityBytes, cityLength)
@@ -1249,9 +1249,9 @@ public func _bjs_AddressClass_init(_ streetBytes: Int32, _ streetLength: Int32, 
     #endif
 }
 
-@_expose(wasm, "bjs_AddressClass_street_get")
-@_cdecl("bjs_AddressClass_street_get")
-public func _bjs_AddressClass_street_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_AddressClass_street_get")
+@_cdecl("bjs_10Benchmarks_AddressClass_street_get")
+public func _bjs_10Benchmarks_AddressClass_street_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = AddressClass.bridgeJSLiftParameter(_self)
     let ret = _self.street
@@ -1261,9 +1261,9 @@ public func _bjs_AddressClass_street_get(_ _self: UnsafeMutableRawPointer) -> Vo
     #endif
 }
 
-@_expose(wasm, "bjs_AddressClass_street_set")
-@_cdecl("bjs_AddressClass_street_set")
-public func _bjs_AddressClass_street_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_AddressClass_street_set")
+@_cdecl("bjs_10Benchmarks_AddressClass_street_set")
+public func _bjs_10Benchmarks_AddressClass_street_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = AddressClass.bridgeJSLiftParameter(_self)
@@ -1273,9 +1273,9 @@ public func _bjs_AddressClass_street_set(_ _self: UnsafeMutableRawPointer, _ val
     #endif
 }
 
-@_expose(wasm, "bjs_AddressClass_city_get")
-@_cdecl("bjs_AddressClass_city_get")
-public func _bjs_AddressClass_city_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_AddressClass_city_get")
+@_cdecl("bjs_10Benchmarks_AddressClass_city_get")
+public func _bjs_10Benchmarks_AddressClass_city_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = AddressClass.bridgeJSLiftParameter(_self)
     let ret = _self.city
@@ -1285,9 +1285,9 @@ public func _bjs_AddressClass_city_get(_ _self: UnsafeMutableRawPointer) -> Void
     #endif
 }
 
-@_expose(wasm, "bjs_AddressClass_city_set")
-@_cdecl("bjs_AddressClass_city_set")
-public func _bjs_AddressClass_city_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_AddressClass_city_set")
+@_cdecl("bjs_10Benchmarks_AddressClass_city_set")
+public func _bjs_10Benchmarks_AddressClass_city_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = AddressClass.bridgeJSLiftParameter(_self)
@@ -1297,9 +1297,9 @@ public func _bjs_AddressClass_city_set(_ _self: UnsafeMutableRawPointer, _ value
     #endif
 }
 
-@_expose(wasm, "bjs_AddressClass_zipCode_get")
-@_cdecl("bjs_AddressClass_zipCode_get")
-public func _bjs_AddressClass_zipCode_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10Benchmarks_AddressClass_zipCode_get")
+@_cdecl("bjs_10Benchmarks_AddressClass_zipCode_get")
+public func _bjs_10Benchmarks_AddressClass_zipCode_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = AddressClass.bridgeJSLiftParameter(_self)
     let ret = _self.zipCode
@@ -1309,9 +1309,9 @@ public func _bjs_AddressClass_zipCode_get(_ _self: UnsafeMutableRawPointer) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_AddressClass_zipCode_set")
-@_cdecl("bjs_AddressClass_zipCode_set")
-public func _bjs_AddressClass_zipCode_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_AddressClass_zipCode_set")
+@_cdecl("bjs_10Benchmarks_AddressClass_zipCode_set")
+public func _bjs_10Benchmarks_AddressClass_zipCode_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = AddressClass.bridgeJSLiftParameter(_self)
@@ -1321,9 +1321,9 @@ public func _bjs_AddressClass_zipCode_set(_ _self: UnsafeMutableRawPointer, _ va
     #endif
 }
 
-@_expose(wasm, "bjs_AddressClass_deinit")
-@_cdecl("bjs_AddressClass_deinit")
-public func _bjs_AddressClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_AddressClass_deinit")
+@_cdecl("bjs_10Benchmarks_AddressClass_deinit")
+public func _bjs_10Benchmarks_AddressClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<AddressClass>.fromOpaque(pointer).release()
     #else
@@ -1352,9 +1352,9 @@ fileprivate func _bjs_AddressClass_wrap_extern(_ pointer: UnsafeMutableRawPointe
     return _bjs_AddressClass_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_ClassRoundtrip_init")
-@_cdecl("bjs_ClassRoundtrip_init")
-public func _bjs_ClassRoundtrip_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtrip_init")
+@_cdecl("bjs_10Benchmarks_ClassRoundtrip_init")
+public func _bjs_10Benchmarks_ClassRoundtrip_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = ClassRoundtrip()
     return ret.bridgeJSLowerReturn()
@@ -1363,9 +1363,9 @@ public func _bjs_ClassRoundtrip_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtrip_takeSimpleClass")
-@_cdecl("bjs_ClassRoundtrip_takeSimpleClass")
-public func _bjs_ClassRoundtrip_takeSimpleClass(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtrip_takeSimpleClass")
+@_cdecl("bjs_10Benchmarks_ClassRoundtrip_takeSimpleClass")
+public func _bjs_10Benchmarks_ClassRoundtrip_takeSimpleClass(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = SimpleClass.bridgeJSLiftParameter(value)
     let _self = ClassRoundtrip.bridgeJSLiftParameter(_self)
@@ -1375,9 +1375,9 @@ public func _bjs_ClassRoundtrip_takeSimpleClass(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtrip_makeSimpleClass")
-@_cdecl("bjs_ClassRoundtrip_makeSimpleClass")
-public func _bjs_ClassRoundtrip_makeSimpleClass(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtrip_makeSimpleClass")
+@_cdecl("bjs_10Benchmarks_ClassRoundtrip_makeSimpleClass")
+public func _bjs_10Benchmarks_ClassRoundtrip_makeSimpleClass(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let _self = ClassRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeSimpleClass()
@@ -1387,9 +1387,9 @@ public func _bjs_ClassRoundtrip_makeSimpleClass(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtrip_roundtripSimpleClass")
-@_cdecl("bjs_ClassRoundtrip_roundtripSimpleClass")
-public func _bjs_ClassRoundtrip_roundtripSimpleClass(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtrip_roundtripSimpleClass")
+@_cdecl("bjs_10Benchmarks_ClassRoundtrip_roundtripSimpleClass")
+public func _bjs_10Benchmarks_ClassRoundtrip_roundtripSimpleClass(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = SimpleClass.bridgeJSLiftParameter(value)
     let _self = ClassRoundtrip.bridgeJSLiftParameter(_self)
@@ -1400,9 +1400,9 @@ public func _bjs_ClassRoundtrip_roundtripSimpleClass(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtrip_takeAddressClass")
-@_cdecl("bjs_ClassRoundtrip_takeAddressClass")
-public func _bjs_ClassRoundtrip_takeAddressClass(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtrip_takeAddressClass")
+@_cdecl("bjs_10Benchmarks_ClassRoundtrip_takeAddressClass")
+public func _bjs_10Benchmarks_ClassRoundtrip_takeAddressClass(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = AddressClass.bridgeJSLiftParameter(value)
     let _self = ClassRoundtrip.bridgeJSLiftParameter(_self)
@@ -1412,9 +1412,9 @@ public func _bjs_ClassRoundtrip_takeAddressClass(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtrip_makeAddressClass")
-@_cdecl("bjs_ClassRoundtrip_makeAddressClass")
-public func _bjs_ClassRoundtrip_makeAddressClass(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtrip_makeAddressClass")
+@_cdecl("bjs_10Benchmarks_ClassRoundtrip_makeAddressClass")
+public func _bjs_10Benchmarks_ClassRoundtrip_makeAddressClass(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let _self = ClassRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeAddressClass()
@@ -1424,9 +1424,9 @@ public func _bjs_ClassRoundtrip_makeAddressClass(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtrip_roundtripAddressClass")
-@_cdecl("bjs_ClassRoundtrip_roundtripAddressClass")
-public func _bjs_ClassRoundtrip_roundtripAddressClass(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtrip_roundtripAddressClass")
+@_cdecl("bjs_10Benchmarks_ClassRoundtrip_roundtripAddressClass")
+public func _bjs_10Benchmarks_ClassRoundtrip_roundtripAddressClass(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = AddressClass.bridgeJSLiftParameter(value)
     let _self = ClassRoundtrip.bridgeJSLiftParameter(_self)
@@ -1437,9 +1437,9 @@ public func _bjs_ClassRoundtrip_roundtripAddressClass(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtrip_deinit")
-@_cdecl("bjs_ClassRoundtrip_deinit")
-public func _bjs_ClassRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtrip_deinit")
+@_cdecl("bjs_10Benchmarks_ClassRoundtrip_deinit")
+public func _bjs_10Benchmarks_ClassRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ClassRoundtrip>.fromOpaque(pointer).release()
     #else
@@ -1468,9 +1468,9 @@ fileprivate func _bjs_ClassRoundtrip_wrap_extern(_ pointer: UnsafeMutableRawPoin
     return _bjs_ClassRoundtrip_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_ClassArrayRoundtrip_init")
-@_cdecl("bjs_ClassArrayRoundtrip_init")
-public func _bjs_ClassArrayRoundtrip_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ClassArrayRoundtrip_init")
+@_cdecl("bjs_10Benchmarks_ClassArrayRoundtrip_init")
+public func _bjs_10Benchmarks_ClassArrayRoundtrip_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = ClassArrayRoundtrip()
     return ret.bridgeJSLowerReturn()
@@ -1479,9 +1479,9 @@ public func _bjs_ClassArrayRoundtrip_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_ClassArrayRoundtrip_setupPool")
-@_cdecl("bjs_ClassArrayRoundtrip_setupPool")
-public func _bjs_ClassArrayRoundtrip_setupPool(_ _self: UnsafeMutableRawPointer, _ count: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassArrayRoundtrip_setupPool")
+@_cdecl("bjs_10Benchmarks_ClassArrayRoundtrip_setupPool")
+public func _bjs_10Benchmarks_ClassArrayRoundtrip_setupPool(_ _self: UnsafeMutableRawPointer, _ count: Int32) -> Void {
     #if arch(wasm32)
     let count = Int.bridgeJSLiftParameter(count)
     let _self = ClassArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -1491,9 +1491,9 @@ public func _bjs_ClassArrayRoundtrip_setupPool(_ _self: UnsafeMutableRawPointer,
     #endif
 }
 
-@_expose(wasm, "bjs_ClassArrayRoundtrip_getPool")
-@_cdecl("bjs_ClassArrayRoundtrip_getPool")
-public func _bjs_ClassArrayRoundtrip_getPool(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassArrayRoundtrip_getPool")
+@_cdecl("bjs_10Benchmarks_ClassArrayRoundtrip_getPool")
+public func _bjs_10Benchmarks_ClassArrayRoundtrip_getPool(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ClassArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.getPool()
@@ -1503,9 +1503,9 @@ public func _bjs_ClassArrayRoundtrip_getPool(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_ClassArrayRoundtrip_makeClassArray")
-@_cdecl("bjs_ClassArrayRoundtrip_makeClassArray")
-public func _bjs_ClassArrayRoundtrip_makeClassArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassArrayRoundtrip_makeClassArray")
+@_cdecl("bjs_10Benchmarks_ClassArrayRoundtrip_makeClassArray")
+public func _bjs_10Benchmarks_ClassArrayRoundtrip_makeClassArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ClassArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeClassArray()
@@ -1515,9 +1515,9 @@ public func _bjs_ClassArrayRoundtrip_makeClassArray(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_ClassArrayRoundtrip_takeClassArray")
-@_cdecl("bjs_ClassArrayRoundtrip_takeClassArray")
-public func _bjs_ClassArrayRoundtrip_takeClassArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassArrayRoundtrip_takeClassArray")
+@_cdecl("bjs_10Benchmarks_ClassArrayRoundtrip_takeClassArray")
+public func _bjs_10Benchmarks_ClassArrayRoundtrip_takeClassArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [SimpleClass].bridgeJSStackPop()
     let _self = ClassArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -1527,9 +1527,9 @@ public func _bjs_ClassArrayRoundtrip_takeClassArray(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_ClassArrayRoundtrip_roundtripClassArray")
-@_cdecl("bjs_ClassArrayRoundtrip_roundtripClassArray")
-public func _bjs_ClassArrayRoundtrip_roundtripClassArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassArrayRoundtrip_roundtripClassArray")
+@_cdecl("bjs_10Benchmarks_ClassArrayRoundtrip_roundtripClassArray")
+public func _bjs_10Benchmarks_ClassArrayRoundtrip_roundtripClassArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [SimpleClass].bridgeJSStackPop()
     let _self = ClassArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -1540,9 +1540,9 @@ public func _bjs_ClassArrayRoundtrip_roundtripClassArray(_ _self: UnsafeMutableR
     #endif
 }
 
-@_expose(wasm, "bjs_ClassArrayRoundtrip_deinit")
-@_cdecl("bjs_ClassArrayRoundtrip_deinit")
-public func _bjs_ClassArrayRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassArrayRoundtrip_deinit")
+@_cdecl("bjs_10Benchmarks_ClassArrayRoundtrip_deinit")
+public func _bjs_10Benchmarks_ClassArrayRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ClassArrayRoundtrip>.fromOpaque(pointer).release()
     #else
@@ -1571,9 +1571,9 @@ fileprivate func _bjs_ClassArrayRoundtrip_wrap_extern(_ pointer: UnsafeMutableRa
     return _bjs_ClassArrayRoundtrip_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_IdentityCacheBenchmark_init")
-@_cdecl("bjs_IdentityCacheBenchmark_init")
-public func _bjs_IdentityCacheBenchmark_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_IdentityCacheBenchmark_init")
+@_cdecl("bjs_10Benchmarks_IdentityCacheBenchmark_init")
+public func _bjs_10Benchmarks_IdentityCacheBenchmark_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = IdentityCacheBenchmark()
     return ret.bridgeJSLowerReturn()
@@ -1582,9 +1582,9 @@ public func _bjs_IdentityCacheBenchmark_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_IdentityCacheBenchmark_setupPool")
-@_cdecl("bjs_IdentityCacheBenchmark_setupPool")
-public func _bjs_IdentityCacheBenchmark_setupPool(_ _self: UnsafeMutableRawPointer, _ count: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_IdentityCacheBenchmark_setupPool")
+@_cdecl("bjs_10Benchmarks_IdentityCacheBenchmark_setupPool")
+public func _bjs_10Benchmarks_IdentityCacheBenchmark_setupPool(_ _self: UnsafeMutableRawPointer, _ count: Int32) -> Void {
     #if arch(wasm32)
     let count = Int.bridgeJSLiftParameter(count)
     let _self = IdentityCacheBenchmark.bridgeJSLiftParameter(_self)
@@ -1594,9 +1594,9 @@ public func _bjs_IdentityCacheBenchmark_setupPool(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_IdentityCacheBenchmark_getPoolRepeated")
-@_cdecl("bjs_IdentityCacheBenchmark_getPoolRepeated")
-public func _bjs_IdentityCacheBenchmark_getPoolRepeated(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_IdentityCacheBenchmark_getPoolRepeated")
+@_cdecl("bjs_10Benchmarks_IdentityCacheBenchmark_getPoolRepeated")
+public func _bjs_10Benchmarks_IdentityCacheBenchmark_getPoolRepeated(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = IdentityCacheBenchmark.bridgeJSLiftParameter(_self)
     let ret = _self.getPoolRepeated()
@@ -1606,9 +1606,9 @@ public func _bjs_IdentityCacheBenchmark_getPoolRepeated(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_IdentityCacheBenchmark_deinit")
-@_cdecl("bjs_IdentityCacheBenchmark_deinit")
-public func _bjs_IdentityCacheBenchmark_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_IdentityCacheBenchmark_deinit")
+@_cdecl("bjs_10Benchmarks_IdentityCacheBenchmark_deinit")
+public func _bjs_10Benchmarks_IdentityCacheBenchmark_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<IdentityCacheBenchmark>.fromOpaque(pointer).release()
     #else
@@ -1637,9 +1637,9 @@ fileprivate func _bjs_IdentityCacheBenchmark_wrap_extern(_ pointer: UnsafeMutabl
     return _bjs_IdentityCacheBenchmark_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_init")
-@_cdecl("bjs_SimpleClassIdentity_init")
-public func _bjs_SimpleClassIdentity_init(_ nameBytes: Int32, _ nameLength: Int32, _ count: Int32, _ flag: Int32, _ rate: Float32, _ precise: Float64) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_init")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_init")
+public func _bjs_10Benchmarks_SimpleClassIdentity_init(_ nameBytes: Int32, _ nameLength: Int32, _ count: Int32, _ flag: Int32, _ rate: Float32, _ precise: Float64) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let precise = Double.bridgeJSLiftParameter(precise)
     let rate = Float.bridgeJSLiftParameter(rate)
@@ -1653,9 +1653,9 @@ public func _bjs_SimpleClassIdentity_init(_ nameBytes: Int32, _ nameLength: Int3
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_name_get")
-@_cdecl("bjs_SimpleClassIdentity_name_get")
-public func _bjs_SimpleClassIdentity_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_name_get")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_name_get")
+public func _bjs_10Benchmarks_SimpleClassIdentity_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SimpleClassIdentity.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -1665,9 +1665,9 @@ public func _bjs_SimpleClassIdentity_name_get(_ _self: UnsafeMutableRawPointer) 
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_name_set")
-@_cdecl("bjs_SimpleClassIdentity_name_set")
-public func _bjs_SimpleClassIdentity_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_name_set")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_name_set")
+public func _bjs_10Benchmarks_SimpleClassIdentity_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = SimpleClassIdentity.bridgeJSLiftParameter(_self)
@@ -1677,9 +1677,9 @@ public func _bjs_SimpleClassIdentity_name_set(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_count_get")
-@_cdecl("bjs_SimpleClassIdentity_count_get")
-public func _bjs_SimpleClassIdentity_count_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_count_get")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_count_get")
+public func _bjs_10Benchmarks_SimpleClassIdentity_count_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = SimpleClassIdentity.bridgeJSLiftParameter(_self)
     let ret = _self.count
@@ -1689,9 +1689,9 @@ public func _bjs_SimpleClassIdentity_count_get(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_count_set")
-@_cdecl("bjs_SimpleClassIdentity_count_set")
-public func _bjs_SimpleClassIdentity_count_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_count_set")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_count_set")
+public func _bjs_10Benchmarks_SimpleClassIdentity_count_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = SimpleClassIdentity.bridgeJSLiftParameter(_self)
@@ -1701,9 +1701,9 @@ public func _bjs_SimpleClassIdentity_count_set(_ _self: UnsafeMutableRawPointer,
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_flag_get")
-@_cdecl("bjs_SimpleClassIdentity_flag_get")
-public func _bjs_SimpleClassIdentity_flag_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_flag_get")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_flag_get")
+public func _bjs_10Benchmarks_SimpleClassIdentity_flag_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = SimpleClassIdentity.bridgeJSLiftParameter(_self)
     let ret = _self.flag
@@ -1713,9 +1713,9 @@ public func _bjs_SimpleClassIdentity_flag_get(_ _self: UnsafeMutableRawPointer) 
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_flag_set")
-@_cdecl("bjs_SimpleClassIdentity_flag_set")
-public func _bjs_SimpleClassIdentity_flag_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_flag_set")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_flag_set")
+public func _bjs_10Benchmarks_SimpleClassIdentity_flag_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Bool.bridgeJSLiftParameter(value)
     let _self = SimpleClassIdentity.bridgeJSLiftParameter(_self)
@@ -1725,9 +1725,9 @@ public func _bjs_SimpleClassIdentity_flag_set(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_rate_get")
-@_cdecl("bjs_SimpleClassIdentity_rate_get")
-public func _bjs_SimpleClassIdentity_rate_get(_ _self: UnsafeMutableRawPointer) -> Float32 {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_rate_get")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_rate_get")
+public func _bjs_10Benchmarks_SimpleClassIdentity_rate_get(_ _self: UnsafeMutableRawPointer) -> Float32 {
     #if arch(wasm32)
     let _self = SimpleClassIdentity.bridgeJSLiftParameter(_self)
     let ret = _self.rate
@@ -1737,9 +1737,9 @@ public func _bjs_SimpleClassIdentity_rate_get(_ _self: UnsafeMutableRawPointer) 
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_rate_set")
-@_cdecl("bjs_SimpleClassIdentity_rate_set")
-public func _bjs_SimpleClassIdentity_rate_set(_ _self: UnsafeMutableRawPointer, _ value: Float32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_rate_set")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_rate_set")
+public func _bjs_10Benchmarks_SimpleClassIdentity_rate_set(_ _self: UnsafeMutableRawPointer, _ value: Float32) -> Void {
     #if arch(wasm32)
     let value = Float.bridgeJSLiftParameter(value)
     let _self = SimpleClassIdentity.bridgeJSLiftParameter(_self)
@@ -1749,9 +1749,9 @@ public func _bjs_SimpleClassIdentity_rate_set(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_precise_get")
-@_cdecl("bjs_SimpleClassIdentity_precise_get")
-public func _bjs_SimpleClassIdentity_precise_get(_ _self: UnsafeMutableRawPointer) -> Float64 {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_precise_get")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_precise_get")
+public func _bjs_10Benchmarks_SimpleClassIdentity_precise_get(_ _self: UnsafeMutableRawPointer) -> Float64 {
     #if arch(wasm32)
     let _self = SimpleClassIdentity.bridgeJSLiftParameter(_self)
     let ret = _self.precise
@@ -1761,9 +1761,9 @@ public func _bjs_SimpleClassIdentity_precise_get(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_precise_set")
-@_cdecl("bjs_SimpleClassIdentity_precise_set")
-public func _bjs_SimpleClassIdentity_precise_set(_ _self: UnsafeMutableRawPointer, _ value: Float64) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_precise_set")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_precise_set")
+public func _bjs_10Benchmarks_SimpleClassIdentity_precise_set(_ _self: UnsafeMutableRawPointer, _ value: Float64) -> Void {
     #if arch(wasm32)
     let value = Double.bridgeJSLiftParameter(value)
     let _self = SimpleClassIdentity.bridgeJSLiftParameter(_self)
@@ -1773,9 +1773,9 @@ public func _bjs_SimpleClassIdentity_precise_set(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_SimpleClassIdentity_deinit")
-@_cdecl("bjs_SimpleClassIdentity_deinit")
-public func _bjs_SimpleClassIdentity_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_SimpleClassIdentity_deinit")
+@_cdecl("bjs_10Benchmarks_SimpleClassIdentity_deinit")
+public func _bjs_10Benchmarks_SimpleClassIdentity_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<SimpleClassIdentity>.fromOpaque(pointer).release()
     #else
@@ -1804,9 +1804,9 @@ fileprivate func _bjs_SimpleClassIdentity_wrap_extern(_ pointer: UnsafeMutableRa
     return _bjs_SimpleClassIdentity_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_ClassRoundtripIdentity_init")
-@_cdecl("bjs_ClassRoundtripIdentity_init")
-public func _bjs_ClassRoundtripIdentity_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtripIdentity_init")
+@_cdecl("bjs_10Benchmarks_ClassRoundtripIdentity_init")
+public func _bjs_10Benchmarks_ClassRoundtripIdentity_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = ClassRoundtripIdentity()
     return ret.bridgeJSLowerReturn()
@@ -1815,9 +1815,9 @@ public func _bjs_ClassRoundtripIdentity_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtripIdentity_roundtripSimpleClassIdentity")
-@_cdecl("bjs_ClassRoundtripIdentity_roundtripSimpleClassIdentity")
-public func _bjs_ClassRoundtripIdentity_roundtripSimpleClassIdentity(_ _self: UnsafeMutableRawPointer, _ obj: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtripIdentity_roundtripSimpleClassIdentity")
+@_cdecl("bjs_10Benchmarks_ClassRoundtripIdentity_roundtripSimpleClassIdentity")
+public func _bjs_10Benchmarks_ClassRoundtripIdentity_roundtripSimpleClassIdentity(_ _self: UnsafeMutableRawPointer, _ obj: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let obj = SimpleClassIdentity.bridgeJSLiftParameter(obj)
     let _self = ClassRoundtripIdentity.bridgeJSLiftParameter(_self)
@@ -1828,9 +1828,9 @@ public func _bjs_ClassRoundtripIdentity_roundtripSimpleClassIdentity(_ _self: Un
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtripIdentity_makeSimpleClassIdentity")
-@_cdecl("bjs_ClassRoundtripIdentity_makeSimpleClassIdentity")
-public func _bjs_ClassRoundtripIdentity_makeSimpleClassIdentity(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtripIdentity_makeSimpleClassIdentity")
+@_cdecl("bjs_10Benchmarks_ClassRoundtripIdentity_makeSimpleClassIdentity")
+public func _bjs_10Benchmarks_ClassRoundtripIdentity_makeSimpleClassIdentity(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let _self = ClassRoundtripIdentity.bridgeJSLiftParameter(_self)
     let ret = _self.makeSimpleClassIdentity()
@@ -1840,9 +1840,9 @@ public func _bjs_ClassRoundtripIdentity_makeSimpleClassIdentity(_ _self: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtripIdentity_takeSimpleClassIdentity")
-@_cdecl("bjs_ClassRoundtripIdentity_takeSimpleClassIdentity")
-public func _bjs_ClassRoundtripIdentity_takeSimpleClassIdentity(_ _self: UnsafeMutableRawPointer, _ obj: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtripIdentity_takeSimpleClassIdentity")
+@_cdecl("bjs_10Benchmarks_ClassRoundtripIdentity_takeSimpleClassIdentity")
+public func _bjs_10Benchmarks_ClassRoundtripIdentity_takeSimpleClassIdentity(_ _self: UnsafeMutableRawPointer, _ obj: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let obj = SimpleClassIdentity.bridgeJSLiftParameter(obj)
     let _self = ClassRoundtripIdentity.bridgeJSLiftParameter(_self)
@@ -1852,9 +1852,9 @@ public func _bjs_ClassRoundtripIdentity_takeSimpleClassIdentity(_ _self: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_ClassRoundtripIdentity_deinit")
-@_cdecl("bjs_ClassRoundtripIdentity_deinit")
-public func _bjs_ClassRoundtripIdentity_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ClassRoundtripIdentity_deinit")
+@_cdecl("bjs_10Benchmarks_ClassRoundtripIdentity_deinit")
+public func _bjs_10Benchmarks_ClassRoundtripIdentity_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ClassRoundtripIdentity>.fromOpaque(pointer).release()
     #else
@@ -1883,9 +1883,9 @@ fileprivate func _bjs_ClassRoundtripIdentity_wrap_extern(_ pointer: UnsafeMutabl
     return _bjs_ClassRoundtripIdentity_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_IdentityCacheBenchmarkIdentity_init")
-@_cdecl("bjs_IdentityCacheBenchmarkIdentity_init")
-public func _bjs_IdentityCacheBenchmarkIdentity_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_init")
+@_cdecl("bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_init")
+public func _bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = IdentityCacheBenchmarkIdentity()
     return ret.bridgeJSLowerReturn()
@@ -1894,9 +1894,9 @@ public func _bjs_IdentityCacheBenchmarkIdentity_init() -> UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_IdentityCacheBenchmarkIdentity_setupPool")
-@_cdecl("bjs_IdentityCacheBenchmarkIdentity_setupPool")
-public func _bjs_IdentityCacheBenchmarkIdentity_setupPool(_ _self: UnsafeMutableRawPointer, _ count: Int32) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_setupPool")
+@_cdecl("bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_setupPool")
+public func _bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_setupPool(_ _self: UnsafeMutableRawPointer, _ count: Int32) -> Void {
     #if arch(wasm32)
     let count = Int.bridgeJSLiftParameter(count)
     let _self = IdentityCacheBenchmarkIdentity.bridgeJSLiftParameter(_self)
@@ -1906,9 +1906,9 @@ public func _bjs_IdentityCacheBenchmarkIdentity_setupPool(_ _self: UnsafeMutable
     #endif
 }
 
-@_expose(wasm, "bjs_IdentityCacheBenchmarkIdentity_getPoolRepeated")
-@_cdecl("bjs_IdentityCacheBenchmarkIdentity_getPoolRepeated")
-public func _bjs_IdentityCacheBenchmarkIdentity_getPoolRepeated(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_getPoolRepeated")
+@_cdecl("bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_getPoolRepeated")
+public func _bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_getPoolRepeated(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = IdentityCacheBenchmarkIdentity.bridgeJSLiftParameter(_self)
     let ret = _self.getPoolRepeated()
@@ -1918,9 +1918,9 @@ public func _bjs_IdentityCacheBenchmarkIdentity_getPoolRepeated(_ _self: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_IdentityCacheBenchmarkIdentity_deinit")
-@_cdecl("bjs_IdentityCacheBenchmarkIdentity_deinit")
-public func _bjs_IdentityCacheBenchmarkIdentity_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_deinit")
+@_cdecl("bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_deinit")
+public func _bjs_10Benchmarks_IdentityCacheBenchmarkIdentity_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<IdentityCacheBenchmarkIdentity>.fromOpaque(pointer).release()
     #else
@@ -1949,9 +1949,9 @@ fileprivate func _bjs_IdentityCacheBenchmarkIdentity_wrap_extern(_ pointer: Unsa
     return _bjs_IdentityCacheBenchmarkIdentity_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_init")
-@_cdecl("bjs_ArrayRoundtrip_init")
-public func _bjs_ArrayRoundtrip_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_init")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_init")
+public func _bjs_10Benchmarks_ArrayRoundtrip_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = ArrayRoundtrip()
     return ret.bridgeJSLowerReturn()
@@ -1960,9 +1960,9 @@ public func _bjs_ArrayRoundtrip_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_takeIntArray")
-@_cdecl("bjs_ArrayRoundtrip_takeIntArray")
-public func _bjs_ArrayRoundtrip_takeIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_takeIntArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_takeIntArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_takeIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [Int].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -1972,9 +1972,9 @@ public func _bjs_ArrayRoundtrip_takeIntArray(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makeIntArray")
-@_cdecl("bjs_ArrayRoundtrip_makeIntArray")
-public func _bjs_ArrayRoundtrip_makeIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makeIntArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makeIntArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makeIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeIntArray()
@@ -1984,9 +1984,9 @@ public func _bjs_ArrayRoundtrip_makeIntArray(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_roundtripIntArray")
-@_cdecl("bjs_ArrayRoundtrip_roundtripIntArray")
-public func _bjs_ArrayRoundtrip_roundtripIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_roundtripIntArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_roundtripIntArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_roundtripIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [Int].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -1997,9 +1997,9 @@ public func _bjs_ArrayRoundtrip_roundtripIntArray(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makeIntArrayLarge")
-@_cdecl("bjs_ArrayRoundtrip_makeIntArrayLarge")
-public func _bjs_ArrayRoundtrip_makeIntArrayLarge(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makeIntArrayLarge")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makeIntArrayLarge")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makeIntArrayLarge(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeIntArrayLarge()
@@ -2009,9 +2009,9 @@ public func _bjs_ArrayRoundtrip_makeIntArrayLarge(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_takeDoubleArray")
-@_cdecl("bjs_ArrayRoundtrip_takeDoubleArray")
-public func _bjs_ArrayRoundtrip_takeDoubleArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_takeDoubleArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_takeDoubleArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_takeDoubleArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [Double].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2021,9 +2021,9 @@ public func _bjs_ArrayRoundtrip_takeDoubleArray(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makeDoubleArray")
-@_cdecl("bjs_ArrayRoundtrip_makeDoubleArray")
-public func _bjs_ArrayRoundtrip_makeDoubleArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makeDoubleArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makeDoubleArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makeDoubleArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeDoubleArray()
@@ -2033,9 +2033,9 @@ public func _bjs_ArrayRoundtrip_makeDoubleArray(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_roundtripDoubleArray")
-@_cdecl("bjs_ArrayRoundtrip_roundtripDoubleArray")
-public func _bjs_ArrayRoundtrip_roundtripDoubleArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_roundtripDoubleArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_roundtripDoubleArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_roundtripDoubleArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [Double].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2046,9 +2046,9 @@ public func _bjs_ArrayRoundtrip_roundtripDoubleArray(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_takeStringArray")
-@_cdecl("bjs_ArrayRoundtrip_takeStringArray")
-public func _bjs_ArrayRoundtrip_takeStringArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_takeStringArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_takeStringArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_takeStringArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [String].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2058,9 +2058,9 @@ public func _bjs_ArrayRoundtrip_takeStringArray(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makeStringArray")
-@_cdecl("bjs_ArrayRoundtrip_makeStringArray")
-public func _bjs_ArrayRoundtrip_makeStringArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makeStringArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makeStringArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makeStringArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeStringArray()
@@ -2070,9 +2070,9 @@ public func _bjs_ArrayRoundtrip_makeStringArray(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_roundtripStringArray")
-@_cdecl("bjs_ArrayRoundtrip_roundtripStringArray")
-public func _bjs_ArrayRoundtrip_roundtripStringArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_roundtripStringArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_roundtripStringArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_roundtripStringArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [String].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2083,9 +2083,9 @@ public func _bjs_ArrayRoundtrip_roundtripStringArray(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_takePointArray")
-@_cdecl("bjs_ArrayRoundtrip_takePointArray")
-public func _bjs_ArrayRoundtrip_takePointArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_takePointArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_takePointArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_takePointArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let points = [Point].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2095,9 +2095,9 @@ public func _bjs_ArrayRoundtrip_takePointArray(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makePointArray")
-@_cdecl("bjs_ArrayRoundtrip_makePointArray")
-public func _bjs_ArrayRoundtrip_makePointArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makePointArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makePointArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makePointArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makePointArray()
@@ -2107,9 +2107,9 @@ public func _bjs_ArrayRoundtrip_makePointArray(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_roundtripPointArray")
-@_cdecl("bjs_ArrayRoundtrip_roundtripPointArray")
-public func _bjs_ArrayRoundtrip_roundtripPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_roundtripPointArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_roundtripPointArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_roundtripPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let points = [Point].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2120,9 +2120,9 @@ public func _bjs_ArrayRoundtrip_roundtripPointArray(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makePointArrayLarge")
-@_cdecl("bjs_ArrayRoundtrip_makePointArrayLarge")
-public func _bjs_ArrayRoundtrip_makePointArrayLarge(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makePointArrayLarge")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makePointArrayLarge")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makePointArrayLarge(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makePointArrayLarge()
@@ -2132,9 +2132,9 @@ public func _bjs_ArrayRoundtrip_makePointArrayLarge(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_takeNestedIntArray")
-@_cdecl("bjs_ArrayRoundtrip_takeNestedIntArray")
-public func _bjs_ArrayRoundtrip_takeNestedIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_takeNestedIntArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_takeNestedIntArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_takeNestedIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [[Int]].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2144,9 +2144,9 @@ public func _bjs_ArrayRoundtrip_takeNestedIntArray(_ _self: UnsafeMutableRawPoin
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makeNestedIntArray")
-@_cdecl("bjs_ArrayRoundtrip_makeNestedIntArray")
-public func _bjs_ArrayRoundtrip_makeNestedIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makeNestedIntArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makeNestedIntArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makeNestedIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeNestedIntArray()
@@ -2156,9 +2156,9 @@ public func _bjs_ArrayRoundtrip_makeNestedIntArray(_ _self: UnsafeMutableRawPoin
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_roundtripNestedIntArray")
-@_cdecl("bjs_ArrayRoundtrip_roundtripNestedIntArray")
-public func _bjs_ArrayRoundtrip_roundtripNestedIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_roundtripNestedIntArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_roundtripNestedIntArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_roundtripNestedIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [[Int]].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2169,9 +2169,9 @@ public func _bjs_ArrayRoundtrip_roundtripNestedIntArray(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_takeNestedPointArray")
-@_cdecl("bjs_ArrayRoundtrip_takeNestedPointArray")
-public func _bjs_ArrayRoundtrip_takeNestedPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_takeNestedPointArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_takeNestedPointArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_takeNestedPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let points = [[Point]].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2181,9 +2181,9 @@ public func _bjs_ArrayRoundtrip_takeNestedPointArray(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makeNestedPointArray")
-@_cdecl("bjs_ArrayRoundtrip_makeNestedPointArray")
-public func _bjs_ArrayRoundtrip_makeNestedPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makeNestedPointArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makeNestedPointArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makeNestedPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeNestedPointArray()
@@ -2193,9 +2193,9 @@ public func _bjs_ArrayRoundtrip_makeNestedPointArray(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_roundtripNestedPointArray")
-@_cdecl("bjs_ArrayRoundtrip_roundtripNestedPointArray")
-public func _bjs_ArrayRoundtrip_roundtripNestedPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_roundtripNestedPointArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_roundtripNestedPointArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_roundtripNestedPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let points = [[Point]].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2206,9 +2206,9 @@ public func _bjs_ArrayRoundtrip_roundtripNestedPointArray(_ _self: UnsafeMutable
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_takeOptionalIntArray")
-@_cdecl("bjs_ArrayRoundtrip_takeOptionalIntArray")
-public func _bjs_ArrayRoundtrip_takeOptionalIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_takeOptionalIntArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_takeOptionalIntArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_takeOptionalIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [Optional<Int>].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2218,9 +2218,9 @@ public func _bjs_ArrayRoundtrip_takeOptionalIntArray(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makeOptionalIntArray")
-@_cdecl("bjs_ArrayRoundtrip_makeOptionalIntArray")
-public func _bjs_ArrayRoundtrip_makeOptionalIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makeOptionalIntArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makeOptionalIntArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makeOptionalIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeOptionalIntArray()
@@ -2230,9 +2230,9 @@ public func _bjs_ArrayRoundtrip_makeOptionalIntArray(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_roundtripOptionalIntArray")
-@_cdecl("bjs_ArrayRoundtrip_roundtripOptionalIntArray")
-public func _bjs_ArrayRoundtrip_roundtripOptionalIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_roundtripOptionalIntArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_roundtripOptionalIntArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_roundtripOptionalIntArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = [Optional<Int>].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2243,9 +2243,9 @@ public func _bjs_ArrayRoundtrip_roundtripOptionalIntArray(_ _self: UnsafeMutable
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_takeOptionalPointArray")
-@_cdecl("bjs_ArrayRoundtrip_takeOptionalPointArray")
-public func _bjs_ArrayRoundtrip_takeOptionalPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_takeOptionalPointArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_takeOptionalPointArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_takeOptionalPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let points = [Optional<Point>].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2255,9 +2255,9 @@ public func _bjs_ArrayRoundtrip_takeOptionalPointArray(_ _self: UnsafeMutableRaw
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makeOptionalPointArray")
-@_cdecl("bjs_ArrayRoundtrip_makeOptionalPointArray")
-public func _bjs_ArrayRoundtrip_makeOptionalPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makeOptionalPointArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makeOptionalPointArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makeOptionalPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeOptionalPointArray()
@@ -2267,9 +2267,9 @@ public func _bjs_ArrayRoundtrip_makeOptionalPointArray(_ _self: UnsafeMutableRaw
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_roundtripOptionalPointArray")
-@_cdecl("bjs_ArrayRoundtrip_roundtripOptionalPointArray")
-public func _bjs_ArrayRoundtrip_roundtripOptionalPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_roundtripOptionalPointArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_roundtripOptionalPointArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_roundtripOptionalPointArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let points = [Optional<Point>].bridgeJSStackPop()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2280,9 +2280,9 @@ public func _bjs_ArrayRoundtrip_roundtripOptionalPointArray(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_takeOptionalArray")
-@_cdecl("bjs_ArrayRoundtrip_takeOptionalArray")
-public func _bjs_ArrayRoundtrip_takeOptionalArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_takeOptionalArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_takeOptionalArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_takeOptionalArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = Optional<[Int]>.bridgeJSLiftParameter()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2292,9 +2292,9 @@ public func _bjs_ArrayRoundtrip_takeOptionalArray(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makeOptionalArraySome")
-@_cdecl("bjs_ArrayRoundtrip_makeOptionalArraySome")
-public func _bjs_ArrayRoundtrip_makeOptionalArraySome(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makeOptionalArraySome")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makeOptionalArraySome")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makeOptionalArraySome(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeOptionalArraySome()
@@ -2304,9 +2304,9 @@ public func _bjs_ArrayRoundtrip_makeOptionalArraySome(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_makeOptionalArrayNone")
-@_cdecl("bjs_ArrayRoundtrip_makeOptionalArrayNone")
-public func _bjs_ArrayRoundtrip_makeOptionalArrayNone(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_makeOptionalArrayNone")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_makeOptionalArrayNone")
+public func _bjs_10Benchmarks_ArrayRoundtrip_makeOptionalArrayNone(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
     let ret = _self.makeOptionalArrayNone()
@@ -2316,9 +2316,9 @@ public func _bjs_ArrayRoundtrip_makeOptionalArrayNone(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_roundtripOptionalArray")
-@_cdecl("bjs_ArrayRoundtrip_roundtripOptionalArray")
-public func _bjs_ArrayRoundtrip_roundtripOptionalArray(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_roundtripOptionalArray")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_roundtripOptionalArray")
+public func _bjs_10Benchmarks_ArrayRoundtrip_roundtripOptionalArray(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let values = Optional<[Int]>.bridgeJSLiftParameter()
     let _self = ArrayRoundtrip.bridgeJSLiftParameter(_self)
@@ -2329,9 +2329,9 @@ public func _bjs_ArrayRoundtrip_roundtripOptionalArray(_ _self: UnsafeMutableRaw
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayRoundtrip_deinit")
-@_cdecl("bjs_ArrayRoundtrip_deinit")
-public func _bjs_ArrayRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10Benchmarks_ArrayRoundtrip_deinit")
+@_cdecl("bjs_10Benchmarks_ArrayRoundtrip_deinit")
+public func _bjs_10Benchmarks_ArrayRoundtrip_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ArrayRoundtrip>.fromOpaque(pointer).release()
     #else

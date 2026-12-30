@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Library_init",
+          "abiName" : "bjs_10TestModule_Library_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -18,7 +18,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Library_divider",
+            "abiName" : "bjs_10TestModule_Library_divider",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -51,7 +51,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Outer_init",
+          "abiName" : "bjs_10TestModule_Outer_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -97,7 +97,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Library_Shelf_Divider_init",
+          "abiName" : "bjs_10TestModule_Library_Shelf_Divider_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -130,6 +130,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "slot",
             "namespace" : [
               "Library",
@@ -149,7 +150,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Outer_Inner_init",
+          "abiName" : "bjs_10TestModule_Outer_Inner_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -161,7 +162,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Outer_Inner_marker",
+            "abiName" : "bjs_10TestModule_Outer_Inner_marker",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -206,7 +207,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Outer_Inner_Outer_Inner_init",
+          "abiName" : "bjs_10TestModule_Outer_Inner_Outer_Inner_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,

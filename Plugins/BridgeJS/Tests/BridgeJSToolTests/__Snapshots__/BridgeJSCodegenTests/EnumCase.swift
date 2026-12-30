@@ -154,9 +154,9 @@ extension PublicStatus: _BridgedSwiftCaseEnum {
     }
 }
 
-@_expose(wasm, "bjs_setDirection")
-@_cdecl("bjs_setDirection")
-public func _bjs_setDirection(_ direction: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setDirection")
+@_cdecl("bjs_10TestModule_setDirection")
+public func _bjs_10TestModule_setDirection(_ direction: Int32) -> Void {
     #if arch(wasm32)
     let direction = Direction.bridgeJSLiftParameter(direction)
     setDirection(_: direction)
@@ -165,9 +165,9 @@ public func _bjs_setDirection(_ direction: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getDirection")
-@_cdecl("bjs_getDirection")
-public func _bjs_getDirection() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_getDirection")
+@_cdecl("bjs_10TestModule_getDirection")
+public func _bjs_10TestModule_getDirection() -> Int32 {
     #if arch(wasm32)
     let ret = getDirection()
     return ret.bridgeJSLowerReturn()
@@ -176,9 +176,9 @@ public func _bjs_getDirection() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_processDirection")
-@_cdecl("bjs_processDirection")
-public func _bjs_processDirection(_ input: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_processDirection")
+@_cdecl("bjs_10TestModule_processDirection")
+public func _bjs_10TestModule_processDirection(_ input: Int32) -> Int32 {
     #if arch(wasm32)
     let input = Direction.bridgeJSLiftParameter(input)
     let ret = processDirection(_: input)
@@ -188,9 +188,9 @@ public func _bjs_processDirection(_ input: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalDirection")
-@_cdecl("bjs_roundTripOptionalDirection")
-public func _bjs_roundTripOptionalDirection(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalDirection")
+@_cdecl("bjs_10TestModule_roundTripOptionalDirection")
+public func _bjs_10TestModule_roundTripOptionalDirection(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
     #if arch(wasm32)
     let input = Optional<Direction>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalDirection(_: input)
@@ -200,9 +200,9 @@ public func _bjs_roundTripOptionalDirection(_ inputIsSome: Int32, _ inputValue: 
     #endif
 }
 
-@_expose(wasm, "bjs_setTSDirection")
-@_cdecl("bjs_setTSDirection")
-public func _bjs_setTSDirection(_ direction: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setTSDirection")
+@_cdecl("bjs_10TestModule_setTSDirection")
+public func _bjs_10TestModule_setTSDirection(_ direction: Int32) -> Void {
     #if arch(wasm32)
     let direction = TSDirection.bridgeJSLiftParameter(direction)
     setTSDirection(_: direction)
@@ -211,9 +211,9 @@ public func _bjs_setTSDirection(_ direction: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getTSDirection")
-@_cdecl("bjs_getTSDirection")
-public func _bjs_getTSDirection() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_getTSDirection")
+@_cdecl("bjs_10TestModule_getTSDirection")
+public func _bjs_10TestModule_getTSDirection() -> Int32 {
     #if arch(wasm32)
     let ret = getTSDirection()
     return ret.bridgeJSLowerReturn()
@@ -222,9 +222,9 @@ public func _bjs_getTSDirection() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalTSDirection")
-@_cdecl("bjs_roundTripOptionalTSDirection")
-public func _bjs_roundTripOptionalTSDirection(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalTSDirection")
+@_cdecl("bjs_10TestModule_roundTripOptionalTSDirection")
+public func _bjs_10TestModule_roundTripOptionalTSDirection(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
     #if arch(wasm32)
     let input = Optional<TSDirection>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalTSDirection(_: input)

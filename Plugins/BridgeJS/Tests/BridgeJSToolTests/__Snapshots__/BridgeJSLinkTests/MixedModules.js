@@ -432,15 +432,15 @@ export async function createInstantiator(options, swift) {
             }
             class GlobalClass extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_GlobalAPI_GlobalClass_deinit, GlobalClass.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_12GlobalModule_GlobalAPI_GlobalClass_deinit, GlobalClass.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_GlobalAPI_GlobalClass_init();
+                    const ret = instance.exports.bjs_12GlobalModule_GlobalAPI_GlobalClass_init();
                     return GlobalClass.__construct(ret);
                 }
                 greet() {
-                    instance.exports.bjs_GlobalAPI_GlobalClass_greet(this.pointer);
+                    instance.exports.bjs_12GlobalModule_GlobalAPI_GlobalClass_greet(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -448,15 +448,15 @@ export async function createInstantiator(options, swift) {
             }
             class PrivateClass extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_PrivateAPI_PrivateClass_deinit, PrivateClass.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_13PrivateModule_PrivateAPI_PrivateClass_deinit, PrivateClass.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_PrivateAPI_PrivateClass_init();
+                    const ret = instance.exports.bjs_13PrivateModule_PrivateAPI_PrivateClass_init();
                     return PrivateClass.__construct(ret);
                 }
                 greet() {
-                    instance.exports.bjs_PrivateAPI_PrivateClass_greet(this.pointer);
+                    instance.exports.bjs_13PrivateModule_PrivateAPI_PrivateClass_greet(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -467,8 +467,8 @@ export async function createInstantiator(options, swift) {
             }
             const exports = {
                 GlobalAPI: {
-                    globalFunction: function bjs_GlobalAPI_globalFunction() {
-                        instance.exports.bjs_GlobalAPI_globalFunction();
+                    globalFunction: function bjs_12GlobalModule_GlobalAPI_globalFunction() {
+                        instance.exports.bjs_12GlobalModule_GlobalAPI_globalFunction();
                         const ret = tmpRetString;
                         tmpRetString = undefined;
                         return ret;
@@ -476,8 +476,8 @@ export async function createInstantiator(options, swift) {
                     GlobalClass,
                 },
                 PrivateAPI: {
-                    privateFunction: function bjs_PrivateAPI_privateFunction() {
-                        instance.exports.bjs_PrivateAPI_privateFunction();
+                    privateFunction: function bjs_13PrivateModule_PrivateAPI_privateFunction() {
+                        instance.exports.bjs_13PrivateModule_PrivateAPI_privateFunction();
                         const ret = tmpRetString;
                         tmpRetString = undefined;
                         return ret;

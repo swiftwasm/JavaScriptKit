@@ -479,22 +479,22 @@ export async function createInstantiator(options, swift) {
             }
             class Bench extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Workshop_Bench_deinit, Bench.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Workshop_Bench_deinit, Bench.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_Workshop_Bench_init();
+                    const ret = instance.exports.bjs_10TestModule_Workshop_Bench_init();
                     return Bench.__construct(ret);
                 }
             }
             const exports = {
-                makeBench: function bjs_makeBench() {
-                    const ret = instance.exports.bjs_makeBench();
+                makeBench: function bjs_10TestModule_makeBench() {
+                    const ret = instance.exports.bjs_10TestModule_makeBench();
                     return Bench.__construct(ret);
                 },
-                refitBench: function bjs_refitBench(bench, transform) {
+                refitBench: function bjs_10TestModule_refitBench(bench, transform) {
                     const callbackId = swift.memory.retain(transform);
-                    const ret = instance.exports.bjs_refitBench(bench.pointer, callbackId);
+                    const ret = instance.exports.bjs_10TestModule_refitBench(bench.pointer, callbackId);
                     return Bench.__construct(ret);
                 },
                 Workshop: {

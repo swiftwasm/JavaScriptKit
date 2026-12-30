@@ -290,9 +290,9 @@ fileprivate func bjs_Renderable_render_extern(_ jsObject: Int32) -> Int32 {
     return bjs_Renderable_render_extern(jsObject)
 }
 
-@_expose(wasm, "bjs_processRenderable")
-@_cdecl("bjs_processRenderable")
-public func _bjs_processRenderable(_ item: Int32, _ transform: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_processRenderable")
+@_cdecl("bjs_10TestModule_processRenderable")
+public func _bjs_10TestModule_processRenderable(_ item: Int32, _ transform: Int32) -> Void {
     #if arch(wasm32)
     let transform = _BJS_Closure_10TestModule10RenderableP_SS.bridgeJSLift(transform)
     let item = AnyRenderable.bridgeJSLiftParameter(item)
@@ -303,9 +303,9 @@ public func _bjs_processRenderable(_ item: Int32, _ transform: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeRenderableFactory")
-@_cdecl("bjs_makeRenderableFactory")
-public func _bjs_makeRenderableFactory(_ defaultNameBytes: Int32, _ defaultNameLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_makeRenderableFactory")
+@_cdecl("bjs_10TestModule_makeRenderableFactory")
+public func _bjs_10TestModule_makeRenderableFactory(_ defaultNameBytes: Int32, _ defaultNameLength: Int32) -> Int32 {
     #if arch(wasm32)
     let defaultName = String.bridgeJSLiftParameter(defaultNameBytes, defaultNameLength)
     let ret = makeRenderableFactory(defaultName: defaultName)
@@ -315,9 +315,9 @@ public func _bjs_makeRenderableFactory(_ defaultNameBytes: Int32, _ defaultNameL
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripRenderable")
-@_cdecl("bjs_roundtripRenderable")
-public func _bjs_roundtripRenderable(_ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripRenderable")
+@_cdecl("bjs_10TestModule_roundtripRenderable")
+public func _bjs_10TestModule_roundtripRenderable(_ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModule10RenderableP_10RenderableP.bridgeJSLift(callback)
     let ret = roundtripRenderable(_: callback)
@@ -327,9 +327,9 @@ public func _bjs_roundtripRenderable(_ callback: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_processOptionalRenderable")
-@_cdecl("bjs_processOptionalRenderable")
-public func _bjs_processOptionalRenderable(_ callback: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_processOptionalRenderable")
+@_cdecl("bjs_10TestModule_processOptionalRenderable")
+public func _bjs_10TestModule_processOptionalRenderable(_ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModuleSq10RenderableP_SS.bridgeJSLift(callback)
     let ret = processOptionalRenderable(_: callback)
@@ -339,9 +339,9 @@ public func _bjs_processOptionalRenderable(_ callback: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Widget_init")
-@_cdecl("bjs_Widget_init")
-public func _bjs_Widget_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Widget_init")
+@_cdecl("bjs_10TestModule_Widget_init")
+public func _bjs_10TestModule_Widget_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Widget(name: name)
@@ -351,9 +351,9 @@ public func _bjs_Widget_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_Widget_name_get")
-@_cdecl("bjs_Widget_name_get")
-public func _bjs_Widget_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Widget_name_get")
+@_cdecl("bjs_10TestModule_Widget_name_get")
+public func _bjs_10TestModule_Widget_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Widget.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -363,9 +363,9 @@ public func _bjs_Widget_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Widget_name_set")
-@_cdecl("bjs_Widget_name_set")
-public func _bjs_Widget_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Widget_name_set")
+@_cdecl("bjs_10TestModule_Widget_name_set")
+public func _bjs_10TestModule_Widget_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = Widget.bridgeJSLiftParameter(_self)
@@ -375,9 +375,9 @@ public func _bjs_Widget_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes:
     #endif
 }
 
-@_expose(wasm, "bjs_Widget_deinit")
-@_cdecl("bjs_Widget_deinit")
-public func _bjs_Widget_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Widget_deinit")
+@_cdecl("bjs_10TestModule_Widget_deinit")
+public func _bjs_10TestModule_Widget_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Widget>.fromOpaque(pointer).release()
     #else

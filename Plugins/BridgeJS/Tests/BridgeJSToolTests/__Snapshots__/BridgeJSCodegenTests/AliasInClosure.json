@@ -13,7 +13,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_PolygonReference_init",
+          "abiName" : "bjs_10TestModule_PolygonReference_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -51,7 +51,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_makePolygonFactory",
+        "abiName" : "bjs_10TestModule_makePolygonFactory",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -88,7 +88,7 @@
         }
       },
       {
-        "abiName" : "bjs_makePolygonInspector",
+        "abiName" : "bjs_10TestModule_makePolygonInspector",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

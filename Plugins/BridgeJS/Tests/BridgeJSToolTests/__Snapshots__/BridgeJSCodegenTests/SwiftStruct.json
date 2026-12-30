@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Greeter_init",
+          "abiName" : "bjs_10TestModule_Greeter_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -26,7 +26,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Greeter_greet",
+            "abiName" : "bjs_10TestModule_Greeter_greet",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -48,6 +48,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -93,7 +94,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_roundtrip",
+        "abiName" : "bjs_10TestModule_roundtrip",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -118,7 +119,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripContainer",
+        "abiName" : "bjs_10TestModule_roundtripContainer",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -149,7 +150,7 @@
     "structs" : [
       {
         "constructor" : {
-          "abiName" : "bjs_DataPoint_init",
+          "abiName" : "bjs_10TestModule_DataPoint_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -218,7 +219,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_DataPoint_static_origin",
+            "abiName" : "bjs_10TestModule_DataPoint_static_origin",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -245,6 +246,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "x",
             "type" : {
               "double" : {
@@ -255,6 +257,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "y",
             "type" : {
               "double" : {
@@ -265,6 +268,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "label",
             "type" : {
               "string" : {
@@ -275,6 +279,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "optCount",
             "type" : {
               "nullable" : {
@@ -293,6 +298,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "optFlag",
             "type" : {
               "nullable" : {
@@ -308,6 +314,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "dimensions",
             "staticContext" : {
               "structName" : {
@@ -335,6 +342,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "street",
             "type" : {
               "string" : {
@@ -345,6 +353,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "city",
             "type" : {
               "string" : {
@@ -355,6 +364,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "zipCode",
             "type" : {
               "nullable" : {
@@ -382,6 +392,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -392,6 +403,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "age",
             "type" : {
               "integer" : {
@@ -405,6 +417,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "address",
             "type" : {
               "swiftStruct" : {
@@ -415,6 +428,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "email",
             "type" : {
               "nullable" : {
@@ -439,6 +453,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "id",
             "type" : {
               "integer" : {
@@ -452,6 +467,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "owner",
             "type" : {
               "swiftHeapObject" : {
@@ -471,6 +487,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "value",
             "type" : {
               "double" : {
@@ -481,6 +498,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "precision",
             "type" : {
               "rawValueEnum" : {
@@ -492,6 +510,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "optionalPrecision",
             "type" : {
               "nullable" : {
@@ -511,7 +530,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_ConfigStruct_static_update",
+            "abiName" : "bjs_10TestModule_ConfigStruct_static_update",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -546,6 +565,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "maxRetries",
             "staticContext" : {
               "structName" : {
@@ -564,6 +584,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "defaultConfig",
             "staticContext" : {
               "structName" : {
@@ -579,6 +600,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "timeout",
             "staticContext" : {
               "structName" : {
@@ -594,6 +616,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "computedSetting",
             "staticContext" : {
               "structName" : {
@@ -618,6 +641,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "object",
             "type" : {
               "jsObject" : {
@@ -628,6 +652,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "optionalObject",
             "type" : {
               "nullable" : {
@@ -646,7 +671,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_Vector2D_magnitude",
+            "abiName" : "bjs_10TestModule_Vector2D_magnitude",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -663,7 +688,7 @@
             }
           },
           {
-            "abiName" : "bjs_Vector2D_scaled",
+            "abiName" : "bjs_10TestModule_Vector2D_scaled",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -688,7 +713,7 @@
             }
           },
           {
-            "abiName" : "bjs_Vector2D_describe",
+            "abiName" : "bjs_10TestModule_Vector2D_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -705,7 +730,7 @@
             }
           },
           {
-            "abiName" : "bjs_Vector2D_dot",
+            "abiName" : "bjs_10TestModule_Vector2D_dot",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -739,6 +764,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "dx",
             "type" : {
               "double" : {
@@ -749,6 +775,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "dy",
             "type" : {
               "double" : {
@@ -769,6 +796,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "width",
             "type" : {
               "double" : {
@@ -779,6 +807,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "height",
             "type" : {
               "double" : {

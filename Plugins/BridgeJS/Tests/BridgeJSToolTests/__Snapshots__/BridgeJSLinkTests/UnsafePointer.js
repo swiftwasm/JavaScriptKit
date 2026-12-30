@@ -124,10 +124,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_PointerFields"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_PointerFields"] = function(objectId) {
                 structHelpers.M10TestModuleT13PointerFields.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_PointerFields"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_PointerFields"] = function() {
                 const value = structHelpers.M10TestModuleT13PointerFields.lift();
                 return swift.memory.retain(value);
             }
@@ -392,50 +392,50 @@ export async function createInstantiator(options, swift) {
             structHelpers.M10TestModuleT13PointerFields = __bjs_helpers_M10TestModuleT13PointerFields;
 
             const exports = {
-                takeUnsafeRawPointer: function bjs_takeUnsafeRawPointer(p) {
-                    instance.exports.bjs_takeUnsafeRawPointer(p);
+                takeUnsafeRawPointer: function bjs_10TestModule_takeUnsafeRawPointer(p) {
+                    instance.exports.bjs_10TestModule_takeUnsafeRawPointer(p);
                 },
-                takeUnsafeMutableRawPointer: function bjs_takeUnsafeMutableRawPointer(p) {
-                    instance.exports.bjs_takeUnsafeMutableRawPointer(p);
+                takeUnsafeMutableRawPointer: function bjs_10TestModule_takeUnsafeMutableRawPointer(p) {
+                    instance.exports.bjs_10TestModule_takeUnsafeMutableRawPointer(p);
                 },
-                takeOpaquePointer: function bjs_takeOpaquePointer(p) {
-                    instance.exports.bjs_takeOpaquePointer(p);
+                takeOpaquePointer: function bjs_10TestModule_takeOpaquePointer(p) {
+                    instance.exports.bjs_10TestModule_takeOpaquePointer(p);
                 },
-                takeUnsafePointer: function bjs_takeUnsafePointer(p) {
-                    instance.exports.bjs_takeUnsafePointer(p);
+                takeUnsafePointer: function bjs_10TestModule_takeUnsafePointer(p) {
+                    instance.exports.bjs_10TestModule_takeUnsafePointer(p);
                 },
-                takeUnsafeMutablePointer: function bjs_takeUnsafeMutablePointer(p) {
-                    instance.exports.bjs_takeUnsafeMutablePointer(p);
+                takeUnsafeMutablePointer: function bjs_10TestModule_takeUnsafeMutablePointer(p) {
+                    instance.exports.bjs_10TestModule_takeUnsafeMutablePointer(p);
                 },
-                returnUnsafeRawPointer: function bjs_returnUnsafeRawPointer() {
-                    const ret = instance.exports.bjs_returnUnsafeRawPointer();
+                returnUnsafeRawPointer: function bjs_10TestModule_returnUnsafeRawPointer() {
+                    const ret = instance.exports.bjs_10TestModule_returnUnsafeRawPointer();
                     return ret;
                 },
-                returnUnsafeMutableRawPointer: function bjs_returnUnsafeMutableRawPointer() {
-                    const ret = instance.exports.bjs_returnUnsafeMutableRawPointer();
+                returnUnsafeMutableRawPointer: function bjs_10TestModule_returnUnsafeMutableRawPointer() {
+                    const ret = instance.exports.bjs_10TestModule_returnUnsafeMutableRawPointer();
                     return ret;
                 },
-                returnOpaquePointer: function bjs_returnOpaquePointer() {
-                    const ret = instance.exports.bjs_returnOpaquePointer();
+                returnOpaquePointer: function bjs_10TestModule_returnOpaquePointer() {
+                    const ret = instance.exports.bjs_10TestModule_returnOpaquePointer();
                     return ret;
                 },
-                returnUnsafePointer: function bjs_returnUnsafePointer() {
-                    const ret = instance.exports.bjs_returnUnsafePointer();
+                returnUnsafePointer: function bjs_10TestModule_returnUnsafePointer() {
+                    const ret = instance.exports.bjs_10TestModule_returnUnsafePointer();
                     return ret;
                 },
-                returnUnsafeMutablePointer: function bjs_returnUnsafeMutablePointer() {
-                    const ret = instance.exports.bjs_returnUnsafeMutablePointer();
+                returnUnsafeMutablePointer: function bjs_10TestModule_returnUnsafeMutablePointer() {
+                    const ret = instance.exports.bjs_10TestModule_returnUnsafeMutablePointer();
                     return ret;
                 },
-                roundTripPointerFields: function bjs_roundTripPointerFields(value) {
+                roundTripPointerFields: function bjs_10TestModule_roundTripPointerFields(value) {
                     structHelpers.M10TestModuleT13PointerFields.lower(value);
-                    instance.exports.bjs_roundTripPointerFields();
+                    instance.exports.bjs_10TestModule_roundTripPointerFields();
                     const structValue = structHelpers.M10TestModuleT13PointerFields.lift();
                     return structValue;
                 },
                 PointerFields: {
                     init: function(raw, mutRaw, opaque, ptr, mutPtr) {
-                        instance.exports.bjs_PointerFields_init(raw, mutRaw, opaque, ptr, mutPtr);
+                        instance.exports.bjs_10TestModule_PointerFields_init(raw, mutRaw, opaque, ptr, mutPtr);
                         const structValue = structHelpers.M10TestModuleT13PointerFields.lift();
                         return structValue;
                     },

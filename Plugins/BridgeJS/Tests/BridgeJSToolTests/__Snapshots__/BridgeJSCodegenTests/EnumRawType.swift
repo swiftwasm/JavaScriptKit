@@ -37,9 +37,9 @@ extension Ratio: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
 extension ImportedFlag: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
 }
 
-@_expose(wasm, "bjs_setTheme")
-@_cdecl("bjs_setTheme")
-public func _bjs_setTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setTheme")
+@_cdecl("bjs_10TestModule_setTheme")
+public func _bjs_10TestModule_setTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
     #if arch(wasm32)
     let theme = Theme.bridgeJSLiftParameter(themeBytes, themeLength)
     setTheme(_: theme)
@@ -48,9 +48,9 @@ public func _bjs_setTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getTheme")
-@_cdecl("bjs_getTheme")
-public func _bjs_getTheme() -> Void {
+@_expose(wasm, "bjs_10TestModule_getTheme")
+@_cdecl("bjs_10TestModule_getTheme")
+public func _bjs_10TestModule_getTheme() -> Void {
     #if arch(wasm32)
     let ret = getTheme()
     return ret.bridgeJSLowerReturn()
@@ -59,9 +59,9 @@ public func _bjs_getTheme() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalTheme")
-@_cdecl("bjs_roundTripOptionalTheme")
-public func _bjs_roundTripOptionalTheme(_ inputIsSome: Int32, _ inputBytes: Int32, _ inputLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalTheme")
+@_cdecl("bjs_10TestModule_roundTripOptionalTheme")
+public func _bjs_10TestModule_roundTripOptionalTheme(_ inputIsSome: Int32, _ inputBytes: Int32, _ inputLength: Int32) -> Void {
     #if arch(wasm32)
     let input = Optional<Theme>.bridgeJSLiftParameter(inputIsSome, inputBytes, inputLength)
     let ret = roundTripOptionalTheme(_: input)
@@ -71,9 +71,9 @@ public func _bjs_roundTripOptionalTheme(_ inputIsSome: Int32, _ inputBytes: Int3
     #endif
 }
 
-@_expose(wasm, "bjs_setTSTheme")
-@_cdecl("bjs_setTSTheme")
-public func _bjs_setTSTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setTSTheme")
+@_cdecl("bjs_10TestModule_setTSTheme")
+public func _bjs_10TestModule_setTSTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
     #if arch(wasm32)
     let theme = TSTheme.bridgeJSLiftParameter(themeBytes, themeLength)
     setTSTheme(_: theme)
@@ -82,9 +82,9 @@ public func _bjs_setTSTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getTSTheme")
-@_cdecl("bjs_getTSTheme")
-public func _bjs_getTSTheme() -> Void {
+@_expose(wasm, "bjs_10TestModule_getTSTheme")
+@_cdecl("bjs_10TestModule_getTSTheme")
+public func _bjs_10TestModule_getTSTheme() -> Void {
     #if arch(wasm32)
     let ret = getTSTheme()
     return ret.bridgeJSLowerReturn()
@@ -93,9 +93,9 @@ public func _bjs_getTSTheme() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalTSTheme")
-@_cdecl("bjs_roundTripOptionalTSTheme")
-public func _bjs_roundTripOptionalTSTheme(_ inputIsSome: Int32, _ inputBytes: Int32, _ inputLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalTSTheme")
+@_cdecl("bjs_10TestModule_roundTripOptionalTSTheme")
+public func _bjs_10TestModule_roundTripOptionalTSTheme(_ inputIsSome: Int32, _ inputBytes: Int32, _ inputLength: Int32) -> Void {
     #if arch(wasm32)
     let input = Optional<TSTheme>.bridgeJSLiftParameter(inputIsSome, inputBytes, inputLength)
     let ret = roundTripOptionalTSTheme(_: input)
@@ -105,9 +105,9 @@ public func _bjs_roundTripOptionalTSTheme(_ inputIsSome: Int32, _ inputBytes: In
     #endif
 }
 
-@_expose(wasm, "bjs_setFeatureFlag")
-@_cdecl("bjs_setFeatureFlag")
-public func _bjs_setFeatureFlag(_ flag: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setFeatureFlag")
+@_cdecl("bjs_10TestModule_setFeatureFlag")
+public func _bjs_10TestModule_setFeatureFlag(_ flag: Int32) -> Void {
     #if arch(wasm32)
     let flag = FeatureFlag.bridgeJSLiftParameter(flag)
     setFeatureFlag(_: flag)
@@ -116,9 +116,9 @@ public func _bjs_setFeatureFlag(_ flag: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getFeatureFlag")
-@_cdecl("bjs_getFeatureFlag")
-public func _bjs_getFeatureFlag() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_getFeatureFlag")
+@_cdecl("bjs_10TestModule_getFeatureFlag")
+public func _bjs_10TestModule_getFeatureFlag() -> Int32 {
     #if arch(wasm32)
     let ret = getFeatureFlag()
     return ret.bridgeJSLowerReturn()
@@ -127,9 +127,9 @@ public func _bjs_getFeatureFlag() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalFeatureFlag")
-@_cdecl("bjs_roundTripOptionalFeatureFlag")
-public func _bjs_roundTripOptionalFeatureFlag(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalFeatureFlag")
+@_cdecl("bjs_10TestModule_roundTripOptionalFeatureFlag")
+public func _bjs_10TestModule_roundTripOptionalFeatureFlag(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
     #if arch(wasm32)
     let input = Optional<FeatureFlag>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalFeatureFlag(_: input)
@@ -139,9 +139,9 @@ public func _bjs_roundTripOptionalFeatureFlag(_ inputIsSome: Int32, _ inputValue
     #endif
 }
 
-@_expose(wasm, "bjs_setHttpStatus")
-@_cdecl("bjs_setHttpStatus")
-public func _bjs_setHttpStatus(_ status: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setHttpStatus")
+@_cdecl("bjs_10TestModule_setHttpStatus")
+public func _bjs_10TestModule_setHttpStatus(_ status: Int32) -> Void {
     #if arch(wasm32)
     let status = HttpStatus.bridgeJSLiftParameter(status)
     setHttpStatus(_: status)
@@ -150,9 +150,9 @@ public func _bjs_setHttpStatus(_ status: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getHttpStatus")
-@_cdecl("bjs_getHttpStatus")
-public func _bjs_getHttpStatus() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_getHttpStatus")
+@_cdecl("bjs_10TestModule_getHttpStatus")
+public func _bjs_10TestModule_getHttpStatus() -> Int32 {
     #if arch(wasm32)
     let ret = getHttpStatus()
     return ret.bridgeJSLowerReturn()
@@ -161,9 +161,9 @@ public func _bjs_getHttpStatus() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalHttpStatus")
-@_cdecl("bjs_roundTripOptionalHttpStatus")
-public func _bjs_roundTripOptionalHttpStatus(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalHttpStatus")
+@_cdecl("bjs_10TestModule_roundTripOptionalHttpStatus")
+public func _bjs_10TestModule_roundTripOptionalHttpStatus(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
     #if arch(wasm32)
     let input = Optional<HttpStatus>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalHttpStatus(_: input)
@@ -173,9 +173,9 @@ public func _bjs_roundTripOptionalHttpStatus(_ inputIsSome: Int32, _ inputValue:
     #endif
 }
 
-@_expose(wasm, "bjs_setTSHttpStatus")
-@_cdecl("bjs_setTSHttpStatus")
-public func _bjs_setTSHttpStatus(_ status: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setTSHttpStatus")
+@_cdecl("bjs_10TestModule_setTSHttpStatus")
+public func _bjs_10TestModule_setTSHttpStatus(_ status: Int32) -> Void {
     #if arch(wasm32)
     let status = TSHttpStatus.bridgeJSLiftParameter(status)
     setTSHttpStatus(_: status)
@@ -184,9 +184,9 @@ public func _bjs_setTSHttpStatus(_ status: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getTSHttpStatus")
-@_cdecl("bjs_getTSHttpStatus")
-public func _bjs_getTSHttpStatus() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_getTSHttpStatus")
+@_cdecl("bjs_10TestModule_getTSHttpStatus")
+public func _bjs_10TestModule_getTSHttpStatus() -> Int32 {
     #if arch(wasm32)
     let ret = getTSHttpStatus()
     return ret.bridgeJSLowerReturn()
@@ -195,9 +195,9 @@ public func _bjs_getTSHttpStatus() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalHttpStatus")
-@_cdecl("bjs_roundTripOptionalHttpStatus")
-public func _bjs_roundTripOptionalHttpStatus(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalHttpStatus")
+@_cdecl("bjs_10TestModule_roundTripOptionalHttpStatus")
+public func _bjs_10TestModule_roundTripOptionalHttpStatus(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
     #if arch(wasm32)
     let input = Optional<TSHttpStatus>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalHttpStatus(_: input)
@@ -207,9 +207,9 @@ public func _bjs_roundTripOptionalHttpStatus(_ inputIsSome: Int32, _ inputValue:
     #endif
 }
 
-@_expose(wasm, "bjs_setPriority")
-@_cdecl("bjs_setPriority")
-public func _bjs_setPriority(_ priority: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setPriority")
+@_cdecl("bjs_10TestModule_setPriority")
+public func _bjs_10TestModule_setPriority(_ priority: Int32) -> Void {
     #if arch(wasm32)
     let priority = Priority.bridgeJSLiftParameter(priority)
     setPriority(_: priority)
@@ -218,9 +218,9 @@ public func _bjs_setPriority(_ priority: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getPriority")
-@_cdecl("bjs_getPriority")
-public func _bjs_getPriority() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_getPriority")
+@_cdecl("bjs_10TestModule_getPriority")
+public func _bjs_10TestModule_getPriority() -> Int32 {
     #if arch(wasm32)
     let ret = getPriority()
     return ret.bridgeJSLowerReturn()
@@ -229,9 +229,9 @@ public func _bjs_getPriority() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalPriority")
-@_cdecl("bjs_roundTripOptionalPriority")
-public func _bjs_roundTripOptionalPriority(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalPriority")
+@_cdecl("bjs_10TestModule_roundTripOptionalPriority")
+public func _bjs_10TestModule_roundTripOptionalPriority(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
     #if arch(wasm32)
     let input = Optional<Priority>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalPriority(_: input)
@@ -241,9 +241,9 @@ public func _bjs_roundTripOptionalPriority(_ inputIsSome: Int32, _ inputValue: I
     #endif
 }
 
-@_expose(wasm, "bjs_setFileSize")
-@_cdecl("bjs_setFileSize")
-public func _bjs_setFileSize(_ size: Int64) -> Void {
+@_expose(wasm, "bjs_10TestModule_setFileSize")
+@_cdecl("bjs_10TestModule_setFileSize")
+public func _bjs_10TestModule_setFileSize(_ size: Int64) -> Void {
     #if arch(wasm32)
     let size = FileSize.bridgeJSLiftParameter(size)
     setFileSize(_: size)
@@ -252,9 +252,9 @@ public func _bjs_setFileSize(_ size: Int64) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getFileSize")
-@_cdecl("bjs_getFileSize")
-public func _bjs_getFileSize() -> Int64 {
+@_expose(wasm, "bjs_10TestModule_getFileSize")
+@_cdecl("bjs_10TestModule_getFileSize")
+public func _bjs_10TestModule_getFileSize() -> Int64 {
     #if arch(wasm32)
     let ret = getFileSize()
     return ret.bridgeJSLowerReturn()
@@ -263,9 +263,9 @@ public func _bjs_getFileSize() -> Int64 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalFileSize")
-@_cdecl("bjs_roundTripOptionalFileSize")
-public func _bjs_roundTripOptionalFileSize(_ inputIsSome: Int32, _ inputValue: Int64) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalFileSize")
+@_cdecl("bjs_10TestModule_roundTripOptionalFileSize")
+public func _bjs_10TestModule_roundTripOptionalFileSize(_ inputIsSome: Int32, _ inputValue: Int64) -> Void {
     #if arch(wasm32)
     let input = Optional<FileSize>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalFileSize(_: input)
@@ -275,9 +275,9 @@ public func _bjs_roundTripOptionalFileSize(_ inputIsSome: Int32, _ inputValue: I
     #endif
 }
 
-@_expose(wasm, "bjs_setUserId")
-@_cdecl("bjs_setUserId")
-public func _bjs_setUserId(_ id: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setUserId")
+@_cdecl("bjs_10TestModule_setUserId")
+public func _bjs_10TestModule_setUserId(_ id: Int32) -> Void {
     #if arch(wasm32)
     let id = UserId.bridgeJSLiftParameter(id)
     setUserId(_: id)
@@ -286,9 +286,9 @@ public func _bjs_setUserId(_ id: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getUserId")
-@_cdecl("bjs_getUserId")
-public func _bjs_getUserId() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_getUserId")
+@_cdecl("bjs_10TestModule_getUserId")
+public func _bjs_10TestModule_getUserId() -> Int32 {
     #if arch(wasm32)
     let ret = getUserId()
     return ret.bridgeJSLowerReturn()
@@ -297,9 +297,9 @@ public func _bjs_getUserId() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalUserId")
-@_cdecl("bjs_roundTripOptionalUserId")
-public func _bjs_roundTripOptionalUserId(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalUserId")
+@_cdecl("bjs_10TestModule_roundTripOptionalUserId")
+public func _bjs_10TestModule_roundTripOptionalUserId(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
     #if arch(wasm32)
     let input = Optional<UserId>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalUserId(_: input)
@@ -309,9 +309,9 @@ public func _bjs_roundTripOptionalUserId(_ inputIsSome: Int32, _ inputValue: Int
     #endif
 }
 
-@_expose(wasm, "bjs_setTokenId")
-@_cdecl("bjs_setTokenId")
-public func _bjs_setTokenId(_ token: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setTokenId")
+@_cdecl("bjs_10TestModule_setTokenId")
+public func _bjs_10TestModule_setTokenId(_ token: Int32) -> Void {
     #if arch(wasm32)
     let token = TokenId.bridgeJSLiftParameter(token)
     setTokenId(_: token)
@@ -320,9 +320,9 @@ public func _bjs_setTokenId(_ token: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getTokenId")
-@_cdecl("bjs_getTokenId")
-public func _bjs_getTokenId() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_getTokenId")
+@_cdecl("bjs_10TestModule_getTokenId")
+public func _bjs_10TestModule_getTokenId() -> Int32 {
     #if arch(wasm32)
     let ret = getTokenId()
     return ret.bridgeJSLowerReturn()
@@ -331,9 +331,9 @@ public func _bjs_getTokenId() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalTokenId")
-@_cdecl("bjs_roundTripOptionalTokenId")
-public func _bjs_roundTripOptionalTokenId(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalTokenId")
+@_cdecl("bjs_10TestModule_roundTripOptionalTokenId")
+public func _bjs_10TestModule_roundTripOptionalTokenId(_ inputIsSome: Int32, _ inputValue: Int32) -> Void {
     #if arch(wasm32)
     let input = Optional<TokenId>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalTokenId(_: input)
@@ -343,9 +343,9 @@ public func _bjs_roundTripOptionalTokenId(_ inputIsSome: Int32, _ inputValue: In
     #endif
 }
 
-@_expose(wasm, "bjs_setSessionId")
-@_cdecl("bjs_setSessionId")
-public func _bjs_setSessionId(_ session: Int64) -> Void {
+@_expose(wasm, "bjs_10TestModule_setSessionId")
+@_cdecl("bjs_10TestModule_setSessionId")
+public func _bjs_10TestModule_setSessionId(_ session: Int64) -> Void {
     #if arch(wasm32)
     let session = SessionId.bridgeJSLiftParameter(session)
     setSessionId(_: session)
@@ -354,9 +354,9 @@ public func _bjs_setSessionId(_ session: Int64) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getSessionId")
-@_cdecl("bjs_getSessionId")
-public func _bjs_getSessionId() -> Int64 {
+@_expose(wasm, "bjs_10TestModule_getSessionId")
+@_cdecl("bjs_10TestModule_getSessionId")
+public func _bjs_10TestModule_getSessionId() -> Int64 {
     #if arch(wasm32)
     let ret = getSessionId()
     return ret.bridgeJSLowerReturn()
@@ -365,9 +365,9 @@ public func _bjs_getSessionId() -> Int64 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalSessionId")
-@_cdecl("bjs_roundTripOptionalSessionId")
-public func _bjs_roundTripOptionalSessionId(_ inputIsSome: Int32, _ inputValue: Int64) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalSessionId")
+@_cdecl("bjs_10TestModule_roundTripOptionalSessionId")
+public func _bjs_10TestModule_roundTripOptionalSessionId(_ inputIsSome: Int32, _ inputValue: Int64) -> Void {
     #if arch(wasm32)
     let input = Optional<SessionId>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalSessionId(_: input)
@@ -377,9 +377,9 @@ public func _bjs_roundTripOptionalSessionId(_ inputIsSome: Int32, _ inputValue: 
     #endif
 }
 
-@_expose(wasm, "bjs_setPrecision")
-@_cdecl("bjs_setPrecision")
-public func _bjs_setPrecision(_ precision: Float32) -> Void {
+@_expose(wasm, "bjs_10TestModule_setPrecision")
+@_cdecl("bjs_10TestModule_setPrecision")
+public func _bjs_10TestModule_setPrecision(_ precision: Float32) -> Void {
     #if arch(wasm32)
     let precision = Precision.bridgeJSLiftParameter(precision)
     setPrecision(_: precision)
@@ -388,9 +388,9 @@ public func _bjs_setPrecision(_ precision: Float32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getPrecision")
-@_cdecl("bjs_getPrecision")
-public func _bjs_getPrecision() -> Float32 {
+@_expose(wasm, "bjs_10TestModule_getPrecision")
+@_cdecl("bjs_10TestModule_getPrecision")
+public func _bjs_10TestModule_getPrecision() -> Float32 {
     #if arch(wasm32)
     let ret = getPrecision()
     return ret.bridgeJSLowerReturn()
@@ -399,9 +399,9 @@ public func _bjs_getPrecision() -> Float32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalPrecision")
-@_cdecl("bjs_roundTripOptionalPrecision")
-public func _bjs_roundTripOptionalPrecision(_ inputIsSome: Int32, _ inputValue: Float32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalPrecision")
+@_cdecl("bjs_10TestModule_roundTripOptionalPrecision")
+public func _bjs_10TestModule_roundTripOptionalPrecision(_ inputIsSome: Int32, _ inputValue: Float32) -> Void {
     #if arch(wasm32)
     let input = Optional<Precision>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalPrecision(_: input)
@@ -411,9 +411,9 @@ public func _bjs_roundTripOptionalPrecision(_ inputIsSome: Int32, _ inputValue: 
     #endif
 }
 
-@_expose(wasm, "bjs_setRatio")
-@_cdecl("bjs_setRatio")
-public func _bjs_setRatio(_ ratio: Float64) -> Void {
+@_expose(wasm, "bjs_10TestModule_setRatio")
+@_cdecl("bjs_10TestModule_setRatio")
+public func _bjs_10TestModule_setRatio(_ ratio: Float64) -> Void {
     #if arch(wasm32)
     let ratio = Ratio.bridgeJSLiftParameter(ratio)
     setRatio(_: ratio)
@@ -422,9 +422,9 @@ public func _bjs_setRatio(_ ratio: Float64) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getRatio")
-@_cdecl("bjs_getRatio")
-public func _bjs_getRatio() -> Float64 {
+@_expose(wasm, "bjs_10TestModule_getRatio")
+@_cdecl("bjs_10TestModule_getRatio")
+public func _bjs_10TestModule_getRatio() -> Float64 {
     #if arch(wasm32)
     let ret = getRatio()
     return ret.bridgeJSLowerReturn()
@@ -433,9 +433,9 @@ public func _bjs_getRatio() -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalRatio")
-@_cdecl("bjs_roundTripOptionalRatio")
-public func _bjs_roundTripOptionalRatio(_ inputIsSome: Int32, _ inputValue: Float64) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalRatio")
+@_cdecl("bjs_10TestModule_roundTripOptionalRatio")
+public func _bjs_10TestModule_roundTripOptionalRatio(_ inputIsSome: Int32, _ inputValue: Float64) -> Void {
     #if arch(wasm32)
     let input = Optional<Ratio>.bridgeJSLiftParameter(inputIsSome, inputValue)
     let ret = roundTripOptionalRatio(_: input)
@@ -445,9 +445,9 @@ public func _bjs_roundTripOptionalRatio(_ inputIsSome: Int32, _ inputValue: Floa
     #endif
 }
 
-@_expose(wasm, "bjs_processTheme")
-@_cdecl("bjs_processTheme")
-public func _bjs_processTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_processTheme")
+@_cdecl("bjs_10TestModule_processTheme")
+public func _bjs_10TestModule_processTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Int32 {
     #if arch(wasm32)
     let theme = Theme.bridgeJSLiftParameter(themeBytes, themeLength)
     let ret = processTheme(_: theme)
@@ -457,9 +457,9 @@ public func _bjs_processTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Int3
     #endif
 }
 
-@_expose(wasm, "bjs_convertPriority")
-@_cdecl("bjs_convertPriority")
-public func _bjs_convertPriority(_ status: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_convertPriority")
+@_cdecl("bjs_10TestModule_convertPriority")
+public func _bjs_10TestModule_convertPriority(_ status: Int32) -> Int32 {
     #if arch(wasm32)
     let status = HttpStatus.bridgeJSLiftParameter(status)
     let ret = convertPriority(_: status)
@@ -469,9 +469,9 @@ public func _bjs_convertPriority(_ status: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_validateSession")
-@_cdecl("bjs_validateSession")
-public func _bjs_validateSession(_ session: Int64) -> Void {
+@_expose(wasm, "bjs_10TestModule_validateSession")
+@_cdecl("bjs_10TestModule_validateSession")
+public func _bjs_10TestModule_validateSession(_ session: Int64) -> Void {
     #if arch(wasm32)
     let session = SessionId.bridgeJSLiftParameter(session)
     let ret = validateSession(_: session)

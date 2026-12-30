@@ -302,7 +302,11 @@ final class ExportLowering {
                 continue
             }
             klass.constructor = ExportedConstructor(
-                abiName: "bjs_\(klass.abiName)_init",
+                abiName: ABINameGenerator.exportedTypeABIName(
+                    moduleName: context.moduleName,
+                    type: klass,
+                    operation: "init"
+                ),
                 parameters: parameters,
                 effects: effects,
                 documentation: SwiftToSkeleton.extractDocumentation(from: initNode)
@@ -380,6 +384,7 @@ final class ExportLowering {
                 }
                 properties.append(
                     ExportedProperty(
+                        moduleName: context.moduleName,
                         name: pattern.identifier.text,
                         type: fieldType,
                         isReadonly: true,
@@ -441,7 +446,11 @@ final class ExportLowering {
                 continue
             }
             exportedStruct.constructor = ExportedConstructor(
-                abiName: "bjs_\(exportedStruct.abiName)_init",
+                abiName: ABINameGenerator.exportedTypeABIName(
+                    moduleName: context.moduleName,
+                    type: exportedStruct,
+                    operation: "init"
+                ),
                 parameters: parameters,
                 effects: effects,
                 documentation: SwiftToSkeleton.extractDocumentation(from: initNode)
@@ -1020,6 +1029,7 @@ final class ExportLowering {
         }
 
         let abiName = ABINameGenerator.generateABIName(
+            moduleName: context.moduleName,
             baseName: jsName ?? name,
             namespace: finalNamespace,
             staticContext: isStatic ? staticContext : nil,
@@ -1149,6 +1159,7 @@ final class ExportLowering {
 
                 properties.append(
                     ExportedProperty(
+                        moduleName: context.moduleName,
                         name: pattern.identifier.text,
                         jsName: jsName,
                         type: propertyType,
@@ -1317,7 +1328,7 @@ final class ExportLowering {
 
         if let baseExpr = memberExpr.base?.as(DeclReferenceExprSyntax.self) {
             let baseName = baseExpr.baseName.text
-            let lastComponent = enumName.split(separator: ".").last.map(String.init) ?? enumName
+            let lastComponent = ExternalTypeName.swiftSpelling(enumName).split(separator: ".").last.map(String.init)
             if baseName == enumName || baseName == lastComponent {
                 return .enumCase(enumName, caseName)
             }
@@ -1426,7 +1437,7 @@ final class ExportLowering {
         }
 
         guard let expectedTypeName = expectedTypeName,
-            typeName == expectedTypeName.split(separator: ".").last.map(String.init)
+            typeName == ExternalTypeName.swiftSpelling(expectedTypeName).split(separator: ".").last.map(String.init)
         else {
             diagnose(
                 node: funcCall,

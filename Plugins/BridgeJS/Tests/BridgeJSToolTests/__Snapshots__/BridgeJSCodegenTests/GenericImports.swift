@@ -171,7 +171,7 @@ extension GenericPoint: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_GenericPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_GenericPoint")
 fileprivate func _bjs_struct_lower_GenericPoint_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_GenericPoint_extern(_ objectId: Int32) -> Void {
@@ -183,7 +183,7 @@ fileprivate func _bjs_struct_lower_GenericPoint_extern(_ objectId: Int32) -> Voi
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_GenericPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_GenericPoint")
 fileprivate func _bjs_struct_lift_GenericPoint_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_GenericPoint_extern() -> Int32 {
@@ -194,9 +194,9 @@ fileprivate func _bjs_struct_lift_GenericPoint_extern() -> Int32 {
     return _bjs_struct_lift_GenericPoint_extern()
 }
 
-@_expose(wasm, "bjs_GenericImportBox_init")
-@_cdecl("bjs_GenericImportBox_init")
-public func _bjs_GenericImportBox_init(_ value: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_GenericImportBox_init")
+@_cdecl("bjs_10TestModule_GenericImportBox_init")
+public func _bjs_10TestModule_GenericImportBox_init(_ value: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = GenericImportBox(value: value)
@@ -206,9 +206,9 @@ public func _bjs_GenericImportBox_init(_ value: Int32) -> UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_GenericImportBox_get")
-@_cdecl("bjs_GenericImportBox_get")
-public func _bjs_GenericImportBox_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_GenericImportBox_get")
+@_cdecl("bjs_10TestModule_GenericImportBox_get")
+public func _bjs_10TestModule_GenericImportBox_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = GenericImportBox.bridgeJSLiftParameter(_self)
     let ret = _self.get()
@@ -218,9 +218,9 @@ public func _bjs_GenericImportBox_get(_ _self: UnsafeMutableRawPointer) -> Int32
     #endif
 }
 
-@_expose(wasm, "bjs_GenericImportBox_value_get")
-@_cdecl("bjs_GenericImportBox_value_get")
-public func _bjs_GenericImportBox_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_GenericImportBox_value_get")
+@_cdecl("bjs_10TestModule_GenericImportBox_value_get")
+public func _bjs_10TestModule_GenericImportBox_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = GenericImportBox.bridgeJSLiftParameter(_self)
     let ret = _self.value
@@ -230,9 +230,9 @@ public func _bjs_GenericImportBox_value_get(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_GenericImportBox_value_set")
-@_cdecl("bjs_GenericImportBox_value_set")
-public func _bjs_GenericImportBox_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_GenericImportBox_value_set")
+@_cdecl("bjs_10TestModule_GenericImportBox_value_set")
+public func _bjs_10TestModule_GenericImportBox_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = GenericImportBox.bridgeJSLiftParameter(_self)
@@ -242,9 +242,9 @@ public func _bjs_GenericImportBox_value_set(_ _self: UnsafeMutableRawPointer, _ 
     #endif
 }
 
-@_expose(wasm, "bjs_GenericImportBox_deinit")
-@_cdecl("bjs_GenericImportBox_deinit")
-public func _bjs_GenericImportBox_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_GenericImportBox_deinit")
+@_cdecl("bjs_10TestModule_GenericImportBox_deinit")
+public func _bjs_10TestModule_GenericImportBox_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<GenericImportBox>.fromOpaque(pointer).release()
     #else

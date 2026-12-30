@@ -33,9 +33,9 @@ extension SwiftChoice: _BridgedSwiftCaseEnum {
     }
 }
 
-@_expose(wasm, "bjs_renamedChoice")
-@_cdecl("bjs_renamedChoice")
-public func _bjs_renamedChoice(_ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_renamedChoice")
+@_cdecl("bjs_10TestModule_renamedChoice")
+public func _bjs_10TestModule_renamedChoice(_ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = SwiftChoice.bridgeJSLiftParameter(value)
     let ret = renamedChoice(_: value)
@@ -45,9 +45,9 @@ public func _bjs_renamedChoice(_ value: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftBox_init")
-@_cdecl("bjs_SwiftBox_init")
-public func _bjs_SwiftBox_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_SwiftBox_init")
+@_cdecl("bjs_10TestModule_SwiftBox_init")
+public func _bjs_10TestModule_SwiftBox_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = SwiftBox()
     return ret.bridgeJSLowerReturn()
@@ -56,9 +56,9 @@ public func _bjs_SwiftBox_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftBox_copy")
-@_cdecl("bjs_SwiftBox_copy")
-public func _bjs_SwiftBox_copy(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_SwiftBox_copy")
+@_cdecl("bjs_10TestModule_SwiftBox_copy")
+public func _bjs_10TestModule_SwiftBox_copy(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let _self = SwiftBox.bridgeJSLiftParameter(_self)
     let ret = _self.copy()
@@ -68,9 +68,9 @@ public func _bjs_SwiftBox_copy(_ _self: UnsafeMutableRawPointer) -> UnsafeMutabl
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftBox_deinit")
-@_cdecl("bjs_SwiftBox_deinit")
-public func _bjs_SwiftBox_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_SwiftBox_deinit")
+@_cdecl("bjs_10TestModule_SwiftBox_deinit")
+public func _bjs_10TestModule_SwiftBox_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<SwiftBox>.fromOpaque(pointer).release()
     #else

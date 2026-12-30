@@ -128,17 +128,17 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Catalog_Entry"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Catalog_Entry"] = function(objectId) {
                 structHelpers.M10TestModuleT7CatalogT5Entry.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Catalog_Entry"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Catalog_Entry"] = function() {
                 const value = structHelpers.M10TestModuleT7CatalogT5Entry.lift();
                 return swift.memory.retain(value);
             }
-            bjs["swift_js_struct_lower_Entry"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Entry"] = function(objectId) {
                 structHelpers.M10TestModuleT5Entry.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Entry"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Entry"] = function() {
                 const value = structHelpers.M10TestModuleT5Entry.lift();
                 return swift.memory.retain(value);
             }
@@ -406,15 +406,15 @@ export async function createInstantiator(options, swift) {
             structHelpers.M10TestModuleT5Entry = __bjs_helpers_M10TestModuleT5Entry;
 
             const exports = {
-                takeEntry: function bjs_takeEntry(entry) {
+                takeEntry: function bjs_10TestModule_takeEntry(entry) {
                     structHelpers.M10TestModuleT5Entry.lower(entry);
-                    instance.exports.bjs_takeEntry();
+                    instance.exports.bjs_10TestModule_takeEntry();
                     const structValue = structHelpers.M10TestModuleT5Entry.lift();
                     return structValue;
                 },
-                takeCatalogEntry: function bjs_takeCatalogEntry(entry) {
+                takeCatalogEntry: function bjs_10TestModule_takeCatalogEntry(entry) {
                     structHelpers.M10TestModuleT7CatalogT5Entry.lower(entry);
-                    instance.exports.bjs_takeCatalogEntry();
+                    instance.exports.bjs_10TestModule_takeCatalogEntry();
                     const structValue = structHelpers.M10TestModuleT7CatalogT5Entry.lift();
                     return structValue;
                 },
@@ -423,7 +423,7 @@ export async function createInstantiator(options, swift) {
                         init: function(title) {
                             const titleBytes = textEncoder.encode(title);
                             const titleId = swift.memory.retain(titleBytes);
-                            instance.exports.bjs_Catalog_Entry_init(titleId, titleBytes.length);
+                            instance.exports.bjs_10TestModule_Catalog_Entry_init(titleId, titleBytes.length);
                             const structValue = structHelpers.M10TestModuleT7CatalogT5Entry.lift();
                             return structValue;
                         },
@@ -431,7 +431,7 @@ export async function createInstantiator(options, swift) {
                 },
                 Entry: {
                     init: function(identifier) {
-                        instance.exports.bjs_Entry_init(identifier);
+                        instance.exports.bjs_10TestModule_Entry_init(identifier);
                         const structValue = structHelpers.M10TestModuleT5Entry.lift();
                         return structValue;
                     },

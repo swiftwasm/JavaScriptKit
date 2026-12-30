@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_standaloneFunction")
-@_cdecl("bjs_standaloneFunction")
-public func _bjs_standaloneFunction(_ b: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_standaloneFunction")
+@_cdecl("bjs_10TestModule_standaloneFunction")
+public func _bjs_10TestModule_standaloneFunction(_ b: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let b = FunctionB.bridgeJSLiftParameter(b)
     let ret = standaloneFunction(b: b)
@@ -10,9 +10,9 @@ public func _bjs_standaloneFunction(_ b: UnsafeMutableRawPointer) -> UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_FunctionB_init")
-@_cdecl("bjs_FunctionB_init")
-public func _bjs_FunctionB_init(_ valueBytes: Int32, _ valueLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_FunctionB_init")
+@_cdecl("bjs_10TestModule_FunctionB_init")
+public func _bjs_10TestModule_FunctionB_init(_ valueBytes: Int32, _ valueLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = FunctionB(value: value)
@@ -22,9 +22,9 @@ public func _bjs_FunctionB_init(_ valueBytes: Int32, _ valueLength: Int32) -> Un
     #endif
 }
 
-@_expose(wasm, "bjs_FunctionB_value_get")
-@_cdecl("bjs_FunctionB_value_get")
-public func _bjs_FunctionB_value_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_FunctionB_value_get")
+@_cdecl("bjs_10TestModule_FunctionB_value_get")
+public func _bjs_10TestModule_FunctionB_value_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = FunctionB.bridgeJSLiftParameter(_self)
     let ret = _self.value
@@ -34,9 +34,9 @@ public func _bjs_FunctionB_value_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_FunctionB_value_set")
-@_cdecl("bjs_FunctionB_value_set")
-public func _bjs_FunctionB_value_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_FunctionB_value_set")
+@_cdecl("bjs_10TestModule_FunctionB_value_set")
+public func _bjs_10TestModule_FunctionB_value_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = FunctionB.bridgeJSLiftParameter(_self)
@@ -46,9 +46,9 @@ public func _bjs_FunctionB_value_set(_ _self: UnsafeMutableRawPointer, _ valueBy
     #endif
 }
 
-@_expose(wasm, "bjs_FunctionB_deinit")
-@_cdecl("bjs_FunctionB_deinit")
-public func _bjs_FunctionB_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_FunctionB_deinit")
+@_cdecl("bjs_10TestModule_FunctionB_deinit")
+public func _bjs_10TestModule_FunctionB_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<FunctionB>.fromOpaque(pointer).release()
     #else
@@ -77,9 +77,9 @@ fileprivate func _bjs_FunctionB_wrap_extern(_ pointer: UnsafeMutableRawPointer) 
     return _bjs_FunctionB_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_FunctionA_init")
-@_cdecl("bjs_FunctionA_init")
-public func _bjs_FunctionA_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_FunctionA_init")
+@_cdecl("bjs_10TestModule_FunctionA_init")
+public func _bjs_10TestModule_FunctionA_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = FunctionA()
     return ret.bridgeJSLowerReturn()
@@ -88,9 +88,9 @@ public func _bjs_FunctionA_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_FunctionA_processB")
-@_cdecl("bjs_FunctionA_processB")
-public func _bjs_FunctionA_processB(_ _self: UnsafeMutableRawPointer, _ b: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_FunctionA_processB")
+@_cdecl("bjs_10TestModule_FunctionA_processB")
+public func _bjs_10TestModule_FunctionA_processB(_ _self: UnsafeMutableRawPointer, _ b: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let b = FunctionB.bridgeJSLiftParameter(b)
     let _self = FunctionA.bridgeJSLiftParameter(_self)
@@ -101,9 +101,9 @@ public func _bjs_FunctionA_processB(_ _self: UnsafeMutableRawPointer, _ b: Unsaf
     #endif
 }
 
-@_expose(wasm, "bjs_FunctionA_createB")
-@_cdecl("bjs_FunctionA_createB")
-public func _bjs_FunctionA_createB(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_FunctionA_createB")
+@_cdecl("bjs_10TestModule_FunctionA_createB")
+public func _bjs_10TestModule_FunctionA_createB(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = FunctionA.bridgeJSLiftParameter(_self)
@@ -114,9 +114,9 @@ public func _bjs_FunctionA_createB(_ _self: UnsafeMutableRawPointer, _ valueByte
     #endif
 }
 
-@_expose(wasm, "bjs_FunctionA_deinit")
-@_cdecl("bjs_FunctionA_deinit")
-public func _bjs_FunctionA_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_FunctionA_deinit")
+@_cdecl("bjs_10TestModule_FunctionA_deinit")
+public func _bjs_10TestModule_FunctionA_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<FunctionA>.fromOpaque(pointer).release()
     #else

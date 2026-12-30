@@ -132,17 +132,17 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_User_Stats"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_User_Stats"] = function(objectId) {
                 structHelpers.M10TestModuleT4UserT5Stats.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_User_Stats"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_User_Stats"] = function() {
                 const value = structHelpers.M10TestModuleT4UserT5Stats.lift();
                 return swift.memory.retain(value);
             }
-            bjs["swift_js_struct_lower_Player_Stats"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Player_Stats"] = function(objectId) {
                 structHelpers.M10TestModuleT6PlayerT5Stats.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Player_Stats"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Player_Stats"] = function() {
                 const value = structHelpers.M10TestModuleT6PlayerT5Stats.lift();
                 return swift.memory.retain(value);
             }
@@ -469,11 +469,11 @@ export async function createInstantiator(options, swift) {
             }
             class User extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_User_deinit, User.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_User_deinit, User.prototype, null);
                 }
 
                 getName() {
-                    instance.exports.bjs_User_getName(this.pointer);
+                    instance.exports.bjs_10TestModule_User_getName(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -481,11 +481,11 @@ export async function createInstantiator(options, swift) {
             }
             class Player extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Player_deinit, Player.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Player_deinit, Player.prototype, null);
                 }
 
                 getTag() {
-                    instance.exports.bjs_Player_getTag(this.pointer);
+                    instance.exports.bjs_10TestModule_Player_getTag(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;

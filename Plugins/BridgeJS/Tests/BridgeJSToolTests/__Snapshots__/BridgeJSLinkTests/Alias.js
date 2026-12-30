@@ -900,33 +900,33 @@ export async function createInstantiator(options, swift) {
             }
             class PolygonReference extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_PolygonReference_deinit, PolygonReference.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_PolygonReference_deinit, PolygonReference.prototype, null);
                 }
 
                 constructor(underlying) {
-                    const ret = instance.exports.bjs_PolygonReference_init(underlying.pointer);
+                    const ret = instance.exports.bjs_10TestModule_PolygonReference_init(underlying.pointer);
                     return PolygonReference.__construct(ret);
                 }
                 snapshot() {
-                    const ret = instance.exports.bjs_PolygonReference_snapshot(this.pointer);
+                    const ret = instance.exports.bjs_10TestModule_PolygonReference_snapshot(this.pointer);
                     return PolygonReference.__construct(ret);
                 }
                 merge(other) {
-                    const ret = instance.exports.bjs_PolygonReference_merge(this.pointer, other.pointer);
+                    const ret = instance.exports.bjs_10TestModule_PolygonReference_merge(this.pointer, other.pointer);
                     return PolygonReference.__construct(ret);
                 }
                 static origin() {
-                    const ret = instance.exports.bjs_PolygonReference_static_origin();
+                    const ret = instance.exports.bjs_10TestModule_PolygonReference_static_origin();
                     return PolygonReference.__construct(ret);
                 }
             }
             class TagReference extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_TagReference_deinit, TagReference.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_TagReference_deinit, TagReference.prototype, null);
                 }
 
                 constructor(underlying) {
-                    const ret = instance.exports.bjs_TagReference_init(underlying.pointer);
+                    const ret = instance.exports.bjs_10TestModule_TagReference_init(underlying.pointer);
                     return TagReference.__construct(ret);
                 }
             }
@@ -934,11 +934,11 @@ export async function createInstantiator(options, swift) {
             enumHelpers.M10TestModuleT8InnerTag = __bjs_helpers_M10TestModuleT8InnerTag;
 
             const exports = {
-                roundtripPolygon: function bjs_roundtripPolygon(polygon) {
-                    const ret = instance.exports.bjs_roundtripPolygon(polygon.pointer);
+                roundtripPolygon: function bjs_10TestModule_roundtripPolygon(polygon) {
+                    const ret = instance.exports.bjs_10TestModule_roundtripPolygon(polygon.pointer);
                     return PolygonReference.__construct(ret);
                 },
-                optionalPolygon: function bjs_optionalPolygon(polygon) {
+                optionalPolygon: function bjs_10TestModule_optionalPolygon(polygon) {
                     const isSome = polygon != null;
                     let result;
                     if (isSome) {
@@ -946,20 +946,20 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    instance.exports.bjs_optionalPolygon(+isSome, result);
+                    instance.exports.bjs_10TestModule_optionalPolygon(+isSome, result);
                     const pointer = tmpRetOptionalHeapObject;
                     tmpRetOptionalHeapObject = undefined;
                     const optResult = pointer === null ? null : PolygonReference.__construct(pointer);
                     return optResult;
                 },
-                polygonArray: function bjs_polygonArray(polygons) {
+                polygonArray: function bjs_10TestModule_polygonArray(polygons) {
                     __bjs_codec_Array_M10TestModuleT16PolygonReference.lower(polygons);
-                    instance.exports.bjs_polygonArray();
+                    instance.exports.bjs_10TestModule_polygonArray();
                     const arrayResult = __bjs_codec_Array_M10TestModuleT16PolygonReference.lift();
                     return arrayResult;
                 },
-                validatePolygon: function bjs_validatePolygon(polygon) {
-                    const ret = instance.exports.bjs_validatePolygon(polygon.pointer);
+                validatePolygon: function bjs_10TestModule_validatePolygon(polygon) {
+                    const ret = instance.exports.bjs_10TestModule_validatePolygon(polygon.pointer);
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
@@ -968,20 +968,20 @@ export async function createInstantiator(options, swift) {
                     }
                     return PolygonReference.__construct(ret);
                 },
-                makeTag: function bjs_makeTag(name) {
+                makeTag: function bjs_10TestModule_makeTag(name) {
                     const nameBytes = textEncoder.encode(name);
                     const nameId = swift.memory.retain(nameBytes);
-                    const ret = instance.exports.bjs_makeTag(nameId, nameBytes.length);
+                    const ret = instance.exports.bjs_10TestModule_makeTag(nameId, nameBytes.length);
                     return TagReference.__construct(ret);
                 },
-                roundtripTags: function bjs_roundtripTags(xs) {
+                roundtripTags: function bjs_10TestModule_roundtripTags(xs) {
                     __bjs_codec_Array_Optional_M10TestModuleT8InnerTag.lower(xs);
-                    instance.exports.bjs_roundtripTags();
+                    instance.exports.bjs_10TestModule_roundtripTags();
                     const arrayResult = __bjs_codec_Array_Optional_M10TestModuleT8InnerTag.lift();
                     return arrayResult;
                 },
-                describeUser: function bjs_describeUser(owner) {
-                    const ret = instance.exports.bjs_describeUser(swift.memory.retain(owner));
+                describeUser: function bjs_10TestModule_describeUser(owner) {
+                    const ret = instance.exports.bjs_10TestModule_describeUser(swift.memory.retain(owner));
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;

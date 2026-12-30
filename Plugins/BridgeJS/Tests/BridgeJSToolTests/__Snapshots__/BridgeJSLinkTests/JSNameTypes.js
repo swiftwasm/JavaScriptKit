@@ -430,21 +430,21 @@ export async function createInstantiator(options, swift) {
             }
             class PublicBox extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_SwiftBox_deinit, PublicBox.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_SwiftBox_deinit, PublicBox.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_SwiftBox_init();
+                    const ret = instance.exports.bjs_10TestModule_SwiftBox_init();
                     return PublicBox.__construct(ret);
                 }
                 copy() {
-                    const ret = instance.exports.bjs_SwiftBox_copy(this.pointer);
+                    const ret = instance.exports.bjs_10TestModule_SwiftBox_copy(this.pointer);
                     return PublicBox.__construct(ret);
                 }
             }
             const exports = {
-                renamedChoice: function bjs_renamedChoice(value) {
-                    const ret = instance.exports.bjs_renamedChoice(value);
+                renamedChoice: function bjs_10TestModule_renamedChoice(value) {
+                    const ret = instance.exports.bjs_10TestModule_renamedChoice(value);
                     return ret;
                 },
                 PublicChoice: PublicChoiceValues,

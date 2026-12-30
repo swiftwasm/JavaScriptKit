@@ -37,7 +37,7 @@ extension PlayBridgeJSOutput: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_PlayBridgeJSOutput")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_12PlayBridgeJS_PlayBridgeJSOutput")
 fileprivate func _bjs_struct_lower_PlayBridgeJSOutput_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_PlayBridgeJSOutput_extern(_ objectId: Int32) -> Void {
@@ -49,7 +49,7 @@ fileprivate func _bjs_struct_lower_PlayBridgeJSOutput_extern(_ objectId: Int32) 
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_PlayBridgeJSOutput")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_12PlayBridgeJS_PlayBridgeJSOutput")
 fileprivate func _bjs_struct_lift_PlayBridgeJSOutput_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_PlayBridgeJSOutput_extern() -> Int32 {
@@ -93,7 +93,7 @@ extension PlayBridgeJSDiagnostic: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_PlayBridgeJSDiagnostic")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_12PlayBridgeJS_PlayBridgeJSDiagnostic")
 fileprivate func _bjs_struct_lower_PlayBridgeJSDiagnostic_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_PlayBridgeJSDiagnostic_extern(_ objectId: Int32) -> Void {
@@ -105,7 +105,7 @@ fileprivate func _bjs_struct_lower_PlayBridgeJSDiagnostic_extern(_ objectId: Int
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_PlayBridgeJSDiagnostic")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_12PlayBridgeJS_PlayBridgeJSDiagnostic")
 fileprivate func _bjs_struct_lift_PlayBridgeJSDiagnostic_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_PlayBridgeJSDiagnostic_extern() -> Int32 {
@@ -141,7 +141,7 @@ extension PlayBridgeJSResult: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_PlayBridgeJSResult")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_12PlayBridgeJS_PlayBridgeJSResult")
 fileprivate func _bjs_struct_lower_PlayBridgeJSResult_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_PlayBridgeJSResult_extern(_ objectId: Int32) -> Void {
@@ -153,7 +153,7 @@ fileprivate func _bjs_struct_lower_PlayBridgeJSResult_extern(_ objectId: Int32) 
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_PlayBridgeJSResult")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_12PlayBridgeJS_PlayBridgeJSResult")
 fileprivate func _bjs_struct_lift_PlayBridgeJSResult_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_PlayBridgeJSResult_extern() -> Int32 {
@@ -164,9 +164,9 @@ fileprivate func _bjs_struct_lift_PlayBridgeJSResult_extern() -> Int32 {
     return _bjs_struct_lift_PlayBridgeJSResult_extern()
 }
 
-@_expose(wasm, "bjs_PlayBridgeJS_init")
-@_cdecl("bjs_PlayBridgeJS_init")
-public func _bjs_PlayBridgeJS_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_12PlayBridgeJS_PlayBridgeJS_init")
+@_cdecl("bjs_12PlayBridgeJS_PlayBridgeJS_init")
+public func _bjs_12PlayBridgeJS_PlayBridgeJS_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = PlayBridgeJS()
     return ret.bridgeJSLowerReturn()
@@ -175,9 +175,9 @@ public func _bjs_PlayBridgeJS_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_PlayBridgeJS_updateDetailed")
-@_cdecl("bjs_PlayBridgeJS_updateDetailed")
-public func _bjs_PlayBridgeJS_updateDetailed(_ _self: UnsafeMutableRawPointer, _ swiftSourceBytes: Int32, _ swiftSourceLength: Int32, _ dtsSourceBytes: Int32, _ dtsSourceLength: Int32) -> Void {
+@_expose(wasm, "bjs_12PlayBridgeJS_PlayBridgeJS_updateDetailed")
+@_cdecl("bjs_12PlayBridgeJS_PlayBridgeJS_updateDetailed")
+public func _bjs_12PlayBridgeJS_PlayBridgeJS_updateDetailed(_ _self: UnsafeMutableRawPointer, _ swiftSourceBytes: Int32, _ swiftSourceLength: Int32, _ dtsSourceBytes: Int32, _ dtsSourceLength: Int32) -> Void {
     #if arch(wasm32)
     let dtsSource = String.bridgeJSLiftParameter(dtsSourceBytes, dtsSourceLength)
     let swiftSource = String.bridgeJSLiftParameter(swiftSourceBytes, swiftSourceLength)
@@ -203,9 +203,9 @@ public func _bjs_PlayBridgeJS_updateDetailed(_ _self: UnsafeMutableRawPointer, _
     #endif
 }
 
-@_expose(wasm, "bjs_PlayBridgeJS_deinit")
-@_cdecl("bjs_PlayBridgeJS_deinit")
-public func _bjs_PlayBridgeJS_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_12PlayBridgeJS_PlayBridgeJS_deinit")
+@_cdecl("bjs_12PlayBridgeJS_PlayBridgeJS_deinit")
+public func _bjs_12PlayBridgeJS_PlayBridgeJS_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PlayBridgeJS>.fromOpaque(pointer).release()
     #else

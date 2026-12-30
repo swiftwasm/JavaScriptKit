@@ -37,6 +37,32 @@ extension NamespacedExportedType {
 public struct ABINameGenerator {
     static let prefixComponent = "bjs"
 
+    /// The length keeps module `A_B` with type `C` apart from module `A` with type `B_C`.
+    public static func moduleComponent(_ moduleName: String) -> String {
+        "\(moduleName.count)\(moduleName)"
+    }
+
+    /// ABI name for an operation on an exported type that has no declaration of its own.
+    public static func exportedTypeABIName(
+        moduleName: String,
+        type: some NamespacedExportedType,
+        operation: String
+    ) -> String {
+        [prefixComponent, moduleComponent(moduleName), type.abiName, operation].joined(separator: "_")
+    }
+
+    public static func structLowerName(moduleName: String, type: ExportedStruct) -> String {
+        "swift_js_struct_lower_\(moduleComponent(moduleName))_\(type.abiName)"
+    }
+
+    public static func structLiftName(moduleName: String, type: ExportedStruct) -> String {
+        "swift_js_struct_lift_\(moduleComponent(moduleName))_\(type.abiName)"
+    }
+
+    public static func promiseResolveName(moduleName: String, type: BridgeType) -> String {
+        "promise_resolve_\(moduleComponent(moduleName))_\(type.mangleTypeName)"
+    }
+
     public static func genericTypeIdParameterName(index: Int) -> String { "_generic\(index)TypeId" }
 
     public static func typeRegistrationFunctionName(moduleName: String) -> String {
@@ -46,7 +72,11 @@ public struct ABINameGenerator {
     public static let coreTypeRegistrationFunctionName = "bjs_core_register_type_handles"
 
     /// Generates ABI name using standardized namespace + context pattern
+    ///
+    /// Wasm exports share one namespace across the linked modules, so they need a `moduleName`.
+    /// Imports are already separated by their Wasm import module.
     public static func generateABIName(
+        moduleName: String? = nil,
         baseName: String,
         namespace: [String]? = nil,
         staticContext: StaticContext? = nil,
@@ -76,6 +106,9 @@ public struct ABINameGenerator {
         }
 
         var components = [ABINameGenerator.prefixComponent]
+        if let moduleName {
+            components.append(moduleComponent(moduleName))
+        }
         if let context = contextPart {
             components.append(context)
         }
@@ -145,8 +178,8 @@ public enum BridgeJSAccessLevel: String, Codable, Equatable, Hashable, Sendable,
 }
 
 public struct ClosureSignature: Codable, Equatable, Hashable, Sendable {
-    public let parameters: [BridgeType]
-    public let returnType: BridgeType
+    public internal(set) var parameters: [BridgeType]
+    public internal(set) var returnType: BridgeType
     /// Simplified Swift ABI-style mangling with module prefix
     // <moduleLength><module> + params + _ + return
     // Examples:
@@ -1017,12 +1050,21 @@ public struct ExportedEnum: Codable, Equatable, Sendable, NamespacedExportedType
         }
     }
 
+    /// Set by the linker when `resolvedJSName` cannot be the base of the flat declaration names.
+    public var declarationNameOverride: String?
+
     public var valuesName: String {
         emitStyle == .tsEnum ? resolvedJSName : "\(resolvedJSName)\(Self.valuesSuffix)"
     }
 
+    /// The name of the module-level JavaScript constant, which namespaces do not separate.
+    public var valuesDeclarationName: String {
+        guard let declarationNameOverride else { return valuesName }
+        return emitStyle == .tsEnum ? declarationNameOverride : "\(declarationNameOverride)\(Self.valuesSuffix)"
+    }
+
     public var objectTypeName: String {
-        "\(resolvedJSName)\(Self.objectSuffix)"
+        "\(declarationNameOverride ?? resolvedJSName)\(Self.objectSuffix)"
     }
 
     public init(
@@ -1156,6 +1198,8 @@ public struct ExportedFunction: Codable, Equatable, Sendable {
 public struct ExportedClass: Codable, NamespacedExportedType {
     public var name: String
     public var jsName: String?
+    /// Set by the linker when `resolvedJSName` cannot be the name of a flat declaration.
+    public var declarationNameOverride: String?
     public var swiftCallName: String
     public var explicitAccessControl: String?
     public var constructor: ExportedConstructor?
@@ -1196,6 +1240,11 @@ public struct ExportedClass: Codable, NamespacedExportedType {
     }
 }
 
+extension ExportedClass {
+    /// The name of the JavaScript class and the TypeScript interface, which namespaces do not separate.
+    public var declarationName: String { declarationNameOverride ?? resolvedJSName }
+}
+
 public struct ExportedConstructor: Codable, Equatable, Sendable {
     public var abiName: String
     public var parameters: [Parameter]
@@ -1219,6 +1268,7 @@ public struct ExportedConstructor: Codable, Equatable, Sendable {
 }
 
 public struct ExportedProperty: Codable, Equatable, Sendable {
+    public var moduleName: String
     public var name: String
     public var jsName: String?
     public var type: BridgeType
@@ -1231,6 +1281,7 @@ public struct ExportedProperty: Codable, Equatable, Sendable {
     public var resolvedJSName: String { jsName ?? name }
 
     public init(
+        moduleName: String,
         name: String,
         jsName: String? = nil,
         type: BridgeType,
@@ -1240,6 +1291,7 @@ public struct ExportedProperty: Codable, Equatable, Sendable {
         staticContext: StaticContext? = nil,
         documentation: String? = nil
     ) {
+        self.moduleName = moduleName
         self.name = name
         self.jsName = jsName
         self.type = type
@@ -1266,6 +1318,7 @@ public struct ExportedProperty: Codable, Equatable, Sendable {
 
     public func getterAbiName(className: String = "") -> String {
         return ABINameGenerator.generateABIName(
+            moduleName: moduleName,
             baseName: name,
             namespace: namespace,
             staticContext: isStatic ? staticContext : nil,
@@ -1276,6 +1329,7 @@ public struct ExportedProperty: Codable, Equatable, Sendable {
 
     public func setterAbiName(className: String = "") -> String {
         return ABINameGenerator.generateABIName(
+            moduleName: moduleName,
             baseName: name,
             namespace: namespace,
             staticContext: isStatic ? staticContext : nil,
@@ -2000,20 +2054,77 @@ public struct ClosureSignatureCollectorVisitor: BridgeSkeletonVisitor {
 /// Unified skeleton containing both exported and imported API definitions
 public struct BridgeJSSkeleton: Codable {
     public let moduleName: String
-    public let exported: ExportedSkeleton?
+    public var exported: ExportedSkeleton?
     public let imported: ImportedModuleSkeleton?
     public let usedExternalModules: [String]
+    /// The modules of the external types that are stored by their bare name.
+    public let externalTypeModules: [String: String]?
 
     public init(
         moduleName: String,
         exported: ExportedSkeleton? = nil,
         imported: ImportedModuleSkeleton? = nil,
-        usedExternalModules: [String] = []
+        usedExternalModules: [String] = [],
+        externalTypeModules: [String: String] = [:]
     ) {
         self.moduleName = moduleName
         self.exported = exported
         self.imported = imported
         self.usedExternalModules = usedExternalModules
+        self.externalTypeModules = externalTypeModules.isEmpty ? nil : externalTypeModules
+    }
+}
+
+// MARK: - Type names
+
+/// The names that a skeleton uses for types of other modules.
+///
+/// A type is stored by its bare Swift name when that name is unambiguous, together with an entry in
+/// `BridgeJSSkeleton.externalTypeModules`. Otherwise it is stored as `Module::Name`, which cannot be
+/// confused with a nested type that generated Swift code also spells `Module.Name`.
+public enum ExternalTypeName {
+    static let separator = "::"
+
+    public static func qualified(_ name: String, in moduleName: String) -> String {
+        "\(moduleName)\(separator)\(name)"
+    }
+
+    static func split(_ name: String) -> (moduleName: String, name: String)? {
+        guard let colon = name.firstIndex(of: ":") else { return nil }
+        return (String(name[..<colon]), String(name[colon...].dropFirst(separator.count)))
+    }
+
+    /// The name as Swift source code spells it.
+    public static func swiftSpelling(_ name: String) -> String {
+        split(name).map { "\($0.moduleName).\($0.name)" } ?? name
+    }
+}
+
+/// Finds the module that declares a type which a skeleton refers to by name.
+public struct ExportedTypeResolver {
+    private let typeNames: [String: Set<String>]
+    private let externalTypeModules: [String: [String: String]]
+
+    public init(skeletons: [(moduleName: String, skeleton: BridgeJSSkeleton)]) {
+        typeNames = skeletons.reduce(into: [:]) { result, module in
+            result[module.moduleName, default: []].formUnion(module.skeleton.exported?.typeNames ?? [])
+        }
+        externalTypeModules = skeletons.reduce(into: [:]) { result, module in
+            result[module.moduleName, default: [:]].merge(module.skeleton.externalTypeModules ?? [:]) { $1 }
+        }
+    }
+
+    public func resolve(_ name: String, in moduleName: String) -> (moduleName: String, name: String)? {
+        if let qualified = ExternalTypeName.split(name) { return qualified }
+        if typeNames[moduleName]?.contains(name) == true { return (moduleName, name) }
+        return externalTypeModules[moduleName]?[name].map { ($0, name) }
+    }
+}
+
+extension ExportedSkeleton {
+    fileprivate var typeNames: [String] {
+        classes.map(\.swiftCallName) + structs.map(\.swiftCallName) + enums.map(\.swiftCallName)
+            + protocols.map(\.name) + aliases.map(\.swiftCallName)
     }
 }
 
@@ -2070,6 +2181,33 @@ extension BridgeType {
             .swiftHeapObject, .unsafePointer, .span, .swiftProtocol, .void,
             .caseEnum, .rawValueEnum, .associatedValueEnum, .swiftStruct,
             .namespaceEnum, .closure, .generic:
+            return self
+        }
+    }
+
+    /// Renames the exported types this type refers to. Closures keep their mangled name, which is
+    /// part of the ABI.
+    public func mapTypeNames(_ rename: (String) -> String) -> BridgeType {
+        switch self {
+        case .swiftHeapObject(let name): return .swiftHeapObject(rename(name))
+        case .swiftStruct(let name): return .swiftStruct(rename(name))
+        case .swiftProtocol(let name): return .swiftProtocol(rename(name))
+        case .caseEnum(let name): return .caseEnum(rename(name))
+        case .rawValueEnum(let name, let rawType): return .rawValueEnum(rename(name), rawType)
+        case .associatedValueEnum(let name): return .associatedValueEnum(rename(name))
+        case .namespaceEnum(let name): return .namespaceEnum(rename(name))
+        case .nullable(let wrapped, let kind): return .nullable(wrapped.mapTypeNames(rename), kind)
+        case .array(let element): return .array(element.mapTypeNames(rename))
+        case .dictionary(let value): return .dictionary(value.mapTypeNames(rename))
+        case .alias(let name, let underlying):
+            return .alias(name: rename(name), underlying: underlying.mapTypeNames(rename))
+        case .closure(let signature, let useJSTypedClosure):
+            var renamed = signature
+            renamed.parameters = signature.parameters.map { $0.mapTypeNames(rename) }
+            renamed.returnType = signature.returnType.mapTypeNames(rename)
+            return .closure(renamed, useJSTypedClosure: useJSTypedClosure)
+        case .integer, .float, .double, .string, .bool, .void, .jsObject, .jsUniqueRef, .jsValue, .unsafePointer,
+            .span, .generic:
             return self
         }
     }
@@ -2237,7 +2375,10 @@ extension BridgeType {
     /// Transforms a namespace-qualified name into a valid identifier by removing
     /// each dot and prefixing each component with length (e.g. `Workshop.Bench` -> `8Workshop5Bench`).
     private static func mangleQualifiedName(_ name: String) -> String {
-        name.split(separator: ".").map { "\($0.count)\($0)" }.joined()
+        if let external = ExternalTypeName.split(name) {
+            return "M\(ABINameGenerator.moduleComponent(external.moduleName))\(mangleQualifiedName(external.name))"
+        }
+        return name.split(separator: ".").map { "\($0.count)\($0)" }.joined()
     }
 
     /// Determines if an optional type requires side-channel communication for protocol property returns

@@ -483,10 +483,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_AsyncPoint"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_AsyncPoint"] = function(objectId) {
                 structHelpers.M10TestModuleT10AsyncPoint.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_AsyncPoint"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_AsyncPoint"] = function() {
                 const value = structHelpers.M10TestModuleT10AsyncPoint.lift();
                 return swift.memory.retain(value);
             }
@@ -499,21 +499,21 @@ export async function createInstantiator(options, swift) {
                 promise[__bjs_promiseSettlers] = { resolve, reject };
                 return swift.memory.retain(promise);
             }
-            bjs["promise_resolve_TestModule_y"] = function(promise) {
+            bjs["promise_resolve_10TestModule_y"] = function(promise) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve();
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Si"] = function(promise, value) {
+            bjs["promise_resolve_10TestModule_Si"] = function(promise, value) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(value);
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
+            bjs["promise_resolve_10TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
                 try {
                     const string = decodeString(valueWord0, valueWord1, valueWord2);
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(string);
@@ -521,35 +521,35 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Sb"] = function(promise, value) {
+            bjs["promise_resolve_10TestModule_Sb"] = function(promise, value) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(value !== 0);
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Sf"] = function(promise, value) {
+            bjs["promise_resolve_10TestModule_Sf"] = function(promise, value) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(value);
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Sd"] = function(promise, value) {
+            bjs["promise_resolve_10TestModule_Sd"] = function(promise, value) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(value);
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_8JSObjectC"] = function(promise, value) {
+            bjs["promise_resolve_10TestModule_8JSObjectC"] = function(promise, value) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(swift.memory.getObject(value));
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_10AsyncPointV"] = function(promise) {
+            bjs["promise_resolve_10TestModule_10AsyncPointV"] = function(promise) {
                 try {
                     const structValue = structHelpers.M10TestModuleT10AsyncPoint.lift();
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(structValue);
@@ -557,14 +557,14 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_14AsyncDirectionO"] = function(promise, value) {
+            bjs["promise_resolve_10TestModule_14AsyncDirectionO"] = function(promise, value) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(value);
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_10AsyncThemeO"] = function(promise, valueWord0, valueWord1, valueWord2) {
+            bjs["promise_resolve_10TestModule_10AsyncThemeO"] = function(promise, valueWord0, valueWord1, valueWord2) {
                 try {
                     const string = decodeString(valueWord0, valueWord1, valueWord2);
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(string);
@@ -572,14 +572,14 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Sq14AsyncDirectionO"] = function(promise, valueIsSome, valueWrappedValue) {
+            bjs["promise_resolve_10TestModule_Sq14AsyncDirectionO"] = function(promise, valueIsSome, valueWrappedValue) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(valueIsSome ? valueWrappedValue : null);
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Sq10AsyncThemeO"] = function(promise, valueIsSome, valueWord0, valueWord1, valueWord2) {
+            bjs["promise_resolve_10TestModule_Sq10AsyncThemeO"] = function(promise, valueIsSome, valueWord0, valueWord1, valueWord2) {
                 try {
                     let optResult;
                     if (valueIsSome) {
@@ -593,7 +593,7 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Sq10AsyncPointV"] = function(promise) {
+            bjs["promise_resolve_10TestModule_Sq10AsyncPointV"] = function(promise) {
                 try {
                     const optValue = __bjs_codec_Optional_M10TestModuleT10AsyncPoint.lift();
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(optValue);
@@ -601,7 +601,7 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Sa10AsyncPointV"] = function(promise) {
+            bjs["promise_resolve_10TestModule_Sa10AsyncPointV"] = function(promise) {
                 try {
                     const arrayResult = __bjs_codec_Array_M10TestModuleT10AsyncPoint.lift();
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(arrayResult);
@@ -609,7 +609,7 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Sa14AsyncDirectionO"] = function(promise) {
+            bjs["promise_resolve_10TestModule_Sa14AsyncDirectionO"] = function(promise) {
                 try {
                     const arrayResult = __bjs_codec_Array_M10TestModuleT14AsyncDirection.lift();
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(arrayResult);
@@ -617,7 +617,7 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_SD10AsyncPointV"] = function(promise) {
+            bjs["promise_resolve_10TestModule_SD10AsyncPointV"] = function(promise) {
                 try {
                     const dictResult = __bjs_codec_Dict_M10TestModuleT10AsyncPoint.lift();
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(dictResult);
@@ -625,7 +625,7 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_SD14AsyncDirectionO"] = function(promise) {
+            bjs["promise_resolve_10TestModule_SD14AsyncDirectionO"] = function(promise) {
                 try {
                     const dictResult = __bjs_codec_Dict_M10TestModuleT14AsyncDirection.lift();
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(dictResult);
@@ -896,60 +896,60 @@ export async function createInstantiator(options, swift) {
             structHelpers.M10TestModuleT10AsyncPoint = __bjs_helpers_M10TestModuleT10AsyncPoint;
 
             const exports = {
-                asyncReturnVoid: function bjs_asyncReturnVoid() {
-                    const ret = instance.exports.bjs_asyncReturnVoid();
+                asyncReturnVoid: function bjs_10TestModule_asyncReturnVoid() {
+                    const ret = instance.exports.bjs_10TestModule_asyncReturnVoid();
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripInt: function bjs_asyncRoundTripInt(v) {
-                    const ret = instance.exports.bjs_asyncRoundTripInt(v);
+                asyncRoundTripInt: function bjs_10TestModule_asyncRoundTripInt(v) {
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripInt(v);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripString: function bjs_asyncRoundTripString(v) {
+                asyncRoundTripString: function bjs_10TestModule_asyncRoundTripString(v) {
                     const vBytes = textEncoder.encode(v);
                     const vId = swift.memory.retain(vBytes);
-                    const ret = instance.exports.bjs_asyncRoundTripString(vId, vBytes.length);
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripString(vId, vBytes.length);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripBool: function bjs_asyncRoundTripBool(v) {
-                    const ret = instance.exports.bjs_asyncRoundTripBool(v);
+                asyncRoundTripBool: function bjs_10TestModule_asyncRoundTripBool(v) {
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripBool(v);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripFloat: function bjs_asyncRoundTripFloat(v) {
-                    const ret = instance.exports.bjs_asyncRoundTripFloat(v);
+                asyncRoundTripFloat: function bjs_10TestModule_asyncRoundTripFloat(v) {
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripFloat(v);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripDouble: function bjs_asyncRoundTripDouble(v) {
-                    const ret = instance.exports.bjs_asyncRoundTripDouble(v);
+                asyncRoundTripDouble: function bjs_10TestModule_asyncRoundTripDouble(v) {
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripDouble(v);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripJSObject: function bjs_asyncRoundTripJSObject(v) {
-                    const ret = instance.exports.bjs_asyncRoundTripJSObject(swift.memory.retain(v));
+                asyncRoundTripJSObject: function bjs_10TestModule_asyncRoundTripJSObject(v) {
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripJSObject(swift.memory.retain(v));
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripStruct: function bjs_asyncRoundTripStruct(v) {
+                asyncRoundTripStruct: function bjs_10TestModule_asyncRoundTripStruct(v) {
                     structHelpers.M10TestModuleT10AsyncPoint.lower(v);
-                    const ret = instance.exports.bjs_asyncRoundTripStruct();
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripStruct();
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripStructThrows: function bjs_asyncRoundTripStructThrows(v) {
+                asyncRoundTripStructThrows: function bjs_10TestModule_asyncRoundTripStructThrows(v) {
                     structHelpers.M10TestModuleT10AsyncPoint.lower(v);
-                    const ret = instance.exports.bjs_asyncRoundTripStructThrows();
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripStructThrows();
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
@@ -960,8 +960,8 @@ export async function createInstantiator(options, swift) {
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncThrowsZeroArg: function bjs_asyncThrowsZeroArg() {
-                    const ret = instance.exports.bjs_asyncThrowsZeroArg();
+                asyncThrowsZeroArg: function bjs_10TestModule_asyncThrowsZeroArg() {
+                    const ret = instance.exports.bjs_10TestModule_asyncThrowsZeroArg();
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
@@ -972,36 +972,36 @@ export async function createInstantiator(options, swift) {
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncCombineStructs: function bjs_asyncCombineStructs(a, b) {
+                asyncCombineStructs: function bjs_10TestModule_asyncCombineStructs(a, b) {
                     structHelpers.M10TestModuleT10AsyncPoint.lower(a);
                     structHelpers.M10TestModuleT10AsyncPoint.lower(b);
-                    const ret = instance.exports.bjs_asyncCombineStructs();
+                    const ret = instance.exports.bjs_10TestModule_asyncCombineStructs();
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripEnum: function bjs_asyncRoundTripEnum(v) {
-                    const ret = instance.exports.bjs_asyncRoundTripEnum(v);
+                asyncRoundTripEnum: function bjs_10TestModule_asyncRoundTripEnum(v) {
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripEnum(v);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripRawEnum: function bjs_asyncRoundTripRawEnum(v) {
+                asyncRoundTripRawEnum: function bjs_10TestModule_asyncRoundTripRawEnum(v) {
                     const vBytes = textEncoder.encode(v);
                     const vId = swift.memory.retain(vBytes);
-                    const ret = instance.exports.bjs_asyncRoundTripRawEnum(vId, vBytes.length);
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripRawEnum(vId, vBytes.length);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripOptionalEnum: function bjs_asyncRoundTripOptionalEnum(v) {
+                asyncRoundTripOptionalEnum: function bjs_10TestModule_asyncRoundTripOptionalEnum(v) {
                     const isSome = v != null;
-                    const ret = instance.exports.bjs_asyncRoundTripOptionalEnum(+isSome, isSome ? v : 0);
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripOptionalEnum(+isSome, isSome ? v : 0);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripOptionalRawEnum: function bjs_asyncRoundTripOptionalRawEnum(v) {
+                asyncRoundTripOptionalRawEnum: function bjs_10TestModule_asyncRoundTripOptionalRawEnum(v) {
                     const isSome = v != null;
                     let result, result1;
                     if (isSome) {
@@ -1013,42 +1013,42 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    const ret = instance.exports.bjs_asyncRoundTripOptionalRawEnum(+isSome, result, result1);
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripOptionalRawEnum(+isSome, result, result1);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripOptionalStruct: function bjs_asyncRoundTripOptionalStruct(v) {
+                asyncRoundTripOptionalStruct: function bjs_10TestModule_asyncRoundTripOptionalStruct(v) {
                     __bjs_codec_Optional_M10TestModuleT10AsyncPoint.lower(v);
-                    const ret = instance.exports.bjs_asyncRoundTripOptionalStruct();
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripOptionalStruct();
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripStructArray: function bjs_asyncRoundTripStructArray(v) {
+                asyncRoundTripStructArray: function bjs_10TestModule_asyncRoundTripStructArray(v) {
                     __bjs_codec_Array_M10TestModuleT10AsyncPoint.lower(v);
-                    const ret = instance.exports.bjs_asyncRoundTripStructArray();
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripStructArray();
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripEnumArray: function bjs_asyncRoundTripEnumArray(v) {
+                asyncRoundTripEnumArray: function bjs_10TestModule_asyncRoundTripEnumArray(v) {
                     __bjs_codec_Array_M10TestModuleT14AsyncDirection.lower(v);
-                    const ret = instance.exports.bjs_asyncRoundTripEnumArray();
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripEnumArray();
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripStructDictionary: function bjs_asyncRoundTripStructDictionary(v) {
+                asyncRoundTripStructDictionary: function bjs_10TestModule_asyncRoundTripStructDictionary(v) {
                     __bjs_codec_Dict_M10TestModuleT10AsyncPoint.lower(v);
-                    const ret = instance.exports.bjs_asyncRoundTripStructDictionary();
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripStructDictionary();
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripEnumDictionary: function bjs_asyncRoundTripEnumDictionary(v) {
+                asyncRoundTripEnumDictionary: function bjs_10TestModule_asyncRoundTripEnumDictionary(v) {
                     __bjs_codec_Dict_M10TestModuleT14AsyncDirection.lower(v);
-                    const ret = instance.exports.bjs_asyncRoundTripEnumDictionary();
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripEnumDictionary();
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;

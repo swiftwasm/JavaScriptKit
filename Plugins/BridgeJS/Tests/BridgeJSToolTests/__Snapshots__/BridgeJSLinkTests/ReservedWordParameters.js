@@ -508,39 +508,39 @@ export async function createInstantiator(options, swift) {
             }
             class ReservedWordBox extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_ReservedWordBox_deinit, ReservedWordBox.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_ReservedWordBox_deinit, ReservedWordBox.prototype, null);
                 }
 
                 constructor(_in) {
-                    const ret = instance.exports.bjs_ReservedWordBox_init(_in);
+                    const ret = instance.exports.bjs_10TestModule_ReservedWordBox_init(_in);
                     return ReservedWordBox.__construct(ret);
                 }
                 run(_for) {
-                    instance.exports.bjs_ReservedWordBox_run(this.pointer, _for);
+                    instance.exports.bjs_10TestModule_ReservedWordBox_run(this.pointer, _for);
                 }
                 static make(_default) {
-                    const ret = instance.exports.bjs_ReservedWordBox_static_make(_default);
+                    const ret = instance.exports.bjs_10TestModule_ReservedWordBox_static_make(_default);
                     return ret;
                 }
             }
             const exports = {
-                check: function bjs_check(extension, _break, _function, _in) {
+                check: function bjs_10TestModule_check(extension, _break, _function, _in) {
                     const _inBytes = textEncoder.encode(_in);
                     const _inId = swift.memory.retain(_inBytes);
-                    instance.exports.bjs_check(extension, _break, _function, _inId, _inBytes.length);
+                    instance.exports.bjs_10TestModule_check(extension, _break, _function, _inId, _inBytes.length);
                 },
-                checkEscaped: function bjs_checkEscaped(_in) {
+                checkEscaped: function bjs_10TestModule_checkEscaped(_in) {
                     const _inBytes = textEncoder.encode(_in);
                     const _inId = swift.memory.retain(_inBytes);
-                    instance.exports.bjs_checkEscaped(_inId, _inBytes.length);
+                    instance.exports.bjs_10TestModule_checkEscaped(_inId, _inBytes.length);
                 },
-                checkEscapedCollision: function bjs_checkEscapedCollision(_in, _in1) {
-                    instance.exports.bjs_checkEscapedCollision(_in, _in1);
+                checkEscapedCollision: function bjs_10TestModule_checkEscapedCollision(_in, _in1) {
+                    instance.exports.bjs_10TestModule_checkEscapedCollision(_in, _in1);
                 },
-                checkGlueNameCollision: function bjs_checkGlueNameCollision(instance1, swift1) {
+                checkGlueNameCollision: function bjs_10TestModule_checkGlueNameCollision(instance1, swift1) {
                     const swift1Bytes = textEncoder.encode(swift1);
                     const swift1Id = swift.memory.retain(swift1Bytes);
-                    instance.exports.bjs_checkGlueNameCollision(instance1, swift1Id, swift1Bytes.length);
+                    instance.exports.bjs_10TestModule_checkGlueNameCollision(instance1, swift1Id, swift1Bytes.length);
                 },
                 ReservedWordBox,
             };

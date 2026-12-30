@@ -578,10 +578,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Animal"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Animal"] = function(objectId) {
                 structHelpers.M10TestModuleT6Animal.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Animal"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Animal"] = function() {
                 const value = structHelpers.M10TestModuleT6Animal.lift();
                 return swift.memory.retain(value);
             }
@@ -594,7 +594,7 @@ export async function createInstantiator(options, swift) {
                 promise[__bjs_promiseSettlers] = { resolve, reject };
                 return swift.memory.retain(promise);
             }
-            bjs["promise_resolve_TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
+            bjs["promise_resolve_10TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
                 try {
                     const string = decodeString(valueWord0, valueWord1, valueWord2);
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(string);
@@ -602,7 +602,7 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_6AnimalV"] = function(promise) {
+            bjs["promise_resolve_10TestModule_6AnimalV"] = function(promise) {
                 try {
                     const structValue = structHelpers.M10TestModuleT6Animal.lift();
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(structValue);
@@ -610,7 +610,7 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_9APIResultO"] = function(promise, value) {
+            bjs["promise_resolve_10TestModule_9APIResultO"] = function(promise, value) {
                 try {
                     const enumValue = enumHelpers.M10TestModuleT9APIResult.lift(value);
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(enumValue);
@@ -1797,24 +1797,24 @@ export async function createInstantiator(options, swift) {
             }
             class Person extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Person_deinit, Person.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Person_deinit, Person.prototype, null);
                 }
 
                 constructor(name) {
                     const nameBytes = textEncoder.encode(name);
                     const nameId = swift.memory.retain(nameBytes);
-                    const ret = instance.exports.bjs_Person_init(nameId, nameBytes.length);
+                    const ret = instance.exports.bjs_10TestModule_Person_init(nameId, nameBytes.length);
                     return Person.__construct(ret);
                 }
             }
             class TestProcessor extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_TestProcessor_deinit, TestProcessor.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_TestProcessor_deinit, TestProcessor.prototype, null);
                 }
 
                 constructor(transform) {
                     const callbackId = swift.memory.retain(transform);
-                    const ret = instance.exports.bjs_TestProcessor_init(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_TestProcessor_init(callbackId);
                     return TestProcessor.__construct(ret);
                 }
             }
@@ -1825,143 +1825,143 @@ export async function createInstantiator(options, swift) {
             enumHelpers.M10TestModuleT9APIResult = __bjs_helpers_M10TestModuleT9APIResult;
 
             const exports = {
-                roundtripAnimal: function bjs_roundtripAnimal(animalClosure) {
+                roundtripAnimal: function bjs_10TestModule_roundtripAnimal(animalClosure) {
                     const callbackId = swift.memory.retain(animalClosure);
-                    const ret = instance.exports.bjs_roundtripAnimal(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripAnimal(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalAnimal: function bjs_roundtripOptionalAnimal(animalClosure) {
+                roundtripOptionalAnimal: function bjs_10TestModule_roundtripOptionalAnimal(animalClosure) {
                     const callbackId = swift.memory.retain(animalClosure);
-                    const ret = instance.exports.bjs_roundtripOptionalAnimal(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalAnimal(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripString: function bjs_roundtripString(stringClosure) {
+                roundtripString: function bjs_10TestModule_roundtripString(stringClosure) {
                     const callbackId = swift.memory.retain(stringClosure);
-                    const ret = instance.exports.bjs_roundtripString(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripString(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripInt: function bjs_roundtripInt(intClosure) {
+                roundtripInt: function bjs_10TestModule_roundtripInt(intClosure) {
                     const callbackId = swift.memory.retain(intClosure);
-                    const ret = instance.exports.bjs_roundtripInt(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripInt(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripBool: function bjs_roundtripBool(boolClosure) {
+                roundtripBool: function bjs_10TestModule_roundtripBool(boolClosure) {
                     const callbackId = swift.memory.retain(boolClosure);
-                    const ret = instance.exports.bjs_roundtripBool(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripBool(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripFloat: function bjs_roundtripFloat(floatClosure) {
+                roundtripFloat: function bjs_10TestModule_roundtripFloat(floatClosure) {
                     const callbackId = swift.memory.retain(floatClosure);
-                    const ret = instance.exports.bjs_roundtripFloat(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripFloat(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripDouble: function bjs_roundtripDouble(doubleClosure) {
+                roundtripDouble: function bjs_10TestModule_roundtripDouble(doubleClosure) {
                     const callbackId = swift.memory.retain(doubleClosure);
-                    const ret = instance.exports.bjs_roundtripDouble(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripDouble(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalString: function bjs_roundtripOptionalString(stringClosure) {
+                roundtripOptionalString: function bjs_10TestModule_roundtripOptionalString(stringClosure) {
                     const callbackId = swift.memory.retain(stringClosure);
-                    const ret = instance.exports.bjs_roundtripOptionalString(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalString(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalInt: function bjs_roundtripOptionalInt(intClosure) {
+                roundtripOptionalInt: function bjs_10TestModule_roundtripOptionalInt(intClosure) {
                     const callbackId = swift.memory.retain(intClosure);
-                    const ret = instance.exports.bjs_roundtripOptionalInt(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalInt(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalBool: function bjs_roundtripOptionalBool(boolClosure) {
+                roundtripOptionalBool: function bjs_10TestModule_roundtripOptionalBool(boolClosure) {
                     const callbackId = swift.memory.retain(boolClosure);
-                    const ret = instance.exports.bjs_roundtripOptionalBool(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalBool(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalFloat: function bjs_roundtripOptionalFloat(floatClosure) {
+                roundtripOptionalFloat: function bjs_10TestModule_roundtripOptionalFloat(floatClosure) {
                     const callbackId = swift.memory.retain(floatClosure);
-                    const ret = instance.exports.bjs_roundtripOptionalFloat(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalFloat(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalDouble: function bjs_roundtripOptionalDouble(doubleClosure) {
+                roundtripOptionalDouble: function bjs_10TestModule_roundtripOptionalDouble(doubleClosure) {
                     const callbackId = swift.memory.retain(doubleClosure);
-                    const ret = instance.exports.bjs_roundtripOptionalDouble(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalDouble(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripPerson: function bjs_roundtripPerson(personClosure) {
+                roundtripPerson: function bjs_10TestModule_roundtripPerson(personClosure) {
                     const callbackId = swift.memory.retain(personClosure);
-                    const ret = instance.exports.bjs_roundtripPerson(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripPerson(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalPerson: function bjs_roundtripOptionalPerson(personClosure) {
+                roundtripOptionalPerson: function bjs_10TestModule_roundtripOptionalPerson(personClosure) {
                     const callbackId = swift.memory.retain(personClosure);
-                    const ret = instance.exports.bjs_roundtripOptionalPerson(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalPerson(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                makeThrowingParser: function bjs_makeThrowingParser() {
-                    const ret = instance.exports.bjs_makeThrowingParser();
+                makeThrowingParser: function bjs_10TestModule_makeThrowingParser() {
+                    const ret = instance.exports.bjs_10TestModule_makeThrowingParser();
                     return swift.memory.getObject(ret);
                 },
-                validateWith: function bjs_validateWith(validate) {
+                validateWith: function bjs_10TestModule_validateWith(validate) {
                     const callbackId = swift.memory.retain(validate);
-                    instance.exports.bjs_validateWith(callbackId);
+                    instance.exports.bjs_10TestModule_validateWith(callbackId);
                 },
-                makeFetcher: function bjs_makeFetcher() {
-                    const ret = instance.exports.bjs_makeFetcher();
+                makeFetcher: function bjs_10TestModule_makeFetcher() {
+                    const ret = instance.exports.bjs_10TestModule_makeFetcher();
                     return swift.memory.getObject(ret);
                 },
-                makeAsyncEcho: function bjs_makeAsyncEcho() {
-                    const ret = instance.exports.bjs_makeAsyncEcho();
+                makeAsyncEcho: function bjs_10TestModule_makeAsyncEcho() {
+                    const ret = instance.exports.bjs_10TestModule_makeAsyncEcho();
                     return swift.memory.getObject(ret);
                 },
-                makeAnimalLoader: function bjs_makeAnimalLoader() {
-                    const ret = instance.exports.bjs_makeAnimalLoader();
+                makeAnimalLoader: function bjs_10TestModule_makeAnimalLoader() {
+                    const ret = instance.exports.bjs_10TestModule_makeAnimalLoader();
                     return swift.memory.getObject(ret);
                 },
-                makeResultLoader: function bjs_makeResultLoader() {
-                    const ret = instance.exports.bjs_makeResultLoader();
+                makeResultLoader: function bjs_10TestModule_makeResultLoader() {
+                    const ret = instance.exports.bjs_10TestModule_makeResultLoader();
                     return swift.memory.getObject(ret);
                 },
-                roundtripDirection: function bjs_roundtripDirection(callback) {
+                roundtripDirection: function bjs_10TestModule_roundtripDirection(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    const ret = instance.exports.bjs_roundtripDirection(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripDirection(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripTheme: function bjs_roundtripTheme(callback) {
+                roundtripTheme: function bjs_10TestModule_roundtripTheme(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    const ret = instance.exports.bjs_roundtripTheme(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripTheme(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripHttpStatus: function bjs_roundtripHttpStatus(callback) {
+                roundtripHttpStatus: function bjs_10TestModule_roundtripHttpStatus(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    const ret = instance.exports.bjs_roundtripHttpStatus(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripHttpStatus(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripAPIResult: function bjs_roundtripAPIResult(callback) {
+                roundtripAPIResult: function bjs_10TestModule_roundtripAPIResult(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    const ret = instance.exports.bjs_roundtripAPIResult(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripAPIResult(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalDirection: function bjs_roundtripOptionalDirection(callback) {
+                roundtripOptionalDirection: function bjs_10TestModule_roundtripOptionalDirection(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    const ret = instance.exports.bjs_roundtripOptionalDirection(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalDirection(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalTheme: function bjs_roundtripOptionalTheme(callback) {
+                roundtripOptionalTheme: function bjs_10TestModule_roundtripOptionalTheme(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    const ret = instance.exports.bjs_roundtripOptionalTheme(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalTheme(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalHttpStatus: function bjs_roundtripOptionalHttpStatus(callback) {
+                roundtripOptionalHttpStatus: function bjs_10TestModule_roundtripOptionalHttpStatus(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    const ret = instance.exports.bjs_roundtripOptionalHttpStatus(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalHttpStatus(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalAPIResult: function bjs_roundtripOptionalAPIResult(callback) {
+                roundtripOptionalAPIResult: function bjs_10TestModule_roundtripOptionalAPIResult(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    const ret = instance.exports.bjs_roundtripOptionalAPIResult(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalAPIResult(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                roundtripOptionalDirection: function bjs_roundtripOptionalDirection(callback) {
+                roundtripOptionalDirection: function bjs_10TestModule_roundtripOptionalDirection(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    const ret = instance.exports.bjs_roundtripOptionalDirection(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripOptionalDirection(callbackId);
                     return swift.memory.getObject(ret);
                 },
                 Direction: DirectionValues,
@@ -1972,7 +1972,7 @@ export async function createInstantiator(options, swift) {
                     init: function(type) {
                         const typeBytes = textEncoder.encode(type);
                         const typeId = swift.memory.retain(typeBytes);
-                        instance.exports.bjs_Animal_init(typeId, typeBytes.length);
+                        instance.exports.bjs_10TestModule_Animal_init(typeId, typeBytes.length);
                         const structValue = structHelpers.M10TestModuleT6Animal.lift();
                         return structValue;
                     },

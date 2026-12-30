@@ -7,7 +7,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_User_getName",
+            "abiName" : "bjs_10TestModule_User_getName",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -33,7 +33,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_Player_getTag",
+            "abiName" : "bjs_10TestModule_Player_getTag",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -80,6 +80,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "health",
             "namespace" : [
               "User"
@@ -96,6 +97,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "score",
             "namespace" : [
               "User"
@@ -121,6 +123,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "level",
             "namespace" : [
               "Player"
@@ -137,6 +140,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "rating",
             "namespace" : [
               "Player"

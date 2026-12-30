@@ -503,21 +503,21 @@ export async function createInstantiator(options, swift) {
             }
             class PolygonReference extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_PolygonReference_deinit, PolygonReference.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_PolygonReference_deinit, PolygonReference.prototype, null);
                 }
 
                 constructor(sides) {
-                    const ret = instance.exports.bjs_PolygonReference_init(sides);
+                    const ret = instance.exports.bjs_10TestModule_PolygonReference_init(sides);
                     return PolygonReference.__construct(ret);
                 }
             }
             const exports = {
-                makePolygonFactory: function bjs_makePolygonFactory() {
-                    const ret = instance.exports.bjs_makePolygonFactory();
+                makePolygonFactory: function bjs_10TestModule_makePolygonFactory() {
+                    const ret = instance.exports.bjs_10TestModule_makePolygonFactory();
                     return swift.memory.getObject(ret);
                 },
-                makePolygonInspector: function bjs_makePolygonInspector() {
-                    const ret = instance.exports.bjs_makePolygonInspector();
+                makePolygonInspector: function bjs_10TestModule_makePolygonInspector() {
+                    const ret = instance.exports.bjs_10TestModule_makePolygonInspector();
                     return swift.memory.getObject(ret);
                 },
                 PolygonReference,

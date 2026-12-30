@@ -54,16 +54,8 @@ final class JSGlueVariableScope {
         try intrinsicRegistry.registerNamedCodec(name: name, build: build)
     }
 
-    func moduleName(declaringType typeName: String) -> String? {
-        intrinsicRegistry.typeOwnerModules[typeName]
-    }
-
-    func exportedClassPath(forSwiftName name: String) -> [String]? {
-        intrinsicRegistry.classPaths[name]
-    }
-
-    func renamedEnumNames(forSwiftName name: String) -> (value: String, type: String)? {
-        intrinsicRegistry.renamedEnumNames[name]
+    func exportedType(named name: String) -> ExportedType? {
+        intrinsicRegistry.exportedType(named: name)
     }
 
     func makeChildScope() -> JSGlueVariableScope {
@@ -74,10 +66,7 @@ final class JSGlueVariableScope {
 
 extension JSGlueVariableScope {
     func helperKey(forTypeNamed fullName: String) -> String {
-        HelperNaming.type(
-            module: moduleName(declaringType: fullName),
-            swiftName: fullName
-        )
+        intrinsicRegistry.helperKey(forTypeNamed: fullName)
     }
 }
 
@@ -513,11 +502,12 @@ struct IntrinsicJSFragment: Sendable {
         }
 
         func classReference(forQualifiedName qualifiedName: String) -> String {
-            if let path = scope.exportedClassPath(forSwiftName: qualifiedName), let name = path.last {
+            if case .class(let klass) = scope.exportedType(named: qualifiedName) {
                 if hasDirectAccessToSwiftClass {
-                    return name
+                    return klass.declarationName
                 }
-                return path.count == 1 ? "_exports['\(name)']" : "_exports.\(path.joined(separator: "."))"
+                return klass.resolvedJSNamespace == nil
+                    ? "_exports['\(klass.resolvedJSName)']" : "_exports.\(klass.tsFullPath)"
             }
             if hasDirectAccessToSwiftClass {
                 return unqualifiedClassName(for: qualifiedName)
@@ -528,11 +518,11 @@ struct IntrinsicJSFragment: Sendable {
         func defaultValueTypeName(_ type: BridgeType, _ format: DefaultValueUtils.OutputFormat) -> String? {
             switch type {
             case .swiftHeapObject(let name):
-                guard let jsName = scope.exportedClassPath(forSwiftName: name)?.last else { return nil }
-                return format == .javascript ? classReference(forQualifiedName: name) : jsName
+                guard case .class(let klass) = scope.exportedType(named: name) else { return nil }
+                return format == .javascript ? classReference(forQualifiedName: name) : klass.declarationName
             case .caseEnum(let name):
-                guard let renamed = scope.renamedEnumNames(forSwiftName: name) else { return nil }
-                return format == .javascript ? renamed.value : renamed.type
+                guard case .enum(let enumDef) = scope.exportedType(named: name) else { return nil }
+                return format == .javascript ? enumDef.valuesDeclarationName : enumDef.resolvedJSName
             default:
                 return nil
             }

@@ -7,6 +7,7 @@
 // `swift package bridge-js`.
 
 @_spi(BridgeJS) import JavaScriptKit
+@_spi(BridgeJS) import BridgeJSRuntimeTestSupport
 
 #if arch(wasm32)
 @_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTests10HttpStatusO_Si")
@@ -6179,9 +6180,9 @@ extension InnerTag: _BridgedSwiftAssociatedValueEnum {
     }
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripIntArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripIntArray")
-public func _bjs_ArraySupportExports_static_roundTripIntArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripIntArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripIntArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripIntArray() -> Void {
     #if arch(wasm32)
     let v = [Int].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripIntArray(_: v)
@@ -6191,9 +6192,9 @@ public func _bjs_ArraySupportExports_static_roundTripIntArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripStringArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripStringArray")
-public func _bjs_ArraySupportExports_static_roundTripStringArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStringArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStringArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStringArray() -> Void {
     #if arch(wasm32)
     let v = [String].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripStringArray(_: v)
@@ -6203,9 +6204,9 @@ public func _bjs_ArraySupportExports_static_roundTripStringArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripDoubleArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripDoubleArray")
-public func _bjs_ArraySupportExports_static_roundTripDoubleArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripDoubleArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripDoubleArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripDoubleArray() -> Void {
     #if arch(wasm32)
     let v = [Double].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripDoubleArray(_: v)
@@ -6215,9 +6216,9 @@ public func _bjs_ArraySupportExports_static_roundTripDoubleArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripBoolArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripBoolArray")
-public func _bjs_ArraySupportExports_static_roundTripBoolArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripBoolArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripBoolArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripBoolArray() -> Void {
     #if arch(wasm32)
     let v = [Bool].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripBoolArray(_: v)
@@ -6227,9 +6228,9 @@ public func _bjs_ArraySupportExports_static_roundTripBoolArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripUnsafeRawPointerArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripUnsafeRawPointerArray")
-public func _bjs_ArraySupportExports_static_roundTripUnsafeRawPointerArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeRawPointerArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeRawPointerArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeRawPointerArray() -> Void {
     #if arch(wasm32)
     let v = [UnsafeRawPointer].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripUnsafeRawPointerArray(_: v)
@@ -6239,9 +6240,9 @@ public func _bjs_ArraySupportExports_static_roundTripUnsafeRawPointerArray() -> 
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripUnsafeMutableRawPointerArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripUnsafeMutableRawPointerArray")
-public func _bjs_ArraySupportExports_static_roundTripUnsafeMutableRawPointerArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeMutableRawPointerArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeMutableRawPointerArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeMutableRawPointerArray() -> Void {
     #if arch(wasm32)
     let v = [UnsafeMutableRawPointer].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripUnsafeMutableRawPointerArray(_: v)
@@ -6251,9 +6252,9 @@ public func _bjs_ArraySupportExports_static_roundTripUnsafeMutableRawPointerArra
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOpaquePointerArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOpaquePointerArray")
-public func _bjs_ArraySupportExports_static_roundTripOpaquePointerArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOpaquePointerArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOpaquePointerArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOpaquePointerArray() -> Void {
     #if arch(wasm32)
     let v = [OpaquePointer].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOpaquePointerArray(_: v)
@@ -6263,9 +6264,9 @@ public func _bjs_ArraySupportExports_static_roundTripOpaquePointerArray() -> Voi
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripUnsafePointerArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripUnsafePointerArray")
-public func _bjs_ArraySupportExports_static_roundTripUnsafePointerArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafePointerArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafePointerArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafePointerArray() -> Void {
     #if arch(wasm32)
     let v = [UnsafePointer<UInt8>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripUnsafePointerArray(_: v)
@@ -6275,9 +6276,9 @@ public func _bjs_ArraySupportExports_static_roundTripUnsafePointerArray() -> Voi
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripUnsafeMutablePointerArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripUnsafeMutablePointerArray")
-public func _bjs_ArraySupportExports_static_roundTripUnsafeMutablePointerArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeMutablePointerArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeMutablePointerArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeMutablePointerArray() -> Void {
     #if arch(wasm32)
     let v = [UnsafeMutablePointer<UInt8>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripUnsafeMutablePointerArray(_: v)
@@ -6287,9 +6288,9 @@ public func _bjs_ArraySupportExports_static_roundTripUnsafeMutablePointerArray()
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripJSValueArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripJSValueArray")
-public func _bjs_ArraySupportExports_static_roundTripJSValueArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSValueArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSValueArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSValueArray() -> Void {
     #if arch(wasm32)
     let v = [JSValue].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripJSValueArray(_: v)
@@ -6299,9 +6300,9 @@ public func _bjs_ArraySupportExports_static_roundTripJSValueArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripJSObjectArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripJSObjectArray")
-public func _bjs_ArraySupportExports_static_roundTripJSObjectArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSObjectArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSObjectArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSObjectArray() -> Void {
     #if arch(wasm32)
     let v = [JSObject].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripJSObjectArray(_: v)
@@ -6311,9 +6312,9 @@ public func _bjs_ArraySupportExports_static_roundTripJSObjectArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripCaseEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripCaseEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripCaseEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripCaseEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripCaseEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripCaseEnumArray() -> Void {
     #if arch(wasm32)
     let v = [Direction].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripCaseEnumArray(_: v)
@@ -6323,9 +6324,9 @@ public func _bjs_ArraySupportExports_static_roundTripCaseEnumArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripStringRawValueEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripStringRawValueEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripStringRawValueEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStringRawValueEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStringRawValueEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStringRawValueEnumArray() -> Void {
     #if arch(wasm32)
     let v = [Theme].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripStringRawValueEnumArray(_: v)
@@ -6335,9 +6336,9 @@ public func _bjs_ArraySupportExports_static_roundTripStringRawValueEnumArray() -
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripIntRawValueEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripIntRawValueEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripIntRawValueEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripIntRawValueEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripIntRawValueEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripIntRawValueEnumArray() -> Void {
     #if arch(wasm32)
     let v = [HttpStatus].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripIntRawValueEnumArray(_: v)
@@ -6347,9 +6348,9 @@ public func _bjs_ArraySupportExports_static_roundTripIntRawValueEnumArray() -> V
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripInt64RawValueEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripInt64RawValueEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripInt64RawValueEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripInt64RawValueEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripInt64RawValueEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripInt64RawValueEnumArray() -> Void {
     #if arch(wasm32)
     let v = [FileSize].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripInt64RawValueEnumArray(_: v)
@@ -6359,9 +6360,9 @@ public func _bjs_ArraySupportExports_static_roundTripInt64RawValueEnumArray() ->
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripUInt64RawValueEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripUInt64RawValueEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripUInt64RawValueEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUInt64RawValueEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUInt64RawValueEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUInt64RawValueEnumArray() -> Void {
     #if arch(wasm32)
     let v = [SessionId].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripUInt64RawValueEnumArray(_: v)
@@ -6371,9 +6372,9 @@ public func _bjs_ArraySupportExports_static_roundTripUInt64RawValueEnumArray() -
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripStructArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripStructArray")
-public func _bjs_ArraySupportExports_static_roundTripStructArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStructArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStructArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStructArray() -> Void {
     #if arch(wasm32)
     let v = [DataPoint].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripStructArray(_: v)
@@ -6383,9 +6384,9 @@ public func _bjs_ArraySupportExports_static_roundTripStructArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripSwiftClassArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripSwiftClassArray")
-public func _bjs_ArraySupportExports_static_roundTripSwiftClassArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripSwiftClassArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripSwiftClassArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripSwiftClassArray() -> Void {
     #if arch(wasm32)
     let v = [Greeter].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripSwiftClassArray(_: v)
@@ -6395,9 +6396,9 @@ public func _bjs_ArraySupportExports_static_roundTripSwiftClassArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripNamespacedSwiftClassArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripNamespacedSwiftClassArray")
-public func _bjs_ArraySupportExports_static_roundTripNamespacedSwiftClassArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNamespacedSwiftClassArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNamespacedSwiftClassArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNamespacedSwiftClassArray() -> Void {
     #if arch(wasm32)
     let v = [Utils.Converter].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripNamespacedSwiftClassArray(_: v)
@@ -6407,9 +6408,9 @@ public func _bjs_ArraySupportExports_static_roundTripNamespacedSwiftClassArray()
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripProtocolArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripProtocolArray")
-public func _bjs_ArraySupportExports_static_roundTripProtocolArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripProtocolArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripProtocolArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripProtocolArray() -> Void {
     #if arch(wasm32)
     let v = [AnyArrayElementProtocol].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripProtocolArray(_: v)
@@ -6422,9 +6423,9 @@ public func _bjs_ArraySupportExports_static_roundTripProtocolArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripJSClassArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripJSClassArray")
-public func _bjs_ArraySupportExports_static_roundTripJSClassArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSClassArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSClassArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSClassArray() -> Void {
     #if arch(wasm32)
     let v = [ArrayElementObject].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripJSClassArray(_: v)
@@ -6434,9 +6435,9 @@ public func _bjs_ArraySupportExports_static_roundTripJSClassArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalIntArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalIntArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalIntArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalIntArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalIntArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalIntArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<Int>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalIntArray(_: v)
@@ -6446,9 +6447,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalIntArray() -> Void 
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalStringArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalStringArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalStringArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStringArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStringArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStringArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<String>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalStringArray(_: v)
@@ -6458,9 +6459,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalStringArray() -> Vo
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalJSObjectArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalJSObjectArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalJSObjectArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalJSObjectArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalJSObjectArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalJSObjectArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<JSObject>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalJSObjectArray(_: v)
@@ -6470,9 +6471,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalJSObjectArray() -> 
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalCaseEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalCaseEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalCaseEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalCaseEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalCaseEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalCaseEnumArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<Direction>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalCaseEnumArray(_: v)
@@ -6482,9 +6483,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalCaseEnumArray() -> 
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalStringRawValueEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalStringRawValueEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalStringRawValueEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStringRawValueEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStringRawValueEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStringRawValueEnumArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<Theme>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalStringRawValueEnumArray(_: v)
@@ -6494,9 +6495,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalStringRawValueEnumA
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalIntRawValueEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalIntRawValueEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalIntRawValueEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalIntRawValueEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalIntRawValueEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalIntRawValueEnumArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<HttpStatus>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalIntRawValueEnumArray(_: v)
@@ -6506,9 +6507,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalIntRawValueEnumArra
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalInt64RawValueEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalInt64RawValueEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalInt64RawValueEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalInt64RawValueEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalInt64RawValueEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalInt64RawValueEnumArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<FileSize>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalInt64RawValueEnumArray(_: v)
@@ -6518,9 +6519,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalInt64RawValueEnumAr
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalUInt64RawValueEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalUInt64RawValueEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalUInt64RawValueEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalUInt64RawValueEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalUInt64RawValueEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalUInt64RawValueEnumArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<SessionId>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalUInt64RawValueEnumArray(_: v)
@@ -6530,9 +6531,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalUInt64RawValueEnumA
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalStructArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalStructArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalStructArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStructArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStructArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStructArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<DataPoint>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalStructArray(_: v)
@@ -6542,9 +6543,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalStructArray() -> Vo
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalSwiftClassArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalSwiftClassArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalSwiftClassArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalSwiftClassArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalSwiftClassArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalSwiftClassArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<Greeter>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalSwiftClassArray(_: v)
@@ -6554,9 +6555,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalSwiftClassArray() -
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripOptionalJSClassArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripOptionalJSClassArray")
-public func _bjs_ArraySupportExports_static_roundTripOptionalJSClassArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalJSClassArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalJSClassArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalJSClassArray() -> Void {
     #if arch(wasm32)
     let v = [Optional<ArrayElementObject>].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripOptionalJSClassArray(_: v)
@@ -6566,9 +6567,9 @@ public func _bjs_ArraySupportExports_static_roundTripOptionalJSClassArray() -> V
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripNestedIntArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripNestedIntArray")
-public func _bjs_ArraySupportExports_static_roundTripNestedIntArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedIntArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedIntArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedIntArray() -> Void {
     #if arch(wasm32)
     let v = [[Int]].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripNestedIntArray(_: v)
@@ -6578,9 +6579,9 @@ public func _bjs_ArraySupportExports_static_roundTripNestedIntArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripNestedStringArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripNestedStringArray")
-public func _bjs_ArraySupportExports_static_roundTripNestedStringArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedStringArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedStringArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedStringArray() -> Void {
     #if arch(wasm32)
     let v = [[String]].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripNestedStringArray(_: v)
@@ -6590,9 +6591,9 @@ public func _bjs_ArraySupportExports_static_roundTripNestedStringArray() -> Void
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripNestedDoubleArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripNestedDoubleArray")
-public func _bjs_ArraySupportExports_static_roundTripNestedDoubleArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedDoubleArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedDoubleArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedDoubleArray() -> Void {
     #if arch(wasm32)
     let v = [[Double]].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripNestedDoubleArray(_: v)
@@ -6602,9 +6603,9 @@ public func _bjs_ArraySupportExports_static_roundTripNestedDoubleArray() -> Void
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripNestedBoolArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripNestedBoolArray")
-public func _bjs_ArraySupportExports_static_roundTripNestedBoolArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedBoolArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedBoolArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedBoolArray() -> Void {
     #if arch(wasm32)
     let v = [[Bool]].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripNestedBoolArray(_: v)
@@ -6614,9 +6615,9 @@ public func _bjs_ArraySupportExports_static_roundTripNestedBoolArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripNestedStructArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripNestedStructArray")
-public func _bjs_ArraySupportExports_static_roundTripNestedStructArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedStructArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedStructArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedStructArray() -> Void {
     #if arch(wasm32)
     let v = [[DataPoint]].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripNestedStructArray(_: v)
@@ -6626,9 +6627,9 @@ public func _bjs_ArraySupportExports_static_roundTripNestedStructArray() -> Void
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripNestedCaseEnumArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripNestedCaseEnumArray")
-public func _bjs_ArraySupportExports_static_roundTripNestedCaseEnumArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedCaseEnumArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedCaseEnumArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedCaseEnumArray() -> Void {
     #if arch(wasm32)
     let v = [[Direction]].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripNestedCaseEnumArray(_: v)
@@ -6638,9 +6639,9 @@ public func _bjs_ArraySupportExports_static_roundTripNestedCaseEnumArray() -> Vo
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_roundTripNestedSwiftClassArray")
-@_cdecl("bjs_ArraySupportExports_static_roundTripNestedSwiftClassArray")
-public func _bjs_ArraySupportExports_static_roundTripNestedSwiftClassArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedSwiftClassArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedSwiftClassArray")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedSwiftClassArray() -> Void {
     #if arch(wasm32)
     let v = [[Greeter]].bridgeJSStackPop()
     let ret = ArraySupportExports.roundTripNestedSwiftClassArray(_: v)
@@ -6650,9 +6651,9 @@ public func _bjs_ArraySupportExports_static_roundTripNestedSwiftClassArray() -> 
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_multiArrayFirst")
-@_cdecl("bjs_ArraySupportExports_static_multiArrayFirst")
-public func _bjs_ArraySupportExports_static_multiArrayFirst() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiArrayFirst")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiArrayFirst")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiArrayFirst() -> Void {
     #if arch(wasm32)
     let b = [String].bridgeJSStackPop()
     let a = [Int].bridgeJSStackPop()
@@ -6663,9 +6664,9 @@ public func _bjs_ArraySupportExports_static_multiArrayFirst() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_multiArraySecond")
-@_cdecl("bjs_ArraySupportExports_static_multiArraySecond")
-public func _bjs_ArraySupportExports_static_multiArraySecond() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiArraySecond")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiArraySecond")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiArraySecond() -> Void {
     #if arch(wasm32)
     let b = [String].bridgeJSStackPop()
     let a = [Int].bridgeJSStackPop()
@@ -6676,9 +6677,9 @@ public func _bjs_ArraySupportExports_static_multiArraySecond() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_multiOptionalArrayFirst")
-@_cdecl("bjs_ArraySupportExports_static_multiOptionalArrayFirst")
-public func _bjs_ArraySupportExports_static_multiOptionalArrayFirst() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiOptionalArrayFirst")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiOptionalArrayFirst")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiOptionalArrayFirst() -> Void {
     #if arch(wasm32)
     let b = Optional<[String]>.bridgeJSLiftParameter()
     let a = Optional<[Int]>.bridgeJSLiftParameter()
@@ -6689,9 +6690,9 @@ public func _bjs_ArraySupportExports_static_multiOptionalArrayFirst() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArraySupportExports_static_multiOptionalArraySecond")
-@_cdecl("bjs_ArraySupportExports_static_multiOptionalArraySecond")
-public func _bjs_ArraySupportExports_static_multiOptionalArraySecond() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiOptionalArraySecond")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiOptionalArraySecond")
+public func _bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiOptionalArraySecond() -> Void {
     #if arch(wasm32)
     let b = Optional<[String]>.bridgeJSLiftParameter()
     let a = Optional<[Int]>.bridgeJSLiftParameter()
@@ -6733,9 +6734,9 @@ extension AsyncImportedPayloadResult: _BridgedSwiftAssociatedValueEnum {
 extension Workspace.Kind: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_testStringDefault")
-@_cdecl("bjs_DefaultArgumentExports_static_testStringDefault")
-public func _bjs_DefaultArgumentExports_static_testStringDefault(_ messageBytes: Int32, _ messageLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testStringDefault")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testStringDefault")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testStringDefault(_ messageBytes: Int32, _ messageLength: Int32) -> Void {
     #if arch(wasm32)
     let message = String.bridgeJSLiftParameter(messageBytes, messageLength)
     let ret = DefaultArgumentExports.testStringDefault(message: message)
@@ -6745,9 +6746,9 @@ public func _bjs_DefaultArgumentExports_static_testStringDefault(_ messageBytes:
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_testIntDefault")
-@_cdecl("bjs_DefaultArgumentExports_static_testIntDefault")
-public func _bjs_DefaultArgumentExports_static_testIntDefault(_ count: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testIntDefault")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testIntDefault")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testIntDefault(_ count: Int32) -> Int32 {
     #if arch(wasm32)
     let count = Int.bridgeJSLiftParameter(count)
     let ret = DefaultArgumentExports.testIntDefault(count: count)
@@ -6757,9 +6758,9 @@ public func _bjs_DefaultArgumentExports_static_testIntDefault(_ count: Int32) ->
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_testBoolDefault")
-@_cdecl("bjs_DefaultArgumentExports_static_testBoolDefault")
-public func _bjs_DefaultArgumentExports_static_testBoolDefault(_ flag: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testBoolDefault")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testBoolDefault")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testBoolDefault(_ flag: Int32) -> Int32 {
     #if arch(wasm32)
     let flag = Bool.bridgeJSLiftParameter(flag)
     let ret = DefaultArgumentExports.testBoolDefault(flag: flag)
@@ -6769,9 +6770,9 @@ public func _bjs_DefaultArgumentExports_static_testBoolDefault(_ flag: Int32) ->
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_testOptionalDefault")
-@_cdecl("bjs_DefaultArgumentExports_static_testOptionalDefault")
-public func _bjs_DefaultArgumentExports_static_testOptionalDefault(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testOptionalDefault")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testOptionalDefault")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testOptionalDefault(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = Optional<String>.bridgeJSLiftParameter(nameIsSome, nameBytes, nameLength)
     let ret = DefaultArgumentExports.testOptionalDefault(name: name)
@@ -6781,9 +6782,9 @@ public func _bjs_DefaultArgumentExports_static_testOptionalDefault(_ nameIsSome:
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_testMultipleDefaults")
-@_cdecl("bjs_DefaultArgumentExports_static_testMultipleDefaults")
-public func _bjs_DefaultArgumentExports_static_testMultipleDefaults(_ titleBytes: Int32, _ titleLength: Int32, _ count: Int32, _ enabled: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testMultipleDefaults")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testMultipleDefaults")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testMultipleDefaults(_ titleBytes: Int32, _ titleLength: Int32, _ count: Int32, _ enabled: Int32) -> Void {
     #if arch(wasm32)
     let enabled = Bool.bridgeJSLiftParameter(enabled)
     let count = Int.bridgeJSLiftParameter(count)
@@ -6795,9 +6796,9 @@ public func _bjs_DefaultArgumentExports_static_testMultipleDefaults(_ titleBytes
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_testSimpleEnumDefault")
-@_cdecl("bjs_DefaultArgumentExports_static_testSimpleEnumDefault")
-public func _bjs_DefaultArgumentExports_static_testSimpleEnumDefault(_ status: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testSimpleEnumDefault")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testSimpleEnumDefault")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testSimpleEnumDefault(_ status: Int32) -> Int32 {
     #if arch(wasm32)
     let status = Status.bridgeJSLiftParameter(status)
     let ret = DefaultArgumentExports.testSimpleEnumDefault(status: status)
@@ -6807,9 +6808,9 @@ public func _bjs_DefaultArgumentExports_static_testSimpleEnumDefault(_ status: I
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_testDirectionDefault")
-@_cdecl("bjs_DefaultArgumentExports_static_testDirectionDefault")
-public func _bjs_DefaultArgumentExports_static_testDirectionDefault(_ direction: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testDirectionDefault")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testDirectionDefault")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testDirectionDefault(_ direction: Int32) -> Int32 {
     #if arch(wasm32)
     let direction = Direction.bridgeJSLiftParameter(direction)
     let ret = DefaultArgumentExports.testDirectionDefault(direction: direction)
@@ -6819,9 +6820,9 @@ public func _bjs_DefaultArgumentExports_static_testDirectionDefault(_ direction:
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_testRawStringEnumDefault")
-@_cdecl("bjs_DefaultArgumentExports_static_testRawStringEnumDefault")
-public func _bjs_DefaultArgumentExports_static_testRawStringEnumDefault(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testRawStringEnumDefault")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testRawStringEnumDefault")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testRawStringEnumDefault(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
     #if arch(wasm32)
     let theme = Theme.bridgeJSLiftParameter(themeBytes, themeLength)
     let ret = DefaultArgumentExports.testRawStringEnumDefault(theme: theme)
@@ -6831,9 +6832,9 @@ public func _bjs_DefaultArgumentExports_static_testRawStringEnumDefault(_ themeB
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_testComplexInit")
-@_cdecl("bjs_DefaultArgumentExports_static_testComplexInit")
-public func _bjs_DefaultArgumentExports_static_testComplexInit(_ greeter: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testComplexInit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testComplexInit")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testComplexInit(_ greeter: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let greeter = Greeter.bridgeJSLiftParameter(greeter)
     let ret = DefaultArgumentExports.testComplexInit(greeter: greeter)
@@ -6843,9 +6844,9 @@ public func _bjs_DefaultArgumentExports_static_testComplexInit(_ greeter: Unsafe
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_testEmptyInit")
-@_cdecl("bjs_DefaultArgumentExports_static_testEmptyInit")
-public func _bjs_DefaultArgumentExports_static_testEmptyInit(_ object: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testEmptyInit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testEmptyInit")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testEmptyInit(_ object: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let object = StaticPropertyHolder.bridgeJSLiftParameter(object)
     let ret = DefaultArgumentExports.testEmptyInit(_: object)
@@ -6855,9 +6856,9 @@ public func _bjs_DefaultArgumentExports_static_testEmptyInit(_ object: UnsafeMut
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_createConstructorDefaults")
-@_cdecl("bjs_DefaultArgumentExports_static_createConstructorDefaults")
-public func _bjs_DefaultArgumentExports_static_createConstructorDefaults(_ nameBytes: Int32, _ nameLength: Int32, _ count: Int32, _ enabled: Int32, _ status: Int32, _ tagIsSome: Int32, _ tagBytes: Int32, _ tagLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_createConstructorDefaults")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_createConstructorDefaults")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_createConstructorDefaults(_ nameBytes: Int32, _ nameLength: Int32, _ count: Int32, _ enabled: Int32, _ status: Int32, _ tagIsSome: Int32, _ tagBytes: Int32, _ tagLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let tag = Optional<String>.bridgeJSLiftParameter(tagIsSome, tagBytes, tagLength)
     let status = Status.bridgeJSLiftParameter(status)
@@ -6871,9 +6872,9 @@ public func _bjs_DefaultArgumentExports_static_createConstructorDefaults(_ nameB
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_describeConstructorDefaults")
-@_cdecl("bjs_DefaultArgumentExports_static_describeConstructorDefaults")
-public func _bjs_DefaultArgumentExports_static_describeConstructorDefaults(_ value: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_describeConstructorDefaults")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_describeConstructorDefaults")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_describeConstructorDefaults(_ value: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(value)
     let ret = DefaultArgumentExports.describeConstructorDefaults(_: value)
@@ -6883,9 +6884,9 @@ public func _bjs_DefaultArgumentExports_static_describeConstructorDefaults(_ val
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_arrayWithDefault")
-@_cdecl("bjs_DefaultArgumentExports_static_arrayWithDefault")
-public func _bjs_DefaultArgumentExports_static_arrayWithDefault() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayWithDefault")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayWithDefault")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayWithDefault() -> Int32 {
     #if arch(wasm32)
     let values = [Int].bridgeJSStackPop()
     let ret = DefaultArgumentExports.arrayWithDefault(_: values)
@@ -6895,9 +6896,9 @@ public func _bjs_DefaultArgumentExports_static_arrayWithDefault() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_arrayWithOptionalDefault")
-@_cdecl("bjs_DefaultArgumentExports_static_arrayWithOptionalDefault")
-public func _bjs_DefaultArgumentExports_static_arrayWithOptionalDefault() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayWithOptionalDefault")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayWithOptionalDefault")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayWithOptionalDefault() -> Int32 {
     #if arch(wasm32)
     let values = Optional<[Int]>.bridgeJSLiftParameter()
     let ret = DefaultArgumentExports.arrayWithOptionalDefault(_: values)
@@ -6907,9 +6908,9 @@ public func _bjs_DefaultArgumentExports_static_arrayWithOptionalDefault() -> Int
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentExports_static_arrayMixedDefaults")
-@_cdecl("bjs_DefaultArgumentExports_static_arrayMixedDefaults")
-public func _bjs_DefaultArgumentExports_static_arrayMixedDefaults(_ prefixBytes: Int32, _ prefixLength: Int32, _ suffixBytes: Int32, _ suffixLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayMixedDefaults")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayMixedDefaults")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayMixedDefaults(_ prefixBytes: Int32, _ prefixLength: Int32, _ suffixBytes: Int32, _ suffixLength: Int32) -> Void {
     #if arch(wasm32)
     let suffix = String.bridgeJSLiftParameter(suffixBytes, suffixLength)
     let values = [Int].bridgeJSStackPop()
@@ -6987,9 +6988,9 @@ extension KeywordPayload: _BridgedSwiftAssociatedValueEnum {
     }
 }
 
-@_expose(wasm, "bjs_EnumBacktickedCaseExports_static_roundTripKeywordMode")
-@_cdecl("bjs_EnumBacktickedCaseExports_static_roundTripKeywordMode")
-public func _bjs_EnumBacktickedCaseExports_static_roundTripKeywordMode(_ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordMode")
+@_cdecl("bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordMode")
+public func _bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordMode(_ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = KeywordMode.bridgeJSLiftParameter(value)
     let ret = EnumBacktickedCaseExports.roundTripKeywordMode(_: value)
@@ -6999,9 +7000,9 @@ public func _bjs_EnumBacktickedCaseExports_static_roundTripKeywordMode(_ value: 
     #endif
 }
 
-@_expose(wasm, "bjs_EnumBacktickedCaseExports_static_roundTripKeywordTheme")
-@_cdecl("bjs_EnumBacktickedCaseExports_static_roundTripKeywordTheme")
-public func _bjs_EnumBacktickedCaseExports_static_roundTripKeywordTheme(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordTheme")
+public func _bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordTheme(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = KeywordTheme.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = EnumBacktickedCaseExports.roundTripKeywordTheme(_: value)
@@ -7011,9 +7012,9 @@ public func _bjs_EnumBacktickedCaseExports_static_roundTripKeywordTheme(_ valueB
     #endif
 }
 
-@_expose(wasm, "bjs_EnumBacktickedCaseExports_static_roundTripKeywordPayload")
-@_cdecl("bjs_EnumBacktickedCaseExports_static_roundTripKeywordPayload")
-public func _bjs_EnumBacktickedCaseExports_static_roundTripKeywordPayload(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordPayload")
+@_cdecl("bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordPayload")
+public func _bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordPayload(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = KeywordPayload.bridgeJSLiftParameter(value)
     let ret = EnumBacktickedCaseExports.roundTripKeywordPayload(_: value)
@@ -7197,9 +7198,9 @@ extension AsyncPayloadResult: _BridgedSwiftAssociatedValueEnum {
     }
 }
 
-@_expose(wasm, "bjs_Utils_StringUtils_static_uppercase")
-@_cdecl("bjs_Utils_StringUtils_static_uppercase")
-public func _bjs_Utils_StringUtils_static_uppercase(_ textBytes: Int32, _ textLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Utils_StringUtils_static_uppercase")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Utils_StringUtils_static_uppercase")
+public func _bjs_20BridgeJSRuntimeTests_Utils_StringUtils_static_uppercase(_ textBytes: Int32, _ textLength: Int32) -> Void {
     #if arch(wasm32)
     let text = String.bridgeJSLiftParameter(textBytes, textLength)
     let ret = Utils.StringUtils.uppercase(_: text)
@@ -7209,9 +7210,9 @@ public func _bjs_Utils_StringUtils_static_uppercase(_ textBytes: Int32, _ textLe
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_StringUtils_static_lowercase")
-@_cdecl("bjs_Utils_StringUtils_static_lowercase")
-public func _bjs_Utils_StringUtils_static_lowercase(_ textBytes: Int32, _ textLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Utils_StringUtils_static_lowercase")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Utils_StringUtils_static_lowercase")
+public func _bjs_20BridgeJSRuntimeTests_Utils_StringUtils_static_lowercase(_ textBytes: Int32, _ textLength: Int32) -> Void {
     #if arch(wasm32)
     let text = String.bridgeJSLiftParameter(textBytes, textLength)
     let ret = Utils.StringUtils.lowercase(_: text)
@@ -7589,9 +7590,9 @@ extension StaticCalculator: _BridgedSwiftCaseEnum {
     }
 }
 
-@_expose(wasm, "bjs_StaticCalculator_static_roundtrip")
-@_cdecl("bjs_StaticCalculator_static_roundtrip")
-public func _bjs_StaticCalculator_static_roundtrip(_ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticCalculator_static_roundtrip")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticCalculator_static_roundtrip")
+public func _bjs_20BridgeJSRuntimeTests_StaticCalculator_static_roundtrip(_ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = StaticCalculator.roundtrip(_: value)
@@ -7601,9 +7602,9 @@ public func _bjs_StaticCalculator_static_roundtrip(_ value: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticCalculator_static_doubleValue")
-@_cdecl("bjs_StaticCalculator_static_doubleValue")
-public func _bjs_StaticCalculator_static_doubleValue(_ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticCalculator_static_doubleValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticCalculator_static_doubleValue")
+public func _bjs_20BridgeJSRuntimeTests_StaticCalculator_static_doubleValue(_ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = StaticCalculator.doubleValue(_: value)
@@ -7613,9 +7614,9 @@ public func _bjs_StaticCalculator_static_doubleValue(_ value: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticCalculator_static_version_get")
-@_cdecl("bjs_StaticCalculator_static_version_get")
-public func _bjs_StaticCalculator_static_version_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticCalculator_static_version_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticCalculator_static_version_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticCalculator_static_version_get() -> Void {
     #if arch(wasm32)
     let ret = StaticCalculator.version
     return ret.bridgeJSLowerReturn()
@@ -7624,9 +7625,9 @@ public func _bjs_StaticCalculator_static_version_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticUtils_Nested_static_roundtrip")
-@_cdecl("bjs_StaticUtils_Nested_static_roundtrip")
-public func _bjs_StaticUtils_Nested_static_roundtrip(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticUtils_Nested_static_roundtrip")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticUtils_Nested_static_roundtrip")
+public func _bjs_20BridgeJSRuntimeTests_StaticUtils_Nested_static_roundtrip(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = StaticUtils.Nested.roundtrip(_: value)
@@ -7636,9 +7637,9 @@ public func _bjs_StaticUtils_Nested_static_roundtrip(_ valueBytes: Int32, _ valu
     #endif
 }
 
-@_expose(wasm, "bjs_Services_Graph_GraphOperations_static_createGraph")
-@_cdecl("bjs_Services_Graph_GraphOperations_static_createGraph")
-public func _bjs_Services_Graph_GraphOperations_static_createGraph(_ rootId: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Services_Graph_GraphOperations_static_createGraph")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Services_Graph_GraphOperations_static_createGraph")
+public func _bjs_20BridgeJSRuntimeTests_Services_Graph_GraphOperations_static_createGraph(_ rootId: Int32) -> Int32 {
     #if arch(wasm32)
     let rootId = Int.bridgeJSLiftParameter(rootId)
     let ret = GraphOperations.createGraph(rootId: rootId)
@@ -7648,9 +7649,9 @@ public func _bjs_Services_Graph_GraphOperations_static_createGraph(_ rootId: Int
     #endif
 }
 
-@_expose(wasm, "bjs_Services_Graph_GraphOperations_static_nodeCount")
-@_cdecl("bjs_Services_Graph_GraphOperations_static_nodeCount")
-public func _bjs_Services_Graph_GraphOperations_static_nodeCount(_ graphId: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Services_Graph_GraphOperations_static_nodeCount")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Services_Graph_GraphOperations_static_nodeCount")
+public func _bjs_20BridgeJSRuntimeTests_Services_Graph_GraphOperations_static_nodeCount(_ graphId: Int32) -> Int32 {
     #if arch(wasm32)
     let graphId = Int.bridgeJSLiftParameter(graphId)
     let ret = GraphOperations.nodeCount(graphId: graphId)
@@ -7695,9 +7696,9 @@ extension StaticPropertyEnum: _BridgedSwiftCaseEnum {
     }
 }
 
-@_expose(wasm, "bjs_StaticPropertyEnum_static_enumProperty_get")
-@_cdecl("bjs_StaticPropertyEnum_static_enumProperty_get")
-public func _bjs_StaticPropertyEnum_static_enumProperty_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumProperty_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumProperty_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumProperty_get() -> Void {
     #if arch(wasm32)
     let ret = StaticPropertyEnum.enumProperty
     return ret.bridgeJSLowerReturn()
@@ -7706,9 +7707,9 @@ public func _bjs_StaticPropertyEnum_static_enumProperty_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyEnum_static_enumProperty_set")
-@_cdecl("bjs_StaticPropertyEnum_static_enumProperty_set")
-public func _bjs_StaticPropertyEnum_static_enumProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumProperty_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumProperty_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     StaticPropertyEnum.enumProperty = value
@@ -7717,9 +7718,9 @@ public func _bjs_StaticPropertyEnum_static_enumProperty_set(_ valueBytes: Int32,
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyEnum_static_enumConstant_get")
-@_cdecl("bjs_StaticPropertyEnum_static_enumConstant_get")
-public func _bjs_StaticPropertyEnum_static_enumConstant_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumConstant_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumConstant_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumConstant_get() -> Int32 {
     #if arch(wasm32)
     let ret = StaticPropertyEnum.enumConstant
     return ret.bridgeJSLowerReturn()
@@ -7728,9 +7729,9 @@ public func _bjs_StaticPropertyEnum_static_enumConstant_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyEnum_static_enumBool_get")
-@_cdecl("bjs_StaticPropertyEnum_static_enumBool_get")
-public func _bjs_StaticPropertyEnum_static_enumBool_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumBool_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumBool_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumBool_get() -> Int32 {
     #if arch(wasm32)
     let ret = StaticPropertyEnum.enumBool
     return ret.bridgeJSLowerReturn()
@@ -7739,9 +7740,9 @@ public func _bjs_StaticPropertyEnum_static_enumBool_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyEnum_static_enumBool_set")
-@_cdecl("bjs_StaticPropertyEnum_static_enumBool_set")
-public func _bjs_StaticPropertyEnum_static_enumBool_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumBool_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumBool_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumBool_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Bool.bridgeJSLiftParameter(value)
     StaticPropertyEnum.enumBool = value
@@ -7750,9 +7751,9 @@ public func _bjs_StaticPropertyEnum_static_enumBool_set(_ value: Int32) -> Void 
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyEnum_static_enumVariable_get")
-@_cdecl("bjs_StaticPropertyEnum_static_enumVariable_get")
-public func _bjs_StaticPropertyEnum_static_enumVariable_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumVariable_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumVariable_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumVariable_get() -> Int32 {
     #if arch(wasm32)
     let ret = StaticPropertyEnum.enumVariable
     return ret.bridgeJSLowerReturn()
@@ -7761,9 +7762,9 @@ public func _bjs_StaticPropertyEnum_static_enumVariable_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyEnum_static_enumVariable_set")
-@_cdecl("bjs_StaticPropertyEnum_static_enumVariable_set")
-public func _bjs_StaticPropertyEnum_static_enumVariable_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumVariable_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumVariable_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_enumVariable_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     StaticPropertyEnum.enumVariable = value
@@ -7772,9 +7773,9 @@ public func _bjs_StaticPropertyEnum_static_enumVariable_set(_ value: Int32) -> V
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyEnum_static_computedReadonly_get")
-@_cdecl("bjs_StaticPropertyEnum_static_computedReadonly_get")
-public func _bjs_StaticPropertyEnum_static_computedReadonly_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_computedReadonly_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_computedReadonly_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_computedReadonly_get() -> Int32 {
     #if arch(wasm32)
     let ret = StaticPropertyEnum.computedReadonly
     return ret.bridgeJSLowerReturn()
@@ -7783,9 +7784,9 @@ public func _bjs_StaticPropertyEnum_static_computedReadonly_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyEnum_static_computedReadWrite_get")
-@_cdecl("bjs_StaticPropertyEnum_static_computedReadWrite_get")
-public func _bjs_StaticPropertyEnum_static_computedReadWrite_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_computedReadWrite_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_computedReadWrite_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_computedReadWrite_get() -> Void {
     #if arch(wasm32)
     let ret = StaticPropertyEnum.computedReadWrite
     return ret.bridgeJSLowerReturn()
@@ -7794,9 +7795,9 @@ public func _bjs_StaticPropertyEnum_static_computedReadWrite_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyEnum_static_computedReadWrite_set")
-@_cdecl("bjs_StaticPropertyEnum_static_computedReadWrite_set")
-public func _bjs_StaticPropertyEnum_static_computedReadWrite_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_computedReadWrite_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_computedReadWrite_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyEnum_static_computedReadWrite_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     StaticPropertyEnum.computedReadWrite = value
@@ -7805,9 +7806,9 @@ public func _bjs_StaticPropertyEnum_static_computedReadWrite_set(_ valueBytes: I
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyNamespace_static_namespaceProperty_get")
-@_cdecl("bjs_StaticPropertyNamespace_static_namespaceProperty_get")
-public func _bjs_StaticPropertyNamespace_static_namespaceProperty_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_static_namespaceProperty_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_static_namespaceProperty_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_static_namespaceProperty_get() -> Void {
     #if arch(wasm32)
     let ret = StaticPropertyNamespace.namespaceProperty
     return ret.bridgeJSLowerReturn()
@@ -7816,9 +7817,9 @@ public func _bjs_StaticPropertyNamespace_static_namespaceProperty_get() -> Void 
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyNamespace_static_namespaceProperty_set")
-@_cdecl("bjs_StaticPropertyNamespace_static_namespaceProperty_set")
-public func _bjs_StaticPropertyNamespace_static_namespaceProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_static_namespaceProperty_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_static_namespaceProperty_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_static_namespaceProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     StaticPropertyNamespace.namespaceProperty = value
@@ -7827,9 +7828,9 @@ public func _bjs_StaticPropertyNamespace_static_namespaceProperty_set(_ valueByt
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyNamespace_static_namespaceConstant_get")
-@_cdecl("bjs_StaticPropertyNamespace_static_namespaceConstant_get")
-public func _bjs_StaticPropertyNamespace_static_namespaceConstant_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_static_namespaceConstant_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_static_namespaceConstant_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_static_namespaceConstant_get() -> Void {
     #if arch(wasm32)
     let ret = StaticPropertyNamespace.namespaceConstant
     return ret.bridgeJSLowerReturn()
@@ -7838,9 +7839,9 @@ public func _bjs_StaticPropertyNamespace_static_namespaceConstant_get() -> Void 
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyNamespace_NestedProperties_static_nestedProperty_get")
-@_cdecl("bjs_StaticPropertyNamespace_NestedProperties_static_nestedProperty_get")
-public func _bjs_StaticPropertyNamespace_NestedProperties_static_nestedProperty_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedProperty_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedProperty_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedProperty_get() -> Int32 {
     #if arch(wasm32)
     let ret = StaticPropertyNamespace.NestedProperties.nestedProperty
     return ret.bridgeJSLowerReturn()
@@ -7849,9 +7850,9 @@ public func _bjs_StaticPropertyNamespace_NestedProperties_static_nestedProperty_
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyNamespace_NestedProperties_static_nestedProperty_set")
-@_cdecl("bjs_StaticPropertyNamespace_NestedProperties_static_nestedProperty_set")
-public func _bjs_StaticPropertyNamespace_NestedProperties_static_nestedProperty_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedProperty_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedProperty_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedProperty_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     StaticPropertyNamespace.NestedProperties.nestedProperty = value
@@ -7860,9 +7861,9 @@ public func _bjs_StaticPropertyNamespace_NestedProperties_static_nestedProperty_
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyNamespace_NestedProperties_static_nestedConstant_get")
-@_cdecl("bjs_StaticPropertyNamespace_NestedProperties_static_nestedConstant_get")
-public func _bjs_StaticPropertyNamespace_NestedProperties_static_nestedConstant_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedConstant_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedConstant_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedConstant_get() -> Void {
     #if arch(wasm32)
     let ret = StaticPropertyNamespace.NestedProperties.nestedConstant
     return ret.bridgeJSLowerReturn()
@@ -7871,9 +7872,9 @@ public func _bjs_StaticPropertyNamespace_NestedProperties_static_nestedConstant_
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyNamespace_NestedProperties_static_nestedDouble_get")
-@_cdecl("bjs_StaticPropertyNamespace_NestedProperties_static_nestedDouble_get")
-public func _bjs_StaticPropertyNamespace_NestedProperties_static_nestedDouble_get() -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedDouble_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedDouble_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedDouble_get() -> Float64 {
     #if arch(wasm32)
     let ret = StaticPropertyNamespace.NestedProperties.nestedDouble
     return ret.bridgeJSLowerReturn()
@@ -7882,9 +7883,9 @@ public func _bjs_StaticPropertyNamespace_NestedProperties_static_nestedDouble_ge
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyNamespace_NestedProperties_static_nestedDouble_set")
-@_cdecl("bjs_StaticPropertyNamespace_NestedProperties_static_nestedDouble_set")
-public func _bjs_StaticPropertyNamespace_NestedProperties_static_nestedDouble_set(_ value: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedDouble_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedDouble_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyNamespace_NestedProperties_static_nestedDouble_set(_ value: Float64) -> Void {
     #if arch(wasm32)
     let value = Double.bridgeJSLiftParameter(value)
     StaticPropertyNamespace.NestedProperties.nestedDouble = value
@@ -7893,9 +7894,9 @@ public func _bjs_StaticPropertyNamespace_NestedProperties_static_nestedDouble_se
     #endif
 }
 
-@_expose(wasm, "bjs_NestedStructGroupA_static_roundtripMetadata")
-@_cdecl("bjs_NestedStructGroupA_static_roundtripMetadata")
-public func _bjs_NestedStructGroupA_static_roundtripMetadata() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_NestedStructGroupA_static_roundtripMetadata")
+@_cdecl("bjs_20BridgeJSRuntimeTests_NestedStructGroupA_static_roundtripMetadata")
+public func _bjs_20BridgeJSRuntimeTests_NestedStructGroupA_static_roundtripMetadata() -> Void {
     #if arch(wasm32)
     let m = NestedStructGroupA.Metadata.bridgeJSLiftParameter()
     let ret = NestedStructGroupA.roundtripMetadata(_: m)
@@ -7905,9 +7906,9 @@ public func _bjs_NestedStructGroupA_static_roundtripMetadata() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_NestedStructGroupB_static_roundtripMetadata")
-@_cdecl("bjs_NestedStructGroupB_static_roundtripMetadata")
-public func _bjs_NestedStructGroupB_static_roundtripMetadata() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_NestedStructGroupB_static_roundtripMetadata")
+@_cdecl("bjs_20BridgeJSRuntimeTests_NestedStructGroupB_static_roundtripMetadata")
+public func _bjs_20BridgeJSRuntimeTests_NestedStructGroupB_static_roundtripMetadata() -> Void {
     #if arch(wasm32)
     let m = NestedStructGroupB.Metadata.bridgeJSLiftParameter()
     let ret = NestedStructGroupB.roundtripMetadata(_: m)
@@ -8117,9 +8118,9 @@ extension GenericRTOutcome: _BridgedSwiftAssociatedValueEnum {
     }
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripInt")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripInt")
-public func _bjs_IntegerTypesSupportExports_static_roundTripInt(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Int.bridgeJSLiftParameter(v)
     let ret = IntegerTypesSupportExports.roundTripInt(_: v)
@@ -8129,9 +8130,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripInt(_ v: Int32) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripUInt")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripUInt")
-public func _bjs_IntegerTypesSupportExports_static_roundTripUInt(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = UInt.bridgeJSLiftParameter(v)
     let ret = IntegerTypesSupportExports.roundTripUInt(_: v)
@@ -8141,9 +8142,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripUInt(_ v: Int32) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripInt8")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripInt8")
-public func _bjs_IntegerTypesSupportExports_static_roundTripInt8(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt8")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt8")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt8(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Int8.bridgeJSLiftParameter(v)
     let ret = IntegerTypesSupportExports.roundTripInt8(_: v)
@@ -8153,9 +8154,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripInt8(_ v: Int32) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripUInt8")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripUInt8")
-public func _bjs_IntegerTypesSupportExports_static_roundTripUInt8(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt8")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt8")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt8(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = UInt8.bridgeJSLiftParameter(v)
     let ret = IntegerTypesSupportExports.roundTripUInt8(_: v)
@@ -8165,9 +8166,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripUInt8(_ v: Int32) ->
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripInt16")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripInt16")
-public func _bjs_IntegerTypesSupportExports_static_roundTripInt16(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt16")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt16")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt16(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Int16.bridgeJSLiftParameter(v)
     let ret = IntegerTypesSupportExports.roundTripInt16(_: v)
@@ -8177,9 +8178,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripInt16(_ v: Int32) ->
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripUInt16")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripUInt16")
-public func _bjs_IntegerTypesSupportExports_static_roundTripUInt16(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt16")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt16")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt16(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = UInt16.bridgeJSLiftParameter(v)
     let ret = IntegerTypesSupportExports.roundTripUInt16(_: v)
@@ -8189,9 +8190,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripUInt16(_ v: Int32) -
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripInt32")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripInt32")
-public func _bjs_IntegerTypesSupportExports_static_roundTripInt32(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt32")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt32")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt32(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Int32.bridgeJSLiftParameter(v)
     let ret = IntegerTypesSupportExports.roundTripInt32(_: v)
@@ -8201,9 +8202,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripInt32(_ v: Int32) ->
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripUInt32")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripUInt32")
-public func _bjs_IntegerTypesSupportExports_static_roundTripUInt32(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt32")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt32")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt32(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = UInt32.bridgeJSLiftParameter(v)
     let ret = IntegerTypesSupportExports.roundTripUInt32(_: v)
@@ -8213,9 +8214,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripUInt32(_ v: Int32) -
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripInt64")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripInt64")
-public func _bjs_IntegerTypesSupportExports_static_roundTripInt64(_ v: Int64) -> Int64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt64")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt64")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt64(_ v: Int64) -> Int64 {
     #if arch(wasm32)
     let v = Int64.bridgeJSLiftParameter(v)
     let ret = IntegerTypesSupportExports.roundTripInt64(_: v)
@@ -8225,9 +8226,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripInt64(_ v: Int64) ->
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripUInt64")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripUInt64")
-public func _bjs_IntegerTypesSupportExports_static_roundTripUInt64(_ v: Int64) -> Int64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt64")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt64")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt64(_ v: Int64) -> Int64 {
     #if arch(wasm32)
     let v = UInt64.bridgeJSLiftParameter(v)
     let ret = IntegerTypesSupportExports.roundTripUInt64(_: v)
@@ -8237,9 +8238,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripUInt64(_ v: Int64) -
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripOptionalUInt32")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripOptionalUInt32")
-public func _bjs_IntegerTypesSupportExports_static_roundTripOptionalUInt32(_ vIsSome: Int32, _ vValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripOptionalUInt32")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripOptionalUInt32")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripOptionalUInt32(_ vIsSome: Int32, _ vValue: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<UInt32>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = IntegerTypesSupportExports.roundTripOptionalUInt32(_: v)
@@ -8249,9 +8250,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripOptionalUInt32(_ vIs
     #endif
 }
 
-@_expose(wasm, "bjs_IntegerTypesSupportExports_static_roundTripUInt64Array")
-@_cdecl("bjs_IntegerTypesSupportExports_static_roundTripUInt64Array")
-public func _bjs_IntegerTypesSupportExports_static_roundTripUInt64Array() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt64Array")
+@_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt64Array")
+public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt64Array() -> Void {
     #if arch(wasm32)
     let v = [UInt64].bridgeJSStackPop()
     let ret = IntegerTypesSupportExports.roundTripUInt64Array(_: v)
@@ -8261,9 +8262,9 @@ public func _bjs_IntegerTypesSupportExports_static_roundTripUInt64Array() -> Voi
     #endif
 }
 
-@_expose(wasm, "bjs_Renaming_JSNameTools_static_apply")
-@_cdecl("bjs_Renaming_JSNameTools_static_apply")
-public func _bjs_Renaming_JSNameTools_static_apply(_ transformer: Int32, _ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Renaming_JSNameTools_static_apply")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Renaming_JSNameTools_static_apply")
+public func _bjs_20BridgeJSRuntimeTests_Renaming_JSNameTools_static_apply(_ transformer: Int32, _ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let transformer = AnyJSNameTransformer.bridgeJSLiftParameter(transformer)
@@ -8274,9 +8275,9 @@ public func _bjs_Renaming_JSNameTools_static_apply(_ transformer: Int32, _ value
     #endif
 }
 
-@_expose(wasm, "bjs_JSTypedArrayExports_static_roundTripUint8Array")
-@_cdecl("bjs_JSTypedArrayExports_static_roundTripUint8Array")
-public func _bjs_JSTypedArrayExports_static_roundTripUint8Array(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripUint8Array")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripUint8Array")
+public func _bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripUint8Array(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = JSUint8Array.bridgeJSLiftParameter(v)
     let ret = JSTypedArrayExports.roundTripUint8Array(_: v)
@@ -8286,9 +8287,9 @@ public func _bjs_JSTypedArrayExports_static_roundTripUint8Array(_ v: Int32) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_JSTypedArrayExports_static_roundTripFloat32Array")
-@_cdecl("bjs_JSTypedArrayExports_static_roundTripFloat32Array")
-public func _bjs_JSTypedArrayExports_static_roundTripFloat32Array(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripFloat32Array")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripFloat32Array")
+public func _bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripFloat32Array(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = JSFloat32Array.bridgeJSLiftParameter(v)
     let ret = JSTypedArrayExports.roundTripFloat32Array(_: v)
@@ -8298,9 +8299,9 @@ public func _bjs_JSTypedArrayExports_static_roundTripFloat32Array(_ v: Int32) ->
     #endif
 }
 
-@_expose(wasm, "bjs_JSTypedArrayExports_static_roundTripFloat64Array")
-@_cdecl("bjs_JSTypedArrayExports_static_roundTripFloat64Array")
-public func _bjs_JSTypedArrayExports_static_roundTripFloat64Array(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripFloat64Array")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripFloat64Array")
+public func _bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripFloat64Array(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = JSFloat64Array.bridgeJSLiftParameter(v)
     let ret = JSTypedArrayExports.roundTripFloat64Array(_: v)
@@ -8310,9 +8311,9 @@ public func _bjs_JSTypedArrayExports_static_roundTripFloat64Array(_ v: Int32) ->
     #endif
 }
 
-@_expose(wasm, "bjs_JSTypedArrayExports_static_roundTripInt32Array")
-@_cdecl("bjs_JSTypedArrayExports_static_roundTripInt32Array")
-public func _bjs_JSTypedArrayExports_static_roundTripInt32Array(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripInt32Array")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripInt32Array")
+public func _bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripInt32Array(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = JSInt32Array.bridgeJSLiftParameter(v)
     let ret = JSTypedArrayExports.roundTripInt32Array(_: v)
@@ -8322,9 +8323,9 @@ public func _bjs_JSTypedArrayExports_static_roundTripInt32Array(_ v: Int32) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalString")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalString")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalString(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalString")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalString")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalString(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<String>.bridgeJSLiftParameter(vIsSome, vBytes, vLength)
     let ret = OptionalSupportExports.roundTripOptionalString(_: v)
@@ -8334,9 +8335,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalString(_ vIsSome
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalInt")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalInt")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalInt(_ vIsSome: Int32, _ vValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt(_ vIsSome: Int32, _ vValue: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<Int>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalInt(_: v)
@@ -8346,9 +8347,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalInt(_ vIsSome: I
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalBool")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalBool")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalBool(_ vIsSome: Int32, _ vValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalBool")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalBool")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalBool(_ vIsSome: Int32, _ vValue: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<Bool>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalBool(_: v)
@@ -8358,9 +8359,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalBool(_ vIsSome: 
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalFloat")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalFloat")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalFloat(_ vIsSome: Int32, _ vValue: Float32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalFloat")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalFloat")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalFloat(_ vIsSome: Int32, _ vValue: Float32) -> Void {
     #if arch(wasm32)
     let v = Optional<Float>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalFloat(_: v)
@@ -8370,9 +8371,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalFloat(_ vIsSome:
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalDouble")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalDouble")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalDouble(_ vIsSome: Int32, _ vValue: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalDouble")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalDouble")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalDouble(_ vIsSome: Int32, _ vValue: Float64) -> Void {
     #if arch(wasm32)
     let v = Optional<Double>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalDouble(_: v)
@@ -8382,9 +8383,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalDouble(_ vIsSome
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalSyntax")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalSyntax")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalSyntax(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSyntax")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSyntax")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSyntax(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<String>.bridgeJSLiftParameter(vIsSome, vBytes, vLength)
     let ret = OptionalSupportExports.roundTripOptionalSyntax(_: v)
@@ -8394,9 +8395,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalSyntax(_ vIsSome
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalCaseEnum")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalCaseEnum")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalCaseEnum(_ vIsSome: Int32, _ vValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalCaseEnum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalCaseEnum")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalCaseEnum(_ vIsSome: Int32, _ vValue: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<Status>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalCaseEnum(_: v)
@@ -8406,9 +8407,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalCaseEnum(_ vIsSo
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalStringRawValueEnum")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalStringRawValueEnum")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalStringRawValueEnum(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalStringRawValueEnum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalStringRawValueEnum")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalStringRawValueEnum(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<Theme>.bridgeJSLiftParameter(vIsSome, vBytes, vLength)
     let ret = OptionalSupportExports.roundTripOptionalStringRawValueEnum(_: v)
@@ -8418,9 +8419,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalStringRawValueEn
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalIntRawValueEnum")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalIntRawValueEnum")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalIntRawValueEnum(_ vIsSome: Int32, _ vValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalIntRawValueEnum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalIntRawValueEnum")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalIntRawValueEnum(_ vIsSome: Int32, _ vValue: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<HttpStatus>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalIntRawValueEnum(_: v)
@@ -8430,9 +8431,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalIntRawValueEnum(
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalInt64")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalInt64")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalInt64(_ vIsSome: Int32, _ vValue: Int64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt64")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt64")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt64(_ vIsSome: Int32, _ vValue: Int64) -> Void {
     #if arch(wasm32)
     let v = Optional<Int64>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalInt64(_: v)
@@ -8442,9 +8443,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalInt64(_ vIsSome:
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalUInt64")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalUInt64")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalUInt64(_ vIsSome: Int32, _ vValue: Int64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalUInt64")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalUInt64")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalUInt64(_ vIsSome: Int32, _ vValue: Int64) -> Void {
     #if arch(wasm32)
     let v = Optional<UInt64>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalUInt64(_: v)
@@ -8454,9 +8455,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalUInt64(_ vIsSome
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalInt64RawValueEnum")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalInt64RawValueEnum")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalInt64RawValueEnum(_ vIsSome: Int32, _ vValue: Int64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt64RawValueEnum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt64RawValueEnum")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt64RawValueEnum(_ vIsSome: Int32, _ vValue: Int64) -> Void {
     #if arch(wasm32)
     let v = Optional<FileSize>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalInt64RawValueEnum(_: v)
@@ -8466,9 +8467,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalInt64RawValueEnu
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalUInt64RawValueEnum")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalUInt64RawValueEnum")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalUInt64RawValueEnum(_ vIsSome: Int32, _ vValue: Int64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalUInt64RawValueEnum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalUInt64RawValueEnum")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalUInt64RawValueEnum(_ vIsSome: Int32, _ vValue: Int64) -> Void {
     #if arch(wasm32)
     let v = Optional<SessionId>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalUInt64RawValueEnum(_: v)
@@ -8478,9 +8479,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalUInt64RawValueEn
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalTSEnum")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalTSEnum")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalTSEnum(_ vIsSome: Int32, _ vValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTSEnum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTSEnum")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTSEnum(_ vIsSome: Int32, _ vValue: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<TSDirection>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalTSEnum(_: v)
@@ -8490,9 +8491,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalTSEnum(_ vIsSome
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalTSStringEnum")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalTSStringEnum")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalTSStringEnum(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTSStringEnum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTSStringEnum")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTSStringEnum(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<TSTheme>.bridgeJSLiftParameter(vIsSome, vBytes, vLength)
     let ret = OptionalSupportExports.roundTripOptionalTSStringEnum(_: v)
@@ -8502,9 +8503,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalTSStringEnum(_ v
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalNamespacedEnum")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalNamespacedEnum")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalNamespacedEnum(_ vIsSome: Int32, _ vValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalNamespacedEnum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalNamespacedEnum")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalNamespacedEnum(_ vIsSome: Int32, _ vValue: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<Networking.API.Method>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalNamespacedEnum(_: v)
@@ -8514,9 +8515,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalNamespacedEnum(_
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalSwiftClass")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalSwiftClass")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalSwiftClass(_ vIsSome: Int32, _ vValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSwiftClass")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSwiftClass")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSwiftClass(_ vIsSome: Int32, _ vValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let v = Optional<Greeter>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = OptionalSupportExports.roundTripOptionalSwiftClass(_: v)
@@ -8526,9 +8527,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalSwiftClass(_ vIs
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalIntArray")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalIntArray")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalIntArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalIntArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalIntArray")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalIntArray() -> Void {
     #if arch(wasm32)
     let v = Optional<[Int]>.bridgeJSLiftParameter()
     let ret = OptionalSupportExports.roundTripOptionalIntArray(_: v)
@@ -8538,9 +8539,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalIntArray() -> Vo
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalStringArray")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalStringArray")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalStringArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalStringArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalStringArray")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalStringArray() -> Void {
     #if arch(wasm32)
     let v = Optional<[String]>.bridgeJSLiftParameter()
     let ret = OptionalSupportExports.roundTripOptionalStringArray(_: v)
@@ -8550,9 +8551,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalStringArray() ->
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalSwiftClassArray")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalSwiftClassArray")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalSwiftClassArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSwiftClassArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSwiftClassArray")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSwiftClassArray() -> Void {
     #if arch(wasm32)
     let v = Optional<[Greeter]>.bridgeJSLiftParameter()
     let ret = OptionalSupportExports.roundTripOptionalSwiftClassArray(_: v)
@@ -8562,9 +8563,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalSwiftClassArray(
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalAPIResult")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalAPIResult")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalAPIResult(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAPIResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAPIResult")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAPIResult(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<APIResult>.bridgeJSLiftParameter(vIsSome, vCaseId)
     let ret = OptionalSupportExports.roundTripOptionalAPIResult(_: v)
@@ -8574,9 +8575,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalAPIResult(_ vIsS
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalTypedPayloadResult")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalTypedPayloadResult")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalTypedPayloadResult(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTypedPayloadResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTypedPayloadResult")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTypedPayloadResult(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<TypedPayloadResult>.bridgeJSLiftParameter(vIsSome, vCaseId)
     let ret = OptionalSupportExports.roundTripOptionalTypedPayloadResult(_: v)
@@ -8586,9 +8587,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalTypedPayloadResu
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalComplexResult")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalComplexResult")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalComplexResult(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalComplexResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalComplexResult")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalComplexResult(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<ComplexResult>.bridgeJSLiftParameter(vIsSome, vCaseId)
     let ret = OptionalSupportExports.roundTripOptionalComplexResult(_: v)
@@ -8598,9 +8599,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalComplexResult(_ 
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalAllTypesResult")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalAllTypesResult")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalAllTypesResult(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAllTypesResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAllTypesResult")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAllTypesResult(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<AllTypesResult>.bridgeJSLiftParameter(vIsSome, vCaseId)
     let ret = OptionalSupportExports.roundTripOptionalAllTypesResult(_: v)
@@ -8610,9 +8611,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalAllTypesResult(_
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalPayloadResult")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalPayloadResult")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalPayloadResult(_ v: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalPayloadResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalPayloadResult")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalPayloadResult(_ v: Int32) -> Void {
     #if arch(wasm32)
     let v = OptionalAllTypesResult.bridgeJSLiftParameter(v)
     let ret = OptionalSupportExports.roundTripOptionalPayloadResult(_: v)
@@ -8622,9 +8623,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalPayloadResult(_ 
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalPayloadResultOpt")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalPayloadResultOpt")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalPayloadResultOpt(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalPayloadResultOpt")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalPayloadResultOpt")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalPayloadResultOpt(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<OptionalAllTypesResult>.bridgeJSLiftParameter(vIsSome, vCaseId)
     let ret = OptionalSupportExports.roundTripOptionalPayloadResultOpt(_: v)
@@ -8634,9 +8635,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalPayloadResultOpt
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_roundTripOptionalAPIOptionalResult")
-@_cdecl("bjs_OptionalSupportExports_static_roundTripOptionalAPIOptionalResult")
-public func _bjs_OptionalSupportExports_static_roundTripOptionalAPIOptionalResult(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAPIOptionalResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAPIOptionalResult")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAPIOptionalResult(_ vIsSome: Int32, _ vCaseId: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<APIOptionalResult>.bridgeJSLiftParameter(vIsSome, vCaseId)
     let ret = OptionalSupportExports.roundTripOptionalAPIOptionalResult(_: v)
@@ -8646,9 +8647,9 @@ public func _bjs_OptionalSupportExports_static_roundTripOptionalAPIOptionalResul
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_takeOptionalJSObject")
-@_cdecl("bjs_OptionalSupportExports_static_takeOptionalJSObject")
-public func _bjs_OptionalSupportExports_static_takeOptionalJSObject(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_takeOptionalJSObject")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_takeOptionalJSObject")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_takeOptionalJSObject(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<JSObject>.bridgeJSLiftParameter(valueIsSome, valueValue)
     OptionalSupportExports.takeOptionalJSObject(_: value)
@@ -8657,9 +8658,9 @@ public func _bjs_OptionalSupportExports_static_takeOptionalJSObject(_ valueIsSom
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_applyOptionalGreeter")
-@_cdecl("bjs_OptionalSupportExports_static_applyOptionalGreeter")
-public func _bjs_OptionalSupportExports_static_applyOptionalGreeter(_ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer, _ transform: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_applyOptionalGreeter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_applyOptionalGreeter")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_applyOptionalGreeter(_ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer, _ transform: Int32) -> Void {
     #if arch(wasm32)
     let transform = _BJS_Closure_20BridgeJSRuntimeTestsSq7GreeterC_Sq7GreeterC.bridgeJSLift(transform)
     let value = Optional<Greeter>.bridgeJSLiftParameter(valueIsSome, valueValue)
@@ -8670,9 +8671,9 @@ public func _bjs_OptionalSupportExports_static_applyOptionalGreeter(_ valueIsSom
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_makeOptionalHolder")
-@_cdecl("bjs_OptionalSupportExports_static_makeOptionalHolder")
-public func _bjs_OptionalSupportExports_static_makeOptionalHolder(_ nullableGreeterIsSome: Int32, _ nullableGreeterValue: UnsafeMutableRawPointer, _ undefinedNumberIsSome: Int32, _ undefinedNumberValue: Float64) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_makeOptionalHolder")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_makeOptionalHolder")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_makeOptionalHolder(_ nullableGreeterIsSome: Int32, _ nullableGreeterValue: UnsafeMutableRawPointer, _ undefinedNumberIsSome: Int32, _ undefinedNumberValue: Float64) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let undefinedNumber = JSUndefinedOr<Double>.bridgeJSLiftParameter(undefinedNumberIsSome, undefinedNumberValue)
     let nullableGreeter = Optional<Greeter>.bridgeJSLiftParameter(nullableGreeterIsSome, nullableGreeterValue)
@@ -8683,9 +8684,9 @@ public func _bjs_OptionalSupportExports_static_makeOptionalHolder(_ nullableGree
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalSupportExports_static_compareAPIResults")
-@_cdecl("bjs_OptionalSupportExports_static_compareAPIResults")
-public func _bjs_OptionalSupportExports_static_compareAPIResults(_ r1IsSome: Int32, _ r1CaseId: Int32, _ r2IsSome: Int32, _ r2CaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_compareAPIResults")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_compareAPIResults")
+public func _bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_compareAPIResults(_ r1IsSome: Int32, _ r1CaseId: Int32, _ r2IsSome: Int32, _ r2CaseId: Int32) -> Void {
     #if arch(wasm32)
     let r2 = Optional<APIResult>.bridgeJSLiftParameter(r2IsSome, r2CaseId)
     let r1 = Optional<APIResult>.bridgeJSLiftParameter(r1IsSome, r1CaseId)
@@ -8776,9 +8777,32 @@ extension APIOptionalResult: _BridgedSwiftAssociatedValueEnum {
     }
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_echo")
-@_cdecl("bjs_StringABIExports_static_echo")
-public func _bjs_StringABIExports_static_echo(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+extension Figure: _BridgedSwiftAssociatedValueEnum {
+    @_spi(BridgeJS) @_transparent public static func bridgeJSStackPopPayload(_ caseId: Int32) -> Figure {
+        switch caseId {
+        case 0:
+            return .dot
+        case 1:
+            return .line(Int.bridgeJSStackPop())
+        default:
+            fatalError("Unknown Figure case ID: \(caseId)")
+        }
+    }
+
+    @_spi(BridgeJS) @_transparent public consuming func bridgeJSStackPushPayload() -> Int32 {
+        switch self {
+        case .dot:
+            return Int32(0)
+        case .line(let param0):
+            param0.bridgeJSStackPush()
+            return Int32(1)
+        }
+    }
+}
+
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_echo")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_echo")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_echo(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = StringABIExports.echo(_: value)
@@ -8788,9 +8812,9 @@ public func _bjs_StringABIExports_static_echo(_ valueBytes: Int32, _ valueLength
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_echoOptional")
-@_cdecl("bjs_StringABIExports_static_echoOptional")
-public func _bjs_StringABIExports_static_echoOptional(_ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_echoOptional")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_echoOptional")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_echoOptional(_ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<String>.bridgeJSLiftParameter(valueIsSome, valueBytes, valueLength)
     let ret = StringABIExports.echoOptional(_: value)
@@ -8800,9 +8824,9 @@ public func _bjs_StringABIExports_static_echoOptional(_ valueIsSome: Int32, _ va
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_echoArray")
-@_cdecl("bjs_StringABIExports_static_echoArray")
-public func _bjs_StringABIExports_static_echoArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_echoArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_echoArray")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_echoArray() -> Void {
     #if arch(wasm32)
     let value = [String].bridgeJSStackPop()
     let ret = StringABIExports.echoArray(_: value)
@@ -8812,9 +8836,9 @@ public func _bjs_StringABIExports_static_echoArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_smallEmpty")
-@_cdecl("bjs_StringABIExports_static_smallEmpty")
-public func _bjs_StringABIExports_static_smallEmpty() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallEmpty")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallEmpty")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallEmpty() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.smallEmpty()
     return ret.bridgeJSLowerReturn()
@@ -8823,9 +8847,9 @@ public func _bjs_StringABIExports_static_smallEmpty() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_smallASCII")
-@_cdecl("bjs_StringABIExports_static_smallASCII")
-public func _bjs_StringABIExports_static_smallASCII() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallASCII")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallASCII")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallASCII() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.smallASCII()
     return ret.bridgeJSLowerReturn()
@@ -8834,9 +8858,9 @@ public func _bjs_StringABIExports_static_smallASCII() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_smallEight")
-@_cdecl("bjs_StringABIExports_static_smallEight")
-public func _bjs_StringABIExports_static_smallEight() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallEight")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallEight")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallEight() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.smallEight()
     return ret.bridgeJSLowerReturn()
@@ -8845,9 +8869,9 @@ public func _bjs_StringABIExports_static_smallEight() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_smallNine")
-@_cdecl("bjs_StringABIExports_static_smallNine")
-public func _bjs_StringABIExports_static_smallNine() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallNine")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallNine")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallNine() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.smallNine()
     return ret.bridgeJSLowerReturn()
@@ -8856,9 +8880,9 @@ public func _bjs_StringABIExports_static_smallNine() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_smallTen")
-@_cdecl("bjs_StringABIExports_static_smallTen")
-public func _bjs_StringABIExports_static_smallTen() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallTen")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallTen")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallTen() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.smallTen()
     return ret.bridgeJSLowerReturn()
@@ -8867,9 +8891,9 @@ public func _bjs_StringABIExports_static_smallTen() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_smallUTF8")
-@_cdecl("bjs_StringABIExports_static_smallUTF8")
-public func _bjs_StringABIExports_static_smallUTF8() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallUTF8")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallUTF8")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallUTF8() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.smallUTF8()
     return ret.bridgeJSLowerReturn()
@@ -8878,9 +8902,9 @@ public func _bjs_StringABIExports_static_smallUTF8() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_largeImmortal")
-@_cdecl("bjs_StringABIExports_static_largeImmortal")
-public func _bjs_StringABIExports_static_largeImmortal() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeImmortal")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeImmortal")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeImmortal() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.largeImmortal()
     return ret.bridgeJSLowerReturn()
@@ -8889,9 +8913,9 @@ public func _bjs_StringABIExports_static_largeImmortal() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_largeImmortalAgain")
-@_cdecl("bjs_StringABIExports_static_largeImmortalAgain")
-public func _bjs_StringABIExports_static_largeImmortalAgain() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeImmortalAgain")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeImmortalAgain")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeImmortalAgain() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.largeImmortalAgain()
     return ret.bridgeJSLowerReturn()
@@ -8900,9 +8924,9 @@ public func _bjs_StringABIExports_static_largeImmortalAgain() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_largeDynamic")
-@_cdecl("bjs_StringABIExports_static_largeDynamic")
-public func _bjs_StringABIExports_static_largeDynamic() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeDynamic")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeDynamic")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeDynamic() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.largeDynamic()
     return ret.bridgeJSLowerReturn()
@@ -8911,9 +8935,9 @@ public func _bjs_StringABIExports_static_largeDynamic() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_immortalSubstring")
-@_cdecl("bjs_StringABIExports_static_immortalSubstring")
-public func _bjs_StringABIExports_static_immortalSubstring() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_immortalSubstring")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_immortalSubstring")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_immortalSubstring() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.immortalSubstring()
     return ret.bridgeJSLowerReturn()
@@ -8922,9 +8946,9 @@ public func _bjs_StringABIExports_static_immortalSubstring() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_optionalNone")
-@_cdecl("bjs_StringABIExports_static_optionalNone")
-public func _bjs_StringABIExports_static_optionalNone() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_optionalNone")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_optionalNone")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_optionalNone() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.optionalNone()
     return ret.bridgeJSLowerReturn()
@@ -8933,9 +8957,9 @@ public func _bjs_StringABIExports_static_optionalNone() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StringABIExports_static_optionalSome")
-@_cdecl("bjs_StringABIExports_static_optionalSome")
-public func _bjs_StringABIExports_static_optionalSome() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StringABIExports_static_optionalSome")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StringABIExports_static_optionalSome")
+public func _bjs_20BridgeJSRuntimeTests_StringABIExports_static_optionalSome() -> Void {
     #if arch(wasm32)
     let ret = StringABIExports.optionalSome()
     return ret.bridgeJSLowerReturn()
@@ -8969,7 +8993,7 @@ extension JSCoordinate: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_JSCoordinate")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_JSCoordinate")
 fileprivate func _bjs_struct_lower_JSCoordinate_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_JSCoordinate_extern(_ objectId: Int32) -> Void {
@@ -8981,7 +9005,7 @@ fileprivate func _bjs_struct_lower_JSCoordinate_extern(_ objectId: Int32) -> Voi
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_JSCoordinate")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_JSCoordinate")
 fileprivate func _bjs_struct_lift_JSCoordinate_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_JSCoordinate_extern() -> Int32 {
@@ -8992,9 +9016,9 @@ fileprivate func _bjs_struct_lift_JSCoordinate_extern() -> Int32 {
     return _bjs_struct_lift_JSCoordinate_extern()
 }
 
-@_expose(wasm, "bjs_JSCoordinate_init")
-@_cdecl("bjs_JSCoordinate_init")
-public func _bjs_JSCoordinate_init(_ latitude: Float64, _ longitude: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSCoordinate_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSCoordinate_init")
+public func _bjs_20BridgeJSRuntimeTests_JSCoordinate_init(_ latitude: Float64, _ longitude: Float64) -> Void {
     #if arch(wasm32)
     let longitude = Double.bridgeJSLiftParameter(longitude)
     let latitude = Double.bridgeJSLiftParameter(latitude)
@@ -9030,7 +9054,7 @@ extension NestedStructGroupA.Metadata: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_NestedStructGroupA_Metadata")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_NestedStructGroupA_Metadata")
 fileprivate func _bjs_struct_lower_NestedStructGroupA_Metadata_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_NestedStructGroupA_Metadata_extern(_ objectId: Int32) -> Void {
@@ -9042,7 +9066,7 @@ fileprivate func _bjs_struct_lower_NestedStructGroupA_Metadata_extern(_ objectId
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_NestedStructGroupA_Metadata")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_NestedStructGroupA_Metadata")
 fileprivate func _bjs_struct_lift_NestedStructGroupA_Metadata_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_NestedStructGroupA_Metadata_extern() -> Int32 {
@@ -9078,7 +9102,7 @@ extension NestedStructGroupB.Metadata: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_NestedStructGroupB_Metadata")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_NestedStructGroupB_Metadata")
 fileprivate func _bjs_struct_lower_NestedStructGroupB_Metadata_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_NestedStructGroupB_Metadata_extern(_ objectId: Int32) -> Void {
@@ -9090,7 +9114,7 @@ fileprivate func _bjs_struct_lower_NestedStructGroupB_Metadata_extern(_ objectId
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_NestedStructGroupB_Metadata")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_NestedStructGroupB_Metadata")
 fileprivate func _bjs_struct_lift_NestedStructGroupB_Metadata_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_NestedStructGroupB_Metadata_extern() -> Int32 {
@@ -9124,7 +9148,7 @@ extension NestedTypeHost.Label: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_NestedTypeHost_Label")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_NestedTypeHost_Label")
 fileprivate func _bjs_struct_lower_NestedTypeHost_Label_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_NestedTypeHost_Label_extern(_ objectId: Int32) -> Void {
@@ -9136,7 +9160,7 @@ fileprivate func _bjs_struct_lower_NestedTypeHost_Label_extern(_ objectId: Int32
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_NestedTypeHost_Label")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_NestedTypeHost_Label")
 fileprivate func _bjs_struct_lift_NestedTypeHost_Label_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_NestedTypeHost_Label_extern() -> Int32 {
@@ -9147,9 +9171,9 @@ fileprivate func _bjs_struct_lift_NestedTypeHost_Label_extern() -> Int32 {
     return _bjs_struct_lift_NestedTypeHost_Label_extern()
 }
 
-@_expose(wasm, "bjs_NestedTypeHost_Label_init")
-@_cdecl("bjs_NestedTypeHost_Label_init")
-public func _bjs_NestedTypeHost_Label_init(_ textBytes: Int32, _ textLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_init")
+public func _bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_init(_ textBytes: Int32, _ textLength: Int32) -> Void {
     #if arch(wasm32)
     let text = String.bridgeJSLiftParameter(textBytes, textLength)
     let ret = NestedTypeHost.Label(text: text)
@@ -9159,9 +9183,9 @@ public func _bjs_NestedTypeHost_Label_init(_ textBytes: Int32, _ textLength: Int
     #endif
 }
 
-@_expose(wasm, "bjs_NestedTypeHost_Label_static_maxLength_get")
-@_cdecl("bjs_NestedTypeHost_Label_static_maxLength_get")
-public func _bjs_NestedTypeHost_Label_static_maxLength_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_static_maxLength_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_static_maxLength_get")
+public func _bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_static_maxLength_get() -> Int32 {
     #if arch(wasm32)
     let ret = NestedTypeHost.Label.maxLength
     return ret.bridgeJSLowerReturn()
@@ -9170,9 +9194,9 @@ public func _bjs_NestedTypeHost_Label_static_maxLength_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_NestedTypeHost_Label_static_untitled")
-@_cdecl("bjs_NestedTypeHost_Label_static_untitled")
-public func _bjs_NestedTypeHost_Label_static_untitled() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_static_untitled")
+@_cdecl("bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_static_untitled")
+public func _bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_static_untitled() -> Void {
     #if arch(wasm32)
     let ret = NestedTypeHost.Label.untitled()
     return ret.bridgeJSLowerReturn()
@@ -9204,7 +9228,7 @@ extension Library.Shelf: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Library_Shelf")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_Library_Shelf")
 fileprivate func _bjs_struct_lower_Library_Shelf_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Library_Shelf_extern(_ objectId: Int32) -> Void {
@@ -9216,7 +9240,7 @@ fileprivate func _bjs_struct_lower_Library_Shelf_extern(_ objectId: Int32) -> Vo
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Library_Shelf")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_Library_Shelf")
 fileprivate func _bjs_struct_lift_Library_Shelf_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Library_Shelf_extern() -> Int32 {
@@ -9227,9 +9251,9 @@ fileprivate func _bjs_struct_lift_Library_Shelf_extern() -> Int32 {
     return _bjs_struct_lift_Library_Shelf_extern()
 }
 
-@_expose(wasm, "bjs_Library_Shelf_init")
-@_cdecl("bjs_Library_Shelf_init")
-public func _bjs_Library_Shelf_init(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_Shelf_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_Shelf_init")
+public func _bjs_20BridgeJSRuntimeTests_Library_Shelf_init(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
     #if arch(wasm32)
     let label = String.bridgeJSLiftParameter(labelBytes, labelLength)
     let ret = Library.Shelf(label: label)
@@ -9239,9 +9263,9 @@ public func _bjs_Library_Shelf_init(_ labelBytes: Int32, _ labelLength: Int32) -
     #endif
 }
 
-@_expose(wasm, "bjs_Library_Shelf_static_capacity_get")
-@_cdecl("bjs_Library_Shelf_static_capacity_get")
-public func _bjs_Library_Shelf_static_capacity_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_Shelf_static_capacity_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_Shelf_static_capacity_get")
+public func _bjs_20BridgeJSRuntimeTests_Library_Shelf_static_capacity_get() -> Int32 {
     #if arch(wasm32)
     let ret = Library.Shelf.capacity
     return ret.bridgeJSLowerReturn()
@@ -9250,9 +9274,9 @@ public func _bjs_Library_Shelf_static_capacity_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_Library_Shelf_describeShelf")
-@_cdecl("bjs_Library_Shelf_describeShelf")
-public func _bjs_Library_Shelf_describeShelf() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_Shelf_describeShelf")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_Shelf_describeShelf")
+public func _bjs_20BridgeJSRuntimeTests_Library_Shelf_describeShelf() -> Void {
     #if arch(wasm32)
     let _self = Library.Shelf.bridgeJSLiftParameter()
     let ret = _self.describeShelf()
@@ -9285,7 +9309,7 @@ extension Library.Shelf.Divider: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Library_Shelf_Divider")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_Library_Shelf_Divider")
 fileprivate func _bjs_struct_lower_Library_Shelf_Divider_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Library_Shelf_Divider_extern(_ objectId: Int32) -> Void {
@@ -9297,7 +9321,7 @@ fileprivate func _bjs_struct_lower_Library_Shelf_Divider_extern(_ objectId: Int3
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Library_Shelf_Divider")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_Library_Shelf_Divider")
 fileprivate func _bjs_struct_lift_Library_Shelf_Divider_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Library_Shelf_Divider_extern() -> Int32 {
@@ -9308,9 +9332,9 @@ fileprivate func _bjs_struct_lift_Library_Shelf_Divider_extern() -> Int32 {
     return _bjs_struct_lift_Library_Shelf_Divider_extern()
 }
 
-@_expose(wasm, "bjs_Library_Shelf_Divider_init")
-@_cdecl("bjs_Library_Shelf_Divider_init")
-public func _bjs_Library_Shelf_Divider_init(_ slot: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_Shelf_Divider_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_Shelf_Divider_init")
+public func _bjs_20BridgeJSRuntimeTests_Library_Shelf_Divider_init(_ slot: Int32) -> Void {
     #if arch(wasm32)
     let slot = Int.bridgeJSLiftParameter(slot)
     let ret = Library.Shelf.Divider(slot: slot)
@@ -9345,7 +9369,7 @@ extension GenericRTPoint: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_GenericRTPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_GenericRTPoint")
 fileprivate func _bjs_struct_lower_GenericRTPoint_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_GenericRTPoint_extern(_ objectId: Int32) -> Void {
@@ -9357,7 +9381,7 @@ fileprivate func _bjs_struct_lower_GenericRTPoint_extern(_ objectId: Int32) -> V
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_GenericRTPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_GenericRTPoint")
 fileprivate func _bjs_struct_lift_GenericRTPoint_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_GenericRTPoint_extern() -> Int32 {
@@ -9368,9 +9392,9 @@ fileprivate func _bjs_struct_lift_GenericRTPoint_extern() -> Int32 {
     return _bjs_struct_lift_GenericRTPoint_extern()
 }
 
-@_expose(wasm, "bjs_GenericRTPoint_sum")
-@_cdecl("bjs_GenericRTPoint_sum")
-public func _bjs_GenericRTPoint_sum() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_GenericRTPoint_sum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_GenericRTPoint_sum")
+public func _bjs_20BridgeJSRuntimeTests_GenericRTPoint_sum() -> Int32 {
     #if arch(wasm32)
     let _self = GenericRTPoint.bridgeJSLiftParameter()
     let ret = _self.sum()
@@ -9405,7 +9429,7 @@ extension GenericRTNamespace.Metadata: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_GenericRTNamespace_Metadata")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_GenericRTNamespace_Metadata")
 fileprivate func _bjs_struct_lower_GenericRTNamespace_Metadata_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_GenericRTNamespace_Metadata_extern(_ objectId: Int32) -> Void {
@@ -9417,7 +9441,7 @@ fileprivate func _bjs_struct_lower_GenericRTNamespace_Metadata_extern(_ objectId
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_GenericRTNamespace_Metadata")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_GenericRTNamespace_Metadata")
 fileprivate func _bjs_struct_lift_GenericRTNamespace_Metadata_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_GenericRTNamespace_Metadata_extern() -> Int32 {
@@ -9453,7 +9477,7 @@ extension Point: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_Point")
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
@@ -9465,7 +9489,7 @@ fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_Point")
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
@@ -9499,7 +9523,7 @@ extension JSNameSnapshot: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_JSNameSnapshot")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_JSNameSnapshot")
 fileprivate func _bjs_struct_lower_JSNameSnapshot_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_JSNameSnapshot_extern(_ objectId: Int32) -> Void {
@@ -9511,7 +9535,7 @@ fileprivate func _bjs_struct_lower_JSNameSnapshot_extern(_ objectId: Int32) -> V
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_JSNameSnapshot")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_JSNameSnapshot")
 fileprivate func _bjs_struct_lift_JSNameSnapshot_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_JSNameSnapshot_extern() -> Int32 {
@@ -9522,9 +9546,9 @@ fileprivate func _bjs_struct_lift_JSNameSnapshot_extern() -> Int32 {
     return _bjs_struct_lift_JSNameSnapshot_extern()
 }
 
-@_expose(wasm, "bjs_JSNameSnapshot_init")
-@_cdecl("bjs_JSNameSnapshot_init")
-public func _bjs_JSNameSnapshot_init(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSNameSnapshot_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSNameSnapshot_init")
+public func _bjs_20BridgeJSRuntimeTests_JSNameSnapshot_init(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = JSNameSnapshot(value: value)
@@ -9532,6 +9556,54 @@ public func _bjs_JSNameSnapshot_init(_ value: Int32) -> Void {
     #else
     fatalError("Only available on WebAssembly")
     #endif
+}
+
+extension Marker: _BridgedSwiftStruct {
+    @_spi(BridgeJS) @_transparent public static func bridgeJSStackPop() -> Marker {
+        let y = Int.bridgeJSStackPop()
+        let x = Int.bridgeJSStackPop()
+        return Marker(x: x, y: y)
+    }
+
+    @_spi(BridgeJS) @_transparent public consuming func bridgeJSStackPush() {
+        self.x.bridgeJSStackPush()
+        self.y.bridgeJSStackPush()
+    }
+
+    init(unsafelyCopying jsObject: JSObject) {
+        _bjs_struct_lower_Marker(jsObject.bridgeJSLowerParameter())
+        self = Self.bridgeJSStackPop()
+    }
+
+    func toJSObject() -> JSObject {
+        let __bjs_self = self
+        __bjs_self.bridgeJSStackPush()
+        return JSObject(id: UInt32(bitPattern: _bjs_struct_lift_Marker()))
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_Marker")
+fileprivate func _bjs_struct_lower_Marker_extern(_ objectId: Int32) -> Void
+#else
+fileprivate func _bjs_struct_lower_Marker_extern(_ objectId: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func _bjs_struct_lower_Marker(_ objectId: Int32) -> Void {
+    return _bjs_struct_lower_Marker_extern(objectId)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_Marker")
+fileprivate func _bjs_struct_lift_Marker_extern() -> Int32
+#else
+fileprivate func _bjs_struct_lift_Marker_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func _bjs_struct_lift_Marker() -> Int32 {
+    return _bjs_struct_lift_Marker_extern()
 }
 
 extension PointerFields: _BridgedSwiftStruct {
@@ -9565,7 +9637,7 @@ extension PointerFields: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_PointerFields")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_PointerFields")
 fileprivate func _bjs_struct_lower_PointerFields_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_PointerFields_extern(_ objectId: Int32) -> Void {
@@ -9577,7 +9649,7 @@ fileprivate func _bjs_struct_lower_PointerFields_extern(_ objectId: Int32) -> Vo
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_PointerFields")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_PointerFields")
 fileprivate func _bjs_struct_lift_PointerFields_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_PointerFields_extern() -> Int32 {
@@ -9588,9 +9660,9 @@ fileprivate func _bjs_struct_lift_PointerFields_extern() -> Int32 {
     return _bjs_struct_lift_PointerFields_extern()
 }
 
-@_expose(wasm, "bjs_PointerFields_init")
-@_cdecl("bjs_PointerFields_init")
-public func _bjs_PointerFields_init(_ raw: UnsafeMutableRawPointer, _ mutRaw: UnsafeMutableRawPointer, _ opaque: UnsafeMutableRawPointer, _ ptr: UnsafeMutableRawPointer, _ mutPtr: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PointerFields_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PointerFields_init")
+public func _bjs_20BridgeJSRuntimeTests_PointerFields_init(_ raw: UnsafeMutableRawPointer, _ mutRaw: UnsafeMutableRawPointer, _ opaque: UnsafeMutableRawPointer, _ ptr: UnsafeMutableRawPointer, _ mutPtr: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let mutPtr = UnsafeMutablePointer<UInt8>.bridgeJSLiftParameter(mutPtr)
     let ptr = UnsafePointer<UInt8>.bridgeJSLiftParameter(ptr)
@@ -9635,7 +9707,7 @@ extension DataPoint: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_DataPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_DataPoint")
 fileprivate func _bjs_struct_lower_DataPoint_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_DataPoint_extern(_ objectId: Int32) -> Void {
@@ -9647,7 +9719,7 @@ fileprivate func _bjs_struct_lower_DataPoint_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_DataPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_DataPoint")
 fileprivate func _bjs_struct_lift_DataPoint_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_DataPoint_extern() -> Int32 {
@@ -9658,9 +9730,9 @@ fileprivate func _bjs_struct_lift_DataPoint_extern() -> Int32 {
     return _bjs_struct_lift_DataPoint_extern()
 }
 
-@_expose(wasm, "bjs_DataPoint_init")
-@_cdecl("bjs_DataPoint_init")
-public func _bjs_DataPoint_init(_ x: Float64, _ y: Float64, _ labelBytes: Int32, _ labelLength: Int32, _ optCountIsSome: Int32, _ optCountValue: Int32, _ optFlagIsSome: Int32, _ optFlagValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataPoint_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataPoint_init")
+public func _bjs_20BridgeJSRuntimeTests_DataPoint_init(_ x: Float64, _ y: Float64, _ labelBytes: Int32, _ labelLength: Int32, _ optCountIsSome: Int32, _ optCountValue: Int32, _ optFlagIsSome: Int32, _ optFlagValue: Int32) -> Void {
     #if arch(wasm32)
     let optFlag = Optional<Bool>.bridgeJSLiftParameter(optFlagIsSome, optFlagValue)
     let optCount = Optional<Int>.bridgeJSLiftParameter(optCountIsSome, optCountValue)
@@ -9674,9 +9746,9 @@ public func _bjs_DataPoint_init(_ x: Float64, _ y: Float64, _ labelBytes: Int32,
     #endif
 }
 
-@_expose(wasm, "bjs_DataPoint_static_dimensions_get")
-@_cdecl("bjs_DataPoint_static_dimensions_get")
-public func _bjs_DataPoint_static_dimensions_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataPoint_static_dimensions_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataPoint_static_dimensions_get")
+public func _bjs_20BridgeJSRuntimeTests_DataPoint_static_dimensions_get() -> Int32 {
     #if arch(wasm32)
     let ret = DataPoint.dimensions
     return ret.bridgeJSLowerReturn()
@@ -9685,9 +9757,9 @@ public func _bjs_DataPoint_static_dimensions_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_DataPoint_static_origin")
-@_cdecl("bjs_DataPoint_static_origin")
-public func _bjs_DataPoint_static_origin() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataPoint_static_origin")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataPoint_static_origin")
+public func _bjs_20BridgeJSRuntimeTests_DataPoint_static_origin() -> Void {
     #if arch(wasm32)
     let ret = DataPoint.origin()
     return ret.bridgeJSLowerReturn()
@@ -9721,7 +9793,7 @@ extension PublicPoint: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_PublicPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_PublicPoint")
 fileprivate func _bjs_struct_lower_PublicPoint_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_PublicPoint_extern(_ objectId: Int32) -> Void {
@@ -9733,7 +9805,7 @@ fileprivate func _bjs_struct_lower_PublicPoint_extern(_ objectId: Int32) -> Void
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_PublicPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_PublicPoint")
 fileprivate func _bjs_struct_lift_PublicPoint_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_PublicPoint_extern() -> Int32 {
@@ -9744,9 +9816,9 @@ fileprivate func _bjs_struct_lift_PublicPoint_extern() -> Int32 {
     return _bjs_struct_lift_PublicPoint_extern()
 }
 
-@_expose(wasm, "bjs_PublicPoint_init")
-@_cdecl("bjs_PublicPoint_init")
-public func _bjs_PublicPoint_init(_ x: Int32, _ y: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PublicPoint_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PublicPoint_init")
+public func _bjs_20BridgeJSRuntimeTests_PublicPoint_init(_ x: Int32, _ y: Int32) -> Void {
     #if arch(wasm32)
     let y = Int.bridgeJSLiftParameter(y)
     let x = Int.bridgeJSLiftParameter(x)
@@ -9782,7 +9854,7 @@ extension PublicSize: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_PublicSize")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_PublicSize")
 fileprivate func _bjs_struct_lower_PublicSize_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_PublicSize_extern(_ objectId: Int32) -> Void {
@@ -9794,7 +9866,7 @@ fileprivate func _bjs_struct_lower_PublicSize_extern(_ objectId: Int32) -> Void 
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_PublicSize")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_PublicSize")
 fileprivate func _bjs_struct_lift_PublicSize_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_PublicSize_extern() -> Int32 {
@@ -9832,7 +9904,7 @@ extension Address: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Address")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_Address")
 fileprivate func _bjs_struct_lower_Address_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Address_extern(_ objectId: Int32) -> Void {
@@ -9844,7 +9916,7 @@ fileprivate func _bjs_struct_lower_Address_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Address")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_Address")
 fileprivate func _bjs_struct_lift_Address_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Address_extern() -> Int32 {
@@ -9886,7 +9958,7 @@ extension Contact: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Contact")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_Contact")
 fileprivate func _bjs_struct_lower_Contact_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Contact_extern(_ objectId: Int32) -> Void {
@@ -9898,7 +9970,7 @@ fileprivate func _bjs_struct_lower_Contact_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Contact")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_Contact")
 fileprivate func _bjs_struct_lift_Contact_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Contact_extern() -> Int32 {
@@ -9938,7 +10010,7 @@ extension Config: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Config")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_Config")
 fileprivate func _bjs_struct_lower_Config_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Config_extern(_ objectId: Int32) -> Void {
@@ -9950,7 +10022,7 @@ fileprivate func _bjs_struct_lower_Config_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Config")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_Config")
 fileprivate func _bjs_struct_lift_Config_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Config_extern() -> Int32 {
@@ -9986,7 +10058,7 @@ extension SessionData: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_SessionData")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_SessionData")
 fileprivate func _bjs_struct_lower_SessionData_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_SessionData_extern(_ objectId: Int32) -> Void {
@@ -9998,7 +10070,7 @@ fileprivate func _bjs_struct_lower_SessionData_extern(_ objectId: Int32) -> Void
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_SessionData")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_SessionData")
 fileprivate func _bjs_struct_lift_SessionData_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_SessionData_extern() -> Int32 {
@@ -10038,7 +10110,7 @@ extension ValidationReport: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_ValidationReport")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_ValidationReport")
 fileprivate func _bjs_struct_lower_ValidationReport_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_ValidationReport_extern(_ objectId: Int32) -> Void {
@@ -10050,7 +10122,7 @@ fileprivate func _bjs_struct_lower_ValidationReport_extern(_ objectId: Int32) ->
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_ValidationReport")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_ValidationReport")
 fileprivate func _bjs_struct_lift_ValidationReport_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_ValidationReport_extern() -> Int32 {
@@ -10102,7 +10174,7 @@ extension AdvancedConfig: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_AdvancedConfig")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_AdvancedConfig")
 fileprivate func _bjs_struct_lower_AdvancedConfig_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_AdvancedConfig_extern(_ objectId: Int32) -> Void {
@@ -10114,7 +10186,7 @@ fileprivate func _bjs_struct_lower_AdvancedConfig_extern(_ objectId: Int32) -> V
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_AdvancedConfig")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_AdvancedConfig")
 fileprivate func _bjs_struct_lift_AdvancedConfig_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_AdvancedConfig_extern() -> Int32 {
@@ -10154,7 +10226,7 @@ extension MeasurementConfig: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_MeasurementConfig")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_MeasurementConfig")
 fileprivate func _bjs_struct_lower_MeasurementConfig_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_MeasurementConfig_extern(_ objectId: Int32) -> Void {
@@ -10166,7 +10238,7 @@ fileprivate func _bjs_struct_lower_MeasurementConfig_extern(_ objectId: Int32) -
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_MeasurementConfig")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_MeasurementConfig")
 fileprivate func _bjs_struct_lift_MeasurementConfig_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_MeasurementConfig_extern() -> Int32 {
@@ -10200,7 +10272,7 @@ extension MathOperations: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_MathOperations")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_MathOperations")
 fileprivate func _bjs_struct_lower_MathOperations_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_MathOperations_extern(_ objectId: Int32) -> Void {
@@ -10212,7 +10284,7 @@ fileprivate func _bjs_struct_lower_MathOperations_extern(_ objectId: Int32) -> V
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_MathOperations")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_MathOperations")
 fileprivate func _bjs_struct_lift_MathOperations_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_MathOperations_extern() -> Int32 {
@@ -10223,9 +10295,9 @@ fileprivate func _bjs_struct_lift_MathOperations_extern() -> Int32 {
     return _bjs_struct_lift_MathOperations_extern()
 }
 
-@_expose(wasm, "bjs_MathOperations_init")
-@_cdecl("bjs_MathOperations_init")
-public func _bjs_MathOperations_init(_ baseValue: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_MathOperations_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_MathOperations_init")
+public func _bjs_20BridgeJSRuntimeTests_MathOperations_init(_ baseValue: Float64) -> Void {
     #if arch(wasm32)
     let baseValue = Double.bridgeJSLiftParameter(baseValue)
     let ret = MathOperations(baseValue: baseValue)
@@ -10235,9 +10307,9 @@ public func _bjs_MathOperations_init(_ baseValue: Float64) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_MathOperations_add")
-@_cdecl("bjs_MathOperations_add")
-public func _bjs_MathOperations_add(_ a: Float64, _ b: Float64) -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_MathOperations_add")
+@_cdecl("bjs_20BridgeJSRuntimeTests_MathOperations_add")
+public func _bjs_20BridgeJSRuntimeTests_MathOperations_add(_ a: Float64, _ b: Float64) -> Float64 {
     #if arch(wasm32)
     let b = Double.bridgeJSLiftParameter(b)
     let a = Double.bridgeJSLiftParameter(a)
@@ -10249,9 +10321,9 @@ public func _bjs_MathOperations_add(_ a: Float64, _ b: Float64) -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_MathOperations_multiply")
-@_cdecl("bjs_MathOperations_multiply")
-public func _bjs_MathOperations_multiply(_ a: Float64, _ b: Float64) -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_MathOperations_multiply")
+@_cdecl("bjs_20BridgeJSRuntimeTests_MathOperations_multiply")
+public func _bjs_20BridgeJSRuntimeTests_MathOperations_multiply(_ a: Float64, _ b: Float64) -> Float64 {
     #if arch(wasm32)
     let b = Double.bridgeJSLiftParameter(b)
     let a = Double.bridgeJSLiftParameter(a)
@@ -10263,9 +10335,9 @@ public func _bjs_MathOperations_multiply(_ a: Float64, _ b: Float64) -> Float64 
     #endif
 }
 
-@_expose(wasm, "bjs_MathOperations_static_subtract")
-@_cdecl("bjs_MathOperations_static_subtract")
-public func _bjs_MathOperations_static_subtract(_ a: Float64, _ b: Float64) -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_MathOperations_static_subtract")
+@_cdecl("bjs_20BridgeJSRuntimeTests_MathOperations_static_subtract")
+public func _bjs_20BridgeJSRuntimeTests_MathOperations_static_subtract(_ a: Float64, _ b: Float64) -> Float64 {
     #if arch(wasm32)
     let b = Double.bridgeJSLiftParameter(b)
     let a = Double.bridgeJSLiftParameter(a)
@@ -10301,7 +10373,7 @@ extension CopyableCart: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_CopyableCart")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_CopyableCart")
 fileprivate func _bjs_struct_lower_CopyableCart_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_CopyableCart_extern(_ objectId: Int32) -> Void {
@@ -10313,7 +10385,7 @@ fileprivate func _bjs_struct_lower_CopyableCart_extern(_ objectId: Int32) -> Voi
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_CopyableCart")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_CopyableCart")
 fileprivate func _bjs_struct_lift_CopyableCart_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_CopyableCart_extern() -> Int32 {
@@ -10324,9 +10396,9 @@ fileprivate func _bjs_struct_lift_CopyableCart_extern() -> Int32 {
     return _bjs_struct_lift_CopyableCart_extern()
 }
 
-@_expose(wasm, "bjs_CopyableCart_static_fromJSObject")
-@_cdecl("bjs_CopyableCart_static_fromJSObject")
-public func _bjs_CopyableCart_static_fromJSObject(_ object: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_CopyableCart_static_fromJSObject")
+@_cdecl("bjs_20BridgeJSRuntimeTests_CopyableCart_static_fromJSObject")
+public func _bjs_20BridgeJSRuntimeTests_CopyableCart_static_fromJSObject(_ object: Int32) -> Void {
     #if arch(wasm32)
     let object = JSObject.bridgeJSLiftParameter(object)
     let ret = CopyableCart.fromJSObject(_: object)
@@ -10361,7 +10433,7 @@ extension CopyableCartItem: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_CopyableCartItem")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_CopyableCartItem")
 fileprivate func _bjs_struct_lower_CopyableCartItem_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_CopyableCartItem_extern(_ objectId: Int32) -> Void {
@@ -10373,7 +10445,7 @@ fileprivate func _bjs_struct_lower_CopyableCartItem_extern(_ objectId: Int32) ->
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_CopyableCartItem")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_CopyableCartItem")
 fileprivate func _bjs_struct_lift_CopyableCartItem_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_CopyableCartItem_extern() -> Int32 {
@@ -10411,7 +10483,7 @@ extension CopyableNestedCart: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_CopyableNestedCart")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_CopyableNestedCart")
 fileprivate func _bjs_struct_lower_CopyableNestedCart_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_CopyableNestedCart_extern(_ objectId: Int32) -> Void {
@@ -10423,7 +10495,7 @@ fileprivate func _bjs_struct_lower_CopyableNestedCart_extern(_ objectId: Int32) 
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_CopyableNestedCart")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_CopyableNestedCart")
 fileprivate func _bjs_struct_lift_CopyableNestedCart_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_CopyableNestedCart_extern() -> Int32 {
@@ -10434,9 +10506,9 @@ fileprivate func _bjs_struct_lift_CopyableNestedCart_extern() -> Int32 {
     return _bjs_struct_lift_CopyableNestedCart_extern()
 }
 
-@_expose(wasm, "bjs_CopyableNestedCart_static_fromJSObject")
-@_cdecl("bjs_CopyableNestedCart_static_fromJSObject")
-public func _bjs_CopyableNestedCart_static_fromJSObject(_ object: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_CopyableNestedCart_static_fromJSObject")
+@_cdecl("bjs_20BridgeJSRuntimeTests_CopyableNestedCart_static_fromJSObject")
+public func _bjs_20BridgeJSRuntimeTests_CopyableNestedCart_static_fromJSObject(_ object: Int32) -> Void {
     #if arch(wasm32)
     let object = JSObject.bridgeJSLiftParameter(object)
     let ret = CopyableNestedCart.fromJSObject(_: object)
@@ -10471,7 +10543,7 @@ extension ConfigStruct: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_ConfigStruct")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_ConfigStruct")
 fileprivate func _bjs_struct_lower_ConfigStruct_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_ConfigStruct_extern(_ objectId: Int32) -> Void {
@@ -10483,7 +10555,7 @@ fileprivate func _bjs_struct_lower_ConfigStruct_extern(_ objectId: Int32) -> Voi
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_ConfigStruct")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_ConfigStruct")
 fileprivate func _bjs_struct_lift_ConfigStruct_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_ConfigStruct_extern() -> Int32 {
@@ -10494,9 +10566,9 @@ fileprivate func _bjs_struct_lift_ConfigStruct_extern() -> Int32 {
     return _bjs_struct_lift_ConfigStruct_extern()
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_defaultConfig_get")
-@_cdecl("bjs_ConfigStruct_static_defaultConfig_get")
-public func _bjs_ConfigStruct_static_defaultConfig_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ConfigStruct_static_defaultConfig_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ConfigStruct_static_defaultConfig_get")
+public func _bjs_20BridgeJSRuntimeTests_ConfigStruct_static_defaultConfig_get() -> Void {
     #if arch(wasm32)
     let ret = ConfigStruct.defaultConfig
     return ret.bridgeJSLowerReturn()
@@ -10505,9 +10577,9 @@ public func _bjs_ConfigStruct_static_defaultConfig_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_defaultConfig_set")
-@_cdecl("bjs_ConfigStruct_static_defaultConfig_set")
-public func _bjs_ConfigStruct_static_defaultConfig_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ConfigStruct_static_defaultConfig_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ConfigStruct_static_defaultConfig_set")
+public func _bjs_20BridgeJSRuntimeTests_ConfigStruct_static_defaultConfig_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     ConfigStruct.defaultConfig = value
@@ -10516,9 +10588,9 @@ public func _bjs_ConfigStruct_static_defaultConfig_set(_ valueBytes: Int32, _ va
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_maxRetries_get")
-@_cdecl("bjs_ConfigStruct_static_maxRetries_get")
-public func _bjs_ConfigStruct_static_maxRetries_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ConfigStruct_static_maxRetries_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ConfigStruct_static_maxRetries_get")
+public func _bjs_20BridgeJSRuntimeTests_ConfigStruct_static_maxRetries_get() -> Int32 {
     #if arch(wasm32)
     let ret = ConfigStruct.maxRetries
     return ret.bridgeJSLowerReturn()
@@ -10527,9 +10599,9 @@ public func _bjs_ConfigStruct_static_maxRetries_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_timeout_get")
-@_cdecl("bjs_ConfigStruct_static_timeout_get")
-public func _bjs_ConfigStruct_static_timeout_get() -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ConfigStruct_static_timeout_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ConfigStruct_static_timeout_get")
+public func _bjs_20BridgeJSRuntimeTests_ConfigStruct_static_timeout_get() -> Float64 {
     #if arch(wasm32)
     let ret = ConfigStruct.timeout
     return ret.bridgeJSLowerReturn()
@@ -10538,9 +10610,9 @@ public func _bjs_ConfigStruct_static_timeout_get() -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_timeout_set")
-@_cdecl("bjs_ConfigStruct_static_timeout_set")
-public func _bjs_ConfigStruct_static_timeout_set(_ value: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ConfigStruct_static_timeout_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ConfigStruct_static_timeout_set")
+public func _bjs_20BridgeJSRuntimeTests_ConfigStruct_static_timeout_set(_ value: Float64) -> Void {
     #if arch(wasm32)
     let value = Double.bridgeJSLiftParameter(value)
     ConfigStruct.timeout = value
@@ -10549,9 +10621,9 @@ public func _bjs_ConfigStruct_static_timeout_set(_ value: Float64) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_computedSetting_get")
-@_cdecl("bjs_ConfigStruct_static_computedSetting_get")
-public func _bjs_ConfigStruct_static_computedSetting_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ConfigStruct_static_computedSetting_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ConfigStruct_static_computedSetting_get")
+public func _bjs_20BridgeJSRuntimeTests_ConfigStruct_static_computedSetting_get() -> Void {
     #if arch(wasm32)
     let ret = ConfigStruct.computedSetting
     return ret.bridgeJSLowerReturn()
@@ -10585,7 +10657,7 @@ extension Vector2D: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Vector2D")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_Vector2D")
 fileprivate func _bjs_struct_lower_Vector2D_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Vector2D_extern(_ objectId: Int32) -> Void {
@@ -10597,7 +10669,7 @@ fileprivate func _bjs_struct_lower_Vector2D_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Vector2D")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_Vector2D")
 fileprivate func _bjs_struct_lift_Vector2D_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Vector2D_extern() -> Int32 {
@@ -10608,9 +10680,9 @@ fileprivate func _bjs_struct_lift_Vector2D_extern() -> Int32 {
     return _bjs_struct_lift_Vector2D_extern()
 }
 
-@_expose(wasm, "bjs_Vector2D_init")
-@_cdecl("bjs_Vector2D_init")
-public func _bjs_Vector2D_init(_ dx: Float64, _ dy: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Vector2D_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Vector2D_init")
+public func _bjs_20BridgeJSRuntimeTests_Vector2D_init(_ dx: Float64, _ dy: Float64) -> Void {
     #if arch(wasm32)
     let dy = Double.bridgeJSLiftParameter(dy)
     let dx = Double.bridgeJSLiftParameter(dx)
@@ -10621,9 +10693,9 @@ public func _bjs_Vector2D_init(_ dx: Float64, _ dy: Float64) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Vector2D_magnitude")
-@_cdecl("bjs_Vector2D_magnitude")
-public func _bjs_Vector2D_magnitude() -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Vector2D_magnitude")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Vector2D_magnitude")
+public func _bjs_20BridgeJSRuntimeTests_Vector2D_magnitude() -> Float64 {
     #if arch(wasm32)
     let _self = Vector2D.bridgeJSLiftParameter()
     let ret = _self.magnitude()
@@ -10633,9 +10705,9 @@ public func _bjs_Vector2D_magnitude() -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_Vector2D_scaled")
-@_cdecl("bjs_Vector2D_scaled")
-public func _bjs_Vector2D_scaled(_ factor: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Vector2D_scaled")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Vector2D_scaled")
+public func _bjs_20BridgeJSRuntimeTests_Vector2D_scaled(_ factor: Float64) -> Void {
     #if arch(wasm32)
     let factor = Double.bridgeJSLiftParameter(factor)
     let _self = Vector2D.bridgeJSLiftParameter()
@@ -10646,9 +10718,9 @@ public func _bjs_Vector2D_scaled(_ factor: Float64) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Vector2D_describe")
-@_cdecl("bjs_Vector2D_describe")
-public func _bjs_Vector2D_describe() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Vector2D_describe")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Vector2D_describe")
+public func _bjs_20BridgeJSRuntimeTests_Vector2D_describe() -> Void {
     #if arch(wasm32)
     let _self = Vector2D.bridgeJSLiftParameter()
     let ret = _self.describe()
@@ -10683,7 +10755,7 @@ extension JSObjectContainer: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_JSObjectContainer")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_JSObjectContainer")
 fileprivate func _bjs_struct_lower_JSObjectContainer_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_JSObjectContainer_extern(_ objectId: Int32) -> Void {
@@ -10695,7 +10767,7 @@ fileprivate func _bjs_struct_lower_JSObjectContainer_extern(_ objectId: Int32) -
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_JSObjectContainer")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_JSObjectContainer")
 fileprivate func _bjs_struct_lift_JSObjectContainer_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_JSObjectContainer_extern() -> Int32 {
@@ -10731,7 +10803,7 @@ extension FooContainer: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_FooContainer")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_FooContainer")
 fileprivate func _bjs_struct_lower_FooContainer_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_FooContainer_extern(_ objectId: Int32) -> Void {
@@ -10743,7 +10815,7 @@ fileprivate func _bjs_struct_lower_FooContainer_extern(_ objectId: Int32) -> Voi
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_FooContainer")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_FooContainer")
 fileprivate func _bjs_struct_lift_FooContainer_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_FooContainer_extern() -> Int32 {
@@ -10779,7 +10851,7 @@ extension ArrayMembers: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_ArrayMembers")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_ArrayMembers")
 fileprivate func _bjs_struct_lower_ArrayMembers_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_ArrayMembers_extern(_ objectId: Int32) -> Void {
@@ -10791,7 +10863,7 @@ fileprivate func _bjs_struct_lower_ArrayMembers_extern(_ objectId: Int32) -> Voi
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_ArrayMembers")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_ArrayMembers")
 fileprivate func _bjs_struct_lift_ArrayMembers_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_ArrayMembers_extern() -> Int32 {
@@ -10802,9 +10874,9 @@ fileprivate func _bjs_struct_lift_ArrayMembers_extern() -> Int32 {
     return _bjs_struct_lift_ArrayMembers_extern()
 }
 
-@_expose(wasm, "bjs_ArrayMembers_sumValues")
-@_cdecl("bjs_ArrayMembers_sumValues")
-public func _bjs_ArrayMembers_sumValues() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArrayMembers_sumValues")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArrayMembers_sumValues")
+public func _bjs_20BridgeJSRuntimeTests_ArrayMembers_sumValues() -> Int32 {
     #if arch(wasm32)
     let values = [Int].bridgeJSStackPop()
     let _self = ArrayMembers.bridgeJSLiftParameter()
@@ -10815,9 +10887,9 @@ public func _bjs_ArrayMembers_sumValues() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayMembers_firstString")
-@_cdecl("bjs_ArrayMembers_firstString")
-public func _bjs_ArrayMembers_firstString() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArrayMembers_firstString")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArrayMembers_firstString")
+public func _bjs_20BridgeJSRuntimeTests_ArrayMembers_firstString() -> Void {
     #if arch(wasm32)
     let values = [String].bridgeJSStackPop()
     let _self = ArrayMembers.bridgeJSLiftParameter()
@@ -10828,9 +10900,9 @@ public func _bjs_ArrayMembers_firstString() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayMembers_ownSumAsync")
-@_cdecl("bjs_ArrayMembers_ownSumAsync")
-public func _bjs_ArrayMembers_ownSumAsync() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArrayMembers_ownSumAsync")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArrayMembers_ownSumAsync")
+public func _bjs_20BridgeJSRuntimeTests_ArrayMembers_ownSumAsync() -> Int32 {
     #if arch(wasm32)
     let _self = ArrayMembers.bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_Si, reject: Promise_reject) {
@@ -10841,9 +10913,9 @@ public func _bjs_ArrayMembers_ownSumAsync() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayMembers_sumAsync")
-@_cdecl("bjs_ArrayMembers_sumAsync")
-public func _bjs_ArrayMembers_sumAsync() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArrayMembers_sumAsync")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArrayMembers_sumAsync")
+public func _bjs_20BridgeJSRuntimeTests_ArrayMembers_sumAsync() -> Int32 {
     #if arch(wasm32)
     let values = [Int].bridgeJSStackPop()
     let _self = ArrayMembers.bridgeJSLiftParameter()
@@ -10855,9 +10927,9 @@ public func _bjs_ArrayMembers_sumAsync() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_ArrayMembers_requireValues")
-@_cdecl("bjs_ArrayMembers_requireValues")
-public func _bjs_ArrayMembers_requireValues() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ArrayMembers_requireValues")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ArrayMembers_requireValues")
+public func _bjs_20BridgeJSRuntimeTests_ArrayMembers_requireValues() -> Void {
     #if arch(wasm32)
     let values = [Int].bridgeJSStackPop()
     let _self = ArrayMembers.bridgeJSLiftParameter()
@@ -10882,9 +10954,9 @@ public func _bjs_ArrayMembers_requireValues() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeTag")
-@_cdecl("bjs_makeTag")
-public func _bjs_makeTag(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeTag")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeTag")
+public func _bjs_20BridgeJSRuntimeTests_makeTag(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = makeTag(_: name)
@@ -10894,9 +10966,9 @@ public func _bjs_makeTag(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripPolygon")
-@_cdecl("bjs_roundTripPolygon")
-public func _bjs_roundTripPolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripPolygon")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripPolygon")
+public func _bjs_20BridgeJSRuntimeTests_roundTripPolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let polygon = Polygon.bridgeJSLiftParameter(polygon)
     let ret = roundTripPolygon(_: polygon)
@@ -10906,9 +10978,9 @@ public func _bjs_roundTripPolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_appendVertex")
-@_cdecl("bjs_appendVertex")
-public func _bjs_appendVertex(_ polygon: UnsafeMutableRawPointer, _ value: Float64) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_appendVertex")
+@_cdecl("bjs_20BridgeJSRuntimeTests_appendVertex")
+public func _bjs_20BridgeJSRuntimeTests_appendVertex(_ polygon: UnsafeMutableRawPointer, _ value: Float64) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = Double.bridgeJSLiftParameter(value)
     let polygon = Polygon.bridgeJSLiftParameter(polygon)
@@ -10919,9 +10991,9 @@ public func _bjs_appendVertex(_ polygon: UnsafeMutableRawPointer, _ value: Float
     #endif
 }
 
-@_expose(wasm, "bjs_optionalRoundTripPolygon")
-@_cdecl("bjs_optionalRoundTripPolygon")
-public func _bjs_optionalRoundTripPolygon(_ polygonIsSome: Int32, _ polygonValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_optionalRoundTripPolygon")
+@_cdecl("bjs_20BridgeJSRuntimeTests_optionalRoundTripPolygon")
+public func _bjs_20BridgeJSRuntimeTests_optionalRoundTripPolygon(_ polygonIsSome: Int32, _ polygonValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let polygon = Optional<Polygon>.bridgeJSLiftParameter(polygonIsSome, polygonValue)
     let ret = optionalRoundTripPolygon(_: polygon)
@@ -10931,9 +11003,9 @@ public func _bjs_optionalRoundTripPolygon(_ polygonIsSome: Int32, _ polygonValue
     #endif
 }
 
-@_expose(wasm, "bjs_polygonVertexCount")
-@_cdecl("bjs_polygonVertexCount")
-public func _bjs_polygonVertexCount(_ polygon: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_polygonVertexCount")
+@_cdecl("bjs_20BridgeJSRuntimeTests_polygonVertexCount")
+public func _bjs_20BridgeJSRuntimeTests_polygonVertexCount(_ polygon: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let polygon = Polygon.bridgeJSLiftParameter(polygon)
     let ret = polygonVertexCount(_: polygon)
@@ -10943,9 +11015,9 @@ public func _bjs_polygonVertexCount(_ polygon: UnsafeMutableRawPointer) -> Int32
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripPolygonArray")
-@_cdecl("bjs_roundTripPolygonArray")
-public func _bjs_roundTripPolygonArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripPolygonArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripPolygonArray")
+public func _bjs_20BridgeJSRuntimeTests_roundTripPolygonArray() -> Void {
     #if arch(wasm32)
     let polygons = [Polygon].bridgeJSStackPop()
     let ret = roundTripPolygonArray(_: polygons)
@@ -10955,9 +11027,9 @@ public func _bjs_roundTripPolygonArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_concatPolygons")
-@_cdecl("bjs_concatPolygons")
-public func _bjs_concatPolygons() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_concatPolygons")
+@_cdecl("bjs_20BridgeJSRuntimeTests_concatPolygons")
+public func _bjs_20BridgeJSRuntimeTests_concatPolygons() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let polygons = [Polygon].bridgeJSStackPop()
     let ret = concatPolygons(_: polygons)
@@ -10967,9 +11039,9 @@ public func _bjs_concatPolygons() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_validatePolygon")
-@_cdecl("bjs_validatePolygon")
-public func _bjs_validatePolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_validatePolygon")
+@_cdecl("bjs_20BridgeJSRuntimeTests_validatePolygon")
+public func _bjs_20BridgeJSRuntimeTests_validatePolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let polygon = Polygon.bridgeJSLiftParameter(polygon)
     do {
@@ -10993,9 +11065,9 @@ public func _bjs_validatePolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeMu
     #endif
 }
 
-@_expose(wasm, "bjs_splitPolygon")
-@_cdecl("bjs_splitPolygon")
-public func _bjs_splitPolygon(_ polygon: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_splitPolygon")
+@_cdecl("bjs_20BridgeJSRuntimeTests_splitPolygon")
+public func _bjs_20BridgeJSRuntimeTests_splitPolygon(_ polygon: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let polygon = Polygon.bridgeJSLiftParameter(polygon)
     let ret = splitPolygon(_: polygon)
@@ -11005,9 +11077,9 @@ public func _bjs_splitPolygon(_ polygon: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makePolygonInspector")
-@_cdecl("bjs_makePolygonInspector")
-public func _bjs_makePolygonInspector() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makePolygonInspector")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makePolygonInspector")
+public func _bjs_20BridgeJSRuntimeTests_makePolygonInspector() -> Int32 {
     #if arch(wasm32)
     let ret = makePolygonInspector()
     return JSTypedClosure(ret).bridgeJSLowerReturn()
@@ -11016,9 +11088,9 @@ public func _bjs_makePolygonInspector() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalPolygonArray")
-@_cdecl("bjs_roundTripOptionalPolygonArray")
-public func _bjs_roundTripOptionalPolygonArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalPolygonArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalPolygonArray")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalPolygonArray() -> Void {
     #if arch(wasm32)
     let polygons = [Optional<Polygon>].bridgeJSStackPop()
     let ret = roundTripOptionalPolygonArray(_: polygons)
@@ -11028,9 +11100,9 @@ public func _bjs_roundTripOptionalPolygonArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeTagHolder")
-@_cdecl("bjs_makeTagHolder")
-public func _bjs_makeTagHolder(_ nameBytes: Int32, _ nameLength: Int32, _ version: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeTagHolder")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeTagHolder")
+public func _bjs_20BridgeJSRuntimeTests_makeTagHolder(_ nameBytes: Int32, _ nameLength: Int32, _ version: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let version = Int.bridgeJSLiftParameter(version)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
@@ -11041,9 +11113,9 @@ public func _bjs_makeTagHolder(_ nameBytes: Int32, _ nameLength: Int32, _ versio
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripCoordinate")
-@_cdecl("bjs_roundTripCoordinate")
-public func _bjs_roundTripCoordinate() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripCoordinate")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripCoordinate")
+public func _bjs_20BridgeJSRuntimeTests_roundTripCoordinate() -> Void {
     #if arch(wasm32)
     let coordinate = Coordinate.bridgeJSLiftParameter()
     let ret = roundTripCoordinate(_: coordinate)
@@ -11053,9 +11125,9 @@ public func _bjs_roundTripCoordinate() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripPriority")
-@_cdecl("bjs_roundTripPriority")
-public func _bjs_roundTripPriority(_ priority: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripPriority")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripPriority")
+public func _bjs_20BridgeJSRuntimeTests_roundTripPriority(_ priority: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let priority = Priority.bridgeJSLiftParameter(priority)
     let ret = roundTripPriority(_: priority)
@@ -11065,9 +11137,9 @@ public func _bjs_roundTripPriority(_ priority: UnsafeMutableRawPointer) -> Unsaf
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripAlert")
-@_cdecl("bjs_roundTripAlert")
-public func _bjs_roundTripAlert(_ alert: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripAlert")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripAlert")
+public func _bjs_20BridgeJSRuntimeTests_roundTripAlert(_ alert: Int32) -> Int32 {
     #if arch(wasm32)
     let alert = Alert.bridgeJSLiftParameter(alert)
     let ret = roundTripAlert(_: alert)
@@ -11077,9 +11149,9 @@ public func _bjs_roundTripAlert(_ alert: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAlert")
-@_cdecl("bjs_makeAlert")
-public func _bjs_makeAlert(_ level: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAlert")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAlert")
+public func _bjs_20BridgeJSRuntimeTests_makeAlert(_ level: Int32) -> Int32 {
     #if arch(wasm32)
     let level = Severity.bridgeJSLiftParameter(level)
     let ret = makeAlert(_: level)
@@ -11089,9 +11161,9 @@ public func _bjs_makeAlert(_ level: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripShape")
-@_cdecl("bjs_roundTripShape")
-public func _bjs_roundTripShape(_ s: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripShape")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripShape")
+public func _bjs_20BridgeJSRuntimeTests_roundTripShape(_ s: Int32) -> Void {
     #if arch(wasm32)
     let s = Shape.bridgeJSLiftParameter(s)
     let ret = roundTripShape(_: s)
@@ -11101,9 +11173,9 @@ public func _bjs_roundTripShape(_ s: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeShapePolygon")
-@_cdecl("bjs_makeShapePolygon")
-public func _bjs_makeShapePolygon(_ polygon: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeShapePolygon")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeShapePolygon")
+public func _bjs_20BridgeJSRuntimeTests_makeShapePolygon(_ polygon: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let polygon = Polygon.bridgeJSLiftParameter(polygon)
     let ret = makeShapePolygon(_: polygon)
@@ -11113,9 +11185,9 @@ public func _bjs_makeShapePolygon(_ polygon: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeShapeEmpty")
-@_cdecl("bjs_makeShapeEmpty")
-public func _bjs_makeShapeEmpty() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeShapeEmpty")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeShapeEmpty")
+public func _bjs_20BridgeJSRuntimeTests_makeShapeEmpty() -> Void {
     #if arch(wasm32)
     let ret = makeShapeEmpty()
     return ret.bridgeJSLowerReturn()
@@ -11124,9 +11196,9 @@ public func _bjs_makeShapeEmpty() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUserId")
-@_cdecl("bjs_roundTripUserId")
-public func _bjs_roundTripUserId(_ id: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripUserId")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripUserId")
+public func _bjs_20BridgeJSRuntimeTests_roundTripUserId(_ id: Int32) -> Int32 {
     #if arch(wasm32)
     let id = UserId.bridgeJSLiftParameter(id)
     let ret = roundTripUserId(_: id)
@@ -11136,9 +11208,9 @@ public func _bjs_roundTripUserId(_ id: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalUserId")
-@_cdecl("bjs_roundTripOptionalUserId")
-public func _bjs_roundTripOptionalUserId(_ idIsSome: Int32, _ idValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalUserId")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalUserId")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalUserId(_ idIsSome: Int32, _ idValue: Int32) -> Void {
     #if arch(wasm32)
     let id = Optional<UserId>.bridgeJSLiftParameter(idIsSome, idValue)
     let ret = roundTripOptionalUserId(_: id)
@@ -11148,9 +11220,9 @@ public func _bjs_roundTripOptionalUserId(_ idIsSome: Int32, _ idValue: Int32) ->
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUserIdArray")
-@_cdecl("bjs_roundTripUserIdArray")
-public func _bjs_roundTripUserIdArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripUserIdArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripUserIdArray")
+public func _bjs_20BridgeJSRuntimeTests_roundTripUserIdArray() -> Void {
     #if arch(wasm32)
     let ids = [UserId].bridgeJSStackPop()
     let ret = roundTripUserIdArray(_: ids)
@@ -11160,9 +11232,9 @@ public func _bjs_roundTripUserIdArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripBoxed")
-@_cdecl("bjs_roundTripBoxed")
-public func _bjs_roundTripBoxed(_ boxedKind: Int32, _ boxedPayload1: Int32, _ boxedPayload2: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripBoxed")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripBoxed")
+public func _bjs_20BridgeJSRuntimeTests_roundTripBoxed(_ boxedKind: Int32, _ boxedPayload1: Int32, _ boxedPayload2: Float64) -> Void {
     #if arch(wasm32)
     let boxed = Boxed.bridgeJSLiftParameter(boxedKind, boxedPayload1, boxedPayload2)
     let ret = roundTripBoxed(_: boxed)
@@ -11172,9 +11244,9 @@ public func _bjs_roundTripBoxed(_ boxedKind: Int32, _ boxedPayload1: Int32, _ bo
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalBoxed")
-@_cdecl("bjs_roundTripOptionalBoxed")
-public func _bjs_roundTripOptionalBoxed(_ boxedIsSome: Int32, _ boxedKind: Int32, _ boxedPayload1: Int32, _ boxedPayload2: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalBoxed")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalBoxed")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalBoxed(_ boxedIsSome: Int32, _ boxedKind: Int32, _ boxedPayload1: Int32, _ boxedPayload2: Float64) -> Void {
     #if arch(wasm32)
     let boxed = Optional<Boxed>.bridgeJSLiftParameter(boxedIsSome, boxedKind, boxedPayload1, boxedPayload2)
     let ret = roundTripOptionalBoxed(_: boxed)
@@ -11184,9 +11256,9 @@ public func _bjs_roundTripOptionalBoxed(_ boxedIsSome: Int32, _ boxedKind: Int32
     #endif
 }
 
-@_expose(wasm, "bjs_awaitAsyncCallback")
-@_cdecl("bjs_awaitAsyncCallback")
-public func _bjs_awaitAsyncCallback(_ fetch: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_awaitAsyncCallback")
+@_cdecl("bjs_20BridgeJSRuntimeTests_awaitAsyncCallback")
+public func _bjs_20BridgeJSRuntimeTests_awaitAsyncCallback(_ fetch: Int32) -> Int32 {
     #if arch(wasm32)
     let fetch = _BJS_Closure_20BridgeJSRuntimeTestsYaKSS_SS.bridgeJSLift(fetch)
     return _bjs_makePromise(resolve: Promise_resolve_SS, reject: Promise_reject) { () async throws(JSException) -> String in
@@ -11197,9 +11269,9 @@ public func _bjs_awaitAsyncCallback(_ fetch: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAsyncParser")
-@_cdecl("bjs_makeAsyncParser")
-public func _bjs_makeAsyncParser() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAsyncParser")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAsyncParser")
+public func _bjs_20BridgeJSRuntimeTests_makeAsyncParser() -> Int32 {
     #if arch(wasm32)
     let ret = makeAsyncParser()
     return ret.bridgeJSLowerReturn()
@@ -11208,9 +11280,9 @@ public func _bjs_makeAsyncParser() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAsyncEcho")
-@_cdecl("bjs_makeAsyncEcho")
-public func _bjs_makeAsyncEcho() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAsyncEcho")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAsyncEcho")
+public func _bjs_20BridgeJSRuntimeTests_makeAsyncEcho() -> Int32 {
     #if arch(wasm32)
     let ret = makeAsyncEcho()
     return ret.bridgeJSLowerReturn()
@@ -11219,9 +11291,9 @@ public func _bjs_makeAsyncEcho() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAsyncRecorder")
-@_cdecl("bjs_makeAsyncRecorder")
-public func _bjs_makeAsyncRecorder() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAsyncRecorder")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAsyncRecorder")
+public func _bjs_20BridgeJSRuntimeTests_makeAsyncRecorder() -> Int32 {
     #if arch(wasm32)
     let ret = makeAsyncRecorder()
     return ret.bridgeJSLowerReturn()
@@ -11230,9 +11302,9 @@ public func _bjs_makeAsyncRecorder() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_lastRecordedValue")
-@_cdecl("bjs_lastRecordedValue")
-public func _bjs_lastRecordedValue() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_lastRecordedValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_lastRecordedValue")
+public func _bjs_20BridgeJSRuntimeTests_lastRecordedValue() -> Void {
     #if arch(wasm32)
     let ret = lastRecordedValue()
     return ret.bridgeJSLowerReturn()
@@ -11241,9 +11313,9 @@ public func _bjs_lastRecordedValue() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAsyncPayloadLoader")
-@_cdecl("bjs_makeAsyncPayloadLoader")
-public func _bjs_makeAsyncPayloadLoader() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAsyncPayloadLoader")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAsyncPayloadLoader")
+public func _bjs_20BridgeJSRuntimeTests_makeAsyncPayloadLoader() -> Int32 {
     #if arch(wasm32)
     let ret = makeAsyncPayloadLoader()
     return ret.bridgeJSLowerReturn()
@@ -11252,9 +11324,9 @@ public func _bjs_makeAsyncPayloadLoader() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_awaitPayloadCallback")
-@_cdecl("bjs_awaitPayloadCallback")
-public func _bjs_awaitPayloadCallback(_ load: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_awaitPayloadCallback")
+@_cdecl("bjs_20BridgeJSRuntimeTests_awaitPayloadCallback")
+public func _bjs_20BridgeJSRuntimeTests_awaitPayloadCallback(_ load: Int32) -> Int32 {
     #if arch(wasm32)
     let load = _BJS_Closure_20BridgeJSRuntimeTestsYaKSb_18AsyncPayloadResultO.bridgeJSLift(load)
     return _bjs_makePromise(resolve: Promise_resolve_SS, reject: Promise_reject) { () async throws(JSException) -> String in
@@ -11265,9 +11337,9 @@ public func _bjs_awaitPayloadCallback(_ load: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAsyncPointMaker")
-@_cdecl("bjs_makeAsyncPointMaker")
-public func _bjs_makeAsyncPointMaker() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAsyncPointMaker")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAsyncPointMaker")
+public func _bjs_20BridgeJSRuntimeTests_makeAsyncPointMaker() -> Int32 {
     #if arch(wasm32)
     let ret = makeAsyncPointMaker()
     return ret.bridgeJSLowerReturn()
@@ -11276,9 +11348,9 @@ public func _bjs_makeAsyncPointMaker() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAsyncArraySum")
-@_cdecl("bjs_makeAsyncArraySum")
-public func _bjs_makeAsyncArraySum() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAsyncArraySum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAsyncArraySum")
+public func _bjs_20BridgeJSRuntimeTests_makeAsyncArraySum() -> Int32 {
     #if arch(wasm32)
     let ret = makeAsyncArraySum()
     return ret.bridgeJSLowerReturn()
@@ -11287,9 +11359,9 @@ public func _bjs_makeAsyncArraySum() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_awaitArraySum")
-@_cdecl("bjs_awaitArraySum")
-public func _bjs_awaitArraySum(_ sum: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_awaitArraySum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_awaitArraySum")
+public func _bjs_20BridgeJSRuntimeTests_awaitArraySum(_ sum: Int32) -> Int32 {
     #if arch(wasm32)
     let sum = _BJS_Closure_20BridgeJSRuntimeTestsYaSaSi_Si.bridgeJSLift(sum)
     return _bjs_makePromise(resolve: Promise_resolve_Si, reject: Promise_reject) {
@@ -11300,9 +11372,9 @@ public func _bjs_awaitArraySum(_ sum: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeThrowingParser")
-@_cdecl("bjs_makeThrowingParser")
-public func _bjs_makeThrowingParser() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeThrowingParser")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeThrowingParser")
+public func _bjs_20BridgeJSRuntimeTests_makeThrowingParser() -> Int32 {
     #if arch(wasm32)
     let ret = makeThrowingParser()
     return ret.bridgeJSLowerReturn()
@@ -11311,9 +11383,9 @@ public func _bjs_makeThrowingParser() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_runValidator")
-@_cdecl("bjs_runValidator")
-public func _bjs_runValidator(_ validate: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_runValidator")
+@_cdecl("bjs_20BridgeJSRuntimeTests_runValidator")
+public func _bjs_20BridgeJSRuntimeTests_runValidator(_ validate: Int32) -> Int32 {
     #if arch(wasm32)
     let validate = _BJS_Closure_20BridgeJSRuntimeTestsKSS_Sb.bridgeJSLift(validate)
     do {
@@ -11337,9 +11409,9 @@ public func _bjs_runValidator(_ validate: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripVoid")
-@_cdecl("bjs_roundTripVoid")
-public func _bjs_roundTripVoid() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripVoid")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripVoid")
+public func _bjs_20BridgeJSRuntimeTests_roundTripVoid() -> Void {
     #if arch(wasm32)
     roundTripVoid()
     #else
@@ -11347,9 +11419,9 @@ public func _bjs_roundTripVoid() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripFloat")
-@_cdecl("bjs_roundTripFloat")
-public func _bjs_roundTripFloat(_ v: Float32) -> Float32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripFloat")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripFloat")
+public func _bjs_20BridgeJSRuntimeTests_roundTripFloat(_ v: Float32) -> Float32 {
     #if arch(wasm32)
     let v = Float.bridgeJSLiftParameter(v)
     let ret = roundTripFloat(v: v)
@@ -11359,9 +11431,9 @@ public func _bjs_roundTripFloat(_ v: Float32) -> Float32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripDouble")
-@_cdecl("bjs_roundTripDouble")
-public func _bjs_roundTripDouble(_ v: Float64) -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripDouble")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripDouble")
+public func _bjs_20BridgeJSRuntimeTests_roundTripDouble(_ v: Float64) -> Float64 {
     #if arch(wasm32)
     let v = Double.bridgeJSLiftParameter(v)
     let ret = roundTripDouble(v: v)
@@ -11371,9 +11443,9 @@ public func _bjs_roundTripDouble(_ v: Float64) -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripBool")
-@_cdecl("bjs_roundTripBool")
-public func _bjs_roundTripBool(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripBool")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripBool")
+public func _bjs_20BridgeJSRuntimeTests_roundTripBool(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Bool.bridgeJSLiftParameter(v)
     let ret = roundTripBool(v: v)
@@ -11383,9 +11455,9 @@ public func _bjs_roundTripBool(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripString")
-@_cdecl("bjs_roundTripString")
-public func _bjs_roundTripString(_ vBytes: Int32, _ vLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripString")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripString")
+public func _bjs_20BridgeJSRuntimeTests_roundTripString(_ vBytes: Int32, _ vLength: Int32) -> Void {
     #if arch(wasm32)
     let v = String.bridgeJSLiftParameter(vBytes, vLength)
     let ret = roundTripString(v: v)
@@ -11395,9 +11467,9 @@ public func _bjs_roundTripString(_ vBytes: Int32, _ vLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_describeReservedWordParameters")
-@_cdecl("bjs_describeReservedWordParameters")
-public func _bjs_describeReservedWordParameters(_ `extension`: Int32, _ `break`: Float64, _ function: Int32, _ inBytes: Int32, _ inLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_describeReservedWordParameters")
+@_cdecl("bjs_20BridgeJSRuntimeTests_describeReservedWordParameters")
+public func _bjs_20BridgeJSRuntimeTests_describeReservedWordParameters(_ `extension`: Int32, _ `break`: Float64, _ function: Int32, _ inBytes: Int32, _ inLength: Int32) -> Void {
     #if arch(wasm32)
     let `in` = String.bridgeJSLiftParameter(inBytes, inLength)
     let function = Bool.bridgeJSLiftParameter(function)
@@ -11410,9 +11482,9 @@ public func _bjs_describeReservedWordParameters(_ `extension`: Int32, _ `break`:
     #endif
 }
 
-@_expose(wasm, "bjs_describeBacktickedParameter")
-@_cdecl("bjs_describeBacktickedParameter")
-public func _bjs_describeBacktickedParameter(_ inBytes: Int32, _ inLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_describeBacktickedParameter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_describeBacktickedParameter")
+public func _bjs_20BridgeJSRuntimeTests_describeBacktickedParameter(_ inBytes: Int32, _ inLength: Int32) -> Void {
     #if arch(wasm32)
     let `in` = String.bridgeJSLiftParameter(inBytes, inLength)
     let ret = describeBacktickedParameter(_: `in`)
@@ -11422,9 +11494,9 @@ public func _bjs_describeBacktickedParameter(_ inBytes: Int32, _ inLength: Int32
     #endif
 }
 
-@_expose(wasm, "bjs_describeCollidingParameters")
-@_cdecl("bjs_describeCollidingParameters")
-public func _bjs_describeCollidingParameters(_ `in`: Int32, _ _in: Int32, _ instance: Int32, _ swiftBytes: Int32, _ swiftLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_describeCollidingParameters")
+@_cdecl("bjs_20BridgeJSRuntimeTests_describeCollidingParameters")
+public func _bjs_20BridgeJSRuntimeTests_describeCollidingParameters(_ `in`: Int32, _ _in: Int32, _ instance: Int32, _ swiftBytes: Int32, _ swiftLength: Int32) -> Void {
     #if arch(wasm32)
     let swift = String.bridgeJSLiftParameter(swiftBytes, swiftLength)
     let instance = Int.bridgeJSLiftParameter(instance)
@@ -11437,9 +11509,9 @@ public func _bjs_describeCollidingParameters(_ `in`: Int32, _ _in: Int32, _ inst
     #endif
 }
 
-@_expose(wasm, "bjs_describeWithReservedWordDescriber")
-@_cdecl("bjs_describeWithReservedWordDescriber")
-public func _bjs_describeWithReservedWordDescriber(_ describer: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_describeWithReservedWordDescriber")
+@_cdecl("bjs_20BridgeJSRuntimeTests_describeWithReservedWordDescriber")
+public func _bjs_20BridgeJSRuntimeTests_describeWithReservedWordDescriber(_ describer: Int32) -> Void {
     #if arch(wasm32)
     let describer = AnyReservedWordDescriber.bridgeJSLiftParameter(describer)
     let ret = describeWithReservedWordDescriber(_: describer)
@@ -11449,9 +11521,9 @@ public func _bjs_describeWithReservedWordDescriber(_ describer: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripSwiftHeapObject")
-@_cdecl("bjs_roundTripSwiftHeapObject")
-public func _bjs_roundTripSwiftHeapObject(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripSwiftHeapObject")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripSwiftHeapObject")
+public func _bjs_20BridgeJSRuntimeTests_roundTripSwiftHeapObject(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let v = Greeter.bridgeJSLiftParameter(v)
     let ret = roundTripSwiftHeapObject(v: v)
@@ -11461,9 +11533,9 @@ public func _bjs_roundTripSwiftHeapObject(_ v: UnsafeMutableRawPointer) -> Unsaf
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUnsafeRawPointer")
-@_cdecl("bjs_roundTripUnsafeRawPointer")
-public func _bjs_roundTripUnsafeRawPointer(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripUnsafeRawPointer")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripUnsafeRawPointer")
+public func _bjs_20BridgeJSRuntimeTests_roundTripUnsafeRawPointer(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let v = UnsafeRawPointer.bridgeJSLiftParameter(v)
     let ret = roundTripUnsafeRawPointer(v: v)
@@ -11473,9 +11545,9 @@ public func _bjs_roundTripUnsafeRawPointer(_ v: UnsafeMutableRawPointer) -> Unsa
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUnsafeMutableRawPointer")
-@_cdecl("bjs_roundTripUnsafeMutableRawPointer")
-public func _bjs_roundTripUnsafeMutableRawPointer(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripUnsafeMutableRawPointer")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripUnsafeMutableRawPointer")
+public func _bjs_20BridgeJSRuntimeTests_roundTripUnsafeMutableRawPointer(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let v = UnsafeMutableRawPointer.bridgeJSLiftParameter(v)
     let ret = roundTripUnsafeMutableRawPointer(v: v)
@@ -11485,9 +11557,9 @@ public func _bjs_roundTripUnsafeMutableRawPointer(_ v: UnsafeMutableRawPointer) 
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOpaquePointer")
-@_cdecl("bjs_roundTripOpaquePointer")
-public func _bjs_roundTripOpaquePointer(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOpaquePointer")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOpaquePointer")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOpaquePointer(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let v = OpaquePointer.bridgeJSLiftParameter(v)
     let ret = roundTripOpaquePointer(v: v)
@@ -11497,9 +11569,9 @@ public func _bjs_roundTripOpaquePointer(_ v: UnsafeMutableRawPointer) -> UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUnsafePointer")
-@_cdecl("bjs_roundTripUnsafePointer")
-public func _bjs_roundTripUnsafePointer(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripUnsafePointer")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripUnsafePointer")
+public func _bjs_20BridgeJSRuntimeTests_roundTripUnsafePointer(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let v = UnsafePointer<UInt8>.bridgeJSLiftParameter(v)
     let ret = roundTripUnsafePointer(v: v)
@@ -11509,9 +11581,9 @@ public func _bjs_roundTripUnsafePointer(_ v: UnsafeMutableRawPointer) -> UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUnsafeMutablePointer")
-@_cdecl("bjs_roundTripUnsafeMutablePointer")
-public func _bjs_roundTripUnsafeMutablePointer(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripUnsafeMutablePointer")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripUnsafeMutablePointer")
+public func _bjs_20BridgeJSRuntimeTests_roundTripUnsafeMutablePointer(_ v: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let v = UnsafeMutablePointer<UInt8>.bridgeJSLiftParameter(v)
     let ret = roundTripUnsafeMutablePointer(v: v)
@@ -11521,9 +11593,9 @@ public func _bjs_roundTripUnsafeMutablePointer(_ v: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripJSObject")
-@_cdecl("bjs_roundTripJSObject")
-public func _bjs_roundTripJSObject(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripJSObject")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripJSObject")
+public func _bjs_20BridgeJSRuntimeTests_roundTripJSObject(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = JSObject.bridgeJSLiftParameter(v)
     let ret = roundTripJSObject(v: v)
@@ -11533,9 +11605,9 @@ public func _bjs_roundTripJSObject(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripDictionaryExport")
-@_cdecl("bjs_roundTripDictionaryExport")
-public func _bjs_roundTripDictionaryExport() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripDictionaryExport")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripDictionaryExport")
+public func _bjs_20BridgeJSRuntimeTests_roundTripDictionaryExport() -> Void {
     #if arch(wasm32)
     let v = [String: Int].bridgeJSLiftParameter()
     let ret = roundTripDictionaryExport(v: v)
@@ -11545,9 +11617,9 @@ public func _bjs_roundTripDictionaryExport() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalDictionaryExport")
-@_cdecl("bjs_roundTripOptionalDictionaryExport")
-public func _bjs_roundTripOptionalDictionaryExport() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalDictionaryExport")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalDictionaryExport")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalDictionaryExport() -> Void {
     #if arch(wasm32)
     let v = Optional<[String: String]>.bridgeJSLiftParameter()
     let ret = roundTripOptionalDictionaryExport(v: v)
@@ -11557,9 +11629,9 @@ public func _bjs_roundTripOptionalDictionaryExport() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripJSValue")
-@_cdecl("bjs_roundTripJSValue")
-public func _bjs_roundTripJSValue(_ vKind: Int32, _ vPayload1: Int32, _ vPayload2: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripJSValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripJSValue")
+public func _bjs_20BridgeJSRuntimeTests_roundTripJSValue(_ vKind: Int32, _ vPayload1: Int32, _ vPayload2: Float64) -> Void {
     #if arch(wasm32)
     let v = JSValue.bridgeJSLiftParameter(vKind, vPayload1, vPayload2)
     let ret = roundTripJSValue(v: v)
@@ -11569,9 +11641,9 @@ public func _bjs_roundTripJSValue(_ vKind: Int32, _ vPayload1: Int32, _ vPayload
     #endif
 }
 
-@_expose(wasm, "bjs_makeJSValueString")
-@_cdecl("bjs_makeJSValueString")
-public func _bjs_makeJSValueString() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeJSValueString")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeJSValueString")
+public func _bjs_20BridgeJSRuntimeTests_makeJSValueString() -> Void {
     #if arch(wasm32)
     let ret = makeJSValueString()
     return ret.bridgeJSLowerReturn()
@@ -11580,9 +11652,9 @@ public func _bjs_makeJSValueString() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeJSValueObject")
-@_cdecl("bjs_makeJSValueObject")
-public func _bjs_makeJSValueObject() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeJSValueObject")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeJSValueObject")
+public func _bjs_20BridgeJSRuntimeTests_makeJSValueObject() -> Void {
     #if arch(wasm32)
     let ret = makeJSValueObject()
     return ret.bridgeJSLowerReturn()
@@ -11591,9 +11663,9 @@ public func _bjs_makeJSValueObject() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalJSValue")
-@_cdecl("bjs_roundTripOptionalJSValue")
-public func _bjs_roundTripOptionalJSValue(_ vIsSome: Int32, _ vKind: Int32, _ vPayload1: Int32, _ vPayload2: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValue")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValue(_ vIsSome: Int32, _ vKind: Int32, _ vPayload1: Int32, _ vPayload2: Float64) -> Void {
     #if arch(wasm32)
     let v = Optional<JSValue>.bridgeJSLiftParameter(vIsSome, vKind, vPayload1, vPayload2)
     let ret = roundTripOptionalJSValue(v: v)
@@ -11603,9 +11675,9 @@ public func _bjs_roundTripOptionalJSValue(_ vIsSome: Int32, _ vKind: Int32, _ vP
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalJSValueArray")
-@_cdecl("bjs_roundTripOptionalJSValueArray")
-public func _bjs_roundTripOptionalJSValueArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValueArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValueArray")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValueArray() -> Void {
     #if arch(wasm32)
     let v = Optional<[JSValue]>.bridgeJSLiftParameter()
     let ret = roundTripOptionalJSValueArray(v: v)
@@ -11615,9 +11687,9 @@ public func _bjs_roundTripOptionalJSValueArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeImportedFoo")
-@_cdecl("bjs_makeImportedFoo")
-public func _bjs_makeImportedFoo(_ valueBytes: Int32, _ valueLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeImportedFoo")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeImportedFoo")
+public func _bjs_20BridgeJSRuntimeTests_makeImportedFoo(_ valueBytes: Int32, _ valueLength: Int32) -> Int32 {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     do {
@@ -11641,9 +11713,9 @@ public func _bjs_makeImportedFoo(_ valueBytes: Int32, _ valueLength: Int32) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalImportedClass")
-@_cdecl("bjs_roundTripOptionalImportedClass")
-public func _bjs_roundTripOptionalImportedClass(_ vIsSome: Int32, _ vValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalImportedClass")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalImportedClass")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalImportedClass(_ vIsSome: Int32, _ vValue: Int32) -> Void {
     #if arch(wasm32)
     let v = Optional<Foo>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = roundTripOptionalImportedClass(v: v)
@@ -11653,9 +11725,9 @@ public func _bjs_roundTripOptionalImportedClass(_ vIsSome: Int32, _ vValue: Int3
     #endif
 }
 
-@_expose(wasm, "bjs_throwsSwiftError")
-@_cdecl("bjs_throwsSwiftError")
-public func _bjs_throwsSwiftError(_ shouldThrow: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwsSwiftError")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwsSwiftError")
+public func _bjs_20BridgeJSRuntimeTests_throwsSwiftError(_ shouldThrow: Int32) -> Void {
     #if arch(wasm32)
     let shouldThrow = Bool.bridgeJSLiftParameter(shouldThrow)
     do {
@@ -11678,9 +11750,9 @@ public func _bjs_throwsSwiftError(_ shouldThrow: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_throwsWithIntResult")
-@_cdecl("bjs_throwsWithIntResult")
-public func _bjs_throwsWithIntResult() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwsWithIntResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwsWithIntResult")
+public func _bjs_20BridgeJSRuntimeTests_throwsWithIntResult() -> Int32 {
     #if arch(wasm32)
     do {
         let ret = try throwsWithIntResult()
@@ -11703,9 +11775,9 @@ public func _bjs_throwsWithIntResult() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_throwsWithStringResult")
-@_cdecl("bjs_throwsWithStringResult")
-public func _bjs_throwsWithStringResult() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwsWithStringResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwsWithStringResult")
+public func _bjs_20BridgeJSRuntimeTests_throwsWithStringResult() -> Void {
     #if arch(wasm32)
     do {
         let ret = try throwsWithStringResult()
@@ -11728,9 +11800,9 @@ public func _bjs_throwsWithStringResult() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_throwsWithBoolResult")
-@_cdecl("bjs_throwsWithBoolResult")
-public func _bjs_throwsWithBoolResult() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwsWithBoolResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwsWithBoolResult")
+public func _bjs_20BridgeJSRuntimeTests_throwsWithBoolResult() -> Int32 {
     #if arch(wasm32)
     do {
         let ret = try throwsWithBoolResult()
@@ -11753,9 +11825,9 @@ public func _bjs_throwsWithBoolResult() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_throwsWithFloatResult")
-@_cdecl("bjs_throwsWithFloatResult")
-public func _bjs_throwsWithFloatResult() -> Float32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwsWithFloatResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwsWithFloatResult")
+public func _bjs_20BridgeJSRuntimeTests_throwsWithFloatResult() -> Float32 {
     #if arch(wasm32)
     do {
         let ret = try throwsWithFloatResult()
@@ -11778,9 +11850,9 @@ public func _bjs_throwsWithFloatResult() -> Float32 {
     #endif
 }
 
-@_expose(wasm, "bjs_throwsWithDoubleResult")
-@_cdecl("bjs_throwsWithDoubleResult")
-public func _bjs_throwsWithDoubleResult() -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwsWithDoubleResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwsWithDoubleResult")
+public func _bjs_20BridgeJSRuntimeTests_throwsWithDoubleResult() -> Float64 {
     #if arch(wasm32)
     do {
         let ret = try throwsWithDoubleResult()
@@ -11803,9 +11875,9 @@ public func _bjs_throwsWithDoubleResult() -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_throwsWithSwiftHeapObjectResult")
-@_cdecl("bjs_throwsWithSwiftHeapObjectResult")
-public func _bjs_throwsWithSwiftHeapObjectResult() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwsWithSwiftHeapObjectResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwsWithSwiftHeapObjectResult")
+public func _bjs_20BridgeJSRuntimeTests_throwsWithSwiftHeapObjectResult() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     do {
         let ret = try throwsWithSwiftHeapObjectResult()
@@ -11828,9 +11900,9 @@ public func _bjs_throwsWithSwiftHeapObjectResult() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_throwsWithJSObjectResult")
-@_cdecl("bjs_throwsWithJSObjectResult")
-public func _bjs_throwsWithJSObjectResult() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwsWithJSObjectResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwsWithJSObjectResult")
+public func _bjs_20BridgeJSRuntimeTests_throwsWithJSObjectResult() -> Int32 {
     #if arch(wasm32)
     do {
         let ret = try throwsWithJSObjectResult()
@@ -11853,9 +11925,9 @@ public func _bjs_throwsWithJSObjectResult() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_throwsBeforeJSObjectResult")
-@_cdecl("bjs_throwsBeforeJSObjectResult")
-public func _bjs_throwsBeforeJSObjectResult() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwsBeforeJSObjectResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwsBeforeJSObjectResult")
+public func _bjs_20BridgeJSRuntimeTests_throwsBeforeJSObjectResult() -> Int32 {
     #if arch(wasm32)
     do {
         let ret = try throwsBeforeJSObjectResult()
@@ -11878,9 +11950,9 @@ public func _bjs_throwsBeforeJSObjectResult() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_throwsBeforeProtocolResult")
-@_cdecl("bjs_throwsBeforeProtocolResult")
-public func _bjs_throwsBeforeProtocolResult() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwsBeforeProtocolResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwsBeforeProtocolResult")
+public func _bjs_20BridgeJSRuntimeTests_throwsBeforeProtocolResult() -> Int32 {
     #if arch(wasm32)
     do {
         let ret = _bridgeJSUnwrapProtocolExportable(try throwsBeforeProtocolResult(), "DataProcessor")
@@ -11903,9 +11975,9 @@ public func _bjs_throwsBeforeProtocolResult() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_zeroArgAsyncThrows")
-@_cdecl("bjs_zeroArgAsyncThrows")
-public func _bjs_zeroArgAsyncThrows() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_zeroArgAsyncThrows")
+@_cdecl("bjs_20BridgeJSRuntimeTests_zeroArgAsyncThrows")
+public func _bjs_20BridgeJSRuntimeTests_zeroArgAsyncThrows() -> Int32 {
     #if arch(wasm32)
     let __bjs_capture = 0
     return _bjs_makePromise(resolve: Promise_resolve_SS, reject: Promise_reject) { [__bjs_capture] () async throws(JSException) -> String in
@@ -11917,9 +11989,9 @@ public func _bjs_zeroArgAsyncThrows() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripVoid")
-@_cdecl("bjs_asyncRoundTripVoid")
-public func _bjs_asyncRoundTripVoid() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripVoid")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripVoid")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripVoid() -> Int32 {
     #if arch(wasm32)
     return _bjs_makePromise(resolve: Promise_resolve_y, reject: Promise_reject) {
         await asyncRoundTripVoid()
@@ -11929,9 +12001,9 @@ public func _bjs_asyncRoundTripVoid() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripInt")
-@_cdecl("bjs_asyncRoundTripInt")
-public func _bjs_asyncRoundTripInt(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripInt")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripInt")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripInt(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Int.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_Si, reject: Promise_reject) {
@@ -11942,9 +12014,9 @@ public func _bjs_asyncRoundTripInt(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripFloat")
-@_cdecl("bjs_asyncRoundTripFloat")
-public func _bjs_asyncRoundTripFloat(_ v: Float32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripFloat")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripFloat")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripFloat(_ v: Float32) -> Int32 {
     #if arch(wasm32)
     let v = Float.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_Sf, reject: Promise_reject) {
@@ -11955,9 +12027,9 @@ public func _bjs_asyncRoundTripFloat(_ v: Float32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripDouble")
-@_cdecl("bjs_asyncRoundTripDouble")
-public func _bjs_asyncRoundTripDouble(_ v: Float64) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripDouble")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripDouble")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripDouble(_ v: Float64) -> Int32 {
     #if arch(wasm32)
     let v = Double.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_Sd, reject: Promise_reject) {
@@ -11968,9 +12040,9 @@ public func _bjs_asyncRoundTripDouble(_ v: Float64) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripBool")
-@_cdecl("bjs_asyncRoundTripBool")
-public func _bjs_asyncRoundTripBool(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripBool")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripBool")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripBool(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Bool.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_Sb, reject: Promise_reject) {
@@ -11981,9 +12053,9 @@ public func _bjs_asyncRoundTripBool(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripString")
-@_cdecl("bjs_asyncRoundTripString")
-public func _bjs_asyncRoundTripString(_ vBytes: Int32, _ vLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripString")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripString")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripString(_ vBytes: Int32, _ vLength: Int32) -> Int32 {
     #if arch(wasm32)
     let v = String.bridgeJSLiftParameter(vBytes, vLength)
     return _bjs_makePromise(resolve: Promise_resolve_SS, reject: Promise_reject) {
@@ -11994,9 +12066,9 @@ public func _bjs_asyncRoundTripString(_ vBytes: Int32, _ vLength: Int32) -> Int3
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripSwiftHeapObject")
-@_cdecl("bjs_asyncRoundTripSwiftHeapObject")
-public func _bjs_asyncRoundTripSwiftHeapObject(_ v: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripSwiftHeapObject")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripSwiftHeapObject")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripSwiftHeapObject(_ v: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let v = Greeter.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_7GreeterC, reject: Promise_reject) {
@@ -12007,9 +12079,9 @@ public func _bjs_asyncRoundTripSwiftHeapObject(_ v: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripJSObject")
-@_cdecl("bjs_asyncRoundTripJSObject")
-public func _bjs_asyncRoundTripJSObject(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripJSObject")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripJSObject")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripJSObject(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = JSObject.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_8JSObjectC, reject: Promise_reject) {
@@ -12020,9 +12092,9 @@ public func _bjs_asyncRoundTripJSObject(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_takeGreeter")
-@_cdecl("bjs_takeGreeter")
-public func _bjs_takeGreeter(_ g: UnsafeMutableRawPointer, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_takeGreeter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_takeGreeter")
+public func _bjs_20BridgeJSRuntimeTests_takeGreeter(_ g: UnsafeMutableRawPointer, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let g = Greeter.bridgeJSLiftParameter(g)
@@ -12032,9 +12104,9 @@ public func _bjs_takeGreeter(_ g: UnsafeMutableRawPointer, _ nameBytes: Int32, _
     #endif
 }
 
-@_expose(wasm, "bjs_createCalculator")
-@_cdecl("bjs_createCalculator")
-public func _bjs_createCalculator() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_createCalculator")
+@_cdecl("bjs_20BridgeJSRuntimeTests_createCalculator")
+public func _bjs_20BridgeJSRuntimeTests_createCalculator() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = createCalculator()
     return ret.bridgeJSLowerReturn()
@@ -12043,9 +12115,9 @@ public func _bjs_createCalculator() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_useCalculator")
-@_cdecl("bjs_useCalculator")
-public func _bjs_useCalculator(_ calc: UnsafeMutableRawPointer, _ x: Int32, _ y: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_useCalculator")
+@_cdecl("bjs_20BridgeJSRuntimeTests_useCalculator")
+public func _bjs_20BridgeJSRuntimeTests_useCalculator(_ calc: UnsafeMutableRawPointer, _ x: Int32, _ y: Int32) -> Int32 {
     #if arch(wasm32)
     let y = Int.bridgeJSLiftParameter(y)
     let x = Int.bridgeJSLiftParameter(x)
@@ -12057,9 +12129,9 @@ public func _bjs_useCalculator(_ calc: UnsafeMutableRawPointer, _ x: Int32, _ y:
     #endif
 }
 
-@_expose(wasm, "bjs_testGreeterToJSValue")
-@_cdecl("bjs_testGreeterToJSValue")
-public func _bjs_testGreeterToJSValue() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_testGreeterToJSValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_testGreeterToJSValue")
+public func _bjs_20BridgeJSRuntimeTests_testGreeterToJSValue() -> Int32 {
     #if arch(wasm32)
     let ret = testGreeterToJSValue()
     return ret.bridgeJSLowerReturn()
@@ -12068,9 +12140,9 @@ public func _bjs_testGreeterToJSValue() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_testCalculatorToJSValue")
-@_cdecl("bjs_testCalculatorToJSValue")
-public func _bjs_testCalculatorToJSValue() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_testCalculatorToJSValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_testCalculatorToJSValue")
+public func _bjs_20BridgeJSRuntimeTests_testCalculatorToJSValue() -> Int32 {
     #if arch(wasm32)
     let ret = testCalculatorToJSValue()
     return ret.bridgeJSLowerReturn()
@@ -12079,9 +12151,9 @@ public func _bjs_testCalculatorToJSValue() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_testSwiftClassAsJSValue")
-@_cdecl("bjs_testSwiftClassAsJSValue")
-public func _bjs_testSwiftClassAsJSValue(_ greeter: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_testSwiftClassAsJSValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_testSwiftClassAsJSValue")
+public func _bjs_20BridgeJSRuntimeTests_testSwiftClassAsJSValue(_ greeter: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let greeter = Greeter.bridgeJSLiftParameter(greeter)
     let ret = testSwiftClassAsJSValue(greeter: greeter)
@@ -12091,9 +12163,9 @@ public func _bjs_testSwiftClassAsJSValue(_ greeter: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_setDirection")
-@_cdecl("bjs_setDirection")
-public func _bjs_setDirection(_ direction: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_setDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_setDirection")
+public func _bjs_20BridgeJSRuntimeTests_setDirection(_ direction: Int32) -> Int32 {
     #if arch(wasm32)
     let direction = Direction.bridgeJSLiftParameter(direction)
     let ret = setDirection(_: direction)
@@ -12103,9 +12175,9 @@ public func _bjs_setDirection(_ direction: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_getDirection")
-@_cdecl("bjs_getDirection")
-public func _bjs_getDirection() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_getDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_getDirection")
+public func _bjs_20BridgeJSRuntimeTests_getDirection() -> Int32 {
     #if arch(wasm32)
     let ret = getDirection()
     return ret.bridgeJSLowerReturn()
@@ -12114,9 +12186,9 @@ public func _bjs_getDirection() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_processDirection")
-@_cdecl("bjs_processDirection")
-public func _bjs_processDirection(_ input: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_processDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_processDirection")
+public func _bjs_20BridgeJSRuntimeTests_processDirection(_ input: Int32) -> Int32 {
     #if arch(wasm32)
     let input = Direction.bridgeJSLiftParameter(input)
     let ret = processDirection(_: input)
@@ -12126,9 +12198,9 @@ public func _bjs_processDirection(_ input: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_setTheme")
-@_cdecl("bjs_setTheme")
-public func _bjs_setTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_setTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_setTheme")
+public func _bjs_20BridgeJSRuntimeTests_setTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
     #if arch(wasm32)
     let theme = Theme.bridgeJSLiftParameter(themeBytes, themeLength)
     let ret = setTheme(_: theme)
@@ -12138,9 +12210,9 @@ public func _bjs_setTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getTheme")
-@_cdecl("bjs_getTheme")
-public func _bjs_getTheme() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_getTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_getTheme")
+public func _bjs_20BridgeJSRuntimeTests_getTheme() -> Void {
     #if arch(wasm32)
     let ret = getTheme()
     return ret.bridgeJSLowerReturn()
@@ -12149,9 +12221,9 @@ public func _bjs_getTheme() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripTheme")
-@_cdecl("bjs_asyncRoundTripTheme")
-public func _bjs_asyncRoundTripTheme(_ vBytes: Int32, _ vLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripTheme")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripTheme(_ vBytes: Int32, _ vLength: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Theme.bridgeJSLiftParameter(vBytes, vLength)
     return _bjs_makePromise(resolve: Promise_resolve_5ThemeO, reject: Promise_reject) {
@@ -12162,9 +12234,9 @@ public func _bjs_asyncRoundTripTheme(_ vBytes: Int32, _ vLength: Int32) -> Int32
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripDirection")
-@_cdecl("bjs_asyncRoundTripDirection")
-public func _bjs_asyncRoundTripDirection(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripDirection")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripDirection(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Direction.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_9DirectionO, reject: Promise_reject) {
@@ -12175,9 +12247,9 @@ public func _bjs_asyncRoundTripDirection(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripOptionalTheme")
-@_cdecl("bjs_asyncRoundTripOptionalTheme")
-public func _bjs_asyncRoundTripOptionalTheme(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalTheme")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalTheme(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Optional<Theme>.bridgeJSLiftParameter(vIsSome, vBytes, vLength)
     return _bjs_makePromise(resolve: Promise_resolve_Sq5ThemeO, reject: Promise_reject) {
@@ -12188,9 +12260,9 @@ public func _bjs_asyncRoundTripOptionalTheme(_ vIsSome: Int32, _ vBytes: Int32, 
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripOptionalDirection")
-@_cdecl("bjs_asyncRoundTripOptionalDirection")
-public func _bjs_asyncRoundTripOptionalDirection(_ vIsSome: Int32, _ vValue: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalDirection")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalDirection(_ vIsSome: Int32, _ vValue: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Optional<Direction>.bridgeJSLiftParameter(vIsSome, vValue)
     return _bjs_makePromise(resolve: Promise_resolve_Sq9DirectionO, reject: Promise_reject) {
@@ -12201,9 +12273,9 @@ public func _bjs_asyncRoundTripOptionalDirection(_ vIsSome: Int32, _ vValue: Int
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripDirectionArray")
-@_cdecl("bjs_asyncRoundTripDirectionArray")
-public func _bjs_asyncRoundTripDirectionArray() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripDirectionArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripDirectionArray")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripDirectionArray() -> Int32 {
     #if arch(wasm32)
     let v = [Direction].bridgeJSStackPop()
     return _bjs_makePromise(resolve: Promise_resolve_Sa9DirectionO, reject: Promise_reject) {
@@ -12214,9 +12286,9 @@ public func _bjs_asyncRoundTripDirectionArray() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripDirectionDict")
-@_cdecl("bjs_asyncRoundTripDirectionDict")
-public func _bjs_asyncRoundTripDirectionDict() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripDirectionDict")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripDirectionDict")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripDirectionDict() -> Int32 {
     #if arch(wasm32)
     let v = [String: Direction].bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_SD9DirectionO, reject: Promise_reject) {
@@ -12227,9 +12299,9 @@ public func _bjs_asyncRoundTripDirectionDict() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripThemeArray")
-@_cdecl("bjs_asyncRoundTripThemeArray")
-public func _bjs_asyncRoundTripThemeArray() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripThemeArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripThemeArray")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripThemeArray() -> Int32 {
     #if arch(wasm32)
     let v = [Theme].bridgeJSStackPop()
     return _bjs_makePromise(resolve: Promise_resolve_Sa5ThemeO, reject: Promise_reject) {
@@ -12240,9 +12312,9 @@ public func _bjs_asyncRoundTripThemeArray() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripThemeDict")
-@_cdecl("bjs_asyncRoundTripThemeDict")
-public func _bjs_asyncRoundTripThemeDict() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripThemeDict")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripThemeDict")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripThemeDict() -> Int32 {
     #if arch(wasm32)
     let v = [String: Theme].bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_SD5ThemeO, reject: Promise_reject) {
@@ -12253,9 +12325,9 @@ public func _bjs_asyncRoundTripThemeDict() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripFileSize")
-@_cdecl("bjs_asyncRoundTripFileSize")
-public func _bjs_asyncRoundTripFileSize(_ v: Int64) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripFileSize")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripFileSize")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripFileSize(_ v: Int64) -> Int32 {
     #if arch(wasm32)
     let v = FileSize.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_8FileSizeO, reject: Promise_reject) {
@@ -12266,9 +12338,9 @@ public func _bjs_asyncRoundTripFileSize(_ v: Int64) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripOptionalFileSize")
-@_cdecl("bjs_asyncRoundTripOptionalFileSize")
-public func _bjs_asyncRoundTripOptionalFileSize(_ vIsSome: Int32, _ vValue: Int64) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalFileSize")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalFileSize")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalFileSize(_ vIsSome: Int32, _ vValue: Int64) -> Int32 {
     #if arch(wasm32)
     let v = Optional<FileSize>.bridgeJSLiftParameter(vIsSome, vValue)
     return _bjs_makePromise(resolve: Promise_resolve_Sq8FileSizeO, reject: Promise_reject) {
@@ -12279,9 +12351,9 @@ public func _bjs_asyncRoundTripOptionalFileSize(_ vIsSome: Int32, _ vValue: Int6
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripAssociatedValueEnum")
-@_cdecl("bjs_asyncRoundTripAssociatedValueEnum")
-public func _bjs_asyncRoundTripAssociatedValueEnum(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripAssociatedValueEnum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripAssociatedValueEnum")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripAssociatedValueEnum(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = AsyncPayloadResult.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_18AsyncPayloadResultO, reject: Promise_reject) {
@@ -12292,9 +12364,9 @@ public func _bjs_asyncRoundTripAssociatedValueEnum(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripOptionalAssociatedValueEnum")
-@_cdecl("bjs_asyncRoundTripOptionalAssociatedValueEnum")
-public func _bjs_asyncRoundTripOptionalAssociatedValueEnum(_ vIsSome: Int32, _ vCaseId: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalAssociatedValueEnum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalAssociatedValueEnum")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalAssociatedValueEnum(_ vIsSome: Int32, _ vCaseId: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Optional<AsyncPayloadResult>.bridgeJSLiftParameter(vIsSome, vCaseId)
     return _bjs_makePromise(resolve: Promise_resolve_Sq18AsyncPayloadResultO, reject: Promise_reject) {
@@ -12305,9 +12377,9 @@ public func _bjs_asyncRoundTripOptionalAssociatedValueEnum(_ vIsSome: Int32, _ v
     #endif
 }
 
-@_expose(wasm, "bjs_setHttpStatus")
-@_cdecl("bjs_setHttpStatus")
-public func _bjs_setHttpStatus(_ status: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_setHttpStatus")
+@_cdecl("bjs_20BridgeJSRuntimeTests_setHttpStatus")
+public func _bjs_20BridgeJSRuntimeTests_setHttpStatus(_ status: Int32) -> Int32 {
     #if arch(wasm32)
     let status = HttpStatus.bridgeJSLiftParameter(status)
     let ret = setHttpStatus(_: status)
@@ -12317,9 +12389,9 @@ public func _bjs_setHttpStatus(_ status: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_getHttpStatus")
-@_cdecl("bjs_getHttpStatus")
-public func _bjs_getHttpStatus() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_getHttpStatus")
+@_cdecl("bjs_20BridgeJSRuntimeTests_getHttpStatus")
+public func _bjs_20BridgeJSRuntimeTests_getHttpStatus() -> Int32 {
     #if arch(wasm32)
     let ret = getHttpStatus()
     return ret.bridgeJSLowerReturn()
@@ -12328,9 +12400,9 @@ public func _bjs_getHttpStatus() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_setFileSize")
-@_cdecl("bjs_setFileSize")
-public func _bjs_setFileSize(_ size: Int64) -> Int64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_setFileSize")
+@_cdecl("bjs_20BridgeJSRuntimeTests_setFileSize")
+public func _bjs_20BridgeJSRuntimeTests_setFileSize(_ size: Int64) -> Int64 {
     #if arch(wasm32)
     let size = FileSize.bridgeJSLiftParameter(size)
     let ret = setFileSize(_: size)
@@ -12340,9 +12412,9 @@ public func _bjs_setFileSize(_ size: Int64) -> Int64 {
     #endif
 }
 
-@_expose(wasm, "bjs_getFileSize")
-@_cdecl("bjs_getFileSize")
-public func _bjs_getFileSize() -> Int64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_getFileSize")
+@_cdecl("bjs_20BridgeJSRuntimeTests_getFileSize")
+public func _bjs_20BridgeJSRuntimeTests_getFileSize() -> Int64 {
     #if arch(wasm32)
     let ret = getFileSize()
     return ret.bridgeJSLowerReturn()
@@ -12351,9 +12423,9 @@ public func _bjs_getFileSize() -> Int64 {
     #endif
 }
 
-@_expose(wasm, "bjs_setSessionId")
-@_cdecl("bjs_setSessionId")
-public func _bjs_setSessionId(_ session: Int64) -> Int64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_setSessionId")
+@_cdecl("bjs_20BridgeJSRuntimeTests_setSessionId")
+public func _bjs_20BridgeJSRuntimeTests_setSessionId(_ session: Int64) -> Int64 {
     #if arch(wasm32)
     let session = SessionId.bridgeJSLiftParameter(session)
     let ret = setSessionId(_: session)
@@ -12363,9 +12435,9 @@ public func _bjs_setSessionId(_ session: Int64) -> Int64 {
     #endif
 }
 
-@_expose(wasm, "bjs_getSessionId")
-@_cdecl("bjs_getSessionId")
-public func _bjs_getSessionId() -> Int64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_getSessionId")
+@_cdecl("bjs_20BridgeJSRuntimeTests_getSessionId")
+public func _bjs_20BridgeJSRuntimeTests_getSessionId() -> Int64 {
     #if arch(wasm32)
     let ret = getSessionId()
     return ret.bridgeJSLowerReturn()
@@ -12374,9 +12446,9 @@ public func _bjs_getSessionId() -> Int64 {
     #endif
 }
 
-@_expose(wasm, "bjs_processTheme")
-@_cdecl("bjs_processTheme")
-public func _bjs_processTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_processTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_processTheme")
+public func _bjs_20BridgeJSRuntimeTests_processTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Int32 {
     #if arch(wasm32)
     let theme = Theme.bridgeJSLiftParameter(themeBytes, themeLength)
     let ret = processTheme(_: theme)
@@ -12386,9 +12458,9 @@ public func _bjs_processTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Int3
     #endif
 }
 
-@_expose(wasm, "bjs_setTSDirection")
-@_cdecl("bjs_setTSDirection")
-public func _bjs_setTSDirection(_ direction: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_setTSDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_setTSDirection")
+public func _bjs_20BridgeJSRuntimeTests_setTSDirection(_ direction: Int32) -> Int32 {
     #if arch(wasm32)
     let direction = TSDirection.bridgeJSLiftParameter(direction)
     let ret = setTSDirection(_: direction)
@@ -12398,9 +12470,9 @@ public func _bjs_setTSDirection(_ direction: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_getTSDirection")
-@_cdecl("bjs_getTSDirection")
-public func _bjs_getTSDirection() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_getTSDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_getTSDirection")
+public func _bjs_20BridgeJSRuntimeTests_getTSDirection() -> Int32 {
     #if arch(wasm32)
     let ret = getTSDirection()
     return ret.bridgeJSLowerReturn()
@@ -12409,9 +12481,9 @@ public func _bjs_getTSDirection() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_setTSTheme")
-@_cdecl("bjs_setTSTheme")
-public func _bjs_setTSTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_setTSTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_setTSTheme")
+public func _bjs_20BridgeJSRuntimeTests_setTSTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
     #if arch(wasm32)
     let theme = TSTheme.bridgeJSLiftParameter(themeBytes, themeLength)
     let ret = setTSTheme(_: theme)
@@ -12421,9 +12493,9 @@ public func _bjs_setTSTheme(_ themeBytes: Int32, _ themeLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getTSTheme")
-@_cdecl("bjs_getTSTheme")
-public func _bjs_getTSTheme() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_getTSTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_getTSTheme")
+public func _bjs_20BridgeJSRuntimeTests_getTSTheme() -> Void {
     #if arch(wasm32)
     let ret = getTSTheme()
     return ret.bridgeJSLowerReturn()
@@ -12432,9 +12504,9 @@ public func _bjs_getTSTheme() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_createConverter")
-@_cdecl("bjs_createConverter")
-public func _bjs_createConverter() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_createConverter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_createConverter")
+public func _bjs_20BridgeJSRuntimeTests_createConverter() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = createConverter()
     return ret.bridgeJSLowerReturn()
@@ -12443,9 +12515,9 @@ public func _bjs_createConverter() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_useConverter")
-@_cdecl("bjs_useConverter")
-public func _bjs_useConverter(_ converter: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_useConverter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_useConverter")
+public func _bjs_20BridgeJSRuntimeTests_useConverter(_ converter: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let converter = Utils.Converter.bridgeJSLiftParameter(converter)
@@ -12456,9 +12528,9 @@ public func _bjs_useConverter(_ converter: UnsafeMutableRawPointer, _ value: Int
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripConverterArray")
-@_cdecl("bjs_roundTripConverterArray")
-public func _bjs_roundTripConverterArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripConverterArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripConverterArray")
+public func _bjs_20BridgeJSRuntimeTests_roundTripConverterArray() -> Void {
     #if arch(wasm32)
     let converters = [Utils.Converter].bridgeJSStackPop()
     let ret = roundTripConverterArray(_: converters)
@@ -12468,9 +12540,9 @@ public func _bjs_roundTripConverterArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_createHTTPServer")
-@_cdecl("bjs_createHTTPServer")
-public func _bjs_createHTTPServer() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_createHTTPServer")
+@_cdecl("bjs_20BridgeJSRuntimeTests_createHTTPServer")
+public func _bjs_20BridgeJSRuntimeTests_createHTTPServer() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = createHTTPServer()
     return ret.bridgeJSLowerReturn()
@@ -12479,9 +12551,9 @@ public func _bjs_createHTTPServer() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_createUUID")
-@_cdecl("bjs_createUUID")
-public func _bjs_createUUID(_ valueBytes: Int32, _ valueLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_createUUID")
+@_cdecl("bjs_20BridgeJSRuntimeTests_createUUID")
+public func _bjs_20BridgeJSRuntimeTests_createUUID(_ valueBytes: Int32, _ valueLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = createUUID(value: value)
@@ -12491,9 +12563,9 @@ public func _bjs_createUUID(_ valueBytes: Int32, _ valueLength: Int32) -> Unsafe
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUUID")
-@_cdecl("bjs_roundTripUUID")
-public func _bjs_roundTripUUID(_ uuid: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripUUID")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripUUID")
+public func _bjs_20BridgeJSRuntimeTests_roundTripUUID(_ uuid: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let uuid = UUID.bridgeJSLiftParameter(uuid)
     let ret = roundTripUUID(_: uuid)
@@ -12503,9 +12575,9 @@ public func _bjs_roundTripUUID(_ uuid: UnsafeMutableRawPointer) -> UnsafeMutable
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripNetworkingAPIMethod")
-@_cdecl("bjs_roundtripNetworkingAPIMethod")
-public func _bjs_roundtripNetworkingAPIMethod(_ method: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundtripNetworkingAPIMethod")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundtripNetworkingAPIMethod")
+public func _bjs_20BridgeJSRuntimeTests_roundtripNetworkingAPIMethod(_ method: Int32) -> Int32 {
     #if arch(wasm32)
     let method = Networking.API.Method.bridgeJSLiftParameter(method)
     let ret = roundtripNetworkingAPIMethod(_: method)
@@ -12515,9 +12587,9 @@ public func _bjs_roundtripNetworkingAPIMethod(_ method: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripConfigurationLogLevel")
-@_cdecl("bjs_roundtripConfigurationLogLevel")
-public func _bjs_roundtripConfigurationLogLevel(_ levelBytes: Int32, _ levelLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundtripConfigurationLogLevel")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundtripConfigurationLogLevel")
+public func _bjs_20BridgeJSRuntimeTests_roundtripConfigurationLogLevel(_ levelBytes: Int32, _ levelLength: Int32) -> Void {
     #if arch(wasm32)
     let level = Configuration.LogLevel.bridgeJSLiftParameter(levelBytes, levelLength)
     let ret = roundtripConfigurationLogLevel(_: level)
@@ -12527,9 +12599,9 @@ public func _bjs_roundtripConfigurationLogLevel(_ levelBytes: Int32, _ levelLeng
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripConfigurationPort")
-@_cdecl("bjs_roundtripConfigurationPort")
-public func _bjs_roundtripConfigurationPort(_ port: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundtripConfigurationPort")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundtripConfigurationPort")
+public func _bjs_20BridgeJSRuntimeTests_roundtripConfigurationPort(_ port: Int32) -> Int32 {
     #if arch(wasm32)
     let port = Configuration.Port.bridgeJSLiftParameter(port)
     let ret = roundtripConfigurationPort(_: port)
@@ -12539,9 +12611,9 @@ public func _bjs_roundtripConfigurationPort(_ port: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_processConfigurationLogLevel")
-@_cdecl("bjs_processConfigurationLogLevel")
-public func _bjs_processConfigurationLogLevel(_ levelBytes: Int32, _ levelLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_processConfigurationLogLevel")
+@_cdecl("bjs_20BridgeJSRuntimeTests_processConfigurationLogLevel")
+public func _bjs_20BridgeJSRuntimeTests_processConfigurationLogLevel(_ levelBytes: Int32, _ levelLength: Int32) -> Int32 {
     #if arch(wasm32)
     let level = Configuration.LogLevel.bridgeJSLiftParameter(levelBytes, levelLength)
     let ret = processConfigurationLogLevel(_: level)
@@ -12551,9 +12623,9 @@ public func _bjs_processConfigurationLogLevel(_ levelBytes: Int32, _ levelLength
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripInternalSupportedMethod")
-@_cdecl("bjs_roundtripInternalSupportedMethod")
-public func _bjs_roundtripInternalSupportedMethod(_ method: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundtripInternalSupportedMethod")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundtripInternalSupportedMethod")
+public func _bjs_20BridgeJSRuntimeTests_roundtripInternalSupportedMethod(_ method: Int32) -> Int32 {
     #if arch(wasm32)
     let method = Internal.SupportedMethod.bridgeJSLiftParameter(method)
     let ret = roundtripInternalSupportedMethod(_: method)
@@ -12563,9 +12635,9 @@ public func _bjs_roundtripInternalSupportedMethod(_ method: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripAPIResult")
-@_cdecl("bjs_roundtripAPIResult")
-public func _bjs_roundtripAPIResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundtripAPIResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundtripAPIResult")
+public func _bjs_20BridgeJSRuntimeTests_roundtripAPIResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = APIResult.bridgeJSLiftParameter(result)
     let ret = roundtripAPIResult(result: result)
@@ -12575,9 +12647,9 @@ public func _bjs_roundtripAPIResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAPIResultSuccess")
-@_cdecl("bjs_makeAPIResultSuccess")
-public func _bjs_makeAPIResultSuccess(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAPIResultSuccess")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAPIResultSuccess")
+public func _bjs_20BridgeJSRuntimeTests_makeAPIResultSuccess(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = makeAPIResultSuccess(_: value)
@@ -12587,9 +12659,9 @@ public func _bjs_makeAPIResultSuccess(_ valueBytes: Int32, _ valueLength: Int32)
     #endif
 }
 
-@_expose(wasm, "bjs_makeAPIResultFailure")
-@_cdecl("bjs_makeAPIResultFailure")
-public func _bjs_makeAPIResultFailure(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAPIResultFailure")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAPIResultFailure")
+public func _bjs_20BridgeJSRuntimeTests_makeAPIResultFailure(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = makeAPIResultFailure(_: value)
@@ -12599,9 +12671,9 @@ public func _bjs_makeAPIResultFailure(_ value: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAPIResultInfo")
-@_cdecl("bjs_makeAPIResultInfo")
-public func _bjs_makeAPIResultInfo() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAPIResultInfo")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAPIResultInfo")
+public func _bjs_20BridgeJSRuntimeTests_makeAPIResultInfo() -> Void {
     #if arch(wasm32)
     let ret = makeAPIResultInfo()
     return ret.bridgeJSLowerReturn()
@@ -12610,9 +12682,9 @@ public func _bjs_makeAPIResultInfo() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAPIResultFlag")
-@_cdecl("bjs_makeAPIResultFlag")
-public func _bjs_makeAPIResultFlag(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAPIResultFlag")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAPIResultFlag")
+public func _bjs_20BridgeJSRuntimeTests_makeAPIResultFlag(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Bool.bridgeJSLiftParameter(value)
     let ret = makeAPIResultFlag(_: value)
@@ -12622,9 +12694,9 @@ public func _bjs_makeAPIResultFlag(_ value: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAPIResultRate")
-@_cdecl("bjs_makeAPIResultRate")
-public func _bjs_makeAPIResultRate(_ value: Float32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAPIResultRate")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAPIResultRate")
+public func _bjs_20BridgeJSRuntimeTests_makeAPIResultRate(_ value: Float32) -> Void {
     #if arch(wasm32)
     let value = Float.bridgeJSLiftParameter(value)
     let ret = makeAPIResultRate(_: value)
@@ -12634,9 +12706,9 @@ public func _bjs_makeAPIResultRate(_ value: Float32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAPIResultPrecise")
-@_cdecl("bjs_makeAPIResultPrecise")
-public func _bjs_makeAPIResultPrecise(_ value: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAPIResultPrecise")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAPIResultPrecise")
+public func _bjs_20BridgeJSRuntimeTests_makeAPIResultPrecise(_ value: Float64) -> Void {
     #if arch(wasm32)
     let value = Double.bridgeJSLiftParameter(value)
     let ret = makeAPIResultPrecise(_: value)
@@ -12646,9 +12718,9 @@ public func _bjs_makeAPIResultPrecise(_ value: Float64) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripComplexResult")
-@_cdecl("bjs_roundtripComplexResult")
-public func _bjs_roundtripComplexResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundtripComplexResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundtripComplexResult")
+public func _bjs_20BridgeJSRuntimeTests_roundtripComplexResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = ComplexResult.bridgeJSLiftParameter(result)
     let ret = roundtripComplexResult(_: result)
@@ -12658,9 +12730,9 @@ public func _bjs_roundtripComplexResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeComplexResultSuccess")
-@_cdecl("bjs_makeComplexResultSuccess")
-public func _bjs_makeComplexResultSuccess(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeComplexResultSuccess")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeComplexResultSuccess")
+public func _bjs_20BridgeJSRuntimeTests_makeComplexResultSuccess(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = makeComplexResultSuccess(_: value)
@@ -12670,9 +12742,9 @@ public func _bjs_makeComplexResultSuccess(_ valueBytes: Int32, _ valueLength: In
     #endif
 }
 
-@_expose(wasm, "bjs_makeComplexResultError")
-@_cdecl("bjs_makeComplexResultError")
-public func _bjs_makeComplexResultError(_ messageBytes: Int32, _ messageLength: Int32, _ code: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeComplexResultError")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeComplexResultError")
+public func _bjs_20BridgeJSRuntimeTests_makeComplexResultError(_ messageBytes: Int32, _ messageLength: Int32, _ code: Int32) -> Void {
     #if arch(wasm32)
     let code = Int.bridgeJSLiftParameter(code)
     let message = String.bridgeJSLiftParameter(messageBytes, messageLength)
@@ -12683,9 +12755,9 @@ public func _bjs_makeComplexResultError(_ messageBytes: Int32, _ messageLength: 
     #endif
 }
 
-@_expose(wasm, "bjs_makeComplexResultLocation")
-@_cdecl("bjs_makeComplexResultLocation")
-public func _bjs_makeComplexResultLocation(_ lat: Float64, _ lng: Float64, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeComplexResultLocation")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeComplexResultLocation")
+public func _bjs_20BridgeJSRuntimeTests_makeComplexResultLocation(_ lat: Float64, _ lng: Float64, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let lng = Double.bridgeJSLiftParameter(lng)
@@ -12697,9 +12769,9 @@ public func _bjs_makeComplexResultLocation(_ lat: Float64, _ lng: Float64, _ nam
     #endif
 }
 
-@_expose(wasm, "bjs_makeComplexResultStatus")
-@_cdecl("bjs_makeComplexResultStatus")
-public func _bjs_makeComplexResultStatus(_ active: Int32, _ code: Int32, _ messageBytes: Int32, _ messageLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeComplexResultStatus")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeComplexResultStatus")
+public func _bjs_20BridgeJSRuntimeTests_makeComplexResultStatus(_ active: Int32, _ code: Int32, _ messageBytes: Int32, _ messageLength: Int32) -> Void {
     #if arch(wasm32)
     let message = String.bridgeJSLiftParameter(messageBytes, messageLength)
     let code = Int.bridgeJSLiftParameter(code)
@@ -12711,9 +12783,9 @@ public func _bjs_makeComplexResultStatus(_ active: Int32, _ code: Int32, _ messa
     #endif
 }
 
-@_expose(wasm, "bjs_makeComplexResultCoordinates")
-@_cdecl("bjs_makeComplexResultCoordinates")
-public func _bjs_makeComplexResultCoordinates(_ x: Float64, _ y: Float64, _ z: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeComplexResultCoordinates")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeComplexResultCoordinates")
+public func _bjs_20BridgeJSRuntimeTests_makeComplexResultCoordinates(_ x: Float64, _ y: Float64, _ z: Float64) -> Void {
     #if arch(wasm32)
     let z = Double.bridgeJSLiftParameter(z)
     let y = Double.bridgeJSLiftParameter(y)
@@ -12725,9 +12797,9 @@ public func _bjs_makeComplexResultCoordinates(_ x: Float64, _ y: Float64, _ z: F
     #endif
 }
 
-@_expose(wasm, "bjs_makeComplexResultComprehensive")
-@_cdecl("bjs_makeComplexResultComprehensive")
-public func _bjs_makeComplexResultComprehensive(_ flag1: Int32, _ flag2: Int32, _ count1: Int32, _ count2: Int32, _ value1: Float64, _ value2: Float64, _ text1Bytes: Int32, _ text1Length: Int32, _ text2Bytes: Int32, _ text2Length: Int32, _ text3Bytes: Int32, _ text3Length: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeComplexResultComprehensive")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeComplexResultComprehensive")
+public func _bjs_20BridgeJSRuntimeTests_makeComplexResultComprehensive(_ flag1: Int32, _ flag2: Int32, _ count1: Int32, _ count2: Int32, _ value1: Float64, _ value2: Float64, _ text1Bytes: Int32, _ text1Length: Int32, _ text2Bytes: Int32, _ text2Length: Int32, _ text3Bytes: Int32, _ text3Length: Int32) -> Void {
     #if arch(wasm32)
     let text3 = String.bridgeJSLiftParameter(text3Bytes, text3Length)
     let text2 = String.bridgeJSLiftParameter(text2Bytes, text2Length)
@@ -12745,9 +12817,9 @@ public func _bjs_makeComplexResultComprehensive(_ flag1: Int32, _ flag2: Int32, 
     #endif
 }
 
-@_expose(wasm, "bjs_makeComplexResultInfo")
-@_cdecl("bjs_makeComplexResultInfo")
-public func _bjs_makeComplexResultInfo() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeComplexResultInfo")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeComplexResultInfo")
+public func _bjs_20BridgeJSRuntimeTests_makeComplexResultInfo() -> Void {
     #if arch(wasm32)
     let ret = makeComplexResultInfo()
     return ret.bridgeJSLowerReturn()
@@ -12756,9 +12828,9 @@ public func _bjs_makeComplexResultInfo() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeUtilitiesResultSuccess")
-@_cdecl("bjs_makeUtilitiesResultSuccess")
-public func _bjs_makeUtilitiesResultSuccess(_ messageBytes: Int32, _ messageLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeUtilitiesResultSuccess")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeUtilitiesResultSuccess")
+public func _bjs_20BridgeJSRuntimeTests_makeUtilitiesResultSuccess(_ messageBytes: Int32, _ messageLength: Int32) -> Void {
     #if arch(wasm32)
     let message = String.bridgeJSLiftParameter(messageBytes, messageLength)
     let ret = makeUtilitiesResultSuccess(_: message)
@@ -12768,9 +12840,9 @@ public func _bjs_makeUtilitiesResultSuccess(_ messageBytes: Int32, _ messageLeng
     #endif
 }
 
-@_expose(wasm, "bjs_makeUtilitiesResultFailure")
-@_cdecl("bjs_makeUtilitiesResultFailure")
-public func _bjs_makeUtilitiesResultFailure(_ errorBytes: Int32, _ errorLength: Int32, _ code: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeUtilitiesResultFailure")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeUtilitiesResultFailure")
+public func _bjs_20BridgeJSRuntimeTests_makeUtilitiesResultFailure(_ errorBytes: Int32, _ errorLength: Int32, _ code: Int32) -> Void {
     #if arch(wasm32)
     let code = Int.bridgeJSLiftParameter(code)
     let error = String.bridgeJSLiftParameter(errorBytes, errorLength)
@@ -12781,9 +12853,9 @@ public func _bjs_makeUtilitiesResultFailure(_ errorBytes: Int32, _ errorLength: 
     #endif
 }
 
-@_expose(wasm, "bjs_makeUtilitiesResultStatus")
-@_cdecl("bjs_makeUtilitiesResultStatus")
-public func _bjs_makeUtilitiesResultStatus(_ active: Int32, _ code: Int32, _ messageBytes: Int32, _ messageLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeUtilitiesResultStatus")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeUtilitiesResultStatus")
+public func _bjs_20BridgeJSRuntimeTests_makeUtilitiesResultStatus(_ active: Int32, _ code: Int32, _ messageBytes: Int32, _ messageLength: Int32) -> Void {
     #if arch(wasm32)
     let message = String.bridgeJSLiftParameter(messageBytes, messageLength)
     let code = Int.bridgeJSLiftParameter(code)
@@ -12795,9 +12867,9 @@ public func _bjs_makeUtilitiesResultStatus(_ active: Int32, _ code: Int32, _ mes
     #endif
 }
 
-@_expose(wasm, "bjs_makeAPINetworkingResultSuccess")
-@_cdecl("bjs_makeAPINetworkingResultSuccess")
-public func _bjs_makeAPINetworkingResultSuccess(_ messageBytes: Int32, _ messageLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAPINetworkingResultSuccess")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAPINetworkingResultSuccess")
+public func _bjs_20BridgeJSRuntimeTests_makeAPINetworkingResultSuccess(_ messageBytes: Int32, _ messageLength: Int32) -> Void {
     #if arch(wasm32)
     let message = String.bridgeJSLiftParameter(messageBytes, messageLength)
     let ret = makeAPINetworkingResultSuccess(_: message)
@@ -12807,9 +12879,9 @@ public func _bjs_makeAPINetworkingResultSuccess(_ messageBytes: Int32, _ message
     #endif
 }
 
-@_expose(wasm, "bjs_makeAPINetworkingResultFailure")
-@_cdecl("bjs_makeAPINetworkingResultFailure")
-public func _bjs_makeAPINetworkingResultFailure(_ errorBytes: Int32, _ errorLength: Int32, _ code: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAPINetworkingResultFailure")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAPINetworkingResultFailure")
+public func _bjs_20BridgeJSRuntimeTests_makeAPINetworkingResultFailure(_ errorBytes: Int32, _ errorLength: Int32, _ code: Int32) -> Void {
     #if arch(wasm32)
     let code = Int.bridgeJSLiftParameter(code)
     let error = String.bridgeJSLiftParameter(errorBytes, errorLength)
@@ -12820,9 +12892,9 @@ public func _bjs_makeAPINetworkingResultFailure(_ errorBytes: Int32, _ errorLeng
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripUtilitiesResult")
-@_cdecl("bjs_roundtripUtilitiesResult")
-public func _bjs_roundtripUtilitiesResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundtripUtilitiesResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundtripUtilitiesResult")
+public func _bjs_20BridgeJSRuntimeTests_roundtripUtilitiesResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = Utilities.Result.bridgeJSLiftParameter(result)
     let ret = roundtripUtilitiesResult(_: result)
@@ -12832,9 +12904,9 @@ public func _bjs_roundtripUtilitiesResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripAPINetworkingResult")
-@_cdecl("bjs_roundtripAPINetworkingResult")
-public func _bjs_roundtripAPINetworkingResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundtripAPINetworkingResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundtripAPINetworkingResult")
+public func _bjs_20BridgeJSRuntimeTests_roundtripAPINetworkingResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = API.NetworkingResult.bridgeJSLiftParameter(result)
     let ret = roundtripAPINetworkingResult(_: result)
@@ -12844,9 +12916,9 @@ public func _bjs_roundtripAPINetworkingResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripAllTypesResult")
-@_cdecl("bjs_roundTripAllTypesResult")
-public func _bjs_roundTripAllTypesResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripAllTypesResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripAllTypesResult")
+public func _bjs_20BridgeJSRuntimeTests_roundTripAllTypesResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = AllTypesResult.bridgeJSLiftParameter(result)
     let ret = roundTripAllTypesResult(_: result)
@@ -12856,9 +12928,9 @@ public func _bjs_roundTripAllTypesResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripTypedPayloadResult")
-@_cdecl("bjs_roundTripTypedPayloadResult")
-public func _bjs_roundTripTypedPayloadResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripTypedPayloadResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripTypedPayloadResult")
+public func _bjs_20BridgeJSRuntimeTests_roundTripTypedPayloadResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = TypedPayloadResult.bridgeJSLiftParameter(result)
     let ret = roundTripTypedPayloadResult(_: result)
@@ -12868,9 +12940,9 @@ public func _bjs_roundTripTypedPayloadResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_createPropertyHolder")
-@_cdecl("bjs_createPropertyHolder")
-public func _bjs_createPropertyHolder(_ intValue: Int32, _ floatValue: Float32, _ doubleValue: Float64, _ boolValue: Int32, _ stringValueBytes: Int32, _ stringValueLength: Int32, _ jsObject: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_createPropertyHolder")
+@_cdecl("bjs_20BridgeJSRuntimeTests_createPropertyHolder")
+public func _bjs_20BridgeJSRuntimeTests_createPropertyHolder(_ intValue: Int32, _ floatValue: Float32, _ doubleValue: Float64, _ boolValue: Int32, _ stringValueBytes: Int32, _ stringValueLength: Int32, _ jsObject: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let jsObject = JSObject.bridgeJSLiftParameter(jsObject)
     let stringValue = String.bridgeJSLiftParameter(stringValueBytes, stringValueLength)
@@ -12885,9 +12957,9 @@ public func _bjs_createPropertyHolder(_ intValue: Int32, _ floatValue: Float32, 
     #endif
 }
 
-@_expose(wasm, "bjs_testPropertyHolder")
-@_cdecl("bjs_testPropertyHolder")
-public func _bjs_testPropertyHolder(_ holder: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_testPropertyHolder")
+@_cdecl("bjs_20BridgeJSRuntimeTests_testPropertyHolder")
+public func _bjs_20BridgeJSRuntimeTests_testPropertyHolder(_ holder: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let holder = PropertyHolder.bridgeJSLiftParameter(holder)
     let ret = testPropertyHolder(holder: holder)
@@ -12897,9 +12969,9 @@ public func _bjs_testPropertyHolder(_ holder: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_resetObserverCounts")
-@_cdecl("bjs_resetObserverCounts")
-public func _bjs_resetObserverCounts() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_resetObserverCounts")
+@_cdecl("bjs_20BridgeJSRuntimeTests_resetObserverCounts")
+public func _bjs_20BridgeJSRuntimeTests_resetObserverCounts() -> Void {
     #if arch(wasm32)
     resetObserverCounts()
     #else
@@ -12907,9 +12979,9 @@ public func _bjs_resetObserverCounts() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getObserverStats")
-@_cdecl("bjs_getObserverStats")
-public func _bjs_getObserverStats() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_getObserverStats")
+@_cdecl("bjs_20BridgeJSRuntimeTests_getObserverStats")
+public func _bjs_20BridgeJSRuntimeTests_getObserverStats() -> Void {
     #if arch(wasm32)
     let ret = getObserverStats()
     return ret.bridgeJSLowerReturn()
@@ -12918,9 +12990,9 @@ public func _bjs_getObserverStats() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_formatName")
-@_cdecl("bjs_formatName")
-public func _bjs_formatName(_ nameBytes: Int32, _ nameLength: Int32, _ transform: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_formatName")
+@_cdecl("bjs_20BridgeJSRuntimeTests_formatName")
+public func _bjs_20BridgeJSRuntimeTests_formatName(_ nameBytes: Int32, _ nameLength: Int32, _ transform: Int32) -> Void {
     #if arch(wasm32)
     let transform = _BJS_Closure_20BridgeJSRuntimeTestsSS_SS.bridgeJSLift(transform)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
@@ -12931,9 +13003,9 @@ public func _bjs_formatName(_ nameBytes: Int32, _ nameLength: Int32, _ transform
     #endif
 }
 
-@_expose(wasm, "bjs_makeFormatter")
-@_cdecl("bjs_makeFormatter")
-public func _bjs_makeFormatter(_ prefixBytes: Int32, _ prefixLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeFormatter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeFormatter")
+public func _bjs_20BridgeJSRuntimeTests_makeFormatter(_ prefixBytes: Int32, _ prefixLength: Int32) -> Int32 {
     #if arch(wasm32)
     let prefix = String.bridgeJSLiftParameter(prefixBytes, prefixLength)
     let ret = makeFormatter(prefix: prefix)
@@ -12943,9 +13015,9 @@ public func _bjs_makeFormatter(_ prefixBytes: Int32, _ prefixLength: Int32) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_makeAdder")
-@_cdecl("bjs_makeAdder")
-public func _bjs_makeAdder(_ base: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeAdder")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeAdder")
+public func _bjs_20BridgeJSRuntimeTests_makeAdder(_ base: Int32) -> Int32 {
     #if arch(wasm32)
     let base = Int.bridgeJSLiftParameter(base)
     let ret = makeAdder(base: base)
@@ -12955,9 +13027,9 @@ public func _bjs_makeAdder(_ base: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripMessage")
-@_cdecl("bjs_roundTripMessage")
-public func _bjs_roundTripMessage(_ message: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripMessage")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripMessage")
+public func _bjs_20BridgeJSRuntimeTests_roundTripMessage(_ message: Int32) -> Void {
     #if arch(wasm32)
     let message = Message.bridgeJSLiftParameter(message)
     let ret = roundTripMessage(_: message)
@@ -12967,9 +13039,9 @@ public func _bjs_roundTripMessage(_ message: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_describeRefinedEntity")
-@_cdecl("bjs_describeRefinedEntity")
-public func _bjs_describeRefinedEntity(_ entity: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_describeRefinedEntity")
+@_cdecl("bjs_20BridgeJSRuntimeTests_describeRefinedEntity")
+public func _bjs_20BridgeJSRuntimeTests_describeRefinedEntity(_ entity: Int32) -> Void {
     #if arch(wasm32)
     let entity = AnyRefineEntity.bridgeJSLiftParameter(entity)
     let ret = describeRefinedEntity(_: entity)
@@ -12979,9 +13051,9 @@ public func _bjs_describeRefinedEntity(_ entity: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_describeTaggedEntity")
-@_cdecl("bjs_describeTaggedEntity")
-public func _bjs_describeTaggedEntity(_ entity: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_describeTaggedEntity")
+@_cdecl("bjs_20BridgeJSRuntimeTests_describeTaggedEntity")
+public func _bjs_20BridgeJSRuntimeTests_describeTaggedEntity(_ entity: Int32) -> Void {
     #if arch(wasm32)
     let entity = AnyRefineTagged.bridgeJSLiftParameter(entity)
     let ret = describeTaggedEntity(_: entity)
@@ -12991,9 +13063,9 @@ public func _bjs_describeTaggedEntity(_ entity: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_renamedEcho")
-@_cdecl("bjs_renamedEcho")
-public func _bjs_renamedEcho(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_renamedEcho")
+@_cdecl("bjs_20BridgeJSRuntimeTests_renamedEcho")
+public func _bjs_20BridgeJSRuntimeTests_renamedEcho(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = jsNameEcho(_: value)
@@ -13003,9 +13075,9 @@ public func _bjs_renamedEcho(_ valueBytes: Int32, _ valueLength: Int32) -> Void 
     #endif
 }
 
-@_expose(wasm, "bjs_greetName")
-@_cdecl("bjs_greetName")
-public func _bjs_greetName(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_greetName")
+@_cdecl("bjs_20BridgeJSRuntimeTests_greetName")
+public func _bjs_20BridgeJSRuntimeTests_greetName(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = greet(_: name)
@@ -13015,9 +13087,9 @@ public func _bjs_greetName(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_greetCount")
-@_cdecl("bjs_greetCount")
-public func _bjs_greetCount(_ count: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_greetCount")
+@_cdecl("bjs_20BridgeJSRuntimeTests_greetCount")
+public func _bjs_20BridgeJSRuntimeTests_greetCount(_ count: Int32) -> Void {
     #if arch(wasm32)
     let count = Int.bridgeJSLiftParameter(count)
     let ret = greet(_: count)
@@ -13027,9 +13099,9 @@ public func _bjs_greetCount(_ count: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_readJSUniqueRef")
-@_cdecl("bjs_readJSUniqueRef")
-public func _bjs_readJSUniqueRef(_ ref: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_readJSUniqueRef")
+@_cdecl("bjs_20BridgeJSRuntimeTests_readJSUniqueRef")
+public func _bjs_20BridgeJSRuntimeTests_readJSUniqueRef(_ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
     do {
@@ -13053,9 +13125,9 @@ public func _bjs_readJSUniqueRef(_ ref: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_dropJSUniqueRef")
-@_cdecl("bjs_dropJSUniqueRef")
-public func _bjs_dropJSUniqueRef(_ ref: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_dropJSUniqueRef")
+@_cdecl("bjs_20BridgeJSRuntimeTests_dropJSUniqueRef")
+public func _bjs_20BridgeJSRuntimeTests_dropJSUniqueRef(_ ref: Int32) -> Void {
     #if arch(wasm32)
     let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
     dropJSUniqueRef(_: ref)
@@ -13064,9 +13136,9 @@ public func _bjs_dropJSUniqueRef(_ ref: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripJSUniqueRef")
-@_cdecl("bjs_roundTripJSUniqueRef")
-public func _bjs_roundTripJSUniqueRef(_ ref: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripJSUniqueRef")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripJSUniqueRef")
+public func _bjs_20BridgeJSRuntimeTests_roundTripJSUniqueRef(_ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
     let ret = roundTripJSUniqueRef(_: ref)
@@ -13076,9 +13148,9 @@ public func _bjs_roundTripJSUniqueRef(_ ref: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalJSUniqueRef")
-@_cdecl("bjs_roundTripOptionalJSUniqueRef")
-public func _bjs_roundTripOptionalJSUniqueRef(_ refIsSome: Int32, _ refValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalJSUniqueRef")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalJSUniqueRef")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalJSUniqueRef(_ refIsSome: Int32, _ refValue: Int32) -> Void {
     #if arch(wasm32)
     let ref = Optional<JSUniqueRef>.bridgeJSLiftParameter(refIsSome, refValue)
     let ret = roundTripOptionalJSUniqueRef(_: ref)
@@ -13088,9 +13160,9 @@ public func _bjs_roundTripOptionalJSUniqueRef(_ refIsSome: Int32, _ refValue: In
     #endif
 }
 
-@_expose(wasm, "bjs_throwOrRoundTripJSUniqueRef")
-@_cdecl("bjs_throwOrRoundTripJSUniqueRef")
-public func _bjs_throwOrRoundTripJSUniqueRef(_ ref: Int32, _ shouldThrow: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_throwOrRoundTripJSUniqueRef")
+@_cdecl("bjs_20BridgeJSRuntimeTests_throwOrRoundTripJSUniqueRef")
+public func _bjs_20BridgeJSRuntimeTests_throwOrRoundTripJSUniqueRef(_ ref: Int32, _ shouldThrow: Int32) -> Int32 {
     #if arch(wasm32)
     let shouldThrow = Bool.bridgeJSLiftParameter(shouldThrow)
     let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
@@ -13115,9 +13187,9 @@ public func _bjs_throwOrRoundTripJSUniqueRef(_ ref: Int32, _ shouldThrow: Int32)
     #endif
 }
 
-@_expose(wasm, "bjs_readNoncopyableNode")
-@_cdecl("bjs_readNoncopyableNode")
-public func _bjs_readNoncopyableNode(_ node: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_readNoncopyableNode")
+@_cdecl("bjs_20BridgeJSRuntimeTests_readNoncopyableNode")
+public func _bjs_20BridgeJSRuntimeTests_readNoncopyableNode(_ node: Int32) -> Int32 {
     #if arch(wasm32)
     let node = NoncopyableNode.bridgeJSLiftParameter(node)
     do {
@@ -13141,9 +13213,9 @@ public func _bjs_readNoncopyableNode(_ node: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeNoncopyableNode")
-@_cdecl("bjs_makeNoncopyableNode")
-public func _bjs_makeNoncopyableNode(_ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeNoncopyableNode")
+@_cdecl("bjs_20BridgeJSRuntimeTests_makeNoncopyableNode")
+public func _bjs_20BridgeJSRuntimeTests_makeNoncopyableNode(_ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     do {
@@ -13167,9 +13239,9 @@ public func _bjs_makeNoncopyableNode(_ value: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripNoncopyableNode")
-@_cdecl("bjs_roundTripNoncopyableNode")
-public func _bjs_roundTripNoncopyableNode(_ node: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripNoncopyableNode")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripNoncopyableNode")
+public func _bjs_20BridgeJSRuntimeTests_roundTripNoncopyableNode(_ node: Int32) -> Int32 {
     #if arch(wasm32)
     let node = NoncopyableNode.bridgeJSLiftParameter(node)
     let ret = roundTripNoncopyableNode(_: node)
@@ -13179,9 +13251,9 @@ public func _bjs_roundTripNoncopyableNode(_ node: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalNoncopyableNode")
-@_cdecl("bjs_roundTripOptionalNoncopyableNode")
-public func _bjs_roundTripOptionalNoncopyableNode(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalNoncopyableNode")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalNoncopyableNode")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalNoncopyableNode(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Void {
     #if arch(wasm32)
     let node = Optional<NoncopyableNode>.bridgeJSLiftParameter(nodeIsSome, nodeValue)
     let ret = roundTripOptionalNoncopyableNode(_: node)
@@ -13191,9 +13263,9 @@ public func _bjs_roundTripOptionalNoncopyableNode(_ nodeIsSome: Int32, _ nodeVal
     #endif
 }
 
-@_expose(wasm, "bjs_callNoncopyableCallback")
-@_cdecl("bjs_callNoncopyableCallback")
-public func _bjs_callNoncopyableCallback(_ body: Int32, _ ref: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_callNoncopyableCallback")
+@_cdecl("bjs_20BridgeJSRuntimeTests_callNoncopyableCallback")
+public func _bjs_20BridgeJSRuntimeTests_callNoncopyableCallback(_ body: Int32, _ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
     let body = _BJS_Closure_20BridgeJSRuntimeTestsK11JSUniqueRefV_11JSUniqueRefV.bridgeJSLift(body)
@@ -13218,9 +13290,9 @@ public func _bjs_callNoncopyableCallback(_ body: Int32, _ ref: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_callNoncopyableAsyncCallback")
-@_cdecl("bjs_callNoncopyableAsyncCallback")
-public func _bjs_callNoncopyableAsyncCallback(_ body: Int32, _ ref: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_callNoncopyableAsyncCallback")
+@_cdecl("bjs_20BridgeJSRuntimeTests_callNoncopyableAsyncCallback")
+public func _bjs_20BridgeJSRuntimeTests_callNoncopyableAsyncCallback(_ body: Int32, _ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
     let body = _BJS_Closure_20BridgeJSRuntimeTestsYaK11JSUniqueRefVn_11JSUniqueRefV.bridgeJSLift(body)
@@ -13232,9 +13304,9 @@ public func _bjs_callNoncopyableAsyncCallback(_ body: Int32, _ ref: Int32) -> In
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripJSUniqueRefAsync")
-@_cdecl("bjs_roundTripJSUniqueRefAsync")
-public func _bjs_roundTripJSUniqueRefAsync(_ ref: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripJSUniqueRefAsync")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripJSUniqueRefAsync")
+public func _bjs_20BridgeJSRuntimeTests_roundTripJSUniqueRefAsync(_ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
     return _bjs_makePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) {
@@ -13245,9 +13317,9 @@ public func _bjs_roundTripJSUniqueRefAsync(_ ref: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalNodeAsync")
-@_cdecl("bjs_roundTripOptionalNodeAsync")
-public func _bjs_roundTripOptionalNodeAsync(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalNodeAsync")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalNodeAsync")
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalNodeAsync(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Int32 {
     #if arch(wasm32)
     let node = _BridgeJSNoncopyableBox(Optional<NoncopyableNode>.bridgeJSLiftParameter(nodeIsSome, nodeValue))
     return _bjs_makePromise(resolve: Promise_resolve_Sq15NoncopyableNodeV, reject: Promise_reject) { () async throws(JSException) -> Optional<NoncopyableNode> in
@@ -13258,9 +13330,9 @@ public func _bjs_roundTripOptionalNodeAsync(_ nodeIsSome: Int32, _ nodeValue: In
     #endif
 }
 
-@_expose(wasm, "bjs_readNoncopyableNodesAsync")
-@_cdecl("bjs_readNoncopyableNodesAsync")
-public func _bjs_readNoncopyableNodesAsync(_ first: Int32, _ second: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_readNoncopyableNodesAsync")
+@_cdecl("bjs_20BridgeJSRuntimeTests_readNoncopyableNodesAsync")
+public func _bjs_20BridgeJSRuntimeTests_readNoncopyableNodesAsync(_ first: Int32, _ second: Int32) -> Int32 {
     #if arch(wasm32)
     let second = _BridgeJSNoncopyableBox(NoncopyableNode.bridgeJSLiftParameter(second))
     let first = _BridgeJSNoncopyableBox(NoncopyableNode.bridgeJSLiftParameter(first))
@@ -13272,9 +13344,9 @@ public func _bjs_readNoncopyableNodesAsync(_ first: Int32, _ second: Int32) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_dropAndThrowAsync")
-@_cdecl("bjs_dropAndThrowAsync")
-public func _bjs_dropAndThrowAsync(_ ref: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_dropAndThrowAsync")
+@_cdecl("bjs_20BridgeJSRuntimeTests_dropAndThrowAsync")
+public func _bjs_20BridgeJSRuntimeTests_dropAndThrowAsync(_ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
     return _bjs_makePromise(resolve: Promise_resolve_11JSUniqueRefV, reject: Promise_reject) { () async throws(JSException) -> JSUniqueRef in
@@ -13285,9 +13357,57 @@ public func _bjs_dropAndThrowAsync(_ ref: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripPointerFields")
-@_cdecl("bjs_roundTripPointerFields")
-public func _bjs_roundTripPointerFields() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_RuntimeSameName_copyMarker")
+@_cdecl("bjs_20BridgeJSRuntimeTests_RuntimeSameName_copyMarker")
+public func _bjs_20BridgeJSRuntimeTests_RuntimeSameName_copyMarker(_ marker: Int32) -> Int32 {
+    #if arch(wasm32)
+    let marker = JSObject.bridgeJSLiftParameter(marker)
+    let ret = copyMarker(_: marker)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_RuntimeSameName_roundTripFigure")
+@_cdecl("bjs_20BridgeJSRuntimeTests_RuntimeSameName_roundTripFigure")
+public func _bjs_20BridgeJSRuntimeTests_RuntimeSameName_roundTripFigure(_ figure: Int32) -> Void {
+    #if arch(wasm32)
+    let figure = Figure.bridgeJSLiftParameter(figure)
+    let ret = roundTripFigure(_: figure)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_RuntimeSameName_measureMarker")
+@_cdecl("bjs_20BridgeJSRuntimeTests_RuntimeSameName_measureMarker")
+public func _bjs_20BridgeJSRuntimeTests_RuntimeSameName_measureMarker() -> Void {
+    #if arch(wasm32)
+    let marker = BridgeJSRuntimeTestSupport.Marker.bridgeJSLiftParameter()
+    let ret = measureMarker(_: marker)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_RuntimeSameName_startCounter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_RuntimeSameName_startCounter")
+public func _bjs_20BridgeJSRuntimeTests_RuntimeSameName_startCounter(_ counter: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+    #if arch(wasm32)
+    let counter = BridgeJSRuntimeTestSupport.Counter.bridgeJSLiftParameter(counter)
+    let ret = startCounter(_: counter)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripPointerFields")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripPointerFields")
+public func _bjs_20BridgeJSRuntimeTests_roundTripPointerFields() -> Void {
     #if arch(wasm32)
     let value = PointerFields.bridgeJSLiftParameter()
     let ret = roundTripPointerFields(_: value)
@@ -13297,9 +13417,9 @@ public func _bjs_roundTripPointerFields() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_testStructDefault")
-@_cdecl("bjs_testStructDefault")
-public func _bjs_testStructDefault() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_testStructDefault")
+@_cdecl("bjs_20BridgeJSRuntimeTests_testStructDefault")
+public func _bjs_20BridgeJSRuntimeTests_testStructDefault() -> Void {
     #if arch(wasm32)
     let point = DataPoint.bridgeJSLiftParameter()
     let ret = testStructDefault(point: point)
@@ -13309,9 +13429,9 @@ public func _bjs_testStructDefault() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_cartToJSObject")
-@_cdecl("bjs_cartToJSObject")
-public func _bjs_cartToJSObject() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_cartToJSObject")
+@_cdecl("bjs_20BridgeJSRuntimeTests_cartToJSObject")
+public func _bjs_20BridgeJSRuntimeTests_cartToJSObject() -> Int32 {
     #if arch(wasm32)
     let cart = CopyableCart.bridgeJSLiftParameter()
     let ret = cartToJSObject(_: cart)
@@ -13321,9 +13441,9 @@ public func _bjs_cartToJSObject() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_nestedCartToJSObject")
-@_cdecl("bjs_nestedCartToJSObject")
-public func _bjs_nestedCartToJSObject() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_nestedCartToJSObject")
+@_cdecl("bjs_20BridgeJSRuntimeTests_nestedCartToJSObject")
+public func _bjs_20BridgeJSRuntimeTests_nestedCartToJSObject() -> Int32 {
     #if arch(wasm32)
     let cart = CopyableNestedCart.bridgeJSLiftParameter()
     let ret = nestedCartToJSObject(_: cart)
@@ -13333,9 +13453,9 @@ public func _bjs_nestedCartToJSObject() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripDataPoint")
-@_cdecl("bjs_roundTripDataPoint")
-public func _bjs_roundTripDataPoint() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripDataPoint")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripDataPoint")
+public func _bjs_20BridgeJSRuntimeTests_roundTripDataPoint() -> Void {
     #if arch(wasm32)
     let data = DataPoint.bridgeJSLiftParameter()
     let ret = roundTripDataPoint(_: data)
@@ -13345,9 +13465,9 @@ public func _bjs_roundTripDataPoint() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripPublicPoint")
-@_cdecl("bjs_roundTripPublicPoint")
-public func _bjs_roundTripPublicPoint() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripPublicPoint")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripPublicPoint")
+public func _bjs_20BridgeJSRuntimeTests_roundTripPublicPoint() -> Void {
     #if arch(wasm32)
     let point = PublicPoint.bridgeJSLiftParameter()
     let ret = roundTripPublicPoint(_: point)
@@ -13357,9 +13477,9 @@ public func _bjs_roundTripPublicPoint() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripPublicSize")
-@_cdecl("bjs_roundTripPublicSize")
-public func _bjs_roundTripPublicSize() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripPublicSize")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripPublicSize")
+public func _bjs_20BridgeJSRuntimeTests_roundTripPublicSize() -> Void {
     #if arch(wasm32)
     let size = PublicSize.bridgeJSLiftParameter()
     let ret = roundTripPublicSize(_: size)
@@ -13369,9 +13489,9 @@ public func _bjs_roundTripPublicSize() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripPublicPoint")
-@_cdecl("bjs_asyncRoundTripPublicPoint")
-public func _bjs_asyncRoundTripPublicPoint() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPoint")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPoint")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPoint() -> Int32 {
     #if arch(wasm32)
     let point = PublicPoint.bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_11PublicPointV, reject: Promise_reject) {
@@ -13382,9 +13502,9 @@ public func _bjs_asyncRoundTripPublicPoint() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripPublicPointThrows")
-@_cdecl("bjs_asyncRoundTripPublicPointThrows")
-public func _bjs_asyncRoundTripPublicPointThrows() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointThrows")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointThrows")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointThrows() -> Int32 {
     #if arch(wasm32)
     let point = PublicPoint.bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_11PublicPointV, reject: Promise_reject) { () async throws(JSException) -> PublicPoint in
@@ -13395,9 +13515,9 @@ public func _bjs_asyncRoundTripPublicPointThrows() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncStructOrThrow")
-@_cdecl("bjs_asyncStructOrThrow")
-public func _bjs_asyncStructOrThrow(_ shouldThrow: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncStructOrThrow")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncStructOrThrow")
+public func _bjs_20BridgeJSRuntimeTests_asyncStructOrThrow(_ shouldThrow: Int32) -> Int32 {
     #if arch(wasm32)
     let shouldThrow = Bool.bridgeJSLiftParameter(shouldThrow)
     return _bjs_makePromise(resolve: Promise_resolve_11PublicPointV, reject: Promise_reject) { () async throws(JSException) -> PublicPoint in
@@ -13408,9 +13528,9 @@ public func _bjs_asyncStructOrThrow(_ shouldThrow: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncCombinePublicPoints")
-@_cdecl("bjs_asyncCombinePublicPoints")
-public func _bjs_asyncCombinePublicPoints() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncCombinePublicPoints")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncCombinePublicPoints")
+public func _bjs_20BridgeJSRuntimeTests_asyncCombinePublicPoints() -> Int32 {
     #if arch(wasm32)
     let b = PublicPoint.bridgeJSLiftParameter()
     let a = PublicPoint.bridgeJSLiftParameter()
@@ -13422,9 +13542,9 @@ public func _bjs_asyncCombinePublicPoints() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripContact")
-@_cdecl("bjs_asyncRoundTripContact")
-public func _bjs_asyncRoundTripContact() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripContact")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripContact")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripContact() -> Int32 {
     #if arch(wasm32)
     let contact = Contact.bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_7ContactV, reject: Promise_reject) {
@@ -13435,9 +13555,9 @@ public func _bjs_asyncRoundTripContact() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripPublicPointArray")
-@_cdecl("bjs_asyncRoundTripPublicPointArray")
-public func _bjs_asyncRoundTripPublicPointArray() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointArray")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointArray() -> Int32 {
     #if arch(wasm32)
     let points = [PublicPoint].bridgeJSStackPop()
     return _bjs_makePromise(resolve: Promise_resolve_Sa11PublicPointV, reject: Promise_reject) {
@@ -13448,9 +13568,9 @@ public func _bjs_asyncRoundTripPublicPointArray() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripOptionalPublicPoint")
-@_cdecl("bjs_asyncRoundTripOptionalPublicPoint")
-public func _bjs_asyncRoundTripOptionalPublicPoint() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalPublicPoint")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalPublicPoint")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalPublicPoint() -> Int32 {
     #if arch(wasm32)
     let point = Optional<PublicPoint>.bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_Sq11PublicPointV, reject: Promise_reject) {
@@ -13461,9 +13581,9 @@ public func _bjs_asyncRoundTripOptionalPublicPoint() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripPublicPointDict")
-@_cdecl("bjs_asyncRoundTripPublicPointDict")
-public func _bjs_asyncRoundTripPublicPointDict() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointDict")
+@_cdecl("bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointDict")
+public func _bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointDict() -> Int32 {
     #if arch(wasm32)
     let points = [String: PublicPoint].bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_SD11PublicPointV, reject: Promise_reject) {
@@ -13474,9 +13594,9 @@ public func _bjs_asyncRoundTripPublicPointDict() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripContact")
-@_cdecl("bjs_roundTripContact")
-public func _bjs_roundTripContact() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripContact")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripContact")
+public func _bjs_20BridgeJSRuntimeTests_roundTripContact() -> Void {
     #if arch(wasm32)
     let contact = Contact.bridgeJSLiftParameter()
     let ret = roundTripContact(_: contact)
@@ -13486,9 +13606,9 @@ public func _bjs_roundTripContact() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripConfig")
-@_cdecl("bjs_roundTripConfig")
-public func _bjs_roundTripConfig() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripConfig")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripConfig")
+public func _bjs_20BridgeJSRuntimeTests_roundTripConfig() -> Void {
     #if arch(wasm32)
     let config = Config.bridgeJSLiftParameter()
     let ret = roundTripConfig(_: config)
@@ -13498,9 +13618,9 @@ public func _bjs_roundTripConfig() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripSessionData")
-@_cdecl("bjs_roundTripSessionData")
-public func _bjs_roundTripSessionData() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripSessionData")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripSessionData")
+public func _bjs_20BridgeJSRuntimeTests_roundTripSessionData() -> Void {
     #if arch(wasm32)
     let session = SessionData.bridgeJSLiftParameter()
     let ret = roundTripSessionData(_: session)
@@ -13510,9 +13630,9 @@ public func _bjs_roundTripSessionData() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripValidationReport")
-@_cdecl("bjs_roundTripValidationReport")
-public func _bjs_roundTripValidationReport() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripValidationReport")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripValidationReport")
+public func _bjs_20BridgeJSRuntimeTests_roundTripValidationReport() -> Void {
     #if arch(wasm32)
     let report = ValidationReport.bridgeJSLiftParameter()
     let ret = roundTripValidationReport(_: report)
@@ -13522,9 +13642,9 @@ public func _bjs_roundTripValidationReport() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripAdvancedConfig")
-@_cdecl("bjs_roundTripAdvancedConfig")
-public func _bjs_roundTripAdvancedConfig() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripAdvancedConfig")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripAdvancedConfig")
+public func _bjs_20BridgeJSRuntimeTests_roundTripAdvancedConfig() -> Void {
     #if arch(wasm32)
     let config = AdvancedConfig.bridgeJSLiftParameter()
     let ret = roundTripAdvancedConfig(_: config)
@@ -13534,9 +13654,9 @@ public func _bjs_roundTripAdvancedConfig() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripMeasurementConfig")
-@_cdecl("bjs_roundTripMeasurementConfig")
-public func _bjs_roundTripMeasurementConfig() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripMeasurementConfig")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripMeasurementConfig")
+public func _bjs_20BridgeJSRuntimeTests_roundTripMeasurementConfig() -> Void {
     #if arch(wasm32)
     let config = MeasurementConfig.bridgeJSLiftParameter()
     let ret = roundTripMeasurementConfig(_: config)
@@ -13546,9 +13666,9 @@ public func _bjs_roundTripMeasurementConfig() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_updateValidationReport")
-@_cdecl("bjs_updateValidationReport")
-public func _bjs_updateValidationReport(_ newResultIsSome: Int32, _ newResultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_updateValidationReport")
+@_cdecl("bjs_20BridgeJSRuntimeTests_updateValidationReport")
+public func _bjs_20BridgeJSRuntimeTests_updateValidationReport(_ newResultIsSome: Int32, _ newResultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let report = ValidationReport.bridgeJSLiftParameter()
     let newResult = Optional<APIResult>.bridgeJSLiftParameter(newResultIsSome, newResultCaseId)
@@ -13559,9 +13679,9 @@ public func _bjs_updateValidationReport(_ newResultIsSome: Int32, _ newResultCas
     #endif
 }
 
-@_expose(wasm, "bjs_testContainerWithStruct")
-@_cdecl("bjs_testContainerWithStruct")
-public func _bjs_testContainerWithStruct() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_testContainerWithStruct")
+@_cdecl("bjs_20BridgeJSRuntimeTests_testContainerWithStruct")
+public func _bjs_20BridgeJSRuntimeTests_testContainerWithStruct() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let point = DataPoint.bridgeJSLiftParameter()
     let ret = testContainerWithStruct(_: point)
@@ -13571,9 +13691,9 @@ public func _bjs_testContainerWithStruct() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripJSObjectContainer")
-@_cdecl("bjs_roundTripJSObjectContainer")
-public func _bjs_roundTripJSObjectContainer() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripJSObjectContainer")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripJSObjectContainer")
+public func _bjs_20BridgeJSRuntimeTests_roundTripJSObjectContainer() -> Void {
     #if arch(wasm32)
     let container = JSObjectContainer.bridgeJSLiftParameter()
     let ret = roundTripJSObjectContainer(_: container)
@@ -13583,9 +13703,9 @@ public func _bjs_roundTripJSObjectContainer() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripFooContainer")
-@_cdecl("bjs_roundTripFooContainer")
-public func _bjs_roundTripFooContainer() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripFooContainer")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripFooContainer")
+public func _bjs_20BridgeJSRuntimeTests_roundTripFooContainer() -> Void {
     #if arch(wasm32)
     let container = FooContainer.bridgeJSLiftParameter()
     let ret = roundTripFooContainer(_: container)
@@ -13595,9 +13715,9 @@ public func _bjs_roundTripFooContainer() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripArrayMembers")
-@_cdecl("bjs_roundTripArrayMembers")
-public func _bjs_roundTripArrayMembers() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripArrayMembers")
+@_cdecl("bjs_20BridgeJSRuntimeTests_roundTripArrayMembers")
+public func _bjs_20BridgeJSRuntimeTests_roundTripArrayMembers() -> Void {
     #if arch(wasm32)
     let value = ArrayMembers.bridgeJSLiftParameter()
     let ret = roundTripArrayMembers(_: value)
@@ -13607,9 +13727,9 @@ public func _bjs_roundTripArrayMembers() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_arrayMembersSum")
-@_cdecl("bjs_arrayMembersSum")
-public func _bjs_arrayMembersSum() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_arrayMembersSum")
+@_cdecl("bjs_20BridgeJSRuntimeTests_arrayMembersSum")
+public func _bjs_20BridgeJSRuntimeTests_arrayMembersSum() -> Int32 {
     #if arch(wasm32)
     let values = [Int].bridgeJSStackPop()
     let value = ArrayMembers.bridgeJSLiftParameter()
@@ -13620,9 +13740,9 @@ public func _bjs_arrayMembersSum() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_arrayMembersFirst")
-@_cdecl("bjs_arrayMembersFirst")
-public func _bjs_arrayMembersFirst() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_arrayMembersFirst")
+@_cdecl("bjs_20BridgeJSRuntimeTests_arrayMembersFirst")
+public func _bjs_20BridgeJSRuntimeTests_arrayMembersFirst() -> Void {
     #if arch(wasm32)
     let values = [String].bridgeJSStackPop()
     let value = ArrayMembers.bridgeJSLiftParameter()
@@ -13633,9 +13753,9 @@ public func _bjs_arrayMembersFirst() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_init")
-@_cdecl("bjs_PolygonReference_init")
-public func _bjs_PolygonReference_init(_ labelBytes: Int32, _ labelLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PolygonReference_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PolygonReference_init")
+public func _bjs_20BridgeJSRuntimeTests_PolygonReference_init(_ labelBytes: Int32, _ labelLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let label = String.bridgeJSLiftParameter(labelBytes, labelLength)
     let verticesData = [Double].bridgeJSStackPop()
@@ -13646,9 +13766,9 @@ public func _bjs_PolygonReference_init(_ labelBytes: Int32, _ labelLength: Int32
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_vertexCount")
-@_cdecl("bjs_PolygonReference_vertexCount")
-public func _bjs_PolygonReference_vertexCount(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PolygonReference_vertexCount")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PolygonReference_vertexCount")
+public func _bjs_20BridgeJSRuntimeTests_PolygonReference_vertexCount(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = PolygonReference.bridgeJSLiftParameter(_self)
     let ret = _self.vertexCount()
@@ -13658,9 +13778,9 @@ public func _bjs_PolygonReference_vertexCount(_ _self: UnsafeMutableRawPointer) 
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_summary")
-@_cdecl("bjs_PolygonReference_summary")
-public func _bjs_PolygonReference_summary(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PolygonReference_summary")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PolygonReference_summary")
+public func _bjs_20BridgeJSRuntimeTests_PolygonReference_summary(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = PolygonReference.bridgeJSLiftParameter(_self)
     let ret = _self.summary()
@@ -13670,9 +13790,9 @@ public func _bjs_PolygonReference_summary(_ _self: UnsafeMutableRawPointer) -> V
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_snapshot")
-@_cdecl("bjs_PolygonReference_snapshot")
-public func _bjs_PolygonReference_snapshot(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PolygonReference_snapshot")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PolygonReference_snapshot")
+public func _bjs_20BridgeJSRuntimeTests_PolygonReference_snapshot(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let _self = PolygonReference.bridgeJSLiftParameter(_self)
     let ret = _self.snapshot()
@@ -13682,9 +13802,9 @@ public func _bjs_PolygonReference_snapshot(_ _self: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_merge")
-@_cdecl("bjs_PolygonReference_merge")
-public func _bjs_PolygonReference_merge(_ _self: UnsafeMutableRawPointer, _ other: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PolygonReference_merge")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PolygonReference_merge")
+public func _bjs_20BridgeJSRuntimeTests_PolygonReference_merge(_ _self: UnsafeMutableRawPointer, _ other: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let other = Polygon.bridgeJSLiftParameter(other)
     let _self = PolygonReference.bridgeJSLiftParameter(_self)
@@ -13695,9 +13815,9 @@ public func _bjs_PolygonReference_merge(_ _self: UnsafeMutableRawPointer, _ othe
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_static_origin")
-@_cdecl("bjs_PolygonReference_static_origin")
-public func _bjs_PolygonReference_static_origin(_ labelBytes: Int32, _ labelLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PolygonReference_static_origin")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PolygonReference_static_origin")
+public func _bjs_20BridgeJSRuntimeTests_PolygonReference_static_origin(_ labelBytes: Int32, _ labelLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let label = String.bridgeJSLiftParameter(labelBytes, labelLength)
     let ret = PolygonReference.origin(label: label)
@@ -13707,9 +13827,9 @@ public func _bjs_PolygonReference_static_origin(_ labelBytes: Int32, _ labelLeng
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_deinit")
-@_cdecl("bjs_PolygonReference_deinit")
-public func _bjs_PolygonReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PolygonReference_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PolygonReference_deinit")
+public func _bjs_20BridgeJSRuntimeTests_PolygonReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PolygonReference>.fromOpaque(pointer).release()
     #else
@@ -13738,9 +13858,9 @@ fileprivate func _bjs_PolygonReference_wrap_extern(_ pointer: UnsafeMutableRawPo
     return _bjs_PolygonReference_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_TagReference_describe")
-@_cdecl("bjs_TagReference_describe")
-public func _bjs_TagReference_describe(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TagReference_describe")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TagReference_describe")
+public func _bjs_20BridgeJSRuntimeTests_TagReference_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = TagReference.bridgeJSLiftParameter(_self)
     let ret = _self.describe()
@@ -13750,9 +13870,9 @@ public func _bjs_TagReference_describe(_ _self: UnsafeMutableRawPointer) -> Void
     #endif
 }
 
-@_expose(wasm, "bjs_TagReference_deinit")
-@_cdecl("bjs_TagReference_deinit")
-public func _bjs_TagReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TagReference_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TagReference_deinit")
+public func _bjs_20BridgeJSRuntimeTests_TagReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<TagReference>.fromOpaque(pointer).release()
     #else
@@ -13781,9 +13901,9 @@ fileprivate func _bjs_TagReference_wrap_extern(_ pointer: UnsafeMutableRawPointe
     return _bjs_TagReference_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_TagHolderReference_init")
-@_cdecl("bjs_TagHolderReference_init")
-public func _bjs_TagHolderReference_init(_ tag: UnsafeMutableRawPointer, _ version: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TagHolderReference_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TagHolderReference_init")
+public func _bjs_20BridgeJSRuntimeTests_TagHolderReference_init(_ tag: UnsafeMutableRawPointer, _ version: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let version = Int.bridgeJSLiftParameter(version)
     let tag = Tag.bridgeJSLiftParameter(tag)
@@ -13794,9 +13914,9 @@ public func _bjs_TagHolderReference_init(_ tag: UnsafeMutableRawPointer, _ versi
     #endif
 }
 
-@_expose(wasm, "bjs_TagHolderReference_describe")
-@_cdecl("bjs_TagHolderReference_describe")
-public func _bjs_TagHolderReference_describe(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TagHolderReference_describe")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TagHolderReference_describe")
+public func _bjs_20BridgeJSRuntimeTests_TagHolderReference_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = TagHolderReference.bridgeJSLiftParameter(_self)
     let ret = _self.describe()
@@ -13806,9 +13926,9 @@ public func _bjs_TagHolderReference_describe(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_TagHolderReference_tag_get")
-@_cdecl("bjs_TagHolderReference_tag_get")
-public func _bjs_TagHolderReference_tag_get(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TagHolderReference_tag_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TagHolderReference_tag_get")
+public func _bjs_20BridgeJSRuntimeTests_TagHolderReference_tag_get(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let _self = TagHolderReference.bridgeJSLiftParameter(_self)
     let ret = _self.tag
@@ -13818,9 +13938,9 @@ public func _bjs_TagHolderReference_tag_get(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_TagHolderReference_tag_set")
-@_cdecl("bjs_TagHolderReference_tag_set")
-public func _bjs_TagHolderReference_tag_set(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TagHolderReference_tag_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TagHolderReference_tag_set")
+public func _bjs_20BridgeJSRuntimeTests_TagHolderReference_tag_set(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Tag.bridgeJSLiftParameter(value)
     let _self = TagHolderReference.bridgeJSLiftParameter(_self)
@@ -13830,9 +13950,9 @@ public func _bjs_TagHolderReference_tag_set(_ _self: UnsafeMutableRawPointer, _ 
     #endif
 }
 
-@_expose(wasm, "bjs_TagHolderReference_version_get")
-@_cdecl("bjs_TagHolderReference_version_get")
-public func _bjs_TagHolderReference_version_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TagHolderReference_version_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TagHolderReference_version_get")
+public func _bjs_20BridgeJSRuntimeTests_TagHolderReference_version_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = TagHolderReference.bridgeJSLiftParameter(_self)
     let ret = _self.version
@@ -13842,9 +13962,9 @@ public func _bjs_TagHolderReference_version_get(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_TagHolderReference_version_set")
-@_cdecl("bjs_TagHolderReference_version_set")
-public func _bjs_TagHolderReference_version_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TagHolderReference_version_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TagHolderReference_version_set")
+public func _bjs_20BridgeJSRuntimeTests_TagHolderReference_version_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = TagHolderReference.bridgeJSLiftParameter(_self)
@@ -13854,9 +13974,9 @@ public func _bjs_TagHolderReference_version_set(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_TagHolderReference_deinit")
-@_cdecl("bjs_TagHolderReference_deinit")
-public func _bjs_TagHolderReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TagHolderReference_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TagHolderReference_deinit")
+public func _bjs_20BridgeJSRuntimeTests_TagHolderReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<TagHolderReference>.fromOpaque(pointer).release()
     #else
@@ -13885,9 +14005,9 @@ fileprivate func _bjs_TagHolderReference_wrap_extern(_ pointer: UnsafeMutableRaw
     return _bjs_TagHolderReference_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_PriorityReference_describe")
-@_cdecl("bjs_PriorityReference_describe")
-public func _bjs_PriorityReference_describe(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PriorityReference_describe")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PriorityReference_describe")
+public func _bjs_20BridgeJSRuntimeTests_PriorityReference_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = PriorityReference.bridgeJSLiftParameter(_self)
     let ret = _self.describe()
@@ -13897,9 +14017,9 @@ public func _bjs_PriorityReference_describe(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_PriorityReference_weight")
-@_cdecl("bjs_PriorityReference_weight")
-public func _bjs_PriorityReference_weight(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PriorityReference_weight")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PriorityReference_weight")
+public func _bjs_20BridgeJSRuntimeTests_PriorityReference_weight(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = PriorityReference.bridgeJSLiftParameter(_self)
     let ret = _self.weight()
@@ -13909,9 +14029,9 @@ public func _bjs_PriorityReference_weight(_ _self: UnsafeMutableRawPointer) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_PriorityReference_static_low")
-@_cdecl("bjs_PriorityReference_static_low")
-public func _bjs_PriorityReference_static_low() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PriorityReference_static_low")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PriorityReference_static_low")
+public func _bjs_20BridgeJSRuntimeTests_PriorityReference_static_low() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = PriorityReference.low()
     return ret.bridgeJSLowerReturn()
@@ -13920,9 +14040,9 @@ public func _bjs_PriorityReference_static_low() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_PriorityReference_static_medium")
-@_cdecl("bjs_PriorityReference_static_medium")
-public func _bjs_PriorityReference_static_medium() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PriorityReference_static_medium")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PriorityReference_static_medium")
+public func _bjs_20BridgeJSRuntimeTests_PriorityReference_static_medium() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = PriorityReference.medium()
     return ret.bridgeJSLowerReturn()
@@ -13931,9 +14051,9 @@ public func _bjs_PriorityReference_static_medium() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_PriorityReference_static_high")
-@_cdecl("bjs_PriorityReference_static_high")
-public func _bjs_PriorityReference_static_high() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PriorityReference_static_high")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PriorityReference_static_high")
+public func _bjs_20BridgeJSRuntimeTests_PriorityReference_static_high() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = PriorityReference.high()
     return ret.bridgeJSLowerReturn()
@@ -13942,9 +14062,9 @@ public func _bjs_PriorityReference_static_high() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_PriorityReference_deinit")
-@_cdecl("bjs_PriorityReference_deinit")
-public func _bjs_PriorityReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PriorityReference_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PriorityReference_deinit")
+public func _bjs_20BridgeJSRuntimeTests_PriorityReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PriorityReference>.fromOpaque(pointer).release()
     #else
@@ -13973,9 +14093,9 @@ fileprivate func _bjs_PriorityReference_wrap_extern(_ pointer: UnsafeMutableRawP
     return _bjs_PriorityReference_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_ClosureSupportExports_static_makeIntToInt")
-@_cdecl("bjs_ClosureSupportExports_static_makeIntToInt")
-public func _bjs_ClosureSupportExports_static_makeIntToInt(_ base: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeIntToInt")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeIntToInt")
+public func _bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeIntToInt(_ base: Int32) -> Int32 {
     #if arch(wasm32)
     let base = Int.bridgeJSLiftParameter(base)
     let ret = ClosureSupportExports.makeIntToInt(_: base)
@@ -13985,9 +14105,9 @@ public func _bjs_ClosureSupportExports_static_makeIntToInt(_ base: Int32) -> Int
     #endif
 }
 
-@_expose(wasm, "bjs_ClosureSupportExports_static_makeDoubleToDouble")
-@_cdecl("bjs_ClosureSupportExports_static_makeDoubleToDouble")
-public func _bjs_ClosureSupportExports_static_makeDoubleToDouble(_ base: Float64) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeDoubleToDouble")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeDoubleToDouble")
+public func _bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeDoubleToDouble(_ base: Float64) -> Int32 {
     #if arch(wasm32)
     let base = Double.bridgeJSLiftParameter(base)
     let ret = ClosureSupportExports.makeDoubleToDouble(_: base)
@@ -13997,9 +14117,9 @@ public func _bjs_ClosureSupportExports_static_makeDoubleToDouble(_ base: Float64
     #endif
 }
 
-@_expose(wasm, "bjs_ClosureSupportExports_static_makeStringToString")
-@_cdecl("bjs_ClosureSupportExports_static_makeStringToString")
-public func _bjs_ClosureSupportExports_static_makeStringToString(_ prefixBytes: Int32, _ prefixLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeStringToString")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeStringToString")
+public func _bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeStringToString(_ prefixBytes: Int32, _ prefixLength: Int32) -> Int32 {
     #if arch(wasm32)
     let prefix = String.bridgeJSLiftParameter(prefixBytes, prefixLength)
     let ret = ClosureSupportExports.makeStringToString(_: prefix)
@@ -14009,9 +14129,9 @@ public func _bjs_ClosureSupportExports_static_makeStringToString(_ prefixBytes: 
     #endif
 }
 
-@_expose(wasm, "bjs_ClosureSupportExports_static_makeJSIntToInt")
-@_cdecl("bjs_ClosureSupportExports_static_makeJSIntToInt")
-public func _bjs_ClosureSupportExports_static_makeJSIntToInt(_ base: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSIntToInt")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSIntToInt")
+public func _bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSIntToInt(_ base: Int32) -> Int32 {
     #if arch(wasm32)
     let base = Int.bridgeJSLiftParameter(base)
     let ret = ClosureSupportExports.makeJSIntToInt(_: base)
@@ -14021,9 +14141,9 @@ public func _bjs_ClosureSupportExports_static_makeJSIntToInt(_ base: Int32) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_ClosureSupportExports_static_makeJSDoubleToDouble")
-@_cdecl("bjs_ClosureSupportExports_static_makeJSDoubleToDouble")
-public func _bjs_ClosureSupportExports_static_makeJSDoubleToDouble(_ base: Float64) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSDoubleToDouble")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSDoubleToDouble")
+public func _bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSDoubleToDouble(_ base: Float64) -> Int32 {
     #if arch(wasm32)
     let base = Double.bridgeJSLiftParameter(base)
     let ret = ClosureSupportExports.makeJSDoubleToDouble(_: base)
@@ -14033,9 +14153,9 @@ public func _bjs_ClosureSupportExports_static_makeJSDoubleToDouble(_ base: Float
     #endif
 }
 
-@_expose(wasm, "bjs_ClosureSupportExports_static_makeJSStringToString")
-@_cdecl("bjs_ClosureSupportExports_static_makeJSStringToString")
-public func _bjs_ClosureSupportExports_static_makeJSStringToString(_ prefixBytes: Int32, _ prefixLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSStringToString")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSStringToString")
+public func _bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSStringToString(_ prefixBytes: Int32, _ prefixLength: Int32) -> Int32 {
     #if arch(wasm32)
     let prefix = String.bridgeJSLiftParameter(prefixBytes, prefixLength)
     let ret = ClosureSupportExports.makeJSStringToString(_: prefix)
@@ -14045,9 +14165,9 @@ public func _bjs_ClosureSupportExports_static_makeJSStringToString(_ prefixBytes
     #endif
 }
 
-@_expose(wasm, "bjs_ClosureSupportExports_static_makeArrayDifference")
-@_cdecl("bjs_ClosureSupportExports_static_makeArrayDifference")
-public func _bjs_ClosureSupportExports_static_makeArrayDifference() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeArrayDifference")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeArrayDifference")
+public func _bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeArrayDifference() -> Int32 {
     #if arch(wasm32)
     let ret = ClosureSupportExports.makeArrayDifference()
     return JSTypedClosure(ret).bridgeJSLowerReturn()
@@ -14056,9 +14176,9 @@ public func _bjs_ClosureSupportExports_static_makeArrayDifference() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_ClosureSupportExports_deinit")
-@_cdecl("bjs_ClosureSupportExports_deinit")
-public func _bjs_ClosureSupportExports_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ClosureSupportExports_deinit")
+public func _bjs_20BridgeJSRuntimeTests_ClosureSupportExports_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ClosureSupportExports>.fromOpaque(pointer).release()
     #else
@@ -14087,9 +14207,9 @@ fileprivate func _bjs_ClosureSupportExports_wrap_extern(_ pointer: UnsafeMutable
     return _bjs_ClosureSupportExports_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Workspace_init")
-@_cdecl("bjs_Workspace_init")
-public func _bjs_Workspace_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Workspace_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Workspace_init")
+public func _bjs_20BridgeJSRuntimeTests_Workspace_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Workspace(name: name)
@@ -14099,9 +14219,9 @@ public func _bjs_Workspace_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsa
     #endif
 }
 
-@_expose(wasm, "bjs_Workspace_describe")
-@_cdecl("bjs_Workspace_describe")
-public func _bjs_Workspace_describe(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Workspace_describe")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Workspace_describe")
+public func _bjs_20BridgeJSRuntimeTests_Workspace_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Workspace.bridgeJSLiftParameter(_self)
     let ret = _self.describe()
@@ -14111,9 +14231,9 @@ public func _bjs_Workspace_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Workspace_deinit")
-@_cdecl("bjs_Workspace_deinit")
-public func _bjs_Workspace_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Workspace_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Workspace_deinit")
+public func _bjs_20BridgeJSRuntimeTests_Workspace_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Workspace>.fromOpaque(pointer).release()
     #else
@@ -14142,9 +14262,9 @@ fileprivate func _bjs_Workspace_wrap_extern(_ pointer: UnsafeMutableRawPointer) 
     return _bjs_Workspace_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_init")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_init")
-public func _bjs_DefaultArgumentConstructorDefaults_init(_ nameBytes: Int32, _ nameLength: Int32, _ count: Int32, _ enabled: Int32, _ status: Int32, _ tagIsSome: Int32, _ tagBytes: Int32, _ tagLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_init")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_init(_ nameBytes: Int32, _ nameLength: Int32, _ count: Int32, _ enabled: Int32, _ status: Int32, _ tagIsSome: Int32, _ tagBytes: Int32, _ tagLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let tag = Optional<String>.bridgeJSLiftParameter(tagIsSome, tagBytes, tagLength)
     let status = Status.bridgeJSLiftParameter(status)
@@ -14158,9 +14278,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_init(_ nameBytes: Int32, _ n
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_describe")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_describe")
-public func _bjs_DefaultArgumentConstructorDefaults_describe(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_describe")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_describe")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
     let ret = _self.describe()
@@ -14170,9 +14290,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_describe(_ _self: UnsafeMuta
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_name_get")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_name_get")
-public func _bjs_DefaultArgumentConstructorDefaults_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_name_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_name_get")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -14182,9 +14302,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_name_get(_ _self: UnsafeMuta
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_name_set")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_name_set")
-public func _bjs_DefaultArgumentConstructorDefaults_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_name_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_name_set")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
@@ -14194,9 +14314,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_name_set(_ _self: UnsafeMuta
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_count_get")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_count_get")
-public func _bjs_DefaultArgumentConstructorDefaults_count_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_count_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_count_get")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_count_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
     let ret = _self.count
@@ -14206,9 +14326,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_count_get(_ _self: UnsafeMut
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_count_set")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_count_set")
-public func _bjs_DefaultArgumentConstructorDefaults_count_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_count_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_count_set")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_count_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
@@ -14218,9 +14338,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_count_set(_ _self: UnsafeMut
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_enabled_get")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_enabled_get")
-public func _bjs_DefaultArgumentConstructorDefaults_enabled_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_enabled_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_enabled_get")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_enabled_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
     let ret = _self.enabled
@@ -14230,9 +14350,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_enabled_get(_ _self: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_enabled_set")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_enabled_set")
-public func _bjs_DefaultArgumentConstructorDefaults_enabled_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_enabled_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_enabled_set")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_enabled_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Bool.bridgeJSLiftParameter(value)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
@@ -14242,9 +14362,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_enabled_set(_ _self: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_status_get")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_status_get")
-public func _bjs_DefaultArgumentConstructorDefaults_status_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_status_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_status_get")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_status_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
     let ret = _self.status
@@ -14254,9 +14374,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_status_get(_ _self: UnsafeMu
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_status_set")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_status_set")
-public func _bjs_DefaultArgumentConstructorDefaults_status_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_status_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_status_set")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_status_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Status.bridgeJSLiftParameter(value)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
@@ -14266,9 +14386,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_status_set(_ _self: UnsafeMu
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_tag_get")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_tag_get")
-public func _bjs_DefaultArgumentConstructorDefaults_tag_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_tag_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_tag_get")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_tag_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
     let ret = _self.tag
@@ -14278,9 +14398,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_tag_get(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_tag_set")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_tag_set")
-public func _bjs_DefaultArgumentConstructorDefaults_tag_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_tag_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_tag_set")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_tag_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<String>.bridgeJSLiftParameter(valueIsSome, valueBytes, valueLength)
     let _self = DefaultArgumentConstructorDefaults.bridgeJSLiftParameter(_self)
@@ -14290,9 +14410,9 @@ public func _bjs_DefaultArgumentConstructorDefaults_tag_set(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_DefaultArgumentConstructorDefaults_deinit")
-@_cdecl("bjs_DefaultArgumentConstructorDefaults_deinit")
-public func _bjs_DefaultArgumentConstructorDefaults_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_deinit")
+public func _bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<DefaultArgumentConstructorDefaults>.fromOpaque(pointer).release()
     #else
@@ -14321,9 +14441,9 @@ fileprivate func _bjs_DefaultArgumentConstructorDefaults_wrap_extern(_ pointer: 
     return _bjs_DefaultArgumentConstructorDefaults_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Greeter_init")
-@_cdecl("bjs_Greeter_init")
-public func _bjs_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_init")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Greeter(name: name)
@@ -14333,9 +14453,9 @@ public func _bjs_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsafe
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greet")
-@_cdecl("bjs_Greeter_greet")
-public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_greet")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_greet")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greet()
@@ -14345,9 +14465,9 @@ public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_changeName")
-@_cdecl("bjs_Greeter_changeName")
-public func _bjs_Greeter_changeName(_ _self: UnsafeMutableRawPointer, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_changeName")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_changeName")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_changeName(_ _self: UnsafeMutableRawPointer, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let _self = Greeter.bridgeJSLiftParameter(_self)
@@ -14357,9 +14477,9 @@ public func _bjs_Greeter_changeName(_ _self: UnsafeMutableRawPointer, _ nameByte
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greetWith")
-@_cdecl("bjs_Greeter_greetWith")
-public func _bjs_Greeter_greetWith(_ _self: UnsafeMutableRawPointer, _ greeter: UnsafeMutableRawPointer, _ customGreeting: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_greetWith")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_greetWith")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_greetWith(_ _self: UnsafeMutableRawPointer, _ greeter: UnsafeMutableRawPointer, _ customGreeting: Int32) -> Void {
     #if arch(wasm32)
     let customGreeting = _BJS_Closure_20BridgeJSRuntimeTests7GreeterC_SS.bridgeJSLift(customGreeting)
     let greeter = Greeter.bridgeJSLiftParameter(greeter)
@@ -14371,9 +14491,9 @@ public func _bjs_Greeter_greetWith(_ _self: UnsafeMutableRawPointer, _ greeter: 
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_makeFormatter")
-@_cdecl("bjs_Greeter_makeFormatter")
-public func _bjs_Greeter_makeFormatter(_ _self: UnsafeMutableRawPointer, _ suffixBytes: Int32, _ suffixLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_makeFormatter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_makeFormatter")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_makeFormatter(_ _self: UnsafeMutableRawPointer, _ suffixBytes: Int32, _ suffixLength: Int32) -> Int32 {
     #if arch(wasm32)
     let suffix = String.bridgeJSLiftParameter(suffixBytes, suffixLength)
     let _self = Greeter.bridgeJSLiftParameter(_self)
@@ -14384,9 +14504,9 @@ public func _bjs_Greeter_makeFormatter(_ _self: UnsafeMutableRawPointer, _ suffi
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_static_makeCreator")
-@_cdecl("bjs_Greeter_static_makeCreator")
-public func _bjs_Greeter_static_makeCreator(_ defaultNameBytes: Int32, _ defaultNameLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_static_makeCreator")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_static_makeCreator")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_static_makeCreator(_ defaultNameBytes: Int32, _ defaultNameLength: Int32) -> Int32 {
     #if arch(wasm32)
     let defaultName = String.bridgeJSLiftParameter(defaultNameBytes, defaultNameLength)
     let ret = Greeter.makeCreator(defaultName: defaultName)
@@ -14396,9 +14516,9 @@ public func _bjs_Greeter_static_makeCreator(_ defaultNameBytes: Int32, _ default
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_makeCustomGreeter")
-@_cdecl("bjs_Greeter_makeCustomGreeter")
-public func _bjs_Greeter_makeCustomGreeter(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_makeCustomGreeter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_makeCustomGreeter")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_makeCustomGreeter(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.makeCustomGreeter()
@@ -14408,9 +14528,9 @@ public func _bjs_Greeter_makeCustomGreeter(_ _self: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greetEnthusiastically")
-@_cdecl("bjs_Greeter_greetEnthusiastically")
-public func _bjs_Greeter_greetEnthusiastically(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_greetEnthusiastically")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_greetEnthusiastically")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_greetEnthusiastically(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greetEnthusiastically()
@@ -14420,9 +14540,9 @@ public func _bjs_Greeter_greetEnthusiastically(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_static_greetAnonymously")
-@_cdecl("bjs_Greeter_static_greetAnonymously")
-public func _bjs_Greeter_static_greetAnonymously() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_static_greetAnonymously")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_static_greetAnonymously")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_static_greetAnonymously() -> Void {
     #if arch(wasm32)
     let ret = Greeter.greetAnonymously()
     return ret.bridgeJSLowerReturn()
@@ -14431,9 +14551,9 @@ public func _bjs_Greeter_static_greetAnonymously() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_name_get")
-@_cdecl("bjs_Greeter_name_get")
-public func _bjs_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_name_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_name_get")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -14443,9 +14563,9 @@ public func _bjs_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_name_set")
-@_cdecl("bjs_Greeter_name_set")
-public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_name_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_name_set")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = Greeter.bridgeJSLiftParameter(_self)
@@ -14455,9 +14575,9 @@ public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_prefix_get")
-@_cdecl("bjs_Greeter_prefix_get")
-public func _bjs_Greeter_prefix_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_prefix_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_prefix_get")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_prefix_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.prefix
@@ -14467,9 +14587,9 @@ public func _bjs_Greeter_prefix_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_nameCount_get")
-@_cdecl("bjs_Greeter_nameCount_get")
-public func _bjs_Greeter_nameCount_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_nameCount_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_nameCount_get")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_nameCount_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.nameCount
@@ -14479,9 +14599,9 @@ public func _bjs_Greeter_nameCount_get(_ _self: UnsafeMutableRawPointer) -> Int3
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_static_defaultGreeting_get")
-@_cdecl("bjs_Greeter_static_defaultGreeting_get")
-public func _bjs_Greeter_static_defaultGreeting_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_static_defaultGreeting_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_static_defaultGreeting_get")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_static_defaultGreeting_get() -> Void {
     #if arch(wasm32)
     let ret = Greeter.defaultGreeting
     return ret.bridgeJSLowerReturn()
@@ -14490,9 +14610,9 @@ public func _bjs_Greeter_static_defaultGreeting_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_deinit")
-@_cdecl("bjs_Greeter_deinit")
-public func _bjs_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Greeter_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Greeter_deinit")
+public func _bjs_20BridgeJSRuntimeTests_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Greeter>.fromOpaque(pointer).release()
     #else
@@ -14521,9 +14641,9 @@ fileprivate func _bjs_Greeter_wrap_extern(_ pointer: UnsafeMutableRawPointer) ->
     return _bjs_Greeter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Calculator_square")
-@_cdecl("bjs_Calculator_square")
-public func _bjs_Calculator_square(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Calculator_square")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Calculator_square")
+public func _bjs_20BridgeJSRuntimeTests_Calculator_square(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = Calculator.bridgeJSLiftParameter(_self)
@@ -14534,9 +14654,9 @@ public func _bjs_Calculator_square(_ _self: UnsafeMutableRawPointer, _ value: In
     #endif
 }
 
-@_expose(wasm, "bjs_Calculator_add")
-@_cdecl("bjs_Calculator_add")
-public func _bjs_Calculator_add(_ _self: UnsafeMutableRawPointer, _ a: Int32, _ b: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Calculator_add")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Calculator_add")
+public func _bjs_20BridgeJSRuntimeTests_Calculator_add(_ _self: UnsafeMutableRawPointer, _ a: Int32, _ b: Int32) -> Int32 {
     #if arch(wasm32)
     let b = Int.bridgeJSLiftParameter(b)
     let a = Int.bridgeJSLiftParameter(a)
@@ -14548,9 +14668,9 @@ public func _bjs_Calculator_add(_ _self: UnsafeMutableRawPointer, _ a: Int32, _ 
     #endif
 }
 
-@_expose(wasm, "bjs_Calculator_asyncMakePoint")
-@_cdecl("bjs_Calculator_asyncMakePoint")
-public func _bjs_Calculator_asyncMakePoint(_ _self: UnsafeMutableRawPointer, _ x: Int32, _ y: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Calculator_asyncMakePoint")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Calculator_asyncMakePoint")
+public func _bjs_20BridgeJSRuntimeTests_Calculator_asyncMakePoint(_ _self: UnsafeMutableRawPointer, _ x: Int32, _ y: Int32) -> Int32 {
     #if arch(wasm32)
     let y = Int.bridgeJSLiftParameter(y)
     let x = Int.bridgeJSLiftParameter(x)
@@ -14563,9 +14683,9 @@ public func _bjs_Calculator_asyncMakePoint(_ _self: UnsafeMutableRawPointer, _ x
     #endif
 }
 
-@_expose(wasm, "bjs_Calculator_deinit")
-@_cdecl("bjs_Calculator_deinit")
-public func _bjs_Calculator_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Calculator_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Calculator_deinit")
+public func _bjs_20BridgeJSRuntimeTests_Calculator_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Calculator>.fromOpaque(pointer).release()
     #else
@@ -14594,9 +14714,9 @@ fileprivate func _bjs_Calculator_wrap_extern(_ pointer: UnsafeMutableRawPointer)
     return _bjs_Calculator_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_InternalGreeter_deinit")
-@_cdecl("bjs_InternalGreeter_deinit")
-public func _bjs_InternalGreeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_InternalGreeter_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_InternalGreeter_deinit")
+public func _bjs_20BridgeJSRuntimeTests_InternalGreeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<InternalGreeter>.fromOpaque(pointer).release()
     #else
@@ -14625,9 +14745,9 @@ fileprivate func _bjs_InternalGreeter_wrap_extern(_ pointer: UnsafeMutableRawPoi
     return _bjs_InternalGreeter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_PublicGreeter_deinit")
-@_cdecl("bjs_PublicGreeter_deinit")
-public func _bjs_PublicGreeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PublicGreeter_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PublicGreeter_deinit")
+public func _bjs_20BridgeJSRuntimeTests_PublicGreeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PublicGreeter>.fromOpaque(pointer).release()
     #else
@@ -14656,9 +14776,9 @@ fileprivate func _bjs_PublicGreeter_wrap_extern(_ pointer: UnsafeMutableRawPoint
     return _bjs_PublicGreeter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_PackageGreeter_deinit")
-@_cdecl("bjs_PackageGreeter_deinit")
-public func _bjs_PackageGreeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PackageGreeter_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PackageGreeter_deinit")
+public func _bjs_20BridgeJSRuntimeTests_PackageGreeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PackageGreeter>.fromOpaque(pointer).release()
     #else
@@ -14687,9 +14807,9 @@ fileprivate func _bjs_PackageGreeter_wrap_extern(_ pointer: UnsafeMutableRawPoin
     return _bjs_PackageGreeter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Utils_Converter_init")
-@_cdecl("bjs_Utils_Converter_init")
-public func _bjs_Utils_Converter_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Utils_Converter_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Utils_Converter_init")
+public func _bjs_20BridgeJSRuntimeTests_Utils_Converter_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Utils.Converter()
     return ret.bridgeJSLowerReturn()
@@ -14698,9 +14818,9 @@ public func _bjs_Utils_Converter_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converter_toString")
-@_cdecl("bjs_Utils_Converter_toString")
-public func _bjs_Utils_Converter_toString(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Utils_Converter_toString")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Utils_Converter_toString")
+public func _bjs_20BridgeJSRuntimeTests_Utils_Converter_toString(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = Utils.Converter.bridgeJSLiftParameter(_self)
@@ -14711,9 +14831,9 @@ public func _bjs_Utils_Converter_toString(_ _self: UnsafeMutableRawPointer, _ va
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converter_precision_get")
-@_cdecl("bjs_Utils_Converter_precision_get")
-public func _bjs_Utils_Converter_precision_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Utils_Converter_precision_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Utils_Converter_precision_get")
+public func _bjs_20BridgeJSRuntimeTests_Utils_Converter_precision_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = Utils.Converter.bridgeJSLiftParameter(_self)
     let ret = _self.precision
@@ -14723,9 +14843,9 @@ public func _bjs_Utils_Converter_precision_get(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converter_precision_set")
-@_cdecl("bjs_Utils_Converter_precision_set")
-public func _bjs_Utils_Converter_precision_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Utils_Converter_precision_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Utils_Converter_precision_set")
+public func _bjs_20BridgeJSRuntimeTests_Utils_Converter_precision_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = Utils.Converter.bridgeJSLiftParameter(_self)
@@ -14735,9 +14855,9 @@ public func _bjs_Utils_Converter_precision_set(_ _self: UnsafeMutableRawPointer,
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converter_deinit")
-@_cdecl("bjs_Utils_Converter_deinit")
-public func _bjs_Utils_Converter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Utils_Converter_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Utils_Converter_deinit")
+public func _bjs_20BridgeJSRuntimeTests_Utils_Converter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Utils.Converter>.fromOpaque(pointer).release()
     #else
@@ -14766,9 +14886,9 @@ fileprivate func _bjs_Utils_Converter_wrap_extern(_ pointer: UnsafeMutableRawPoi
     return _bjs_Utils_Converter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Networking_API_HTTPServer_init")
-@_cdecl("bjs_Networking_API_HTTPServer_init")
-public func _bjs_Networking_API_HTTPServer_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_init")
+public func _bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Networking.API.HTTPServer()
     return ret.bridgeJSLowerReturn()
@@ -14777,9 +14897,9 @@ public func _bjs_Networking_API_HTTPServer_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Networking_API_HTTPServer_call")
-@_cdecl("bjs_Networking_API_HTTPServer_call")
-public func _bjs_Networking_API_HTTPServer_call(_ _self: UnsafeMutableRawPointer, _ method: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_call")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_call")
+public func _bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_call(_ _self: UnsafeMutableRawPointer, _ method: Int32) -> Void {
     #if arch(wasm32)
     let method = Networking.API.Method.bridgeJSLiftParameter(method)
     let _self = Networking.API.HTTPServer.bridgeJSLiftParameter(_self)
@@ -14789,9 +14909,9 @@ public func _bjs_Networking_API_HTTPServer_call(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_Networking_API_HTTPServer_deinit")
-@_cdecl("bjs_Networking_API_HTTPServer_deinit")
-public func _bjs_Networking_API_HTTPServer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_deinit")
+public func _bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Networking.API.HTTPServer>.fromOpaque(pointer).release()
     #else
@@ -14820,9 +14940,9 @@ fileprivate func _bjs_Networking_API_HTTPServer_wrap_extern(_ pointer: UnsafeMut
     return _bjs_Networking_API_HTTPServer_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_UUID_init")
-@_cdecl("bjs___Swift_Foundation_UUID_init")
-public func _bjs___Swift_Foundation_UUID_init(_ valueBytes: Int32, _ valueLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_init")
+public func _bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_init(_ valueBytes: Int32, _ valueLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = UUID(value: value)
@@ -14832,9 +14952,9 @@ public func _bjs___Swift_Foundation_UUID_init(_ valueBytes: Int32, _ valueLength
     #endif
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_UUID_uuidString")
-@_cdecl("bjs___Swift_Foundation_UUID_uuidString")
-public func _bjs___Swift_Foundation_UUID_uuidString(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_uuidString")
+@_cdecl("bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_uuidString")
+public func _bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_uuidString(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = UUID.bridgeJSLiftParameter(_self)
     let ret = _self.uuidString()
@@ -14844,9 +14964,9 @@ public func _bjs___Swift_Foundation_UUID_uuidString(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_UUID_static_fromValue")
-@_cdecl("bjs___Swift_Foundation_UUID_static_fromValue")
-public func _bjs___Swift_Foundation_UUID_static_fromValue(_ valueBytes: Int32, _ valueLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_static_fromValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_static_fromValue")
+public func _bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_static_fromValue(_ valueBytes: Int32, _ valueLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = UUID.fromValue(_: value)
@@ -14856,9 +14976,9 @@ public func _bjs___Swift_Foundation_UUID_static_fromValue(_ valueBytes: Int32, _
     #endif
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_UUID_static_placeholder_get")
-@_cdecl("bjs___Swift_Foundation_UUID_static_placeholder_get")
-public func _bjs___Swift_Foundation_UUID_static_placeholder_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_static_placeholder_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_static_placeholder_get")
+public func _bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_static_placeholder_get() -> Void {
     #if arch(wasm32)
     let ret = UUID.placeholder
     return ret.bridgeJSLowerReturn()
@@ -14867,9 +14987,9 @@ public func _bjs___Swift_Foundation_UUID_static_placeholder_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_UUID_deinit")
-@_cdecl("bjs___Swift_Foundation_UUID_deinit")
-public func _bjs___Swift_Foundation_UUID_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_deinit")
+public func _bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<UUID>.fromOpaque(pointer).release()
     #else
@@ -14898,9 +15018,9 @@ fileprivate func _bjs___Swift_Foundation_UUID_wrap_extern(_ pointer: UnsafeMutab
     return _bjs___Swift_Foundation_UUID_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Networking_APIV2_Internal_TestServer_init")
-@_cdecl("bjs_Networking_APIV2_Internal_TestServer_init")
-public func _bjs_Networking_APIV2_Internal_TestServer_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_init")
+public func _bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Internal.TestServer()
     return ret.bridgeJSLowerReturn()
@@ -14909,9 +15029,9 @@ public func _bjs_Networking_APIV2_Internal_TestServer_init() -> UnsafeMutableRaw
     #endif
 }
 
-@_expose(wasm, "bjs_Networking_APIV2_Internal_TestServer_call")
-@_cdecl("bjs_Networking_APIV2_Internal_TestServer_call")
-public func _bjs_Networking_APIV2_Internal_TestServer_call(_ _self: UnsafeMutableRawPointer, _ method: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_call")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_call")
+public func _bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_call(_ _self: UnsafeMutableRawPointer, _ method: Int32) -> Void {
     #if arch(wasm32)
     let method = Internal.SupportedMethod.bridgeJSLiftParameter(method)
     let _self = Internal.TestServer.bridgeJSLiftParameter(_self)
@@ -14921,9 +15041,9 @@ public func _bjs_Networking_APIV2_Internal_TestServer_call(_ _self: UnsafeMutabl
     #endif
 }
 
-@_expose(wasm, "bjs_Networking_APIV2_Internal_TestServer_deinit")
-@_cdecl("bjs_Networking_APIV2_Internal_TestServer_deinit")
-public func _bjs_Networking_APIV2_Internal_TestServer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_deinit")
+public func _bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Internal.TestServer>.fromOpaque(pointer).release()
     #else
@@ -14952,9 +15072,9 @@ fileprivate func _bjs_Networking_APIV2_Internal_TestServer_wrap_extern(_ pointer
     return _bjs_Networking_APIV2_Internal_TestServer_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_SimplePropertyHolder_init")
-@_cdecl("bjs_SimplePropertyHolder_init")
-public func _bjs_SimplePropertyHolder_init(_ value: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_init")
+public func _bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_init(_ value: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = SimplePropertyHolder(value: value)
@@ -14964,9 +15084,9 @@ public func _bjs_SimplePropertyHolder_init(_ value: Int32) -> UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_SimplePropertyHolder_value_get")
-@_cdecl("bjs_SimplePropertyHolder_value_get")
-public func _bjs_SimplePropertyHolder_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_value_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_value_get")
+public func _bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = SimplePropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.value
@@ -14976,9 +15096,9 @@ public func _bjs_SimplePropertyHolder_value_get(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_SimplePropertyHolder_value_set")
-@_cdecl("bjs_SimplePropertyHolder_value_set")
-public func _bjs_SimplePropertyHolder_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_value_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_value_set")
+public func _bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = SimplePropertyHolder.bridgeJSLiftParameter(_self)
@@ -14988,9 +15108,9 @@ public func _bjs_SimplePropertyHolder_value_set(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_SimplePropertyHolder_deinit")
-@_cdecl("bjs_SimplePropertyHolder_deinit")
-public func _bjs_SimplePropertyHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_deinit")
+public func _bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<SimplePropertyHolder>.fromOpaque(pointer).release()
     #else
@@ -15019,9 +15139,9 @@ fileprivate func _bjs_SimplePropertyHolder_wrap_extern(_ pointer: UnsafeMutableR
     return _bjs_SimplePropertyHolder_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_PropertyHolder_init")
-@_cdecl("bjs_PropertyHolder_init")
-public func _bjs_PropertyHolder_init(_ intValue: Int32, _ floatValue: Float32, _ doubleValue: Float64, _ boolValue: Int32, _ stringValueBytes: Int32, _ stringValueLength: Int32, _ jsObject: Int32, _ sibling: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_init")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_init(_ intValue: Int32, _ floatValue: Float32, _ doubleValue: Float64, _ boolValue: Int32, _ stringValueBytes: Int32, _ stringValueLength: Int32, _ jsObject: Int32, _ sibling: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let sibling = SimplePropertyHolder.bridgeJSLiftParameter(sibling)
     let jsObject = JSObject.bridgeJSLiftParameter(jsObject)
@@ -15037,9 +15157,9 @@ public func _bjs_PropertyHolder_init(_ intValue: Int32, _ floatValue: Float32, _
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_getAllValues")
-@_cdecl("bjs_PropertyHolder_getAllValues")
-public func _bjs_PropertyHolder_getAllValues(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_getAllValues")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_getAllValues")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_getAllValues(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.getAllValues()
@@ -15049,9 +15169,9 @@ public func _bjs_PropertyHolder_getAllValues(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_intValue_get")
-@_cdecl("bjs_PropertyHolder_intValue_get")
-public func _bjs_PropertyHolder_intValue_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_intValue_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_intValue_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_intValue_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.intValue
@@ -15061,9 +15181,9 @@ public func _bjs_PropertyHolder_intValue_get(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_intValue_set")
-@_cdecl("bjs_PropertyHolder_intValue_set")
-public func _bjs_PropertyHolder_intValue_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_intValue_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_intValue_set")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_intValue_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
@@ -15073,9 +15193,9 @@ public func _bjs_PropertyHolder_intValue_set(_ _self: UnsafeMutableRawPointer, _
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_floatValue_get")
-@_cdecl("bjs_PropertyHolder_floatValue_get")
-public func _bjs_PropertyHolder_floatValue_get(_ _self: UnsafeMutableRawPointer) -> Float32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_floatValue_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_floatValue_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_floatValue_get(_ _self: UnsafeMutableRawPointer) -> Float32 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.floatValue
@@ -15085,9 +15205,9 @@ public func _bjs_PropertyHolder_floatValue_get(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_floatValue_set")
-@_cdecl("bjs_PropertyHolder_floatValue_set")
-public func _bjs_PropertyHolder_floatValue_set(_ _self: UnsafeMutableRawPointer, _ value: Float32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_floatValue_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_floatValue_set")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_floatValue_set(_ _self: UnsafeMutableRawPointer, _ value: Float32) -> Void {
     #if arch(wasm32)
     let value = Float.bridgeJSLiftParameter(value)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
@@ -15097,9 +15217,9 @@ public func _bjs_PropertyHolder_floatValue_set(_ _self: UnsafeMutableRawPointer,
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_doubleValue_get")
-@_cdecl("bjs_PropertyHolder_doubleValue_get")
-public func _bjs_PropertyHolder_doubleValue_get(_ _self: UnsafeMutableRawPointer) -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_doubleValue_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_doubleValue_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_doubleValue_get(_ _self: UnsafeMutableRawPointer) -> Float64 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.doubleValue
@@ -15109,9 +15229,9 @@ public func _bjs_PropertyHolder_doubleValue_get(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_doubleValue_set")
-@_cdecl("bjs_PropertyHolder_doubleValue_set")
-public func _bjs_PropertyHolder_doubleValue_set(_ _self: UnsafeMutableRawPointer, _ value: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_doubleValue_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_doubleValue_set")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_doubleValue_set(_ _self: UnsafeMutableRawPointer, _ value: Float64) -> Void {
     #if arch(wasm32)
     let value = Double.bridgeJSLiftParameter(value)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
@@ -15121,9 +15241,9 @@ public func _bjs_PropertyHolder_doubleValue_set(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_boolValue_get")
-@_cdecl("bjs_PropertyHolder_boolValue_get")
-public func _bjs_PropertyHolder_boolValue_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_boolValue_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_boolValue_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_boolValue_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.boolValue
@@ -15133,9 +15253,9 @@ public func _bjs_PropertyHolder_boolValue_get(_ _self: UnsafeMutableRawPointer) 
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_boolValue_set")
-@_cdecl("bjs_PropertyHolder_boolValue_set")
-public func _bjs_PropertyHolder_boolValue_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_boolValue_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_boolValue_set")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_boolValue_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Bool.bridgeJSLiftParameter(value)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
@@ -15145,9 +15265,9 @@ public func _bjs_PropertyHolder_boolValue_set(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_stringValue_get")
-@_cdecl("bjs_PropertyHolder_stringValue_get")
-public func _bjs_PropertyHolder_stringValue_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_stringValue_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_stringValue_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_stringValue_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.stringValue
@@ -15157,9 +15277,9 @@ public func _bjs_PropertyHolder_stringValue_get(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_stringValue_set")
-@_cdecl("bjs_PropertyHolder_stringValue_set")
-public func _bjs_PropertyHolder_stringValue_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_stringValue_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_stringValue_set")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_stringValue_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
@@ -15169,9 +15289,9 @@ public func _bjs_PropertyHolder_stringValue_set(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_readonlyInt_get")
-@_cdecl("bjs_PropertyHolder_readonlyInt_get")
-public func _bjs_PropertyHolder_readonlyInt_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyInt_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyInt_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyInt_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.readonlyInt
@@ -15181,9 +15301,9 @@ public func _bjs_PropertyHolder_readonlyInt_get(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_readonlyFloat_get")
-@_cdecl("bjs_PropertyHolder_readonlyFloat_get")
-public func _bjs_PropertyHolder_readonlyFloat_get(_ _self: UnsafeMutableRawPointer) -> Float32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyFloat_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyFloat_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyFloat_get(_ _self: UnsafeMutableRawPointer) -> Float32 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.readonlyFloat
@@ -15193,9 +15313,9 @@ public func _bjs_PropertyHolder_readonlyFloat_get(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_readonlyDouble_get")
-@_cdecl("bjs_PropertyHolder_readonlyDouble_get")
-public func _bjs_PropertyHolder_readonlyDouble_get(_ _self: UnsafeMutableRawPointer) -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyDouble_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyDouble_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyDouble_get(_ _self: UnsafeMutableRawPointer) -> Float64 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.readonlyDouble
@@ -15205,9 +15325,9 @@ public func _bjs_PropertyHolder_readonlyDouble_get(_ _self: UnsafeMutableRawPoin
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_readonlyBool_get")
-@_cdecl("bjs_PropertyHolder_readonlyBool_get")
-public func _bjs_PropertyHolder_readonlyBool_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyBool_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyBool_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyBool_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.readonlyBool
@@ -15217,9 +15337,9 @@ public func _bjs_PropertyHolder_readonlyBool_get(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_readonlyString_get")
-@_cdecl("bjs_PropertyHolder_readonlyString_get")
-public func _bjs_PropertyHolder_readonlyString_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyString_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyString_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_readonlyString_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.readonlyString
@@ -15229,9 +15349,9 @@ public func _bjs_PropertyHolder_readonlyString_get(_ _self: UnsafeMutableRawPoin
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_jsObject_get")
-@_cdecl("bjs_PropertyHolder_jsObject_get")
-public func _bjs_PropertyHolder_jsObject_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_jsObject_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_jsObject_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_jsObject_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.jsObject
@@ -15241,9 +15361,9 @@ public func _bjs_PropertyHolder_jsObject_get(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_jsObject_set")
-@_cdecl("bjs_PropertyHolder_jsObject_set")
-public func _bjs_PropertyHolder_jsObject_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_jsObject_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_jsObject_set")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_jsObject_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = JSObject.bridgeJSLiftParameter(value)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
@@ -15253,9 +15373,9 @@ public func _bjs_PropertyHolder_jsObject_set(_ _self: UnsafeMutableRawPointer, _
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_sibling_get")
-@_cdecl("bjs_PropertyHolder_sibling_get")
-public func _bjs_PropertyHolder_sibling_get(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_sibling_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_sibling_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_sibling_get(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.sibling
@@ -15265,9 +15385,9 @@ public func _bjs_PropertyHolder_sibling_get(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_sibling_set")
-@_cdecl("bjs_PropertyHolder_sibling_set")
-public func _bjs_PropertyHolder_sibling_set(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_sibling_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_sibling_set")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_sibling_set(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = SimplePropertyHolder.bridgeJSLiftParameter(value)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
@@ -15277,9 +15397,9 @@ public func _bjs_PropertyHolder_sibling_set(_ _self: UnsafeMutableRawPointer, _ 
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_lazyValue_get")
-@_cdecl("bjs_PropertyHolder_lazyValue_get")
-public func _bjs_PropertyHolder_lazyValue_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_lazyValue_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_lazyValue_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_lazyValue_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.lazyValue
@@ -15289,9 +15409,9 @@ public func _bjs_PropertyHolder_lazyValue_get(_ _self: UnsafeMutableRawPointer) 
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_lazyValue_set")
-@_cdecl("bjs_PropertyHolder_lazyValue_set")
-public func _bjs_PropertyHolder_lazyValue_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_lazyValue_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_lazyValue_set")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_lazyValue_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
@@ -15301,9 +15421,9 @@ public func _bjs_PropertyHolder_lazyValue_set(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_computedReadonly_get")
-@_cdecl("bjs_PropertyHolder_computedReadonly_get")
-public func _bjs_PropertyHolder_computedReadonly_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_computedReadonly_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_computedReadonly_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_computedReadonly_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.computedReadonly
@@ -15313,9 +15433,9 @@ public func _bjs_PropertyHolder_computedReadonly_get(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_computedReadWrite_get")
-@_cdecl("bjs_PropertyHolder_computedReadWrite_get")
-public func _bjs_PropertyHolder_computedReadWrite_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_computedReadWrite_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_computedReadWrite_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_computedReadWrite_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.computedReadWrite
@@ -15325,9 +15445,9 @@ public func _bjs_PropertyHolder_computedReadWrite_get(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_computedReadWrite_set")
-@_cdecl("bjs_PropertyHolder_computedReadWrite_set")
-public func _bjs_PropertyHolder_computedReadWrite_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_computedReadWrite_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_computedReadWrite_set")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_computedReadWrite_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
@@ -15337,9 +15457,9 @@ public func _bjs_PropertyHolder_computedReadWrite_set(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_observedProperty_get")
-@_cdecl("bjs_PropertyHolder_observedProperty_get")
-public func _bjs_PropertyHolder_observedProperty_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_observedProperty_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_observedProperty_get")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_observedProperty_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.observedProperty
@@ -15349,9 +15469,9 @@ public func _bjs_PropertyHolder_observedProperty_get(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_observedProperty_set")
-@_cdecl("bjs_PropertyHolder_observedProperty_set")
-public func _bjs_PropertyHolder_observedProperty_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_observedProperty_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_observedProperty_set")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_observedProperty_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = PropertyHolder.bridgeJSLiftParameter(_self)
@@ -15361,9 +15481,9 @@ public func _bjs_PropertyHolder_observedProperty_set(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyHolder_deinit")
-@_cdecl("bjs_PropertyHolder_deinit")
-public func _bjs_PropertyHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_PropertyHolder_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_PropertyHolder_deinit")
+public func _bjs_20BridgeJSRuntimeTests_PropertyHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PropertyHolder>.fromOpaque(pointer).release()
     #else
@@ -15392,9 +15512,9 @@ fileprivate func _bjs_PropertyHolder_wrap_extern(_ pointer: UnsafeMutableRawPoin
     return _bjs_PropertyHolder_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_MathUtils_static_add")
-@_cdecl("bjs_MathUtils_static_add")
-public func _bjs_MathUtils_static_add(_ a: Int32, _ b: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_MathUtils_static_add")
+@_cdecl("bjs_20BridgeJSRuntimeTests_MathUtils_static_add")
+public func _bjs_20BridgeJSRuntimeTests_MathUtils_static_add(_ a: Int32, _ b: Int32) -> Int32 {
     #if arch(wasm32)
     let b = Int.bridgeJSLiftParameter(b)
     let a = Int.bridgeJSLiftParameter(a)
@@ -15405,9 +15525,9 @@ public func _bjs_MathUtils_static_add(_ a: Int32, _ b: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_MathUtils_static_substract")
-@_cdecl("bjs_MathUtils_static_substract")
-public func _bjs_MathUtils_static_substract(_ a: Int32, _ b: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_MathUtils_static_substract")
+@_cdecl("bjs_20BridgeJSRuntimeTests_MathUtils_static_substract")
+public func _bjs_20BridgeJSRuntimeTests_MathUtils_static_substract(_ a: Int32, _ b: Int32) -> Int32 {
     #if arch(wasm32)
     let b = Int.bridgeJSLiftParameter(b)
     let a = Int.bridgeJSLiftParameter(a)
@@ -15418,9 +15538,9 @@ public func _bjs_MathUtils_static_substract(_ a: Int32, _ b: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_MathUtils_deinit")
-@_cdecl("bjs_MathUtils_deinit")
-public func _bjs_MathUtils_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_MathUtils_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_MathUtils_deinit")
+public func _bjs_20BridgeJSRuntimeTests_MathUtils_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<MathUtils>.fromOpaque(pointer).release()
     #else
@@ -15449,9 +15569,9 @@ fileprivate func _bjs_MathUtils_wrap_extern(_ pointer: UnsafeMutableRawPointer) 
     return _bjs_MathUtils_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_init")
-@_cdecl("bjs_StaticPropertyHolder_init")
-public func _bjs_StaticPropertyHolder_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_init")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = StaticPropertyHolder()
     return ret.bridgeJSLowerReturn()
@@ -15460,9 +15580,9 @@ public func _bjs_StaticPropertyHolder_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticConstant_get")
-@_cdecl("bjs_StaticPropertyHolder_static_staticConstant_get")
-public func _bjs_StaticPropertyHolder_static_staticConstant_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticConstant_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticConstant_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticConstant_get() -> Void {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.staticConstant
     return ret.bridgeJSLowerReturn()
@@ -15471,9 +15591,9 @@ public func _bjs_StaticPropertyHolder_static_staticConstant_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticVariable_get")
-@_cdecl("bjs_StaticPropertyHolder_static_staticVariable_get")
-public func _bjs_StaticPropertyHolder_static_staticVariable_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticVariable_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticVariable_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticVariable_get() -> Int32 {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.staticVariable
     return ret.bridgeJSLowerReturn()
@@ -15482,9 +15602,9 @@ public func _bjs_StaticPropertyHolder_static_staticVariable_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticVariable_set")
-@_cdecl("bjs_StaticPropertyHolder_static_staticVariable_set")
-public func _bjs_StaticPropertyHolder_static_staticVariable_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticVariable_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticVariable_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticVariable_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     StaticPropertyHolder.staticVariable = value
@@ -15493,9 +15613,9 @@ public func _bjs_StaticPropertyHolder_static_staticVariable_set(_ value: Int32) 
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticString_get")
-@_cdecl("bjs_StaticPropertyHolder_static_staticString_get")
-public func _bjs_StaticPropertyHolder_static_staticString_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticString_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticString_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticString_get() -> Void {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.staticString
     return ret.bridgeJSLowerReturn()
@@ -15504,9 +15624,9 @@ public func _bjs_StaticPropertyHolder_static_staticString_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticString_set")
-@_cdecl("bjs_StaticPropertyHolder_static_staticString_set")
-public func _bjs_StaticPropertyHolder_static_staticString_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticString_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticString_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticString_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     StaticPropertyHolder.staticString = value
@@ -15515,9 +15635,9 @@ public func _bjs_StaticPropertyHolder_static_staticString_set(_ valueBytes: Int3
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticBool_get")
-@_cdecl("bjs_StaticPropertyHolder_static_staticBool_get")
-public func _bjs_StaticPropertyHolder_static_staticBool_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticBool_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticBool_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticBool_get() -> Int32 {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.staticBool
     return ret.bridgeJSLowerReturn()
@@ -15526,9 +15646,9 @@ public func _bjs_StaticPropertyHolder_static_staticBool_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticBool_set")
-@_cdecl("bjs_StaticPropertyHolder_static_staticBool_set")
-public func _bjs_StaticPropertyHolder_static_staticBool_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticBool_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticBool_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticBool_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Bool.bridgeJSLiftParameter(value)
     StaticPropertyHolder.staticBool = value
@@ -15537,9 +15657,9 @@ public func _bjs_StaticPropertyHolder_static_staticBool_set(_ value: Int32) -> V
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticFloat_get")
-@_cdecl("bjs_StaticPropertyHolder_static_staticFloat_get")
-public func _bjs_StaticPropertyHolder_static_staticFloat_get() -> Float32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticFloat_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticFloat_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticFloat_get() -> Float32 {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.staticFloat
     return ret.bridgeJSLowerReturn()
@@ -15548,9 +15668,9 @@ public func _bjs_StaticPropertyHolder_static_staticFloat_get() -> Float32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticFloat_set")
-@_cdecl("bjs_StaticPropertyHolder_static_staticFloat_set")
-public func _bjs_StaticPropertyHolder_static_staticFloat_set(_ value: Float32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticFloat_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticFloat_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticFloat_set(_ value: Float32) -> Void {
     #if arch(wasm32)
     let value = Float.bridgeJSLiftParameter(value)
     StaticPropertyHolder.staticFloat = value
@@ -15559,9 +15679,9 @@ public func _bjs_StaticPropertyHolder_static_staticFloat_set(_ value: Float32) -
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticDouble_get")
-@_cdecl("bjs_StaticPropertyHolder_static_staticDouble_get")
-public func _bjs_StaticPropertyHolder_static_staticDouble_get() -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticDouble_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticDouble_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticDouble_get() -> Float64 {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.staticDouble
     return ret.bridgeJSLowerReturn()
@@ -15570,9 +15690,9 @@ public func _bjs_StaticPropertyHolder_static_staticDouble_get() -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_staticDouble_set")
-@_cdecl("bjs_StaticPropertyHolder_static_staticDouble_set")
-public func _bjs_StaticPropertyHolder_static_staticDouble_set(_ value: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticDouble_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticDouble_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_staticDouble_set(_ value: Float64) -> Void {
     #if arch(wasm32)
     let value = Double.bridgeJSLiftParameter(value)
     StaticPropertyHolder.staticDouble = value
@@ -15581,9 +15701,9 @@ public func _bjs_StaticPropertyHolder_static_staticDouble_set(_ value: Float64) 
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_computedProperty_get")
-@_cdecl("bjs_StaticPropertyHolder_static_computedProperty_get")
-public func _bjs_StaticPropertyHolder_static_computedProperty_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_computedProperty_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_computedProperty_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_computedProperty_get() -> Void {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.computedProperty
     return ret.bridgeJSLowerReturn()
@@ -15592,9 +15712,9 @@ public func _bjs_StaticPropertyHolder_static_computedProperty_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_computedProperty_set")
-@_cdecl("bjs_StaticPropertyHolder_static_computedProperty_set")
-public func _bjs_StaticPropertyHolder_static_computedProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_computedProperty_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_computedProperty_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_computedProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     StaticPropertyHolder.computedProperty = value
@@ -15603,9 +15723,9 @@ public func _bjs_StaticPropertyHolder_static_computedProperty_set(_ valueBytes: 
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_readOnlyComputed_get")
-@_cdecl("bjs_StaticPropertyHolder_static_readOnlyComputed_get")
-public func _bjs_StaticPropertyHolder_static_readOnlyComputed_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_readOnlyComputed_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_readOnlyComputed_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_readOnlyComputed_get() -> Int32 {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.readOnlyComputed
     return ret.bridgeJSLowerReturn()
@@ -15614,9 +15734,9 @@ public func _bjs_StaticPropertyHolder_static_readOnlyComputed_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_optionalString_get")
-@_cdecl("bjs_StaticPropertyHolder_static_optionalString_get")
-public func _bjs_StaticPropertyHolder_static_optionalString_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalString_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalString_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalString_get() -> Void {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.optionalString
     return ret.bridgeJSLowerReturn()
@@ -15625,9 +15745,9 @@ public func _bjs_StaticPropertyHolder_static_optionalString_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_optionalString_set")
-@_cdecl("bjs_StaticPropertyHolder_static_optionalString_set")
-public func _bjs_StaticPropertyHolder_static_optionalString_set(_ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalString_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalString_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalString_set(_ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<String>.bridgeJSLiftParameter(valueIsSome, valueBytes, valueLength)
     StaticPropertyHolder.optionalString = value
@@ -15636,9 +15756,9 @@ public func _bjs_StaticPropertyHolder_static_optionalString_set(_ valueIsSome: I
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_optionalInt_get")
-@_cdecl("bjs_StaticPropertyHolder_static_optionalInt_get")
-public func _bjs_StaticPropertyHolder_static_optionalInt_get() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalInt_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalInt_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalInt_get() -> Void {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.optionalInt
     return ret.bridgeJSLowerReturn()
@@ -15647,9 +15767,9 @@ public func _bjs_StaticPropertyHolder_static_optionalInt_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_optionalInt_set")
-@_cdecl("bjs_StaticPropertyHolder_static_optionalInt_set")
-public func _bjs_StaticPropertyHolder_static_optionalInt_set(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalInt_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalInt_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_optionalInt_set(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<Int>.bridgeJSLiftParameter(valueIsSome, valueValue)
     StaticPropertyHolder.optionalInt = value
@@ -15658,9 +15778,9 @@ public func _bjs_StaticPropertyHolder_static_optionalInt_set(_ valueIsSome: Int3
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_jsObjectProperty_get")
-@_cdecl("bjs_StaticPropertyHolder_static_jsObjectProperty_get")
-public func _bjs_StaticPropertyHolder_static_jsObjectProperty_get() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_jsObjectProperty_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_jsObjectProperty_get")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_jsObjectProperty_get() -> Int32 {
     #if arch(wasm32)
     let ret = StaticPropertyHolder.jsObjectProperty
     return ret.bridgeJSLowerReturn()
@@ -15669,9 +15789,9 @@ public func _bjs_StaticPropertyHolder_static_jsObjectProperty_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_static_jsObjectProperty_set")
-@_cdecl("bjs_StaticPropertyHolder_static_jsObjectProperty_set")
-public func _bjs_StaticPropertyHolder_static_jsObjectProperty_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_jsObjectProperty_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_jsObjectProperty_set")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_static_jsObjectProperty_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = JSObject.bridgeJSLiftParameter(value)
     StaticPropertyHolder.jsObjectProperty = value
@@ -15680,9 +15800,9 @@ public func _bjs_StaticPropertyHolder_static_jsObjectProperty_set(_ value: Int32
     #endif
 }
 
-@_expose(wasm, "bjs_StaticPropertyHolder_deinit")
-@_cdecl("bjs_StaticPropertyHolder_deinit")
-public func _bjs_StaticPropertyHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_deinit")
+public func _bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<StaticPropertyHolder>.fromOpaque(pointer).release()
     #else
@@ -15711,9 +15831,9 @@ fileprivate func _bjs_StaticPropertyHolder_wrap_extern(_ pointer: UnsafeMutableR
     return _bjs_StaticPropertyHolder_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_init")
-@_cdecl("bjs_DataProcessorManager_init")
-public func _bjs_DataProcessorManager_init(_ processor: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_init")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_init(_ processor: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let processor = AnyDataProcessor.bridgeJSLiftParameter(processor)
     let ret = DataProcessorManager(processor: processor)
@@ -15723,9 +15843,9 @@ public func _bjs_DataProcessorManager_init(_ processor: Int32) -> UnsafeMutableR
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_incrementByAmount")
-@_cdecl("bjs_DataProcessorManager_incrementByAmount")
-public func _bjs_DataProcessorManager_incrementByAmount(_ _self: UnsafeMutableRawPointer, _ amount: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_incrementByAmount")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_incrementByAmount")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_incrementByAmount(_ _self: UnsafeMutableRawPointer, _ amount: Int32) -> Void {
     #if arch(wasm32)
     let amount = Int.bridgeJSLiftParameter(amount)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -15735,9 +15855,9 @@ public func _bjs_DataProcessorManager_incrementByAmount(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_setProcessorLabel")
-@_cdecl("bjs_DataProcessorManager_setProcessorLabel")
-public func _bjs_DataProcessorManager_setProcessorLabel(_ _self: UnsafeMutableRawPointer, _ prefixBytes: Int32, _ prefixLength: Int32, _ suffixBytes: Int32, _ suffixLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorLabel")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorLabel")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorLabel(_ _self: UnsafeMutableRawPointer, _ prefixBytes: Int32, _ prefixLength: Int32, _ suffixBytes: Int32, _ suffixLength: Int32) -> Void {
     #if arch(wasm32)
     let suffix = String.bridgeJSLiftParameter(suffixBytes, suffixLength)
     let prefix = String.bridgeJSLiftParameter(prefixBytes, prefixLength)
@@ -15748,9 +15868,9 @@ public func _bjs_DataProcessorManager_setProcessorLabel(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_isProcessorEven")
-@_cdecl("bjs_DataProcessorManager_isProcessorEven")
-public func _bjs_DataProcessorManager_isProcessorEven(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_isProcessorEven")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_isProcessorEven")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_isProcessorEven(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.isProcessorEven()
@@ -15760,9 +15880,9 @@ public func _bjs_DataProcessorManager_isProcessorEven(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_getProcessorLabel")
-@_cdecl("bjs_DataProcessorManager_getProcessorLabel")
-public func _bjs_DataProcessorManager_getProcessorLabel(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorLabel")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorLabel")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorLabel(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.getProcessorLabel()
@@ -15772,9 +15892,9 @@ public func _bjs_DataProcessorManager_getProcessorLabel(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_getCurrentValue")
-@_cdecl("bjs_DataProcessorManager_getCurrentValue")
-public func _bjs_DataProcessorManager_getCurrentValue(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getCurrentValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_getCurrentValue")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_getCurrentValue(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.getCurrentValue()
@@ -15784,9 +15904,9 @@ public func _bjs_DataProcessorManager_getCurrentValue(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_incrementBoth")
-@_cdecl("bjs_DataProcessorManager_incrementBoth")
-public func _bjs_DataProcessorManager_incrementBoth(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_incrementBoth")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_incrementBoth")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_incrementBoth(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     _self.incrementBoth()
@@ -15795,9 +15915,9 @@ public func _bjs_DataProcessorManager_incrementBoth(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_getBackupValue")
-@_cdecl("bjs_DataProcessorManager_getBackupValue")
-public func _bjs_DataProcessorManager_getBackupValue(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getBackupValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_getBackupValue")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_getBackupValue(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.getBackupValue()
@@ -15807,9 +15927,9 @@ public func _bjs_DataProcessorManager_getBackupValue(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_hasBackup")
-@_cdecl("bjs_DataProcessorManager_hasBackup")
-public func _bjs_DataProcessorManager_hasBackup(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_hasBackup")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_hasBackup")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_hasBackup(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.hasBackup()
@@ -15819,9 +15939,9 @@ public func _bjs_DataProcessorManager_hasBackup(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_getProcessorOptionalTag")
-@_cdecl("bjs_DataProcessorManager_getProcessorOptionalTag")
-public func _bjs_DataProcessorManager_getProcessorOptionalTag(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorOptionalTag")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorOptionalTag")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorOptionalTag(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.getProcessorOptionalTag()
@@ -15831,9 +15951,9 @@ public func _bjs_DataProcessorManager_getProcessorOptionalTag(_ _self: UnsafeMut
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_setProcessorOptionalTag")
-@_cdecl("bjs_DataProcessorManager_setProcessorOptionalTag")
-public func _bjs_DataProcessorManager_setProcessorOptionalTag(_ _self: UnsafeMutableRawPointer, _ tagIsSome: Int32, _ tagBytes: Int32, _ tagLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorOptionalTag")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorOptionalTag")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorOptionalTag(_ _self: UnsafeMutableRawPointer, _ tagIsSome: Int32, _ tagBytes: Int32, _ tagLength: Int32) -> Void {
     #if arch(wasm32)
     let tag = Optional<String>.bridgeJSLiftParameter(tagIsSome, tagBytes, tagLength)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -15843,9 +15963,9 @@ public func _bjs_DataProcessorManager_setProcessorOptionalTag(_ _self: UnsafeMut
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_getProcessorOptionalCount")
-@_cdecl("bjs_DataProcessorManager_getProcessorOptionalCount")
-public func _bjs_DataProcessorManager_getProcessorOptionalCount(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorOptionalCount")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorOptionalCount")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorOptionalCount(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.getProcessorOptionalCount()
@@ -15855,9 +15975,9 @@ public func _bjs_DataProcessorManager_getProcessorOptionalCount(_ _self: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_setProcessorOptionalCount")
-@_cdecl("bjs_DataProcessorManager_setProcessorOptionalCount")
-public func _bjs_DataProcessorManager_setProcessorOptionalCount(_ _self: UnsafeMutableRawPointer, _ countIsSome: Int32, _ countValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorOptionalCount")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorOptionalCount")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorOptionalCount(_ _self: UnsafeMutableRawPointer, _ countIsSome: Int32, _ countValue: Int32) -> Void {
     #if arch(wasm32)
     let count = Optional<Int>.bridgeJSLiftParameter(countIsSome, countValue)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -15867,9 +15987,9 @@ public func _bjs_DataProcessorManager_setProcessorOptionalCount(_ _self: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_getProcessorDirection")
-@_cdecl("bjs_DataProcessorManager_getProcessorDirection")
-public func _bjs_DataProcessorManager_getProcessorDirection(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorDirection")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorDirection(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.getProcessorDirection()
@@ -15879,9 +15999,9 @@ public func _bjs_DataProcessorManager_getProcessorDirection(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_setProcessorDirection")
-@_cdecl("bjs_DataProcessorManager_setProcessorDirection")
-public func _bjs_DataProcessorManager_setProcessorDirection(_ _self: UnsafeMutableRawPointer, _ directionIsSome: Int32, _ directionValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorDirection")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorDirection(_ _self: UnsafeMutableRawPointer, _ directionIsSome: Int32, _ directionValue: Int32) -> Void {
     #if arch(wasm32)
     let direction = Optional<Direction>.bridgeJSLiftParameter(directionIsSome, directionValue)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -15891,9 +16011,9 @@ public func _bjs_DataProcessorManager_setProcessorDirection(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_getProcessorTheme")
-@_cdecl("bjs_DataProcessorManager_getProcessorTheme")
-public func _bjs_DataProcessorManager_getProcessorTheme(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorTheme")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorTheme(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.getProcessorTheme()
@@ -15903,9 +16023,9 @@ public func _bjs_DataProcessorManager_getProcessorTheme(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_setProcessorTheme")
-@_cdecl("bjs_DataProcessorManager_setProcessorTheme")
-public func _bjs_DataProcessorManager_setProcessorTheme(_ _self: UnsafeMutableRawPointer, _ themeIsSome: Int32, _ themeBytes: Int32, _ themeLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorTheme")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorTheme(_ _self: UnsafeMutableRawPointer, _ themeIsSome: Int32, _ themeBytes: Int32, _ themeLength: Int32) -> Void {
     #if arch(wasm32)
     let theme = Optional<Theme>.bridgeJSLiftParameter(themeIsSome, themeBytes, themeLength)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -15915,9 +16035,9 @@ public func _bjs_DataProcessorManager_setProcessorTheme(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_getProcessorHttpStatus")
-@_cdecl("bjs_DataProcessorManager_getProcessorHttpStatus")
-public func _bjs_DataProcessorManager_getProcessorHttpStatus(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorHttpStatus")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorHttpStatus")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorHttpStatus(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.getProcessorHttpStatus()
@@ -15927,9 +16047,9 @@ public func _bjs_DataProcessorManager_getProcessorHttpStatus(_ _self: UnsafeMuta
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_setProcessorHttpStatus")
-@_cdecl("bjs_DataProcessorManager_setProcessorHttpStatus")
-public func _bjs_DataProcessorManager_setProcessorHttpStatus(_ _self: UnsafeMutableRawPointer, _ statusIsSome: Int32, _ statusValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorHttpStatus")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorHttpStatus")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorHttpStatus(_ _self: UnsafeMutableRawPointer, _ statusIsSome: Int32, _ statusValue: Int32) -> Void {
     #if arch(wasm32)
     let status = Optional<HttpStatus>.bridgeJSLiftParameter(statusIsSome, statusValue)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -15939,9 +16059,9 @@ public func _bjs_DataProcessorManager_setProcessorHttpStatus(_ _self: UnsafeMuta
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_getProcessorAPIResult")
-@_cdecl("bjs_DataProcessorManager_getProcessorAPIResult")
-public func _bjs_DataProcessorManager_getProcessorAPIResult(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorAPIResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorAPIResult")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorAPIResult(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.getProcessorAPIResult()
@@ -15951,9 +16071,9 @@ public func _bjs_DataProcessorManager_getProcessorAPIResult(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_setProcessorAPIResult")
-@_cdecl("bjs_DataProcessorManager_setProcessorAPIResult")
-public func _bjs_DataProcessorManager_setProcessorAPIResult(_ _self: UnsafeMutableRawPointer, _ apiResultIsSome: Int32, _ apiResultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorAPIResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorAPIResult")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorAPIResult(_ _self: UnsafeMutableRawPointer, _ apiResultIsSome: Int32, _ apiResultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let apiResult = Optional<APIResult>.bridgeJSLiftParameter(apiResultIsSome, apiResultCaseId)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -15963,9 +16083,9 @@ public func _bjs_DataProcessorManager_setProcessorAPIResult(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_validateProcessorValue")
-@_cdecl("bjs_DataProcessorManager_validateProcessorValue")
-public func _bjs_DataProcessorManager_validateProcessorValue(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_validateProcessorValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_validateProcessorValue")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_validateProcessorValue(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -15990,9 +16110,9 @@ public func _bjs_DataProcessorManager_validateProcessorValue(_ _self: UnsafeMuta
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_loadProcessorLabel")
-@_cdecl("bjs_DataProcessorManager_loadProcessorLabel")
-public func _bjs_DataProcessorManager_loadProcessorLabel(_ _self: UnsafeMutableRawPointer, _ keyBytes: Int32, _ keyLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_loadProcessorLabel")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_loadProcessorLabel")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_loadProcessorLabel(_ _self: UnsafeMutableRawPointer, _ keyBytes: Int32, _ keyLength: Int32) -> Int32 {
     #if arch(wasm32)
     let key = String.bridgeJSLiftParameter(keyBytes, keyLength)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -16004,9 +16124,9 @@ public func _bjs_DataProcessorManager_loadProcessorLabel(_ _self: UnsafeMutableR
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_resetProcessor")
-@_cdecl("bjs_DataProcessorManager_resetProcessor")
-public func _bjs_DataProcessorManager_resetProcessor(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_resetProcessor")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_resetProcessor")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_resetProcessor(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     return _bjs_makePromise(resolve: Promise_resolve_y, reject: Promise_reject) { () async throws(JSException) -> Void in
@@ -16017,9 +16137,9 @@ public func _bjs_DataProcessorManager_resetProcessor(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_fetchProcessorCount")
-@_cdecl("bjs_DataProcessorManager_fetchProcessorCount")
-public func _bjs_DataProcessorManager_fetchProcessorCount(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_fetchProcessorCount")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_fetchProcessorCount")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_fetchProcessorCount(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     return _bjs_makePromise(resolve: Promise_resolve_Si, reject: Promise_reject) {
@@ -16030,9 +16150,9 @@ public func _bjs_DataProcessorManager_fetchProcessorCount(_ _self: UnsafeMutable
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_processor_get")
-@_cdecl("bjs_DataProcessorManager_processor_get")
-public func _bjs_DataProcessorManager_processor_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_processor_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_processor_get")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_processor_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _bridgeJSUnwrapProtocolExportable(_self.processor, "DataProcessor")
@@ -16042,9 +16162,9 @@ public func _bjs_DataProcessorManager_processor_get(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_processor_set")
-@_cdecl("bjs_DataProcessorManager_processor_set")
-public func _bjs_DataProcessorManager_processor_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_processor_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_processor_set")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_processor_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = AnyDataProcessor.bridgeJSLiftParameter(value)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -16054,9 +16174,9 @@ public func _bjs_DataProcessorManager_processor_set(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_backupProcessor_get")
-@_cdecl("bjs_DataProcessorManager_backupProcessor_get")
-public func _bjs_DataProcessorManager_backupProcessor_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_backupProcessor_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_backupProcessor_get")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_backupProcessor_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
     let ret = _self.backupProcessor
@@ -16070,9 +16190,9 @@ public func _bjs_DataProcessorManager_backupProcessor_get(_ _self: UnsafeMutable
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_backupProcessor_set")
-@_cdecl("bjs_DataProcessorManager_backupProcessor_set")
-public func _bjs_DataProcessorManager_backupProcessor_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_backupProcessor_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_backupProcessor_set")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_backupProcessor_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<AnyDataProcessor>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = DataProcessorManager.bridgeJSLiftParameter(_self)
@@ -16082,9 +16202,9 @@ public func _bjs_DataProcessorManager_backupProcessor_set(_ _self: UnsafeMutable
     #endif
 }
 
-@_expose(wasm, "bjs_DataProcessorManager_deinit")
-@_cdecl("bjs_DataProcessorManager_deinit")
-public func _bjs_DataProcessorManager_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_DataProcessorManager_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_DataProcessorManager_deinit")
+public func _bjs_20BridgeJSRuntimeTests_DataProcessorManager_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<DataProcessorManager>.fromOpaque(pointer).release()
     #else
@@ -16113,9 +16233,9 @@ fileprivate func _bjs_DataProcessorManager_wrap_extern(_ pointer: UnsafeMutableR
     return _bjs_DataProcessorManager_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_init")
-@_cdecl("bjs_SwiftDataProcessor_init")
-public func _bjs_SwiftDataProcessor_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_init")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = SwiftDataProcessor()
     return ret.bridgeJSLowerReturn()
@@ -16124,9 +16244,9 @@ public func _bjs_SwiftDataProcessor_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_increment")
-@_cdecl("bjs_SwiftDataProcessor_increment")
-public func _bjs_SwiftDataProcessor_increment(_ _self: UnsafeMutableRawPointer, _ amount: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_increment")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_increment")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_increment(_ _self: UnsafeMutableRawPointer, _ amount: Int32) -> Void {
     #if arch(wasm32)
     let amount = Int.bridgeJSLiftParameter(amount)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16136,9 +16256,9 @@ public func _bjs_SwiftDataProcessor_increment(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_getValue")
-@_cdecl("bjs_SwiftDataProcessor_getValue")
-public func _bjs_SwiftDataProcessor_getValue(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getValue")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getValue(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.getValue()
@@ -16148,9 +16268,9 @@ public func _bjs_SwiftDataProcessor_getValue(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_setLabelElements")
-@_cdecl("bjs_SwiftDataProcessor_setLabelElements")
-public func _bjs_SwiftDataProcessor_setLabelElements(_ _self: UnsafeMutableRawPointer, _ labelPrefixBytes: Int32, _ labelPrefixLength: Int32, _ labelSuffixBytes: Int32, _ labelSuffixLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_setLabelElements")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_setLabelElements")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_setLabelElements(_ _self: UnsafeMutableRawPointer, _ labelPrefixBytes: Int32, _ labelPrefixLength: Int32, _ labelSuffixBytes: Int32, _ labelSuffixLength: Int32) -> Void {
     #if arch(wasm32)
     let labelSuffix = String.bridgeJSLiftParameter(labelSuffixBytes, labelSuffixLength)
     let labelPrefix = String.bridgeJSLiftParameter(labelPrefixBytes, labelPrefixLength)
@@ -16161,9 +16281,9 @@ public func _bjs_SwiftDataProcessor_setLabelElements(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_getLabel")
-@_cdecl("bjs_SwiftDataProcessor_getLabel")
-public func _bjs_SwiftDataProcessor_getLabel(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getLabel")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getLabel")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getLabel(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.getLabel()
@@ -16173,9 +16293,9 @@ public func _bjs_SwiftDataProcessor_getLabel(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_isEven")
-@_cdecl("bjs_SwiftDataProcessor_isEven")
-public func _bjs_SwiftDataProcessor_isEven(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_isEven")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_isEven")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_isEven(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.isEven()
@@ -16185,9 +16305,9 @@ public func _bjs_SwiftDataProcessor_isEven(_ _self: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_processGreeter")
-@_cdecl("bjs_SwiftDataProcessor_processGreeter")
-public func _bjs_SwiftDataProcessor_processGreeter(_ _self: UnsafeMutableRawPointer, _ greeter: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_processGreeter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_processGreeter")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_processGreeter(_ _self: UnsafeMutableRawPointer, _ greeter: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let greeter = Greeter.bridgeJSLiftParameter(greeter)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16198,9 +16318,9 @@ public func _bjs_SwiftDataProcessor_processGreeter(_ _self: UnsafeMutableRawPoin
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_createGreeter")
-@_cdecl("bjs_SwiftDataProcessor_createGreeter")
-public func _bjs_SwiftDataProcessor_createGreeter(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_createGreeter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_createGreeter")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_createGreeter(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.createGreeter()
@@ -16210,9 +16330,9 @@ public func _bjs_SwiftDataProcessor_createGreeter(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_processOptionalGreeter")
-@_cdecl("bjs_SwiftDataProcessor_processOptionalGreeter")
-public func _bjs_SwiftDataProcessor_processOptionalGreeter(_ _self: UnsafeMutableRawPointer, _ greeterIsSome: Int32, _ greeterValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_processOptionalGreeter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_processOptionalGreeter")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_processOptionalGreeter(_ _self: UnsafeMutableRawPointer, _ greeterIsSome: Int32, _ greeterValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let greeter = Optional<Greeter>.bridgeJSLiftParameter(greeterIsSome, greeterValue)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16223,9 +16343,9 @@ public func _bjs_SwiftDataProcessor_processOptionalGreeter(_ _self: UnsafeMutabl
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_createOptionalGreeter")
-@_cdecl("bjs_SwiftDataProcessor_createOptionalGreeter")
-public func _bjs_SwiftDataProcessor_createOptionalGreeter(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_createOptionalGreeter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_createOptionalGreeter")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_createOptionalGreeter(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.createOptionalGreeter()
@@ -16235,9 +16355,9 @@ public func _bjs_SwiftDataProcessor_createOptionalGreeter(_ _self: UnsafeMutable
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_handleAPIResult")
-@_cdecl("bjs_SwiftDataProcessor_handleAPIResult")
-public func _bjs_SwiftDataProcessor_handleAPIResult(_ _self: UnsafeMutableRawPointer, _ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_handleAPIResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_handleAPIResult")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_handleAPIResult(_ _self: UnsafeMutableRawPointer, _ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let result = Optional<APIResult>.bridgeJSLiftParameter(resultIsSome, resultCaseId)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16247,9 +16367,9 @@ public func _bjs_SwiftDataProcessor_handleAPIResult(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_getAPIResult")
-@_cdecl("bjs_SwiftDataProcessor_getAPIResult")
-public func _bjs_SwiftDataProcessor_getAPIResult(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getAPIResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getAPIResult")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getAPIResult(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.getAPIResult()
@@ -16259,9 +16379,9 @@ public func _bjs_SwiftDataProcessor_getAPIResult(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_validate")
-@_cdecl("bjs_SwiftDataProcessor_validate")
-public func _bjs_SwiftDataProcessor_validate(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_validate")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_validate")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_validate(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16286,9 +16406,9 @@ public func _bjs_SwiftDataProcessor_validate(_ _self: UnsafeMutableRawPointer, _
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_loadLabel")
-@_cdecl("bjs_SwiftDataProcessor_loadLabel")
-public func _bjs_SwiftDataProcessor_loadLabel(_ _self: UnsafeMutableRawPointer, _ keyBytes: Int32, _ keyLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_loadLabel")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_loadLabel")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_loadLabel(_ _self: UnsafeMutableRawPointer, _ keyBytes: Int32, _ keyLength: Int32) -> Int32 {
     #if arch(wasm32)
     let key = String.bridgeJSLiftParameter(keyBytes, keyLength)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16300,9 +16420,9 @@ public func _bjs_SwiftDataProcessor_loadLabel(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_reset")
-@_cdecl("bjs_SwiftDataProcessor_reset")
-public func _bjs_SwiftDataProcessor_reset(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_reset")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_reset")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_reset(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     return _bjs_makePromise(resolve: Promise_resolve_y, reject: Promise_reject) { () async throws(JSException) -> Void in
@@ -16313,9 +16433,9 @@ public func _bjs_SwiftDataProcessor_reset(_ _self: UnsafeMutableRawPointer) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_fetchCount")
-@_cdecl("bjs_SwiftDataProcessor_fetchCount")
-public func _bjs_SwiftDataProcessor_fetchCount(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_fetchCount")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_fetchCount")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_fetchCount(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     return _bjs_makePromise(resolve: Promise_resolve_Si, reject: Promise_reject) {
@@ -16326,9 +16446,9 @@ public func _bjs_SwiftDataProcessor_fetchCount(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_count_get")
-@_cdecl("bjs_SwiftDataProcessor_count_get")
-public func _bjs_SwiftDataProcessor_count_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_count_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_count_get")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_count_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.count
@@ -16338,9 +16458,9 @@ public func _bjs_SwiftDataProcessor_count_get(_ _self: UnsafeMutableRawPointer) 
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_count_set")
-@_cdecl("bjs_SwiftDataProcessor_count_set")
-public func _bjs_SwiftDataProcessor_count_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_count_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_count_set")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_count_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16350,9 +16470,9 @@ public func _bjs_SwiftDataProcessor_count_set(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_name_get")
-@_cdecl("bjs_SwiftDataProcessor_name_get")
-public func _bjs_SwiftDataProcessor_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_name_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_name_get")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -16362,9 +16482,9 @@ public func _bjs_SwiftDataProcessor_name_get(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_optionalTag_get")
-@_cdecl("bjs_SwiftDataProcessor_optionalTag_get")
-public func _bjs_SwiftDataProcessor_optionalTag_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTag_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTag_get")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTag_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.optionalTag
@@ -16374,9 +16494,9 @@ public func _bjs_SwiftDataProcessor_optionalTag_get(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_optionalTag_set")
-@_cdecl("bjs_SwiftDataProcessor_optionalTag_set")
-public func _bjs_SwiftDataProcessor_optionalTag_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTag_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTag_set")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTag_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<String>.bridgeJSLiftParameter(valueIsSome, valueBytes, valueLength)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16386,9 +16506,9 @@ public func _bjs_SwiftDataProcessor_optionalTag_set(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_optionalCount_get")
-@_cdecl("bjs_SwiftDataProcessor_optionalCount_get")
-public func _bjs_SwiftDataProcessor_optionalCount_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalCount_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalCount_get")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalCount_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.optionalCount
@@ -16398,9 +16518,9 @@ public func _bjs_SwiftDataProcessor_optionalCount_get(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_optionalCount_set")
-@_cdecl("bjs_SwiftDataProcessor_optionalCount_set")
-public func _bjs_SwiftDataProcessor_optionalCount_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalCount_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalCount_set")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalCount_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<Int>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16410,9 +16530,9 @@ public func _bjs_SwiftDataProcessor_optionalCount_set(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_direction_get")
-@_cdecl("bjs_SwiftDataProcessor_direction_get")
-public func _bjs_SwiftDataProcessor_direction_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_direction_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_direction_get")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_direction_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.direction
@@ -16422,9 +16542,9 @@ public func _bjs_SwiftDataProcessor_direction_get(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_direction_set")
-@_cdecl("bjs_SwiftDataProcessor_direction_set")
-public func _bjs_SwiftDataProcessor_direction_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_direction_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_direction_set")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_direction_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<Direction>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16434,9 +16554,9 @@ public func _bjs_SwiftDataProcessor_direction_set(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_optionalTheme_get")
-@_cdecl("bjs_SwiftDataProcessor_optionalTheme_get")
-public func _bjs_SwiftDataProcessor_optionalTheme_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTheme_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTheme_get")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTheme_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.optionalTheme
@@ -16446,9 +16566,9 @@ public func _bjs_SwiftDataProcessor_optionalTheme_get(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_optionalTheme_set")
-@_cdecl("bjs_SwiftDataProcessor_optionalTheme_set")
-public func _bjs_SwiftDataProcessor_optionalTheme_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTheme_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTheme_set")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalTheme_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<Theme>.bridgeJSLiftParameter(valueIsSome, valueBytes, valueLength)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16458,9 +16578,9 @@ public func _bjs_SwiftDataProcessor_optionalTheme_set(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_httpStatus_get")
-@_cdecl("bjs_SwiftDataProcessor_httpStatus_get")
-public func _bjs_SwiftDataProcessor_httpStatus_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_httpStatus_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_httpStatus_get")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_httpStatus_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.httpStatus
@@ -16470,9 +16590,9 @@ public func _bjs_SwiftDataProcessor_httpStatus_get(_ _self: UnsafeMutableRawPoin
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_httpStatus_set")
-@_cdecl("bjs_SwiftDataProcessor_httpStatus_set")
-public func _bjs_SwiftDataProcessor_httpStatus_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_httpStatus_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_httpStatus_set")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_httpStatus_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<HttpStatus>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16482,9 +16602,9 @@ public func _bjs_SwiftDataProcessor_httpStatus_set(_ _self: UnsafeMutableRawPoin
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_apiResult_get")
-@_cdecl("bjs_SwiftDataProcessor_apiResult_get")
-public func _bjs_SwiftDataProcessor_apiResult_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_apiResult_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_apiResult_get")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_apiResult_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.apiResult
@@ -16494,9 +16614,9 @@ public func _bjs_SwiftDataProcessor_apiResult_get(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_apiResult_set")
-@_cdecl("bjs_SwiftDataProcessor_apiResult_set")
-public func _bjs_SwiftDataProcessor_apiResult_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_apiResult_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_apiResult_set")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_apiResult_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueCaseId: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<APIResult>.bridgeJSLiftParameter(valueIsSome, valueCaseId)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16506,9 +16626,9 @@ public func _bjs_SwiftDataProcessor_apiResult_set(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_helper_get")
-@_cdecl("bjs_SwiftDataProcessor_helper_get")
-public func _bjs_SwiftDataProcessor_helper_get(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_helper_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_helper_get")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_helper_get(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.helper
@@ -16518,9 +16638,9 @@ public func _bjs_SwiftDataProcessor_helper_get(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_helper_set")
-@_cdecl("bjs_SwiftDataProcessor_helper_set")
-public func _bjs_SwiftDataProcessor_helper_set(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_helper_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_helper_set")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_helper_set(_ _self: UnsafeMutableRawPointer, _ value: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Greeter.bridgeJSLiftParameter(value)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16530,9 +16650,9 @@ public func _bjs_SwiftDataProcessor_helper_set(_ _self: UnsafeMutableRawPointer,
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_optionalHelper_get")
-@_cdecl("bjs_SwiftDataProcessor_optionalHelper_get")
-public func _bjs_SwiftDataProcessor_optionalHelper_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalHelper_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalHelper_get")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalHelper_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.optionalHelper
@@ -16542,9 +16662,9 @@ public func _bjs_SwiftDataProcessor_optionalHelper_get(_ _self: UnsafeMutableRaw
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_optionalHelper_set")
-@_cdecl("bjs_SwiftDataProcessor_optionalHelper_set")
-public func _bjs_SwiftDataProcessor_optionalHelper_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalHelper_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalHelper_set")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_optionalHelper_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Optional<Greeter>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = SwiftDataProcessor.bridgeJSLiftParameter(_self)
@@ -16554,9 +16674,9 @@ public func _bjs_SwiftDataProcessor_optionalHelper_set(_ _self: UnsafeMutableRaw
     #endif
 }
 
-@_expose(wasm, "bjs_SwiftDataProcessor_deinit")
-@_cdecl("bjs_SwiftDataProcessor_deinit")
-public func _bjs_SwiftDataProcessor_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_deinit")
+public func _bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<SwiftDataProcessor>.fromOpaque(pointer).release()
     #else
@@ -16585,9 +16705,9 @@ fileprivate func _bjs_SwiftDataProcessor_wrap_extern(_ pointer: UnsafeMutableRaw
     return _bjs_SwiftDataProcessor_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_ProtocolReturnTests_static_createNativeProcessor")
-@_cdecl("bjs_ProtocolReturnTests_static_createNativeProcessor")
-public func _bjs_ProtocolReturnTests_static_createNativeProcessor() -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessor")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessor")
+public func _bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessor() -> Int32 {
     #if arch(wasm32)
     let ret = _bridgeJSUnwrapProtocolExportable(ProtocolReturnTests.createNativeProcessor(), "DataProcessor")
     return ret.bridgeJSLowerAsProtocolReturn()
@@ -16596,9 +16716,9 @@ public func _bjs_ProtocolReturnTests_static_createNativeProcessor() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_ProtocolReturnTests_static_createNativeProcessorOptional")
-@_cdecl("bjs_ProtocolReturnTests_static_createNativeProcessorOptional")
-public func _bjs_ProtocolReturnTests_static_createNativeProcessorOptional() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorOptional")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorOptional")
+public func _bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorOptional() -> Void {
     #if arch(wasm32)
     let ret = ProtocolReturnTests.createNativeProcessorOptional()
     if let ret {
@@ -16611,9 +16731,9 @@ public func _bjs_ProtocolReturnTests_static_createNativeProcessorOptional() -> V
     #endif
 }
 
-@_expose(wasm, "bjs_ProtocolReturnTests_static_createNativeProcessorNil")
-@_cdecl("bjs_ProtocolReturnTests_static_createNativeProcessorNil")
-public func _bjs_ProtocolReturnTests_static_createNativeProcessorNil() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorNil")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorNil")
+public func _bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorNil() -> Void {
     #if arch(wasm32)
     let ret = ProtocolReturnTests.createNativeProcessorNil()
     if let ret {
@@ -16626,9 +16746,9 @@ public func _bjs_ProtocolReturnTests_static_createNativeProcessorNil() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ProtocolReturnTests_static_createNativeProcessorArray")
-@_cdecl("bjs_ProtocolReturnTests_static_createNativeProcessorArray")
-public func _bjs_ProtocolReturnTests_static_createNativeProcessorArray() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorArray")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorArray")
+public func _bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorArray() -> Void {
     #if arch(wasm32)
     let ret = ProtocolReturnTests.createNativeProcessorArray()
     for __bjs_elem_ret in ret {
@@ -16640,9 +16760,9 @@ public func _bjs_ProtocolReturnTests_static_createNativeProcessorArray() -> Void
     #endif
 }
 
-@_expose(wasm, "bjs_ProtocolReturnTests_static_createNativeProcessorDictionary")
-@_cdecl("bjs_ProtocolReturnTests_static_createNativeProcessorDictionary")
-public func _bjs_ProtocolReturnTests_static_createNativeProcessorDictionary() -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorDictionary")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorDictionary")
+public func _bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorDictionary() -> Void {
     #if arch(wasm32)
     let ret = ProtocolReturnTests.createNativeProcessorDictionary()
     for __bjs_kv_ret in ret {
@@ -16655,9 +16775,9 @@ public func _bjs_ProtocolReturnTests_static_createNativeProcessorDictionary() ->
     #endif
 }
 
-@_expose(wasm, "bjs_ProtocolReturnTests_deinit")
-@_cdecl("bjs_ProtocolReturnTests_deinit")
-public func _bjs_ProtocolReturnTests_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_deinit")
+public func _bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ProtocolReturnTests>.fromOpaque(pointer).release()
     #else
@@ -16686,9 +16806,9 @@ fileprivate func _bjs_ProtocolReturnTests_wrap_extern(_ pointer: UnsafeMutableRa
     return _bjs_ProtocolReturnTests_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_TextProcessor_init")
-@_cdecl("bjs_TextProcessor_init")
-public func _bjs_TextProcessor_init(_ transform: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_init")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_init(_ transform: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let transform = _BJS_Closure_20BridgeJSRuntimeTestsSS_SS.bridgeJSLift(transform)
     let ret = TextProcessor(transform: transform)
@@ -16698,9 +16818,9 @@ public func _bjs_TextProcessor_init(_ transform: Int32) -> UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_process")
-@_cdecl("bjs_TextProcessor_process")
-public func _bjs_TextProcessor_process(_ _self: UnsafeMutableRawPointer, _ textBytes: Int32, _ textLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_process")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_process")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_process(_ _self: UnsafeMutableRawPointer, _ textBytes: Int32, _ textLength: Int32) -> Void {
     #if arch(wasm32)
     let text = String.bridgeJSLiftParameter(textBytes, textLength)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16711,9 +16831,9 @@ public func _bjs_TextProcessor_process(_ _self: UnsafeMutableRawPointer, _ textB
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processWithCustom")
-@_cdecl("bjs_TextProcessor_processWithCustom")
-public func _bjs_TextProcessor_processWithCustom(_ _self: UnsafeMutableRawPointer, _ textBytes: Int32, _ textLength: Int32, _ customTransform: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processWithCustom")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processWithCustom")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processWithCustom(_ _self: UnsafeMutableRawPointer, _ textBytes: Int32, _ textLength: Int32, _ customTransform: Int32) -> Void {
     #if arch(wasm32)
     let customTransform = _BJS_Closure_20BridgeJSRuntimeTestsSiSSSd_SS.bridgeJSLift(customTransform)
     let text = String.bridgeJSLiftParameter(textBytes, textLength)
@@ -16725,9 +16845,9 @@ public func _bjs_TextProcessor_processWithCustom(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_getTransform")
-@_cdecl("bjs_TextProcessor_getTransform")
-public func _bjs_TextProcessor_getTransform(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_getTransform")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_getTransform")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_getTransform(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.getTransform()
@@ -16737,9 +16857,9 @@ public func _bjs_TextProcessor_getTransform(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processOptionalString")
-@_cdecl("bjs_TextProcessor_processOptionalString")
-public func _bjs_TextProcessor_processOptionalString(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalString")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalString")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalString(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTestsSqSS_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16750,9 +16870,9 @@ public func _bjs_TextProcessor_processOptionalString(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processOptionalInt")
-@_cdecl("bjs_TextProcessor_processOptionalInt")
-public func _bjs_TextProcessor_processOptionalInt(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalInt")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalInt")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalInt(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTestsSqSi_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16763,9 +16883,9 @@ public func _bjs_TextProcessor_processOptionalInt(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processOptionalGreeter")
-@_cdecl("bjs_TextProcessor_processOptionalGreeter")
-public func _bjs_TextProcessor_processOptionalGreeter(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalGreeter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalGreeter")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalGreeter(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTestsSq7GreeterC_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16776,9 +16896,9 @@ public func _bjs_TextProcessor_processOptionalGreeter(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_makeOptionalStringFormatter")
-@_cdecl("bjs_TextProcessor_makeOptionalStringFormatter")
-public func _bjs_TextProcessor_makeOptionalStringFormatter(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalStringFormatter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalStringFormatter")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalStringFormatter(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.makeOptionalStringFormatter()
@@ -16788,9 +16908,9 @@ public func _bjs_TextProcessor_makeOptionalStringFormatter(_ _self: UnsafeMutabl
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_makeOptionalGreeterCreator")
-@_cdecl("bjs_TextProcessor_makeOptionalGreeterCreator")
-public func _bjs_TextProcessor_makeOptionalGreeterCreator(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalGreeterCreator")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalGreeterCreator")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalGreeterCreator(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.makeOptionalGreeterCreator()
@@ -16800,9 +16920,9 @@ public func _bjs_TextProcessor_makeOptionalGreeterCreator(_ _self: UnsafeMutable
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processDirection")
-@_cdecl("bjs_TextProcessor_processDirection")
-public func _bjs_TextProcessor_processDirection(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processDirection")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processDirection(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTests9DirectionO_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16813,9 +16933,9 @@ public func _bjs_TextProcessor_processDirection(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processTheme")
-@_cdecl("bjs_TextProcessor_processTheme")
-public func _bjs_TextProcessor_processTheme(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processTheme")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processTheme(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTests5ThemeO_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16826,9 +16946,9 @@ public func _bjs_TextProcessor_processTheme(_ _self: UnsafeMutableRawPointer, _ 
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processHttpStatus")
-@_cdecl("bjs_TextProcessor_processHttpStatus")
-public func _bjs_TextProcessor_processHttpStatus(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processHttpStatus")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processHttpStatus")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processHttpStatus(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTests10HttpStatusO_Si.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16839,9 +16959,9 @@ public func _bjs_TextProcessor_processHttpStatus(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processAPIResult")
-@_cdecl("bjs_TextProcessor_processAPIResult")
-public func _bjs_TextProcessor_processAPIResult(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processAPIResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processAPIResult")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processAPIResult(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTests9APIResultO_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16852,9 +16972,9 @@ public func _bjs_TextProcessor_processAPIResult(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_makeDirectionChecker")
-@_cdecl("bjs_TextProcessor_makeDirectionChecker")
-public func _bjs_TextProcessor_makeDirectionChecker(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_makeDirectionChecker")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_makeDirectionChecker")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_makeDirectionChecker(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.makeDirectionChecker()
@@ -16864,9 +16984,9 @@ public func _bjs_TextProcessor_makeDirectionChecker(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_makeThemeValidator")
-@_cdecl("bjs_TextProcessor_makeThemeValidator")
-public func _bjs_TextProcessor_makeThemeValidator(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_makeThemeValidator")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_makeThemeValidator")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_makeThemeValidator(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.makeThemeValidator()
@@ -16876,9 +16996,9 @@ public func _bjs_TextProcessor_makeThemeValidator(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_makeStatusCodeExtractor")
-@_cdecl("bjs_TextProcessor_makeStatusCodeExtractor")
-public func _bjs_TextProcessor_makeStatusCodeExtractor(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_makeStatusCodeExtractor")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_makeStatusCodeExtractor")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_makeStatusCodeExtractor(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.makeStatusCodeExtractor()
@@ -16888,9 +17008,9 @@ public func _bjs_TextProcessor_makeStatusCodeExtractor(_ _self: UnsafeMutableRaw
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_makeAPIResultHandler")
-@_cdecl("bjs_TextProcessor_makeAPIResultHandler")
-public func _bjs_TextProcessor_makeAPIResultHandler(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_makeAPIResultHandler")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_makeAPIResultHandler")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_makeAPIResultHandler(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.makeAPIResultHandler()
@@ -16900,9 +17020,9 @@ public func _bjs_TextProcessor_makeAPIResultHandler(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processOptionalDirection")
-@_cdecl("bjs_TextProcessor_processOptionalDirection")
-public func _bjs_TextProcessor_processOptionalDirection(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalDirection")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalDirection")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalDirection(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTestsSq9DirectionO_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16913,9 +17033,9 @@ public func _bjs_TextProcessor_processOptionalDirection(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processOptionalTheme")
-@_cdecl("bjs_TextProcessor_processOptionalTheme")
-public func _bjs_TextProcessor_processOptionalTheme(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalTheme")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalTheme")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalTheme(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTestsSq5ThemeO_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16926,9 +17046,9 @@ public func _bjs_TextProcessor_processOptionalTheme(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processOptionalAPIResult")
-@_cdecl("bjs_TextProcessor_processOptionalAPIResult")
-public func _bjs_TextProcessor_processOptionalAPIResult(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalAPIResult")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalAPIResult")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalAPIResult(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTestsSq9APIResultO_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16939,9 +17059,9 @@ public func _bjs_TextProcessor_processOptionalAPIResult(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_makeOptionalDirectionFormatter")
-@_cdecl("bjs_TextProcessor_makeOptionalDirectionFormatter")
-public func _bjs_TextProcessor_makeOptionalDirectionFormatter(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalDirectionFormatter")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalDirectionFormatter")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalDirectionFormatter(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.makeOptionalDirectionFormatter()
@@ -16951,9 +17071,9 @@ public func _bjs_TextProcessor_makeOptionalDirectionFormatter(_ _self: UnsafeMut
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processDataProcessor")
-@_cdecl("bjs_TextProcessor_processDataProcessor")
-public func _bjs_TextProcessor_processDataProcessor(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processDataProcessor")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processDataProcessor")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processDataProcessor(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTests13DataProcessorP_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16964,9 +17084,9 @@ public func _bjs_TextProcessor_processDataProcessor(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_makeDataProcessorFactory")
-@_cdecl("bjs_TextProcessor_makeDataProcessorFactory")
-public func _bjs_TextProcessor_makeDataProcessorFactory(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_makeDataProcessorFactory")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_makeDataProcessorFactory")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_makeDataProcessorFactory(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
     let ret = _self.makeDataProcessorFactory()
@@ -16976,9 +17096,9 @@ public func _bjs_TextProcessor_makeDataProcessorFactory(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_roundtripDataProcessor")
-@_cdecl("bjs_TextProcessor_roundtripDataProcessor")
-public func _bjs_TextProcessor_roundtripDataProcessor(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_roundtripDataProcessor")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_roundtripDataProcessor")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_roundtripDataProcessor(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTests13DataProcessorP_13DataProcessorP.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -16989,9 +17109,9 @@ public func _bjs_TextProcessor_roundtripDataProcessor(_ _self: UnsafeMutableRawP
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processOptionalDataProcessor")
-@_cdecl("bjs_TextProcessor_processOptionalDataProcessor")
-public func _bjs_TextProcessor_processOptionalDataProcessor(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalDataProcessor")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalDataProcessor")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalDataProcessor(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTestsSq13DataProcessorP_SS.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -17002,9 +17122,9 @@ public func _bjs_TextProcessor_processOptionalDataProcessor(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processVector")
-@_cdecl("bjs_TextProcessor_processVector")
-public func _bjs_TextProcessor_processVector(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Float64 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processVector")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processVector")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processVector(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Float64 {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTestsSd_8Vector2DV.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -17015,9 +17135,9 @@ public func _bjs_TextProcessor_processVector(_ _self: UnsafeMutableRawPointer, _
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_processOptionalVector")
-@_cdecl("bjs_TextProcessor_processOptionalVector")
-public func _bjs_TextProcessor_processOptionalVector(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalVector")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalVector")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalVector(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTestsSd_Sq8Vector2DV.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -17028,9 +17148,9 @@ public func _bjs_TextProcessor_processOptionalVector(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_observeVector")
-@_cdecl("bjs_TextProcessor_observeVector")
-public func _bjs_TextProcessor_observeVector(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_observeVector")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_observeVector")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_observeVector(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTests8Vector2DV_y.bridgeJSLift(callback)
     let _self = TextProcessor.bridgeJSLiftParameter(_self)
@@ -17040,9 +17160,9 @@ public func _bjs_TextProcessor_observeVector(_ _self: UnsafeMutableRawPointer, _
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_mapVector")
-@_cdecl("bjs_TextProcessor_mapVector")
-public func _bjs_TextProcessor_mapVector(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_mapVector")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_mapVector")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_mapVector(_ _self: UnsafeMutableRawPointer, _ callback: Int32) -> Void {
     #if arch(wasm32)
     let callback = _BJS_Closure_20BridgeJSRuntimeTests8Vector2DV_8Vector2DV.bridgeJSLift(callback)
     let vector = Vector2D.bridgeJSLiftParameter()
@@ -17054,9 +17174,9 @@ public func _bjs_TextProcessor_mapVector(_ _self: UnsafeMutableRawPointer, _ cal
     #endif
 }
 
-@_expose(wasm, "bjs_TextProcessor_deinit")
-@_cdecl("bjs_TextProcessor_deinit")
-public func _bjs_TextProcessor_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_TextProcessor_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_TextProcessor_deinit")
+public func _bjs_20BridgeJSRuntimeTests_TextProcessor_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<TextProcessor>.fromOpaque(pointer).release()
     #else
@@ -17085,9 +17205,9 @@ fileprivate func _bjs_TextProcessor_wrap_extern(_ pointer: UnsafeMutableRawPoint
     return _bjs_TextProcessor_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_NestedTypeHost_init")
-@_cdecl("bjs_NestedTypeHost_init")
-public func _bjs_NestedTypeHost_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_NestedTypeHost_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_NestedTypeHost_init")
+public func _bjs_20BridgeJSRuntimeTests_NestedTypeHost_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = NestedTypeHost()
     return ret.bridgeJSLowerReturn()
@@ -17096,9 +17216,9 @@ public func _bjs_NestedTypeHost_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_NestedTypeHost_describe")
-@_cdecl("bjs_NestedTypeHost_describe")
-public func _bjs_NestedTypeHost_describe(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_NestedTypeHost_describe")
+@_cdecl("bjs_20BridgeJSRuntimeTests_NestedTypeHost_describe")
+public func _bjs_20BridgeJSRuntimeTests_NestedTypeHost_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = NestedTypeHost.bridgeJSLiftParameter(_self)
     let ret = _self.describe()
@@ -17108,9 +17228,9 @@ public func _bjs_NestedTypeHost_describe(_ _self: UnsafeMutableRawPointer) -> Vo
     #endif
 }
 
-@_expose(wasm, "bjs_NestedTypeHost_deinit")
-@_cdecl("bjs_NestedTypeHost_deinit")
-public func _bjs_NestedTypeHost_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_NestedTypeHost_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_NestedTypeHost_deinit")
+public func _bjs_20BridgeJSRuntimeTests_NestedTypeHost_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<NestedTypeHost>.fromOpaque(pointer).release()
     #else
@@ -17139,9 +17259,9 @@ fileprivate func _bjs_NestedTypeHost_wrap_extern(_ pointer: UnsafeMutableRawPoin
     return _bjs_NestedTypeHost_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Library_init")
-@_cdecl("bjs_Library_init")
-public func _bjs_Library_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_init")
+public func _bjs_20BridgeJSRuntimeTests_Library_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Library(name: name)
@@ -17151,9 +17271,9 @@ public func _bjs_Library_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsafe
     #endif
 }
 
-@_expose(wasm, "bjs_Library_describe")
-@_cdecl("bjs_Library_describe")
-public func _bjs_Library_describe(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_describe")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_describe")
+public func _bjs_20BridgeJSRuntimeTests_Library_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Library.bridgeJSLiftParameter(_self)
     let ret = _self.describe()
@@ -17163,9 +17283,9 @@ public func _bjs_Library_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Library_rename")
-@_cdecl("bjs_Library_rename")
-public func _bjs_Library_rename(_ _self: UnsafeMutableRawPointer, _ titleBytes: Int32, _ titleLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_rename")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_rename")
+public func _bjs_20BridgeJSRuntimeTests_Library_rename(_ _self: UnsafeMutableRawPointer, _ titleBytes: Int32, _ titleLength: Int32) -> Void {
     #if arch(wasm32)
     let title = String.bridgeJSLiftParameter(titleBytes, titleLength)
     let _self = Library.bridgeJSLiftParameter(_self)
@@ -17176,9 +17296,9 @@ public func _bjs_Library_rename(_ _self: UnsafeMutableRawPointer, _ titleBytes: 
     #endif
 }
 
-@_expose(wasm, "bjs_Library_shelf")
-@_cdecl("bjs_Library_shelf")
-public func _bjs_Library_shelf(_ _self: UnsafeMutableRawPointer, _ labelBytes: Int32, _ labelLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_shelf")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_shelf")
+public func _bjs_20BridgeJSRuntimeTests_Library_shelf(_ _self: UnsafeMutableRawPointer, _ labelBytes: Int32, _ labelLength: Int32) -> Void {
     #if arch(wasm32)
     let label = String.bridgeJSLiftParameter(labelBytes, labelLength)
     let _self = Library.bridgeJSLiftParameter(_self)
@@ -17189,9 +17309,9 @@ public func _bjs_Library_shelf(_ _self: UnsafeMutableRawPointer, _ labelBytes: I
     #endif
 }
 
-@_expose(wasm, "bjs_Library_name_get")
-@_cdecl("bjs_Library_name_get")
-public func _bjs_Library_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_name_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_name_get")
+public func _bjs_20BridgeJSRuntimeTests_Library_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Library.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -17201,9 +17321,9 @@ public func _bjs_Library_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Library_name_set")
-@_cdecl("bjs_Library_name_set")
-public func _bjs_Library_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_name_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_name_set")
+public func _bjs_20BridgeJSRuntimeTests_Library_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = Library.bridgeJSLiftParameter(_self)
@@ -17213,9 +17333,9 @@ public func _bjs_Library_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes
     #endif
 }
 
-@_expose(wasm, "bjs_Library_deinit")
-@_cdecl("bjs_Library_deinit")
-public func _bjs_Library_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Library_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Library_deinit")
+public func _bjs_20BridgeJSRuntimeTests_Library_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Library>.fromOpaque(pointer).release()
     #else
@@ -17244,9 +17364,9 @@ fileprivate func _bjs_Library_wrap_extern(_ pointer: UnsafeMutableRawPointer) ->
     return _bjs_Library_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_ImportGenericBox_init")
-@_cdecl("bjs_ImportGenericBox_init")
-public func _bjs_ImportGenericBox_init(_ value: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ImportGenericBox_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ImportGenericBox_init")
+public func _bjs_20BridgeJSRuntimeTests_ImportGenericBox_init(_ value: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = ImportGenericBox(value: value)
@@ -17256,9 +17376,9 @@ public func _bjs_ImportGenericBox_init(_ value: Int32) -> UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_ImportGenericBox_get")
-@_cdecl("bjs_ImportGenericBox_get")
-public func _bjs_ImportGenericBox_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ImportGenericBox_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ImportGenericBox_get")
+public func _bjs_20BridgeJSRuntimeTests_ImportGenericBox_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = ImportGenericBox.bridgeJSLiftParameter(_self)
     let ret = _self.get()
@@ -17268,9 +17388,9 @@ public func _bjs_ImportGenericBox_get(_ _self: UnsafeMutableRawPointer) -> Int32
     #endif
 }
 
-@_expose(wasm, "bjs_ImportGenericBox_value_get")
-@_cdecl("bjs_ImportGenericBox_value_get")
-public func _bjs_ImportGenericBox_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ImportGenericBox_value_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ImportGenericBox_value_get")
+public func _bjs_20BridgeJSRuntimeTests_ImportGenericBox_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = ImportGenericBox.bridgeJSLiftParameter(_self)
     let ret = _self.value
@@ -17280,9 +17400,9 @@ public func _bjs_ImportGenericBox_value_get(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_ImportGenericBox_value_set")
-@_cdecl("bjs_ImportGenericBox_value_set")
-public func _bjs_ImportGenericBox_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ImportGenericBox_value_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ImportGenericBox_value_set")
+public func _bjs_20BridgeJSRuntimeTests_ImportGenericBox_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = ImportGenericBox.bridgeJSLiftParameter(_self)
@@ -17292,9 +17412,9 @@ public func _bjs_ImportGenericBox_value_set(_ _self: UnsafeMutableRawPointer, _ 
     #endif
 }
 
-@_expose(wasm, "bjs_ImportGenericBox_deinit")
-@_cdecl("bjs_ImportGenericBox_deinit")
-public func _bjs_ImportGenericBox_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_ImportGenericBox_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_ImportGenericBox_deinit")
+public func _bjs_20BridgeJSRuntimeTests_ImportGenericBox_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ImportGenericBox>.fromOpaque(pointer).release()
     #else
@@ -17323,9 +17443,9 @@ fileprivate func _bjs_ImportGenericBox_wrap_extern(_ pointer: UnsafeMutableRawPo
     return _bjs_ImportGenericBox_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_JSNameRenamedClass_init")
-@_cdecl("bjs_JSNameRenamedClass_init")
-public func _bjs_JSNameRenamedClass_init(_ value: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_init")
+public func _bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_init(_ value: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = JSNameRenamedClass(value: value)
@@ -17335,9 +17455,9 @@ public func _bjs_JSNameRenamedClass_init(_ value: Int32) -> UnsafeMutableRawPoin
     #endif
 }
 
-@_expose(wasm, "bjs_JSNameRenamedClass_doubled")
-@_cdecl("bjs_JSNameRenamedClass_doubled")
-public func _bjs_JSNameRenamedClass_doubled(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_doubled")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_doubled")
+public func _bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_doubled(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = JSNameRenamedClass.bridgeJSLiftParameter(_self)
     let ret = _self.timesTwo()
@@ -17347,9 +17467,9 @@ public func _bjs_JSNameRenamedClass_doubled(_ _self: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_JSNameRenamedClass_static_makeWithValue")
-@_cdecl("bjs_JSNameRenamedClass_static_makeWithValue")
-public func _bjs_JSNameRenamedClass_static_makeWithValue(_ value: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_static_makeWithValue")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_static_makeWithValue")
+public func _bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_static_makeWithValue(_ value: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = JSNameRenamedClass.create(value: value)
@@ -17359,9 +17479,9 @@ public func _bjs_JSNameRenamedClass_static_makeWithValue(_ value: Int32) -> Unsa
     #endif
 }
 
-@_expose(wasm, "bjs_JSNameRenamedClass_value_get")
-@_cdecl("bjs_JSNameRenamedClass_value_get")
-public func _bjs_JSNameRenamedClass_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_value_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_value_get")
+public func _bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_value_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = JSNameRenamedClass.bridgeJSLiftParameter(_self)
     let ret = _self.value
@@ -17371,9 +17491,9 @@ public func _bjs_JSNameRenamedClass_value_get(_ _self: UnsafeMutableRawPointer) 
     #endif
 }
 
-@_expose(wasm, "bjs_JSNameRenamedClass_value_set")
-@_cdecl("bjs_JSNameRenamedClass_value_set")
-public func _bjs_JSNameRenamedClass_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_value_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_value_set")
+public func _bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_value_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = JSNameRenamedClass.bridgeJSLiftParameter(_self)
@@ -17383,9 +17503,9 @@ public func _bjs_JSNameRenamedClass_value_set(_ _self: UnsafeMutableRawPointer, 
     #endif
 }
 
-@_expose(wasm, "bjs_JSNameRenamedClass_deinit")
-@_cdecl("bjs_JSNameRenamedClass_deinit")
-public func _bjs_JSNameRenamedClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_deinit")
+public func _bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<JSNameRenamedClass>.fromOpaque(pointer).release()
     #else
@@ -17414,9 +17534,9 @@ fileprivate func _bjs_JSNameRenamedClass_wrap_extern(_ pointer: UnsafeMutableRaw
     return _bjs_JSNameRenamedClass_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_JSUniqueRefOwner_init")
-@_cdecl("bjs_JSUniqueRefOwner_init")
-public func _bjs_JSUniqueRefOwner_init(_ ref: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_init")
+public func _bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_init(_ ref: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
     let ret = JSUniqueRefOwner(_: ref)
@@ -17426,9 +17546,9 @@ public func _bjs_JSUniqueRefOwner_init(_ ref: Int32) -> UnsafeMutableRawPointer 
     #endif
 }
 
-@_expose(wasm, "bjs_JSUniqueRefOwner_replace")
-@_cdecl("bjs_JSUniqueRefOwner_replace")
-public func _bjs_JSUniqueRefOwner_replace(_ _self: UnsafeMutableRawPointer, _ refIsSome: Int32, _ refValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_replace")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_replace")
+public func _bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_replace(_ _self: UnsafeMutableRawPointer, _ refIsSome: Int32, _ refValue: Int32) -> Void {
     #if arch(wasm32)
     let ref = Optional<JSUniqueRef>.bridgeJSLiftParameter(refIsSome, refValue)
     let _self = JSUniqueRefOwner.bridgeJSLiftParameter(_self)
@@ -17439,9 +17559,9 @@ public func _bjs_JSUniqueRefOwner_replace(_ _self: UnsafeMutableRawPointer, _ re
     #endif
 }
 
-@_expose(wasm, "bjs_JSUniqueRefOwner_deinit")
-@_cdecl("bjs_JSUniqueRefOwner_deinit")
-public func _bjs_JSUniqueRefOwner_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_deinit")
+public func _bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<JSUniqueRefOwner>.fromOpaque(pointer).release()
     #else
@@ -17470,9 +17590,9 @@ fileprivate func _bjs_JSUniqueRefOwner_wrap_extern(_ pointer: UnsafeMutableRawPo
     return _bjs_JSUniqueRefOwner_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_OptionalHolder_init")
-@_cdecl("bjs_OptionalHolder_init")
-public func _bjs_OptionalHolder_init(_ nullableGreeterIsSome: Int32, _ nullableGreeterValue: UnsafeMutableRawPointer, _ undefinedNumberIsSome: Int32, _ undefinedNumberValue: Float64) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalHolder_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalHolder_init")
+public func _bjs_20BridgeJSRuntimeTests_OptionalHolder_init(_ nullableGreeterIsSome: Int32, _ nullableGreeterValue: UnsafeMutableRawPointer, _ undefinedNumberIsSome: Int32, _ undefinedNumberValue: Float64) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let undefinedNumber = JSUndefinedOr<Double>.bridgeJSLiftParameter(undefinedNumberIsSome, undefinedNumberValue)
     let nullableGreeter = Optional<Greeter>.bridgeJSLiftParameter(nullableGreeterIsSome, nullableGreeterValue)
@@ -17483,9 +17603,9 @@ public func _bjs_OptionalHolder_init(_ nullableGreeterIsSome: Int32, _ nullableG
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalHolder_nullableGreeter_get")
-@_cdecl("bjs_OptionalHolder_nullableGreeter_get")
-public func _bjs_OptionalHolder_nullableGreeter_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalHolder_nullableGreeter_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalHolder_nullableGreeter_get")
+public func _bjs_20BridgeJSRuntimeTests_OptionalHolder_nullableGreeter_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalHolder.bridgeJSLiftParameter(_self)
     let ret = _self.nullableGreeter
@@ -17495,9 +17615,9 @@ public func _bjs_OptionalHolder_nullableGreeter_get(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalHolder_nullableGreeter_set")
-@_cdecl("bjs_OptionalHolder_nullableGreeter_set")
-public func _bjs_OptionalHolder_nullableGreeter_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalHolder_nullableGreeter_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalHolder_nullableGreeter_set")
+public func _bjs_20BridgeJSRuntimeTests_OptionalHolder_nullableGreeter_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Optional<Greeter>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = OptionalHolder.bridgeJSLiftParameter(_self)
@@ -17507,9 +17627,9 @@ public func _bjs_OptionalHolder_nullableGreeter_set(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalHolder_undefinedNumber_get")
-@_cdecl("bjs_OptionalHolder_undefinedNumber_get")
-public func _bjs_OptionalHolder_undefinedNumber_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalHolder_undefinedNumber_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalHolder_undefinedNumber_get")
+public func _bjs_20BridgeJSRuntimeTests_OptionalHolder_undefinedNumber_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalHolder.bridgeJSLiftParameter(_self)
     let ret = _self.undefinedNumber
@@ -17519,9 +17639,9 @@ public func _bjs_OptionalHolder_undefinedNumber_get(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalHolder_undefinedNumber_set")
-@_cdecl("bjs_OptionalHolder_undefinedNumber_set")
-public func _bjs_OptionalHolder_undefinedNumber_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Float64) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalHolder_undefinedNumber_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalHolder_undefinedNumber_set")
+public func _bjs_20BridgeJSRuntimeTests_OptionalHolder_undefinedNumber_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Float64) -> Void {
     #if arch(wasm32)
     let value = JSUndefinedOr<Double>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = OptionalHolder.bridgeJSLiftParameter(_self)
@@ -17531,9 +17651,9 @@ public func _bjs_OptionalHolder_undefinedNumber_set(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalHolder_deinit")
-@_cdecl("bjs_OptionalHolder_deinit")
-public func _bjs_OptionalHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalHolder_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalHolder_deinit")
+public func _bjs_20BridgeJSRuntimeTests_OptionalHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<OptionalHolder>.fromOpaque(pointer).release()
     #else
@@ -17562,9 +17682,9 @@ fileprivate func _bjs_OptionalHolder_wrap_extern(_ pointer: UnsafeMutableRawPoin
     return _bjs_OptionalHolder_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_init")
-@_cdecl("bjs_OptionalPropertyHolder_init")
-public func _bjs_OptionalPropertyHolder_init(_ optionalNameIsSome: Int32, _ optionalNameBytes: Int32, _ optionalNameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_init")
+public func _bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_init(_ optionalNameIsSome: Int32, _ optionalNameBytes: Int32, _ optionalNameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let optionalName = Optional<String>.bridgeJSLiftParameter(optionalNameIsSome, optionalNameBytes, optionalNameLength)
     let ret = OptionalPropertyHolder(optionalName: optionalName)
@@ -17574,9 +17694,9 @@ public func _bjs_OptionalPropertyHolder_init(_ optionalNameIsSome: Int32, _ opti
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalName_get")
-@_cdecl("bjs_OptionalPropertyHolder_optionalName_get")
-public func _bjs_OptionalPropertyHolder_optionalName_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalName_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalName_get")
+public func _bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalName_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.optionalName
@@ -17586,9 +17706,9 @@ public func _bjs_OptionalPropertyHolder_optionalName_get(_ _self: UnsafeMutableR
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalName_set")
-@_cdecl("bjs_OptionalPropertyHolder_optionalName_set")
-public func _bjs_OptionalPropertyHolder_optionalName_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalName_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalName_set")
+public func _bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalName_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<String>.bridgeJSLiftParameter(valueIsSome, valueBytes, valueLength)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
@@ -17598,9 +17718,9 @@ public func _bjs_OptionalPropertyHolder_optionalName_set(_ _self: UnsafeMutableR
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalAge_get")
-@_cdecl("bjs_OptionalPropertyHolder_optionalAge_get")
-public func _bjs_OptionalPropertyHolder_optionalAge_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalAge_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalAge_get")
+public func _bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalAge_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.optionalAge
@@ -17610,9 +17730,9 @@ public func _bjs_OptionalPropertyHolder_optionalAge_get(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalAge_set")
-@_cdecl("bjs_OptionalPropertyHolder_optionalAge_set")
-public func _bjs_OptionalPropertyHolder_optionalAge_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalAge_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalAge_set")
+public func _bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalAge_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<Int>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
@@ -17622,9 +17742,9 @@ public func _bjs_OptionalPropertyHolder_optionalAge_set(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalGreeter_get")
-@_cdecl("bjs_OptionalPropertyHolder_optionalGreeter_get")
-public func _bjs_OptionalPropertyHolder_optionalGreeter_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalGreeter_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalGreeter_get")
+public func _bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalGreeter_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.optionalGreeter
@@ -17634,9 +17754,9 @@ public func _bjs_OptionalPropertyHolder_optionalGreeter_get(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalGreeter_set")
-@_cdecl("bjs_OptionalPropertyHolder_optionalGreeter_set")
-public func _bjs_OptionalPropertyHolder_optionalGreeter_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalGreeter_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalGreeter_set")
+public func _bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_optionalGreeter_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Optional<Greeter>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
@@ -17646,9 +17766,9 @@ public func _bjs_OptionalPropertyHolder_optionalGreeter_set(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_deinit")
-@_cdecl("bjs_OptionalPropertyHolder_deinit")
-public func _bjs_OptionalPropertyHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_deinit")
+public func _bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<OptionalPropertyHolder>.fromOpaque(pointer).release()
     #else
@@ -17677,9 +17797,64 @@ fileprivate func _bjs_OptionalPropertyHolder_wrap_extern(_ pointer: UnsafeMutabl
     return _bjs_OptionalPropertyHolder_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Container_init")
-@_cdecl("bjs_Container_init")
-public func _bjs_Container_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_init")
+public func _bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_init(_ start: Int32) -> UnsafeMutableRawPointer {
+    #if arch(wasm32)
+    let start = Int.bridgeJSLiftParameter(start)
+    let ret = Counter(start: start)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_next")
+@_cdecl("bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_next")
+public func _bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_next(_ _self: UnsafeMutableRawPointer) -> Int32 {
+    #if arch(wasm32)
+    let _self = Counter.bridgeJSLiftParameter(_self)
+    let ret = _self.next()
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_deinit")
+public func _bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+    #if arch(wasm32)
+    Unmanaged<Counter>.fromOpaque(pointer).release()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+extension Counter: ConvertibleToJSValue, _BridgedSwiftHeapObject, _BridgedSwiftProtocolExportable {
+    var jsValue: JSValue {
+        return .object(JSObject(id: UInt32(bitPattern: _bjs_RuntimeSameName_Counter_wrap(Unmanaged.passRetained(self).toOpaque()))))
+    }
+    consuming func bridgeJSLowerAsProtocolReturn() -> Int32 {
+        _bjs_RuntimeSameName_Counter_wrap(Unmanaged.passRetained(self).toOpaque())
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_RuntimeSameName_Counter_wrap")
+fileprivate func _bjs_RuntimeSameName_Counter_wrap_extern(_ pointer: UnsafeMutableRawPointer) -> Int32
+#else
+fileprivate func _bjs_RuntimeSameName_Counter_wrap_extern(_ pointer: UnsafeMutableRawPointer) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func _bjs_RuntimeSameName_Counter_wrap(_ pointer: UnsafeMutableRawPointer) -> Int32 {
+    return _bjs_RuntimeSameName_Counter_wrap_extern(pointer)
+}
+
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Container_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Container_init")
+public func _bjs_20BridgeJSRuntimeTests_Container_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let config = Optional<Config>.bridgeJSLiftParameter()
     let location = DataPoint.bridgeJSLiftParameter()
@@ -17690,9 +17865,9 @@ public func _bjs_Container_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Container_location_get")
-@_cdecl("bjs_Container_location_get")
-public func _bjs_Container_location_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Container_location_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Container_location_get")
+public func _bjs_20BridgeJSRuntimeTests_Container_location_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Container.bridgeJSLiftParameter(_self)
     let ret = _self.location
@@ -17702,9 +17877,9 @@ public func _bjs_Container_location_get(_ _self: UnsafeMutableRawPointer) -> Voi
     #endif
 }
 
-@_expose(wasm, "bjs_Container_location_set")
-@_cdecl("bjs_Container_location_set")
-public func _bjs_Container_location_set(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Container_location_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Container_location_set")
+public func _bjs_20BridgeJSRuntimeTests_Container_location_set(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = DataPoint.bridgeJSLiftParameter()
     let _self = Container.bridgeJSLiftParameter(_self)
@@ -17714,9 +17889,9 @@ public func _bjs_Container_location_set(_ _self: UnsafeMutableRawPointer) -> Voi
     #endif
 }
 
-@_expose(wasm, "bjs_Container_config_get")
-@_cdecl("bjs_Container_config_get")
-public func _bjs_Container_config_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Container_config_get")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Container_config_get")
+public func _bjs_20BridgeJSRuntimeTests_Container_config_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Container.bridgeJSLiftParameter(_self)
     let ret = _self.config
@@ -17726,9 +17901,9 @@ public func _bjs_Container_config_get(_ _self: UnsafeMutableRawPointer) -> Void 
     #endif
 }
 
-@_expose(wasm, "bjs_Container_config_set")
-@_cdecl("bjs_Container_config_set")
-public func _bjs_Container_config_set(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Container_config_set")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Container_config_set")
+public func _bjs_20BridgeJSRuntimeTests_Container_config_set(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Optional<Config>.bridgeJSLiftParameter()
     let _self = Container.bridgeJSLiftParameter(_self)
@@ -17738,9 +17913,9 @@ public func _bjs_Container_config_set(_ _self: UnsafeMutableRawPointer) -> Void 
     #endif
 }
 
-@_expose(wasm, "bjs_Container_deinit")
-@_cdecl("bjs_Container_deinit")
-public func _bjs_Container_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_Container_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_Container_deinit")
+public func _bjs_20BridgeJSRuntimeTests_Container_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Container>.fromOpaque(pointer).release()
     #else
@@ -17769,9 +17944,9 @@ fileprivate func _bjs_Container_wrap_extern(_ pointer: UnsafeMutableRawPointer) 
     return _bjs_Container_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_LeakCheck_init")
-@_cdecl("bjs_LeakCheck_init")
-public func _bjs_LeakCheck_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_LeakCheck_init")
+@_cdecl("bjs_20BridgeJSRuntimeTests_LeakCheck_init")
+public func _bjs_20BridgeJSRuntimeTests_LeakCheck_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = LeakCheck()
     return ret.bridgeJSLowerReturn()
@@ -17780,9 +17955,9 @@ public func _bjs_LeakCheck_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_LeakCheck_deinit")
-@_cdecl("bjs_LeakCheck_deinit")
-public func _bjs_LeakCheck_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_20BridgeJSRuntimeTests_LeakCheck_deinit")
+@_cdecl("bjs_20BridgeJSRuntimeTests_LeakCheck_deinit")
+public func _bjs_20BridgeJSRuntimeTests_LeakCheck_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<LeakCheck>.fromOpaque(pointer).release()
     #else
@@ -17849,6 +18024,10 @@ extension Point: BridgedSwiftGenericBridgeable {
 
 extension JSNameSnapshot: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = JSNameSnapshot.bridgeJSMakeTypeHandle()
+}
+
+extension Marker: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = Marker.bridgeJSMakeTypeHandle()
 }
 
 extension PointerFields: BridgedSwiftGenericBridgeable {
@@ -17949,6 +18128,10 @@ extension PriorityReference: BridgedSwiftGenericBridgeable {
 
 extension ImportGenericBox: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = ImportGenericBox.bridgeJSMakeTypeHandle()
+}
+
+extension Counter: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = Counter.bridgeJSMakeTypeHandle()
 }
 
 extension Severity: BridgedSwiftGenericBridgeable {
@@ -18123,6 +18306,10 @@ extension APIOptionalResult: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = APIOptionalResult.bridgeJSMakeTypeHandle()
 }
 
+extension Figure: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = Figure.bridgeJSMakeTypeHandle()
+}
+
 extension AnyGenericRTPosition: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = AnyGenericRTPosition.bridgeJSMakeTypeHandle()
 }
@@ -18155,21 +18342,21 @@ func _$Promise_reject(_ promise: JSObject, _ value: JSValue) throws(JSException)
 @JSFunction func Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_SS")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_SS")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_SS(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_SS_extern(promise, valueWord0, valueWord1, valueWord2)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_SS(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_SS_extern(promise, valueWord0, valueWord1, valueWord2)
 }
 
 func _$Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSException) -> Void {
     value.bridgeJSWithLoweredParameter { (valueWord0, valueWord1, valueWord2) in
         let promiseValue = promise.bridgeJSLowerParameter()
-        promise_resolve_BridgeJSRuntimeTests_SS(promiseValue, valueWord0, valueWord1, valueWord2)
+        promise_resolve_20BridgeJSRuntimeTests_SS(promiseValue, valueWord0, valueWord1, valueWord2)
     }
     if let error = _swift_js_take_exception() { throw error }
 }
@@ -18177,167 +18364,167 @@ func _$Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSExcepti
 @JSFunction func Promise_resolve_Si(_ promise: JSObject, _ value: Int) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Si")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Si_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Si")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Si_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Si_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Si_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Si(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Si_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Si(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Si_extern(promise, value)
 }
 
 func _$Promise_resolve_Si(_ promise: JSObject, _ value: Int) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Si(promiseValue, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_Si(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_y(_ promise: JSObject) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_y")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_y_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_y")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_y_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_y_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_y_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_y(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_y_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_y(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_y_extern(promise)
 }
 
 func _$Promise_resolve_y(_ promise: JSObject) throws(JSException) -> Void {
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_y(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_y(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sf(_ promise: JSObject, _ value: Float) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sf")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sf_extern(_ promise: Int32, _ value: Float32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sf")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sf_extern(_ promise: Int32, _ value: Float32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sf_extern(_ promise: Int32, _ value: Float32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sf_extern(_ promise: Int32, _ value: Float32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sf(_ promise: Int32, _ value: Float32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sf_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sf(_ promise: Int32, _ value: Float32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sf_extern(promise, value)
 }
 
 func _$Promise_resolve_Sf(_ promise: JSObject, _ value: Float) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sf(promiseValue, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_Sf(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sd(_ promise: JSObject, _ value: Double) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sd")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sd_extern(_ promise: Int32, _ value: Float64) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sd")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sd_extern(_ promise: Int32, _ value: Float64) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sd_extern(_ promise: Int32, _ value: Float64) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sd_extern(_ promise: Int32, _ value: Float64) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sd(_ promise: Int32, _ value: Float64) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sd_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sd(_ promise: Int32, _ value: Float64) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sd_extern(promise, value)
 }
 
 func _$Promise_resolve_Sd(_ promise: JSObject, _ value: Double) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sd(promiseValue, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_Sd(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sb(_ promise: JSObject, _ value: Bool) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sb")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sb_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sb")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sb_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sb_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sb_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sb(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sb_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sb(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sb_extern(promise, value)
 }
 
 func _$Promise_resolve_Sb(_ promise: JSObject, _ value: Bool) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sb(promiseValue, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_Sb(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_7GreeterC(_ promise: JSObject, _ value: Greeter) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_7GreeterC")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_7GreeterC_extern(_ promise: Int32, _ value: UnsafeMutableRawPointer) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_7GreeterC")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_7GreeterC_extern(_ promise: Int32, _ value: UnsafeMutableRawPointer) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_7GreeterC_extern(_ promise: Int32, _ value: UnsafeMutableRawPointer) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_7GreeterC_extern(_ promise: Int32, _ value: UnsafeMutableRawPointer) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_7GreeterC(_ promise: Int32, _ value: UnsafeMutableRawPointer) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_7GreeterC_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_7GreeterC(_ promise: Int32, _ value: UnsafeMutableRawPointer) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_7GreeterC_extern(promise, value)
 }
 
 func _$Promise_resolve_7GreeterC(_ promise: JSObject, _ value: Greeter) throws(JSException) -> Void {
     let valuePointer = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_7GreeterC(promiseValue, valuePointer)
+    promise_resolve_20BridgeJSRuntimeTests_7GreeterC(promiseValue, valuePointer)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_8JSObjectC(_ promise: JSObject, _ value: JSObject) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_8JSObjectC")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_8JSObjectC_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_8JSObjectC")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_8JSObjectC_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_8JSObjectC_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_8JSObjectC_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_8JSObjectC(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_8JSObjectC_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_8JSObjectC(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_8JSObjectC_extern(promise, value)
 }
 
 func _$Promise_resolve_8JSObjectC(_ promise: JSObject, _ value: JSObject) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_8JSObjectC(promiseValue, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_8JSObjectC(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_5ThemeO(_ promise: JSObject, _ value: Theme) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_5ThemeO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_5ThemeO_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_5ThemeO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_5ThemeO_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_5ThemeO_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_5ThemeO_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_5ThemeO(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_5ThemeO_extern(promise, valueWord0, valueWord1, valueWord2)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_5ThemeO(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_5ThemeO_extern(promise, valueWord0, valueWord1, valueWord2)
 }
 
 func _$Promise_resolve_5ThemeO(_ promise: JSObject, _ value: Theme) throws(JSException) -> Void {
     value.bridgeJSWithLoweredParameter { (valueWord0, valueWord1, valueWord2) in
         let promiseValue = promise.bridgeJSLowerParameter()
-        promise_resolve_BridgeJSRuntimeTests_5ThemeO(promiseValue, valueWord0, valueWord1, valueWord2)
+        promise_resolve_20BridgeJSRuntimeTests_5ThemeO(promiseValue, valueWord0, valueWord1, valueWord2)
     }
     if let error = _swift_js_take_exception() { throw error }
 }
@@ -18345,42 +18532,42 @@ func _$Promise_resolve_5ThemeO(_ promise: JSObject, _ value: Theme) throws(JSExc
 @JSFunction func Promise_resolve_9DirectionO(_ promise: JSObject, _ value: Direction) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_9DirectionO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_9DirectionO_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_9DirectionO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_9DirectionO_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_9DirectionO_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_9DirectionO_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_9DirectionO(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_9DirectionO_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_9DirectionO(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_9DirectionO_extern(promise, value)
 }
 
 func _$Promise_resolve_9DirectionO(_ promise: JSObject, _ value: Direction) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_9DirectionO(promiseValue, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_9DirectionO(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sq5ThemeO(_ promise: JSObject, _ value: Optional<Theme>) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sq5ThemeO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq5ThemeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sq5ThemeO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq5ThemeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq5ThemeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq5ThemeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq5ThemeO(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sq5ThemeO_extern(promise, valueIsSome, valueWord0, valueWord1, valueWord2)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq5ThemeO(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sq5ThemeO_extern(promise, valueIsSome, valueWord0, valueWord1, valueWord2)
 }
 
 func _$Promise_resolve_Sq5ThemeO(_ promise: JSObject, _ value: Optional<Theme>) throws(JSException) -> Void {
     value.bridgeJSWithLoweredParameter { (valueIsSome, valueWord0, valueWord1, valueWord2) in
         let promiseValue = promise.bridgeJSLowerParameter()
-        promise_resolve_BridgeJSRuntimeTests_Sq5ThemeO(promiseValue, valueIsSome, valueWord0, valueWord1, valueWord2)
+        promise_resolve_20BridgeJSRuntimeTests_Sq5ThemeO(promiseValue, valueIsSome, valueWord0, valueWord1, valueWord2)
     }
     if let error = _swift_js_take_exception() { throw error }
 }
@@ -18388,357 +18575,357 @@ func _$Promise_resolve_Sq5ThemeO(_ promise: JSObject, _ value: Optional<Theme>) 
 @JSFunction func Promise_resolve_Sq9DirectionO(_ promise: JSObject, _ value: Optional<Direction>) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sq9DirectionO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq9DirectionO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sq9DirectionO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq9DirectionO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq9DirectionO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq9DirectionO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq9DirectionO(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sq9DirectionO_extern(promise, valueIsSome, valueValue)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq9DirectionO(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sq9DirectionO_extern(promise, valueIsSome, valueValue)
 }
 
 func _$Promise_resolve_Sq9DirectionO(_ promise: JSObject, _ value: Optional<Direction>) throws(JSException) -> Void {
     let (valueIsSome, valueValue) = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sq9DirectionO(promiseValue, valueIsSome, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_Sq9DirectionO(promiseValue, valueIsSome, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sa9DirectionO(_ promise: JSObject, _ value: [Direction]) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sa9DirectionO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sa9DirectionO_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sa9DirectionO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sa9DirectionO_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sa9DirectionO_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sa9DirectionO_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sa9DirectionO(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sa9DirectionO_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sa9DirectionO(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sa9DirectionO_extern(promise)
 }
 
 func _$Promise_resolve_Sa9DirectionO(_ promise: JSObject, _ value: [Direction]) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sa9DirectionO(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_Sa9DirectionO(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_SD9DirectionO(_ promise: JSObject, _ value: [String: Direction]) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_SD9DirectionO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_SD9DirectionO_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_SD9DirectionO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_SD9DirectionO_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_SD9DirectionO_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_SD9DirectionO_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_SD9DirectionO(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_SD9DirectionO_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_SD9DirectionO(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_SD9DirectionO_extern(promise)
 }
 
 func _$Promise_resolve_SD9DirectionO(_ promise: JSObject, _ value: [String: Direction]) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_SD9DirectionO(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_SD9DirectionO(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sa5ThemeO(_ promise: JSObject, _ value: [Theme]) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sa5ThemeO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sa5ThemeO_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sa5ThemeO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sa5ThemeO_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sa5ThemeO_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sa5ThemeO_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sa5ThemeO(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sa5ThemeO_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sa5ThemeO(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sa5ThemeO_extern(promise)
 }
 
 func _$Promise_resolve_Sa5ThemeO(_ promise: JSObject, _ value: [Theme]) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sa5ThemeO(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_Sa5ThemeO(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_SD5ThemeO(_ promise: JSObject, _ value: [String: Theme]) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_SD5ThemeO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_SD5ThemeO_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_SD5ThemeO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_SD5ThemeO_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_SD5ThemeO_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_SD5ThemeO_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_SD5ThemeO(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_SD5ThemeO_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_SD5ThemeO(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_SD5ThemeO_extern(promise)
 }
 
 func _$Promise_resolve_SD5ThemeO(_ promise: JSObject, _ value: [String: Theme]) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_SD5ThemeO(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_SD5ThemeO(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_8FileSizeO(_ promise: JSObject, _ value: FileSize) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_8FileSizeO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_8FileSizeO_extern(_ promise: Int32, _ value: Int64) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_8FileSizeO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_8FileSizeO_extern(_ promise: Int32, _ value: Int64) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_8FileSizeO_extern(_ promise: Int32, _ value: Int64) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_8FileSizeO_extern(_ promise: Int32, _ value: Int64) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_8FileSizeO(_ promise: Int32, _ value: Int64) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_8FileSizeO_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_8FileSizeO(_ promise: Int32, _ value: Int64) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_8FileSizeO_extern(promise, value)
 }
 
 func _$Promise_resolve_8FileSizeO(_ promise: JSObject, _ value: FileSize) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_8FileSizeO(promiseValue, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_8FileSizeO(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sq8FileSizeO(_ promise: JSObject, _ value: Optional<FileSize>) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sq8FileSizeO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq8FileSizeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int64) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sq8FileSizeO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq8FileSizeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int64) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq8FileSizeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int64) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq8FileSizeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int64) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq8FileSizeO(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int64) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sq8FileSizeO_extern(promise, valueIsSome, valueValue)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq8FileSizeO(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int64) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sq8FileSizeO_extern(promise, valueIsSome, valueValue)
 }
 
 func _$Promise_resolve_Sq8FileSizeO(_ promise: JSObject, _ value: Optional<FileSize>) throws(JSException) -> Void {
     let (valueIsSome, valueValue) = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sq8FileSizeO(promiseValue, valueIsSome, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_Sq8FileSizeO(promiseValue, valueIsSome, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_18AsyncPayloadResultO(_ promise: JSObject, _ value: AsyncPayloadResult) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_18AsyncPayloadResultO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_18AsyncPayloadResultO_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_18AsyncPayloadResultO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_18AsyncPayloadResultO_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_18AsyncPayloadResultO_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_18AsyncPayloadResultO_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_18AsyncPayloadResultO(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_18AsyncPayloadResultO_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_18AsyncPayloadResultO(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_18AsyncPayloadResultO_extern(promise, value)
 }
 
 func _$Promise_resolve_18AsyncPayloadResultO(_ promise: JSObject, _ value: AsyncPayloadResult) throws(JSException) -> Void {
     let valueCaseId = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_18AsyncPayloadResultO(promiseValue, valueCaseId)
+    promise_resolve_20BridgeJSRuntimeTests_18AsyncPayloadResultO(promiseValue, valueCaseId)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sq18AsyncPayloadResultO(_ promise: JSObject, _ value: Optional<AsyncPayloadResult>) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sq18AsyncPayloadResultO")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq18AsyncPayloadResultO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueCaseId: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sq18AsyncPayloadResultO")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq18AsyncPayloadResultO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueCaseId: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq18AsyncPayloadResultO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueCaseId: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq18AsyncPayloadResultO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueCaseId: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq18AsyncPayloadResultO(_ promise: Int32, _ valueIsSome: Int32, _ valueCaseId: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sq18AsyncPayloadResultO_extern(promise, valueIsSome, valueCaseId)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq18AsyncPayloadResultO(_ promise: Int32, _ valueIsSome: Int32, _ valueCaseId: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sq18AsyncPayloadResultO_extern(promise, valueIsSome, valueCaseId)
 }
 
 func _$Promise_resolve_Sq18AsyncPayloadResultO(_ promise: JSObject, _ value: Optional<AsyncPayloadResult>) throws(JSException) -> Void {
     let (valueIsSome, valueCaseId) = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sq18AsyncPayloadResultO(promiseValue, valueIsSome, valueCaseId)
+    promise_resolve_20BridgeJSRuntimeTests_Sq18AsyncPayloadResultO(promiseValue, valueIsSome, valueCaseId)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_11JSUniqueRefV(_ promise: JSObject, _ value: borrowing JSUniqueRef) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_11JSUniqueRefV")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_11JSUniqueRefV_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_11JSUniqueRefV_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_11JSUniqueRefV(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_11JSUniqueRefV_extern(promise, value)
 }
 
 func _$Promise_resolve_11JSUniqueRefV(_ promise: JSObject, _ value: borrowing JSUniqueRef) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_11JSUniqueRefV(promiseValue, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_11JSUniqueRefV(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sq15NoncopyableNodeV(_ promise: JSObject, _ value: borrowing Optional<NoncopyableNode>) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sq15NoncopyableNodeV")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq15NoncopyableNodeV_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq15NoncopyableNodeV_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV_extern(promise, valueIsSome, valueValue)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq15NoncopyableNodeV(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sq15NoncopyableNodeV_extern(promise, valueIsSome, valueValue)
 }
 
 func _$Promise_resolve_Sq15NoncopyableNodeV(_ promise: JSObject, _ value: borrowing Optional<NoncopyableNode>) throws(JSException) -> Void {
     let (valueIsSome, valueValue) = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sq15NoncopyableNodeV(promiseValue, valueIsSome, valueValue)
+    promise_resolve_20BridgeJSRuntimeTests_Sq15NoncopyableNodeV(promiseValue, valueIsSome, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_11PublicPointV(_ promise: JSObject, _ value: PublicPoint) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_11PublicPointV")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_11PublicPointV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_11PublicPointV")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_11PublicPointV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_11PublicPointV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_11PublicPointV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_11PublicPointV(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_11PublicPointV_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_11PublicPointV(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_11PublicPointV_extern(promise)
 }
 
 func _$Promise_resolve_11PublicPointV(_ promise: JSObject, _ value: PublicPoint) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_11PublicPointV(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_11PublicPointV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_7ContactV(_ promise: JSObject, _ value: Contact) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_7ContactV")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_7ContactV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_7ContactV")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_7ContactV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_7ContactV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_7ContactV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_7ContactV(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_7ContactV_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_7ContactV(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_7ContactV_extern(promise)
 }
 
 func _$Promise_resolve_7ContactV(_ promise: JSObject, _ value: Contact) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_7ContactV(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_7ContactV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sa11PublicPointV(_ promise: JSObject, _ value: [PublicPoint]) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sa11PublicPointV")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sa11PublicPointV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sa11PublicPointV")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sa11PublicPointV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sa11PublicPointV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sa11PublicPointV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sa11PublicPointV(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sa11PublicPointV_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sa11PublicPointV(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sa11PublicPointV_extern(promise)
 }
 
 func _$Promise_resolve_Sa11PublicPointV(_ promise: JSObject, _ value: [PublicPoint]) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sa11PublicPointV(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_Sa11PublicPointV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sq11PublicPointV(_ promise: JSObject, _ value: Optional<PublicPoint>) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_Sq11PublicPointV")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq11PublicPointV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_Sq11PublicPointV")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq11PublicPointV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq11PublicPointV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq11PublicPointV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_Sq11PublicPointV(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_Sq11PublicPointV_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_Sq11PublicPointV(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_Sq11PublicPointV_extern(promise)
 }
 
 func _$Promise_resolve_Sq11PublicPointV(_ promise: JSObject, _ value: Optional<PublicPoint>) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_Sq11PublicPointV(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_Sq11PublicPointV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_SD11PublicPointV(_ promise: JSObject, _ value: [String: PublicPoint]) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_SD11PublicPointV")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_SD11PublicPointV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_SD11PublicPointV")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_SD11PublicPointV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_SD11PublicPointV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_SD11PublicPointV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_SD11PublicPointV(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_SD11PublicPointV_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_SD11PublicPointV(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_SD11PublicPointV_extern(promise)
 }
 
 func _$Promise_resolve_SD11PublicPointV(_ promise: JSObject, _ value: [String: PublicPoint]) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_SD11PublicPointV(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_SD11PublicPointV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_9DataPointV(_ promise: JSObject, _ value: DataPoint) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_BridgeJSRuntimeTests_9DataPointV")
-fileprivate func promise_resolve_BridgeJSRuntimeTests_9DataPointV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_20BridgeJSRuntimeTests_9DataPointV")
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_9DataPointV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_BridgeJSRuntimeTests_9DataPointV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_20BridgeJSRuntimeTests_9DataPointV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_BridgeJSRuntimeTests_9DataPointV(_ promise: Int32) -> Void {
-    return promise_resolve_BridgeJSRuntimeTests_9DataPointV_extern(promise)
+@inline(never) fileprivate func promise_resolve_20BridgeJSRuntimeTests_9DataPointV(_ promise: Int32) -> Void {
+    return promise_resolve_20BridgeJSRuntimeTests_9DataPointV_extern(promise)
 }
 
 func _$Promise_resolve_9DataPointV(_ promise: JSObject, _ value: DataPoint) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_BridgeJSRuntimeTests_9DataPointV(promiseValue)
+    promise_resolve_20BridgeJSRuntimeTests_9DataPointV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
@@ -24740,6 +24927,7 @@ public func _bjs_BridgeJSRuntimeTests_register_type_handles() {
         GenericRTNamespace.Metadata.bridgeJSTypeID,
         Point.bridgeJSTypeID,
         JSNameSnapshot.bridgeJSTypeID,
+        Marker.bridgeJSTypeID,
         PointerFields.bridgeJSTypeID,
         DataPoint.bridgeJSTypeID,
         PublicPoint.bridgeJSTypeID,
@@ -24765,6 +24953,7 @@ public func _bjs_BridgeJSRuntimeTests_register_type_handles() {
         TagHolderReference.bridgeJSTypeID,
         PriorityReference.bridgeJSTypeID,
         ImportGenericBox.bridgeJSTypeID,
+        Counter.bridgeJSTypeID,
         Severity.bridgeJSTypeID,
         Shape.bridgeJSTypeID,
         InnerTag.bridgeJSTypeID,
@@ -24808,6 +24997,7 @@ public func _bjs_BridgeJSRuntimeTests_register_type_handles() {
         GenericRTOutcome.bridgeJSTypeID,
         OptionalAllTypesResult.bridgeJSTypeID,
         APIOptionalResult.bridgeJSTypeID,
+        Figure.bridgeJSTypeID,
         AnyGenericRTPosition.bridgeJSTypeID,
         AnyGenericRTNode.bridgeJSTypeID,
     ]
