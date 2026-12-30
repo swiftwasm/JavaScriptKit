@@ -5,8 +5,6 @@
 import _Concurrency
 import _CJavaScriptEventLoop
 
-#if compiler(>=5.5)
-
 @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
 struct QueueState: Sendable {
     fileprivate var headJob: UnownedJob? = nil
@@ -53,11 +51,7 @@ extension JavaScriptEventLoop {
         var clockStride = 1
         var jobsUntilClockRead = 1
         while let job = self.claimNextFromQueue() {
-            #if compiler(>=5.9)
             job.runSynchronously(on: self.asUnownedSerialExecutor())
-            #else
-            job._runSynchronously(on: self.asUnownedSerialExecutor())
-            #endif
 
             if let yieldInterval, queueState.headJob != nil {
                 if let start {
@@ -136,4 +130,3 @@ private struct JobFlags {
         (bits & 0xFF00) >> 8
     }
 }
-#endif

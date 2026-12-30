@@ -245,7 +245,6 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
         }
     }
 
-    #if !hasFeature(Embedded) || compiler(>=6.4)
     /// A modifier to call methods as throwing methods capturing `this`
     ///
     ///
@@ -266,7 +265,6 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     public var throwing: JSThrowingObject {
         JSThrowingObject(self)
     }
-    #endif
 
     /// Return `true` if this value is an instance of the passed `constructor` function.
     /// - Parameter constructor: The constructor function to check.
@@ -322,7 +320,6 @@ extension JSObject: CustomStringConvertible {
     public var description: String { self.toString!().string! }
 }
 
-#if !hasFeature(Embedded) || compiler(>=6.4)
 /// A `JSObject` wrapper that enables throwing method calls capturing `this`.
 /// Exceptions produced by JavaScript functions will be thrown as `JSValue`.
 @dynamicMemberLookup
@@ -350,7 +347,6 @@ public class JSThrowingObject {
         self[name]
     }
 }
-#endif
 
 #if hasFeature(Embedded)
 // Overloads of `JSObject.subscript(_ name: String) -> ((ConvertibleToJSValue...) -> JSValue)?`

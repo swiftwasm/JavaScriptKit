@@ -6,7 +6,6 @@ import _CJavaScriptKit
 extension JavaScriptEventLoop {
 
     static func installByLegacyHook() {
-        #if compiler(>=5.9)
         typealias swift_task_asyncMainDrainQueue_hook_Fn =
             @convention(thin) (
                 swift_task_asyncMainDrainQueue_original, swift_task_asyncMainDrainQueue_override
@@ -18,7 +17,6 @@ extension JavaScriptEventLoop {
             swift_task_asyncMainDrainQueue_hook_impl,
             to: UnsafeMutableRawPointer?.self
         )
-        #endif
 
         typealias swift_task_enqueueGlobal_hook_Fn =
             @convention(thin) (UnownedJob, swift_task_enqueueGlobal_original)
@@ -47,7 +45,6 @@ extension JavaScriptEventLoop {
             to: UnsafeMutableRawPointer?.self
         )
 
-        #if compiler(>=5.7)
         typealias swift_task_enqueueGlobalWithDeadline_hook_Fn =
             @convention(thin) (
                 Int64, Int64, Int64, Int64, Int32, UnownedJob, swift_task_enqueueGlobalWithDelay_original
@@ -66,7 +63,6 @@ extension JavaScriptEventLoop {
             swift_task_enqueueGlobalWithDeadline_hook_impl,
             to: UnsafeMutableRawPointer?.self
         )
-        #endif
 
         typealias swift_task_enqueueMainExecutor_hook_Fn =
             @convention(thin) (
@@ -83,7 +79,6 @@ extension JavaScriptEventLoop {
     }
 }
 
-#if compiler(>=5.7)
 /// Taken from https://github.com/apple/swift/blob/d375c972f12128ec6055ed5f5337bfcae3ec67d8/stdlib/public/Concurrency/Clock.swift#L84-L88
 @_silgen_name("swift_get_time")
 internal func swift_get_time(
@@ -109,4 +104,3 @@ extension JavaScriptEventLoop {
         enqueue(job, withDelay: delayMilliseconds <= 0 ? 0 : Double(delayMilliseconds))
     }
 }
-#endif

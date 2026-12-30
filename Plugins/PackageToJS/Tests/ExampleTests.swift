@@ -51,30 +51,6 @@ extension Trait where Self == ConditionTrait {
         )
     }
 
-    static func requireEmbeddedSwiftInSwiftSDK() -> ConditionTrait {
-        // Check if ${SWIFT_SDK_ID}-embedded is available
-        return .enabled(
-            if: {
-                guard let swiftPath = ProcessInfo.processInfo.environment["SWIFT_BIN_PATH"],
-                    let swiftSDKID = ProcessInfo.processInfo.environment["SWIFT_SDK_ID"]
-                else {
-                    return false
-                }
-                guard
-                    ["wasm32-unknown-wasi", "wasm32-unknown-wasip1"].contains(where: {
-                        swiftSDKID.hasSuffix($0)
-                    })
-                else {
-                    // Only non-threads SDKs are supported for embedded in Swift SDK
-                    return false
-                }
-                let embeddedSDKID = "\(swiftSDKID)-embedded"
-                return isSwiftSDKAvailable(embeddedSDKID, swiftPath: swiftPath)
-            }(),
-            "Requires SWIFT_SDK_ID to contain 'embedded'"
-        )
-    }
-
     /// A single-threaded Swift SDK, and its Embedded variant if `embedded` is set.
     static func requireSingleThreadedSwiftSDK(embedded: Bool) -> ConditionTrait {
         .enabled(
@@ -288,9 +264,6 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
         }
     }
 
-    // FIXME: This test fails on Swift 6.3 and later due to memory corruption
-    // Enable it back when https://github.com/swiftlang/swift-driver/pull/1987 is included in the snapshot
-    #if !compiler(>=6.3)
     @Test(.requireSwiftSDK)
     func testing() throws {
         let swiftSDKID = try #require(Self.getSwiftSDKID())
@@ -366,7 +339,6 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
             }
         }
     }
-    #endif  // compiler(>=6.3)
 
     @Test(.requireSwiftSDK(triple: "wasm32-unknown-wasip1-threads"))
     func multithreading() throws {
@@ -392,9 +364,7 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
         }
     }
 
-    // FIXME: This test fails on the current main snapshot
-    #if !compiler(>=6.3)
-    @Test(.requireEmbeddedSwiftInSwiftSDK())
+    @Test(.requireSingleThreadedSwiftSDK(embedded: true))
     func embeddedWasmUnknownWasi() throws {
         let swiftSDKID = try #require(Self.getEmbeddedSwiftSDKID())
         try withPackage(at: "Examples/Embedded") { packageDir, _, runSwift in
@@ -406,7 +376,6 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
             )
         }
     }
-    #endif  // compiler(>=6.3)
 
     @Test(.requireSwiftSDK)
     func continuationLeakInTest_XCTest() throws {
@@ -478,8 +447,6 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
         }
     }
 
-    // WASIShim requires Swift 6.4.
-    #if compiler(>=6.4)
     @Test(.requireSingleThreadedSwiftSDK(embedded: false))
     func wasiShim() throws {
         let swiftSDKID = try #require(Self.getSwiftSDKID())
@@ -532,5 +499,4 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
             try runProcess(which("node"), ["check.mjs", output, platform, scenario, sleepMode], [:])
         }
     }
-    #endif
 }

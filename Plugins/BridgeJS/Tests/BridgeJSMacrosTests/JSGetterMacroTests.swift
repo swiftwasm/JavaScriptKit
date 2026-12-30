@@ -328,7 +328,6 @@ import BridgeJSMacros
         )
     }
 
-    #if canImport(SwiftSyntax602)
     // https://github.com/swiftlang/swift-syntax/pull/2722
     @Test func variableWithTrailingComment() {
         TestSupport.assertMacroExpansion(
@@ -347,7 +346,6 @@ import BridgeJSMacros
             indentationWidth: indentationWidth,
         )
     }
-    #endif
 
     @Test func variableWithUnderscoreName() {
         TestSupport.assertMacroExpansion(

@@ -349,7 +349,6 @@ final class JavaScriptEventLoopTests: XCTestCase {
 
     // MARK: - Clock Tests
 
-    #if compiler(>=5.7)
     func testClockSleep() async throws {
         // Test ContinuousClock.sleep
         let continuousClockDiff = try await measureTime {
@@ -365,5 +364,4 @@ final class JavaScriptEventLoopTests: XCTestCase {
         }
         XCTAssertGreaterThanOrEqual(suspendingClockDiff, 50)
     }
-    #endif
 }

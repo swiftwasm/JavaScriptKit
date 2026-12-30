@@ -9,7 +9,6 @@ import _CJavaScriptKit
 public typealias JSFunction = JSObject
 
 extension JSObject {
-    #if !hasFeature(Embedded) || compiler(>=6.4)
     /// Call this function with given `arguments` and binding given `this` as context.
     /// - Parameters:
     ///   - this: The value to be passed as the `this` parameter to this function.
@@ -87,7 +86,6 @@ extension JSObject {
     public var `throws`: JSThrowingFunction {
         JSThrowingFunction(self)
     }
-    #endif
 
     @discardableResult
     public func callAsFunction(arguments: [JSValue]) -> JSValue {
@@ -164,7 +162,6 @@ extension JSObject {
     }
     #endif
 
-    #if !hasFeature(Embedded) || compiler(>=6.4)
     final func invokeNonThrowingJSFunction(arguments: [ConvertibleToJSValue]) -> RawJSValue {
         #if Tracing
         let jsValues = arguments.map { $0.jsValue }
@@ -194,7 +191,6 @@ extension JSObject {
     ) -> RawJSValue {
         arguments.withRawJSValues { invokeNonThrowingJSFunction(rawValues: $0, this: this) }
     }
-    #endif
     #endif
 
     final private func invokeNonThrowingJSFunction(rawValues: [RawJSValue]) -> RawJSValue {

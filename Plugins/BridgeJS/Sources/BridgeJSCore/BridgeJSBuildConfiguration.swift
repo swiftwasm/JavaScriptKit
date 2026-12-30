@@ -22,10 +22,8 @@ struct BridgeJSBuildConfiguration: BuildConfiguration {
     var compilerVersion: VersionTuple {
         #if compiler(>=6.5)
         VersionTuple(6, 5)
-        #elseif compiler(>=6.4)
-        VersionTuple(6, 4)
         #else
-        VersionTuple(6, 3)
+        VersionTuple(6, 4)
         #endif
     }
 }

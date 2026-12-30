@@ -63,7 +63,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    container: swift:6.3
+    container: swift:6.4.4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -71,11 +71,13 @@ jobs:
           node-version: 20
       - uses: actions/configure-pages@v4
         id: pages
-      # Install Swift SDK for WebAssembly
-      - uses: swiftwasm/setup-swiftwasm@v2
+      # Install the Swift SDK for WebAssembly that matches the container's Swift version
+      - name: Install Swift SDK
+        run: |
+          swift sdk install https://download.swift.org/swift-6.4.4-release/wasm-sdk/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE_wasm.artifactbundle.tar.gz --checksum 01e9c7af493f398d545050d5279901fff0fd9f3d0bd2fb345fd5ea862063a734
       - name: Build
         run: |
-          swift package --swift-sdk wasm32-unknown-wasi js -c release
+          swift package --swift-sdk swift-6.4.4-RELEASE_wasm js -c release
           npm install
           npx vite build --base "${{ steps.pages.outputs.base_path }}"
       - uses: actions/upload-pages-artifact@v3

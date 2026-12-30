@@ -1,14 +1,14 @@
-# Install the latest 6.3 release
-$ swiftly install 6.3.3
-Installing Swift 6.3.3...
-Swift 6.3.3 installed successfully.
+# Install the latest 6.4 release
+$ swiftly install 6.4.4
+Installing Swift 6.4.4...
+Swift 6.4.4 installed successfully.
 
 # Select the installed toolchain
-$ swiftly use 6.3.3
-Using Swift 6.3.3
+$ swiftly use 6.4.4
+Using Swift 6.4.4
 
 # Verify the toolchain is active
 $ swift --version
-Apple Swift version 6.3.3 (swift-6.3.3-RELEASE)
+Apple Swift version 6.4.4 (swift-6.4.4-RELEASE)
 or
-Swift version 6.3.3 (swift-6.3.3-RELEASE)
+Swift version 6.4.4 (swift-6.4.4-RELEASE)

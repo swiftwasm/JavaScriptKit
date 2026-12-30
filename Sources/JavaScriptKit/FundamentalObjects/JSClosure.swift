@@ -38,7 +38,7 @@ public class JSOneshotClosure: JSObject, JSClosureProtocol {
         fatalError("JSOneshotClosure does not support dictionary literal initialization")
     }
 
-    #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
+    #if !hasFeature(Embedded) || os(WASI)
     /// Creates a new `JSOneshotClosure` that calls the given Swift function asynchronously.
     ///
     /// - Parameters:
@@ -244,7 +244,7 @@ public class JSClosure: JSObject, JSClosureProtocol {
         fatalError("JSClosure does not support dictionary literal initialization")
     }
 
-    #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
+    #if !hasFeature(Embedded) || os(WASI)
     /// Creates a new `JSClosure` that calls the given Swift function asynchronously.
     ///
     /// - Parameters:
@@ -382,7 +382,7 @@ public struct JSTypedClosure<Signature> {
     }
 }
 
-#if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
+#if !hasFeature(Embedded) || os(WASI)
 @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
 private func makeAsyncClosure(
     priority: TaskPriority?,

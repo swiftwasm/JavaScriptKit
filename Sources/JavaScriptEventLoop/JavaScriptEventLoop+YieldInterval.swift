@@ -3,8 +3,6 @@
 import JavaScriptKit
 import _Concurrency
 
-#if compiler(>=5.5)
-
 @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
 extension JavaScriptEventLoop {
 
@@ -99,5 +97,3 @@ private final class PendingHostTasks {
         }
     }
 }
-
-#endif

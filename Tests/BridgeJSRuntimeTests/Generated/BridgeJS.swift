@@ -11818,9 +11818,7 @@ public func _bjs_throwsBeforeProtocolResult() -> Int32 {
 @_cdecl("bjs_zeroArgAsyncThrows")
 public func _bjs_zeroArgAsyncThrows() -> Int32 {
     #if arch(wasm32)
-    let __bjs_capture = 0
-    return _bjs_makePromise(resolve: Promise_resolve_SS, reject: Promise_reject) { [__bjs_capture] () async throws(JSException) -> String in
-        _ = __bjs_capture
+    return _bjs_makePromise(resolve: Promise_resolve_SS, reject: Promise_reject) { () async throws(JSException) -> String in
         return try await zeroArgAsyncThrows()
     }
     #else

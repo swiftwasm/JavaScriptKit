@@ -1,4 +1,4 @@
-#if os(WASI) && compiler(>=6.4) && !_runtime(_multithreaded)
+#if os(WASI) && !_runtime(_multithreaded)
 
 /// Handles the single subscription wasi-libc's sleep functions pass (`sleep`, `usleep`,
 /// `nanosleep`, `clock_nanosleep`): a clock subscription blocks until its deadline. A read or

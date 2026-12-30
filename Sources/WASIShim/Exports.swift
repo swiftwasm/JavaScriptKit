@@ -1,4 +1,4 @@
-#if os(WASI) && compiler(>=6.4) && !_runtime(_multithreaded)
+#if os(WASI) && !_runtime(_multithreaded)
 
 import WASILibc
 import _CJavaScriptKit
