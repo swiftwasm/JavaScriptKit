@@ -489,6 +489,10 @@ class IdentityCacheBenchmarkIdentity {
 }
 
 @JS func run() {
+    if JSObject.global.schedulerSample.object != nil {
+        runSchedulerBenchmarks()
+        return
+    }
     runJSObjectBenchmarks()
     runCoreBenchmarks()
 

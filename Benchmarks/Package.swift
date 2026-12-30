@@ -20,6 +20,7 @@ let package = Package(
             dependencies: [
                 "JavaScriptKit",
                 .product(name: "JavaScriptFoundationCompat", package: "JavaScriptKit"),
+                .product(name: "JavaScriptEventLoop", package: "JavaScriptKit"),
             ],
             exclude: ["Generated/JavaScript", "bridge-js.d.ts"],
             swiftSettings: [
