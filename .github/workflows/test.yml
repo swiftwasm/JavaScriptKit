@@ -68,8 +68,8 @@ jobs:
         run: make unittest BUILD_SYSTEM=${{ matrix.entry.build-system }} CONFIGURATION=release
       - name: Check if SwiftPM resources are stale
         run: |
-          make regenerate_swiftpm_resources
-          git diff --exit-code Sources/JavaScriptKit/Runtime
+          make regenerate_core
+          git diff --exit-code Sources/JavaScriptKit/CoreImports.swift Runtime/src Plugins/PackageToJS/Templates
       - run: swift test --package-path ./Plugins/PackageToJS
       - run: swift test --package-path ./Plugins/BridgeJS
       - name: Validate BridgeJS TypeScript declarations

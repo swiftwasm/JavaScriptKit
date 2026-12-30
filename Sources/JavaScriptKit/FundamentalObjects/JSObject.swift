@@ -64,7 +64,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     /// NOTE: Accessing a `JSObject` from a thread other than the thread it was created on
     /// is a programmer error and will result in a runtime assertion failure because JavaScript
     /// object spaces are not shared across threads backed by Web Workers.
-    private func assertOnOwnerThread(hint: @autoclosure () -> String) {
+    func assertOnOwnerThread(hint: @autoclosure () -> String) {
         #if _runtime(_multithreaded)
         precondition(
             ownerTid == swjs_get_worker_thread_id_cached(),

@@ -29,3 +29,9 @@ regenerate_swiftpm_resources:
 	npm run build
 	cp Runtime/lib/index.mjs Plugins/PackageToJS/Templates/runtime.mjs
 	cp Runtime/lib/index.d.ts Plugins/PackageToJS/Templates/runtime.d.ts
+
+.PHONY: regenerate_core
+regenerate_core:
+	swift run BridgeJSTool generate-core
+	npx prettier --write Runtime/src/core-imports.ts
+	$(MAKE) regenerate_swiftpm_resources

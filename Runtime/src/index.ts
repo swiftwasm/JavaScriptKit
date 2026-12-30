@@ -1,3 +1,4 @@
+import { coreImports } from "./core-imports.js";
 import { SwiftClosureDeallocator } from "./closure-heap.js";
 import {
     LibraryFeatures,
@@ -40,7 +41,7 @@ export class SwiftRuntime {
     private readonly memory: JSObjectSpace;
     private _closureDeallocator: SwiftClosureDeallocator | null;
     private options: SwiftRuntimeOptions;
-    private version: number = 708;
+    private version: number = 709;
 
     private textDecoder = new TextDecoder("utf-8");
     private textEncoder = new TextEncoder(); // Only support utf-8
@@ -382,7 +383,7 @@ export class SwiftRuntime {
             broker = newBroker;
             return newBroker;
         };
-        return {
+        return Object.assign(coreImports(this.memory), {
             swjs_set_prop: (
                 ref: ref,
                 name: ref,
@@ -1042,7 +1043,7 @@ export class SwiftRuntime {
                     },
                 });
             },
-        };
+        });
     }
 
     private postMessageToMainThread(

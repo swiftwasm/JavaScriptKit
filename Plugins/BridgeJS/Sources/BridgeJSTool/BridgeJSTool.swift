@@ -134,6 +134,8 @@ import BridgeJSUtilities
             )
         }
         switch subcommand {
+        case "generate-core":
+            try CoreImports.generate()
         case "generate":
             let parser = ArgumentParser(
                 singleDashOptions: [:],

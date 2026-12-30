@@ -46,172 +46,172 @@ public final class JSDate: JSBridgedClass {
     /// Year of this date in local time zone.
     public var fullYear: Int {
         get {
-            Int(jsObject.getFullYear!().number!)
+            Int(core_getFullYear(jsObject))
         }
         set {
-            _ = jsObject.setFullYear!(newValue)
+            core_setFullYear(jsObject, Double(newValue))
         }
     }
 
     /// Month of this date in `0–11` range in local time zone.
     public var month: Int {
         get {
-            Int(jsObject.getMonth!().number!)
+            Int(core_getMonth(jsObject))
         }
         set {
-            _ = jsObject.setMonth!(newValue)
+            core_setMonth(jsObject, Double(newValue))
         }
     }
 
     /// The day of the month in `1..31` range in local time zone.
     public var date: Int {
         get {
-            Int(jsObject.getDate!().number!)
+            Int(core_getDate(jsObject))
         }
         set {
-            _ = jsObject.setDate!(newValue)
+            core_setDate(jsObject, Double(newValue))
         }
     }
 
     /// The day of the week in `0..6` range in local time zone.
     public var day: Int {
-        Int(jsObject.getDay!().number!)
+        Int(core_getDay(jsObject))
     }
 
     /// The amount of hours in this day from `0..23` range in local time zone.
     public var hours: Int {
         get {
-            Int(jsObject.getHours!().number!)
+            Int(core_getHours(jsObject))
         }
         set {
-            _ = jsObject.setHours!(newValue)
+            core_setHours(jsObject, Double(newValue))
         }
     }
 
     /// The amount of minutes in this hours from `0..59` range in local time zone.
     public var minutes: Int {
         get {
-            Int(jsObject.getMinutes!().number!)
+            Int(core_getMinutes(jsObject))
         }
         set {
-            _ = jsObject.setMinutes!(newValue)
+            core_setMinutes(jsObject, Double(newValue))
         }
     }
 
     /// The amount of seconds in this minute from `0..59` range in local time zone.
     public var seconds: Int {
         get {
-            Int(jsObject.getSeconds!().number!)
+            Int(core_getSeconds(jsObject))
         }
         set {
-            _ = jsObject.setSeconds!(newValue)
+            core_setSeconds(jsObject, Double(newValue))
         }
     }
 
     /// The amount of milliseconds in this second `0..999` range in local time zone.
     public var milliseconds: Int {
         get {
-            Int(jsObject.getMilliseconds!().number!)
+            Int(core_getMilliseconds(jsObject))
         }
         set {
-            _ = jsObject.setMilliseconds!(newValue)
+            core_setMilliseconds(jsObject, Double(newValue))
         }
     }
 
     /// Year of this date in the UTC time zone.
     public var utcFullYear: Int {
         get {
-            Int(jsObject.getUTCFullYear!().number!)
+            Int(core_getUTCFullYear(jsObject))
         }
         set {
-            _ = jsObject.setUTCFullYear!(newValue)
+            core_setUTCFullYear(jsObject, Double(newValue))
         }
     }
 
     /// Month of this date in `0–11` range in the UTC time zone.
     public var utcMonth: Int {
         get {
-            Int(jsObject.getUTCMonth!().number!)
+            Int(core_getUTCMonth(jsObject))
         }
         set {
-            _ = jsObject.setUTCMonth!(newValue)
+            core_setUTCMonth(jsObject, Double(newValue))
         }
     }
 
     /// The day of the month in `1..31` range in the UTC time zone.
     public var utcDate: Int {
         get {
-            Int(jsObject.getUTCDate!().number!)
+            Int(core_getUTCDate(jsObject))
         }
         set {
-            _ = jsObject.setUTCDate!(newValue)
+            core_setUTCDate(jsObject, Double(newValue))
         }
     }
 
     /// The day of the week in `0..6` range in the UTC time zone.
     public var utcDay: Int {
-        Int(jsObject.getUTCDay!().number!)
+        Int(core_getUTCDay(jsObject))
     }
 
     /// The amount of hours in this day from `0..23` range in the UTC time zone.
     public var utcHours: Int {
         get {
-            Int(jsObject.getUTCHours!().number!)
+            Int(core_getUTCHours(jsObject))
         }
         set {
-            _ = jsObject.setUTCHours!(newValue)
+            core_setUTCHours(jsObject, Double(newValue))
         }
     }
 
     /// The amount of minutes in this hours from `0..59` range in the UTC time zone.
     public var utcMinutes: Int {
         get {
-            Int(jsObject.getUTCMinutes!().number!)
+            Int(core_getUTCMinutes(jsObject))
         }
         set {
-            _ = jsObject.setUTCMinutes!(newValue)
+            core_setUTCMinutes(jsObject, Double(newValue))
         }
     }
 
     /// The amount of seconds in this minute from `0..59` range in the UTC time zone.
     public var utcSeconds: Int {
         get {
-            Int(jsObject.getUTCSeconds!().number!)
+            Int(core_getUTCSeconds(jsObject))
         }
         set {
-            _ = jsObject.setUTCSeconds!(newValue)
+            core_setUTCSeconds(jsObject, Double(newValue))
         }
     }
 
     /// The amount of milliseconds in this second `0..999` range in the UTC time zone.
     public var utcMilliseconds: Int {
         get {
-            Int(jsObject.getUTCMilliseconds!().number!)
+            Int(core_getUTCMilliseconds(jsObject))
         }
         set {
-            _ = jsObject.setUTCMilliseconds!(newValue)
+            core_setUTCMilliseconds(jsObject, Double(newValue))
         }
     }
 
     /// Offset in minutes between the local time zone and UTC.
     public var timezoneOffset: Int {
-        Int(jsObject.getTimezoneOffset!().number!)
+        Int(core_getTimezoneOffset(jsObject))
     }
 
     /// Returns a string conforming to ISO 8601 that contains date and time, e.g.
     /// `"2020-09-15T08:56:54.811Z"`.
     public func toISOString() -> String {
-        jsObject.toISOString!().string!
+        core_toISOString(jsObject)
     }
 
     /// Returns a string with date parts in a format defined by user's locale, e.g. `"9/15/2020"`.
     public func toLocaleDateString() -> String {
-        jsObject.toLocaleDateString!().string!
+        core_toLocaleDateString(jsObject)
     }
 
     /// Returns a string with time parts in a format defined by user's locale, e.g. `"10:04:14"`.
     public func toLocaleTimeString() -> String {
-        jsObject.toLocaleTimeString!().string!
+        core_toLocaleTimeString(jsObject)
     }
 
     /** Returns a string formatted according to
@@ -220,21 +220,21 @@ public final class JSDate: JSBridgedClass {
      e.g. `Tue, 15 Sep 2020 09:04:40 GMT`.
      */
     public func toUTCString() -> String {
-        jsObject.toUTCString!().string!
+        core_toUTCString(jsObject)
     }
 
     /** Number of milliseconds since midnight 01 January 1970 UTC to the present moment ignoring
      leap seconds.
      */
     public static func now() -> Double {
-        constructor!.now!().number!
+        core_now(constructor!)
     }
 
     /** Number of milliseconds since midnight 01 January 1970 UTC to the given date ignoring leap
      seconds.
      */
     public func valueOf() -> Double {
-        jsObject.valueOf!().number!
+        core_valueOf(jsObject)
     }
 }
 

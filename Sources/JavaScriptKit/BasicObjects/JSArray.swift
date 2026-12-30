@@ -48,7 +48,7 @@ extension JSArray: RandomAccessCollection {
 
         public func next() -> Element? {
             let currentIndex = index
-            guard currentIndex < Int(jsObject.length.number!) else {
+            guard currentIndex < Int(core_length(jsObject)) else {
                 return nil
             }
             index += 1
@@ -81,7 +81,7 @@ extension JSArray: RandomAccessCollection {
     /// array.count  // 2
     /// ```
     public var length: Int {
-        Int(jsObject.length.number!)
+        Int(core_length(jsObject))
     }
 
     /// The number of elements in that array **not** including empty hole.
@@ -94,8 +94,8 @@ extension JSArray: RandomAccessCollection {
 
 private let alwaysTrue = LazyThreadLocal(initialize: { JSClosure { _ in .boolean(true) } })
 private func getObjectValuesLength(_ object: JSObject) -> Int {
-    let values = object.filter!(alwaysTrue.wrappedValue).object!
-    return Int(values.length.number!)
+    let values = core_filter(object, alwaysTrue.wrappedValue.jsObject)
+    return Int(core_length(values))
 }
 
 extension JSValue {

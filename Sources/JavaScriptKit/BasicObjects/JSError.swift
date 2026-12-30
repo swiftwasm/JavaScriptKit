@@ -20,12 +20,12 @@ public final class JSError: JSBridgedClass {
 
     /// The error message of the underlying `Error` object.
     public var message: String {
-        jsObject.message.string!
+        core_message(jsObject)
     }
 
     /// The name (usually corresponds to the name of the underlying class) of a given error.
     public var name: String {
-        jsObject.name.string!
+        core_name(jsObject)
     }
 
     /// The JavaScript call stack that led to the creation of this error object.
