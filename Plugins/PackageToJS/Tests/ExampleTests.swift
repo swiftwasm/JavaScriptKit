@@ -478,6 +478,22 @@ private func isSwiftSDKAvailable(_ id: String, swiftPath: String) -> Bool {
         }
     }
 
+    @Test(.requireSwiftSDK)
+    func instantiateHooks() throws {
+        let swiftSDKID = try #require(Self.getSwiftSDKID())
+        try withPackage(at: "Plugins/PackageToJS/Fixtures/InstantiateHooks") { _, runProcess, runSwift in
+            try runSwift(
+                [
+                    "package", "--build-system", "native", "--swift-sdk", swiftSDKID, "js", "--default-platform",
+                    "node",
+                ],
+                [:]
+            )
+            try runProcess(which("npm"), ["install", ".build/plugins/PackageToJS/outputs/Package"], [:])
+            try runProcess(which("node"), ["check.mjs", ".build/plugins/PackageToJS/outputs/Package"], [:])
+        }
+    }
+
     // WASIShim requires Swift 6.4.
     #if compiler(>=6.4)
     @Test(.requireSingleThreadedSwiftSDK(embedded: false))

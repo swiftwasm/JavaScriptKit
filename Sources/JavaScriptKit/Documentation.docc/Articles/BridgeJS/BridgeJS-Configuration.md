@@ -105,6 +105,10 @@ console.log(a === b); // false — different JS wrapper each time
 
 For finer control, use the `@JS(identityMode:)` parameter on individual classes instead of the project-wide config. See <doc:Exporting-Swift-Class> for details.
 
+### `instantiateHooks`
+
+The path of a JavaScript module whose functions the generated package calls while it instantiates the WebAssembly module. Only PackageToJS uses this option. See <doc:PackageToJS-Configuration> for details.
+
 ### `tools`
 
 Specify custom paths for external executables. This is particularly useful when working in environments like Xcode where the system PATH may not be inherited, or when you need to use a specific version of tools for your project.
