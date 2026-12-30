@@ -68,7 +68,9 @@ export async function createInstantiator(options, swift) {
             bjs = {};
             importObject["bjs"] = bjs;
             const imports = options.getImports(importsContext);
+            bjs["bjs_core_register_type_handles"] = function() {};
             bjs["bjs_TestModule_register_type_handles"] = function() {};
+            bjs["swift_js_closure_unregister"] = function(funcRef) {}
             const TestModule = importObject["TestModule"] = importObject["TestModule"] || {};
             TestModule["bjs_PayloadSignalControls_roundTrip_static"] = function bjs_PayloadSignalControls_roundTrip_static(signal) {
                 try {

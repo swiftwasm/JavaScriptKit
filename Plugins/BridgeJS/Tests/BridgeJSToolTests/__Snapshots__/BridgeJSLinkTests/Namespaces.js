@@ -16,6 +16,7 @@ export async function createInstantiator(options, swift) {
     let f64Stack = [];
     let ptrStack = [];
     let taStack = [];
+    let bjs = null;
 
     let _exports = null;
     const __bjs_arrayCodecCache = new WeakMap();
@@ -366,6 +367,10 @@ export async function createInstantiator(options, swift) {
          * @param {WebAssembly.Imports} importObject
          */
         addImports: (importObject, importsContext) => {
+            bjs = {};
+            importObject["bjs"] = bjs;
+            bjs["bjs_core_register_type_handles"] = function() {};
+            bjs["swift_js_closure_unregister"] = function(funcRef) {}
             // Wrapper functions for module: TestModule
             if (!importObject["TestModule"]) {
                 importObject["TestModule"] = {};

@@ -8,6 +8,7 @@ export async function createInstantiator(options, swift) {
     let instance;
     let memory;
     let setException;
+    let bjs = null;
 
     let _exports = null;
 
@@ -16,7 +17,11 @@ export async function createInstantiator(options, swift) {
          * @param {WebAssembly.Imports} importObject
          */
         addImports: (importObject, importsContext) => {
+            bjs = {};
+            importObject["bjs"] = bjs;
             const imports = options.getImports(importsContext);
+            bjs["bjs_core_register_type_handles"] = function() {};
+            bjs["swift_js_closure_unregister"] = function(funcRef) {}
             const TestModule = importObject["TestModule"] = importObject["TestModule"] || {};
             TestModule["bjs_check"] = function bjs_check(a, b) {
                 try {

@@ -98,7 +98,9 @@ export async function createInstantiator(options, swift) {
                 const value = structHelpers.M10TestModuleT5OuterT5InnerT5OuterT5Inner.lift();
                 return swift.memory.retain(value);
             }
+            bjs["bjs_core_register_type_handles"] = function() {};
             bjs["bjs_TestModule_register_type_handles"] = function() {};
+            bjs["swift_js_closure_unregister"] = function(funcRef) {}
             // Wrapper functions for module: TestModule
             if (!importObject["TestModule"]) {
                 importObject["TestModule"] = {};

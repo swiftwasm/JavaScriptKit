@@ -12,6 +12,7 @@ export async function createInstantiator(options, swift) {
     let decodeUTF8;
     const immortalStrings = new Map();
     const textDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
+    let bjs = null;
 
     let _exports = null;
 
@@ -20,7 +21,11 @@ export async function createInstantiator(options, swift) {
          * @param {WebAssembly.Imports} importObject
          */
         addImports: (importObject, importsContext) => {
+            bjs = {};
+            importObject["bjs"] = bjs;
             const imports = options.getImports(importsContext);
+            bjs["bjs_core_register_type_handles"] = function() {};
+            bjs["swift_js_closure_unregister"] = function(funcRef) {}
             const TestModule = importObject["TestModule"] = importObject["TestModule"] || {};
             TestModule["bjs_checksum"] = function bjs_checksum(bytesSpanAddress, bytesSpanCount) {
                 try {

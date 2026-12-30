@@ -14,14 +14,11 @@ import Testing
         function: String = #function,
         sourceLocation: Testing.SourceLocation = #_sourceLocation
     ) throws {
-        // The intrinsics are the same for every input, so `snapshotIntrinsics` covers them once. What the
-        // rest of the glue needs from them is still printed.
-        let intrinsics = try assignedImports(BridgeJSLink().link().outputJs)
-        let usedImports = try assignedImports(bridgeJSLink.link().outputJs).reduce(into: [:]) { result, entry in
-            result[entry.key] = entry.value.subtracting(intrinsics[entry.key, default: []])
-        }
+        var link = bridgeJSLink
+        // `snapshotIntrinsics` covers them once
+        link.keepsUnreferencedIntrinsics = false
         try assertSnapshots(
-            of: bridgeJSLink.link(usedImports: usedImports),
+            of: link.link(),
             name: name,
             filePath: filePath,
             function: function,

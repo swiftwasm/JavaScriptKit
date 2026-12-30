@@ -394,6 +394,7 @@ export async function createInstantiator(options, swift) {
             bjs = {};
             importObject["bjs"] = bjs;
             const imports = options.getImports(importsContext);
+            bjs["bjs_core_register_type_handles"] = function() {};
             bjs["swift_js_return_optional_int"] = function(isSome, value) {
                 if (isSome === 0) {
                     tmpRetOptionalInt = null;
@@ -408,6 +409,7 @@ export async function createInstantiator(options, swift) {
                     tmpRetOptionalDouble = value;
                 }
             }
+            bjs["swift_js_closure_unregister"] = function(funcRef) {}
             // Wrapper functions for module: TestModule
             if (!importObject["TestModule"]) {
                 importObject["TestModule"] = {};

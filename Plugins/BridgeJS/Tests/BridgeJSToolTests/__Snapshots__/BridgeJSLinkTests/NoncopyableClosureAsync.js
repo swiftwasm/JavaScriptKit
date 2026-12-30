@@ -399,6 +399,7 @@ export async function createInstantiator(options, swift) {
             bjs = {};
             importObject["bjs"] = bjs;
             const imports = options.getImports(importsContext);
+            bjs["bjs_core_register_type_handles"] = function() {};
             const __bjs_promiseSettlers = Symbol("JavaScriptKit.promiseSettlers");
             bjs["promise_resolve_TestModule_11JSUniqueRefV"] = function(promise, value) {
                 try {
@@ -428,6 +429,10 @@ export async function createInstantiator(options, swift) {
                 } catch (error) {
                     setException(error);
                 }
+            }
+            bjs["swift_js_closure_unregister"] = function(funcRef) {
+                const func = swift.memory.getObject(funcRef);
+                func.__unregister();
             }
             bjs["invoke_js_callback_TestModule_10TestModule11ClosureNodeV_11JSUniqueRefV"] = function(callbackId, param0) {
                 try {

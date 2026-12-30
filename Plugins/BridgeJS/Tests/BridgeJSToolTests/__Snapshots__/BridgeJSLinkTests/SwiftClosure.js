@@ -516,6 +516,7 @@ export async function createInstantiator(options, swift) {
                 const value = structHelpers.M10TestModuleT6Animal.lift();
                 return swift.memory.retain(value);
             }
+            bjs["bjs_core_register_type_handles"] = function() {};
             bjs["bjs_TestModule_register_type_handles"] = function() {};
             const __bjs_promiseSettlers = Symbol("JavaScriptKit.promiseSettlers");
             bjs["promise_resolve_TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
@@ -570,6 +571,10 @@ export async function createInstantiator(options, swift) {
                 } else {
                     tmpRetOptionalDouble = value;
                 }
+            }
+            bjs["swift_js_closure_unregister"] = function(funcRef) {
+                const func = swift.memory.getObject(funcRef);
+                func.__unregister();
             }
             bjs["invoke_js_callback_TestModule_10TestModule10HttpStatusO_10HttpStatusO"] = function(callbackId, param0) {
                 try {

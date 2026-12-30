@@ -26,6 +26,23 @@ import Testing
         return Set(matches.map { String(js[Range($0.range(at: 1), in: js)!]) })
     }
 
+    /// The `module["name"] = ...` and `importObject["module"]["name"] = ...` assignments in the
+    /// generated JS, keyed by module.
+    private func assignedImports(_ js: String) throws -> [String: Set<String>] {
+        let regex = try NSRegularExpression(
+            pattern: #"^\s*(?:importObject\["(\w+)"\]|(\w+))\["(\w+)"\] = "#,
+            options: .anchorsMatchLines
+        )
+        let matches = regex.matches(in: js, range: NSRange(js.startIndex..., in: js))
+        return matches.reduce(into: [:]) { result, match in
+            let moduleRange = match.range(at: 1).location != NSNotFound ? match.range(at: 1) : match.range(at: 2)
+            let module = String(js[Range(moduleRange, in: js)!])
+            guard module != "importObject" else { return }
+            let name = String(js[Range(match.range(at: 3), in: js)!])
+            result[module, default: []].insert(name)
+        }
+    }
+
     /// The names the JS declares in the module and instantiator scopes, and the import functions and
     /// helpers it assigns.
     private func declarations(_ js: String) throws -> Set<String> {

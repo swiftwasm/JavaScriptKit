@@ -15,6 +15,9 @@ public struct BridgeJSLink {
     let enableLifetimeTracking: Bool = false
     /// Whether to keep the glue nothing uses, which tests compare the dead code elimination against.
     var keepsUnusedDeclarations: Bool = false
+    /// Whether to emit the intrinsics that are the same for every skeleton even if no other glue references
+    /// them. Snapshot tests turn it off to show only what is specific to their input.
+    var keepsUnreferencedIntrinsics: Bool = true
     private let namespaceBuilder = NamespaceBuilder()
     private let intrinsicRegistry = JSIntrinsicRegistry()
     private let importedModuleRegistry = ImportedJSModuleRegistry()
@@ -573,7 +576,7 @@ public struct BridgeJSLink {
         valueType: BridgeType,
         settle: String
     ) throws {
-        try defineBJSImport(externName) { printer in
+        try defineSkeletonDependentBJSImport(externName) { printer in
             printer.write(lines: try renderPromiseSettleHandler(valueType: valueType, settle: settle))
         }
     }
@@ -625,10 +628,10 @@ public struct BridgeJSLink {
     private func defineCoreTypeRegistrationHook() throws {
         let hookName = ABINameGenerator.coreTypeRegistrationFunctionName
         guard hasGenerics else {
-            try defineBJSImport(hookName) { $0.write("function() {};") }
+            try defineSkeletonDependentBJSImport(hookName) { $0.write("function() {};") }
             return
         }
-        try defineBJSImport(hookName) { printer in
+        try defineSkeletonDependentBJSImport(hookName) { printer in
             try renderCoreTypeRegistrationHook(into: printer)
         }
     }
@@ -655,10 +658,10 @@ public struct BridgeJSLink {
             guard let moduleEntries = skeleton.typeRegistrationEntries else { continue }
             let hookName = ABINameGenerator.typeRegistrationFunctionName(moduleName: skeleton.moduleName)
             guard hasGenerics else {
-                try defineBJSImport(hookName) { $0.write("function() {};") }
+                try defineSkeletonDependentBJSImport(hookName) { $0.write("function() {};") }
                 continue
             }
-            try defineBJSImport(hookName) { printer in
+            try defineSkeletonDependentBJSImport(hookName) { printer in
                 printer.write("function(base, count) {")
                 try printer.indent {
                     let codecNames = try moduleEntries.map {
@@ -858,7 +861,7 @@ public struct BridgeJSLink {
         if !allStructs.isEmpty {
             for (moduleName, structDef) in allStructs {
                 let key = HelperNaming.type(module: moduleName, swiftName: structDef.swiftCallName)
-                try defineBJSImport("swift_js_struct_lower_\(structDef.abiName)") { printer in
+                try defineSkeletonDependentBJSImport("swift_js_struct_lower_\(structDef.abiName)") { printer in
                     printer.write("function(objectId) {")
                     printer.indent {
                         printer.write(
@@ -868,7 +871,7 @@ public struct BridgeJSLink {
                     printer.write("}")
                 }
 
-                try defineBJSImport("swift_js_struct_lift_\(structDef.abiName)") { printer in
+                try defineSkeletonDependentBJSImport("swift_js_struct_lift_\(structDef.abiName)") { printer in
                     printer.write("function() {")
                     printer.indent {
                         printer.write(
@@ -1123,9 +1126,9 @@ public struct BridgeJSLink {
         // The @_extern(wasm) declaration in BridgeJSIntrinsics.swift is unconditional, so the
         // wasm module imports this even without closures, when a no-op suffices.
         if closureSignaturesByModule.allSatisfy({ $0.1.isEmpty }) {
-            try defineBJSImport("swift_js_closure_unregister") { $0.write("function(funcRef) {}") }
+            try defineSkeletonDependentBJSImport("swift_js_closure_unregister") { $0.write("function(funcRef) {}") }
         } else {
-            try defineBJSImport("swift_js_closure_unregister") { printer in
+            try defineSkeletonDependentBJSImport("swift_js_closure_unregister") { printer in
                 printer.write("function(funcRef) {")
                 printer.indent {
                     printer.write(
@@ -1139,12 +1142,14 @@ public struct BridgeJSLink {
 
         for (moduleName, closureSignatures) in closureSignaturesByModule {
             for signature in closureSignatures.sorted(by: { $0.mangleName < $1.mangleName }) {
-                try defineBJSImport("invoke_js_callback_\(moduleName)_\(signature.mangleName)") { printer in
+                try defineSkeletonDependentBJSImport("invoke_js_callback_\(moduleName)_\(signature.mangleName)") {
+                    printer in
                     printer.write(lines: try generateInvokeFunction(signature: signature))
                 }
 
                 let lowerFuncName = "lower_closure_\(moduleName)_\(signature.mangleName)"
-                try defineBJSImport("make_swift_closure_\(moduleName)_\(signature.mangleName)") { printer in
+                try defineSkeletonDependentBJSImport("make_swift_closure_\(moduleName)_\(signature.mangleName)") {
+                    printer in
                     registerSwiftClosureHelpers()
                     printer.write("function(boxPtr, file, line) {")
                     try printer.indent {
@@ -1163,12 +1168,31 @@ public struct BridgeJSLink {
         }
     }
 
-    /// Defines the import `bjs[name]`, whose value `renderValue` prints, which is kept if the linked module
-    /// imports it or kept glue references it.
+    /// Defines the intrinsic import `bjs[name]`, whose value `renderValue` prints and which is the same for
+    /// every skeleton.
     private func defineBJSImport(_ name: String, renderValue: (CodeFragmentPrinter) throws -> Void) throws {
+        let isUsed = intrinsicRegistry.isUsedImport(module: "bjs", name: name)
+        try defineBJSImport(name, isRoot: isUsed && keepsUnreferencedIntrinsics, renderValue: renderValue)
+    }
+
+    /// Defines the import `bjs[name]`, whose value `renderValue` prints and which exists for or depends on
+    /// the linked skeletons.
+    private func defineSkeletonDependentBJSImport(
+        _ name: String,
+        renderValue: (CodeFragmentPrinter) throws -> Void
+    ) throws {
+        let isUsed = intrinsicRegistry.isUsedImport(module: "bjs", name: name)
+        try defineBJSImport(name, isRoot: isUsed, renderValue: renderValue)
+    }
+
+    /// Defines the import `bjs[name]`, which is kept if it is a root or kept glue references it.
+    private func defineBJSImport(
+        _ name: String,
+        isRoot: Bool,
+        renderValue: (CodeFragmentPrinter) throws -> Void
+    ) throws {
         let symbol = JSSymbol.bjsImport(name)
-        try intrinsicRegistry.graph.define(symbol, isRoot: intrinsicRegistry.isUsedImport(module: "bjs", name: name)) {
-            decl in
+        try intrinsicRegistry.graph.define(symbol, isRoot: isRoot) { decl in
             decl.depend(on: .importModuleObject("bjs"))
             try decl.part(.bjsImports) { printer in
                 let valuePrinter = CodeFragmentPrinter()
