@@ -1,0 +1,446 @@
+{
+  "base-PerformanceBenchmarks": {
+    "glue": {
+      "bytes": 22382,
+      "gzip": 3411
+    },
+    "runtime": {
+      "bytes": 45763,
+      "gzip": 8448
+    },
+    "js": {
+      "bytes": 40207,
+      "gzip": 11772
+    },
+    "wasm": {
+      "bytes": 343698,
+      "gzip": 127243
+    },
+    "total": {
+      "bytes": 383905,
+      "gzip": 139015
+    },
+    "modules": {
+      "BrowserInterop": 21,
+      "bjs": 5,
+      "javascript_kit": 14,
+      "wasi_snapshot_preview1": 4
+    },
+    "coreImports": [],
+    "bundledCoreNames": 0,
+    "unusedCoreNames": []
+  },
+  "base-Swiftle": {
+    "glue": {
+      "bytes": 23534,
+      "gzip": 3517
+    },
+    "runtime": {
+      "bytes": 45763,
+      "gzip": 8448
+    },
+    "js": {
+      "bytes": 40545,
+      "gzip": 11811
+    },
+    "wasm": {
+      "bytes": 465554,
+      "gzip": 169632
+    },
+    "total": {
+      "bytes": 506099,
+      "gzip": 181443
+    },
+    "modules": {
+      "BrowserInterop": 24,
+      "bjs": 6,
+      "javascript_kit": 14,
+      "wasi_snapshot_preview1": 1
+    },
+    "coreImports": [],
+    "bundledCoreNames": 0,
+    "unusedCoreNames": []
+  },
+  "core-PerformanceBenchmarks": {
+    "glue": {
+      "bytes": 22382,
+      "gzip": 3411
+    },
+    "runtime": {
+      "bytes": 50116,
+      "gzip": 9159
+    },
+    "js": {
+      "bytes": 43111,
+      "gzip": 12338
+    },
+    "wasm": {
+      "bytes": 333896,
+      "gzip": 123203
+    },
+    "total": {
+      "bytes": 377007,
+      "gzip": 135541
+    },
+    "modules": {
+      "BrowserInterop": 21,
+      "bjs": 5,
+      "javascript_kit": 6,
+      "wasi_snapshot_preview1": 4
+    },
+    "coreImports": [],
+    "bundledCoreNames": 46,
+    "unusedCoreNames": [
+      "bjs_core_byteLength",
+      "bjs_core_catch",
+      "bjs_core_filter",
+      "bjs_core_finally",
+      "bjs_core_getDate",
+      "bjs_core_getDay",
+      "bjs_core_getFullYear",
+      "bjs_core_getHours",
+      "bjs_core_getMilliseconds",
+      "bjs_core_getMinutes",
+      "bjs_core_getMonth",
+      "bjs_core_getSeconds",
+      "bjs_core_getTimezoneOffset",
+      "bjs_core_getUTCDate",
+      "bjs_core_getUTCDay",
+      "bjs_core_getUTCFullYear",
+      "bjs_core_getUTCHours",
+      "bjs_core_getUTCMilliseconds",
+      "bjs_core_getUTCMinutes",
+      "bjs_core_getUTCMonth",
+      "bjs_core_getUTCSeconds",
+      "bjs_core_length",
+      "bjs_core_message",
+      "bjs_core_name",
+      "bjs_core_now",
+      "bjs_core_setDate",
+      "bjs_core_setFullYear",
+      "bjs_core_setHours",
+      "bjs_core_setMilliseconds",
+      "bjs_core_setMinutes",
+      "bjs_core_setMonth",
+      "bjs_core_setSeconds",
+      "bjs_core_setUTCDate",
+      "bjs_core_setUTCFullYear",
+      "bjs_core_setUTCHours",
+      "bjs_core_setUTCMilliseconds",
+      "bjs_core_setUTCMinutes",
+      "bjs_core_setUTCMonth",
+      "bjs_core_setUTCSeconds",
+      "bjs_core_then",
+      "bjs_core_then2",
+      "bjs_core_toISOString",
+      "bjs_core_toLocaleDateString",
+      "bjs_core_toLocaleTimeString",
+      "bjs_core_toUTCString",
+      "bjs_core_valueOf"
+    ]
+  },
+  "core-Swiftle": {
+    "glue": {
+      "bytes": 23534,
+      "gzip": 3517
+    },
+    "runtime": {
+      "bytes": 50116,
+      "gzip": 9159
+    },
+    "js": {
+      "bytes": 43449,
+      "gzip": 12381
+    },
+    "wasm": {
+      "bytes": 455197,
+      "gzip": 165886
+    },
+    "total": {
+      "bytes": 498646,
+      "gzip": 178267
+    },
+    "modules": {
+      "BrowserInterop": 24,
+      "bjs": 6,
+      "javascript_kit": 6,
+      "wasi_snapshot_preview1": 1
+    },
+    "coreImports": [],
+    "bundledCoreNames": 46,
+    "unusedCoreNames": [
+      "bjs_core_byteLength",
+      "bjs_core_catch",
+      "bjs_core_filter",
+      "bjs_core_finally",
+      "bjs_core_getDate",
+      "bjs_core_getDay",
+      "bjs_core_getFullYear",
+      "bjs_core_getHours",
+      "bjs_core_getMilliseconds",
+      "bjs_core_getMinutes",
+      "bjs_core_getMonth",
+      "bjs_core_getSeconds",
+      "bjs_core_getTimezoneOffset",
+      "bjs_core_getUTCDate",
+      "bjs_core_getUTCDay",
+      "bjs_core_getUTCFullYear",
+      "bjs_core_getUTCHours",
+      "bjs_core_getUTCMilliseconds",
+      "bjs_core_getUTCMinutes",
+      "bjs_core_getUTCMonth",
+      "bjs_core_getUTCSeconds",
+      "bjs_core_length",
+      "bjs_core_message",
+      "bjs_core_name",
+      "bjs_core_now",
+      "bjs_core_setDate",
+      "bjs_core_setFullYear",
+      "bjs_core_setHours",
+      "bjs_core_setMilliseconds",
+      "bjs_core_setMinutes",
+      "bjs_core_setMonth",
+      "bjs_core_setSeconds",
+      "bjs_core_setUTCDate",
+      "bjs_core_setUTCFullYear",
+      "bjs_core_setUTCHours",
+      "bjs_core_setUTCMilliseconds",
+      "bjs_core_setUTCMinutes",
+      "bjs_core_setUTCMonth",
+      "bjs_core_setUTCSeconds",
+      "bjs_core_then",
+      "bjs_core_then2",
+      "bjs_core_toISOString",
+      "bjs_core_toLocaleDateString",
+      "bjs_core_toLocaleTimeString",
+      "bjs_core_toUTCString",
+      "bjs_core_valueOf"
+    ]
+  },
+  "sched-PerformanceBenchmarks": {
+    "glue": {
+      "bytes": 22382,
+      "gzip": 3411
+    },
+    "runtime": {
+      "bytes": 51916,
+      "gzip": 9660
+    },
+    "js": {
+      "bytes": 43889,
+      "gzip": 12587
+    },
+    "wasm": {
+      "bytes": 333896,
+      "gzip": 123204
+    },
+    "total": {
+      "bytes": 377785,
+      "gzip": 135791
+    },
+    "modules": {
+      "BrowserInterop": 21,
+      "bjs": 5,
+      "javascript_kit": 6,
+      "wasi_snapshot_preview1": 4
+    },
+    "coreImports": [],
+    "bundledCoreNames": 50,
+    "unusedCoreNames": [
+      "bjs_core_byteLength",
+      "bjs_core_catch",
+      "bjs_core_continueJobDrain",
+      "bjs_core_enqueueMicrotask",
+      "bjs_core_filter",
+      "bjs_core_finally",
+      "bjs_core_getDate",
+      "bjs_core_getDay",
+      "bjs_core_getFullYear",
+      "bjs_core_getHours",
+      "bjs_core_getMilliseconds",
+      "bjs_core_getMinutes",
+      "bjs_core_getMonth",
+      "bjs_core_getSeconds",
+      "bjs_core_getTimezoneOffset",
+      "bjs_core_getUTCDate",
+      "bjs_core_getUTCDay",
+      "bjs_core_getUTCFullYear",
+      "bjs_core_getUTCHours",
+      "bjs_core_getUTCMilliseconds",
+      "bjs_core_getUTCMinutes",
+      "bjs_core_getUTCMonth",
+      "bjs_core_getUTCSeconds",
+      "bjs_core_length",
+      "bjs_core_message",
+      "bjs_core_name",
+      "bjs_core_now",
+      "bjs_core_observePromise",
+      "bjs_core_setDate",
+      "bjs_core_setFullYear",
+      "bjs_core_setHours",
+      "bjs_core_setMilliseconds",
+      "bjs_core_setMinutes",
+      "bjs_core_setMonth",
+      "bjs_core_setSeconds",
+      "bjs_core_setTimeout2",
+      "bjs_core_setUTCDate",
+      "bjs_core_setUTCFullYear",
+      "bjs_core_setUTCHours",
+      "bjs_core_setUTCMilliseconds",
+      "bjs_core_setUTCMinutes",
+      "bjs_core_setUTCMonth",
+      "bjs_core_setUTCSeconds",
+      "bjs_core_then",
+      "bjs_core_then2",
+      "bjs_core_toISOString",
+      "bjs_core_toLocaleDateString",
+      "bjs_core_toLocaleTimeString",
+      "bjs_core_toUTCString",
+      "bjs_core_valueOf"
+    ]
+  },
+  "sched-Swiftle": {
+    "glue": {
+      "bytes": 23534,
+      "gzip": 3517
+    },
+    "runtime": {
+      "bytes": 51916,
+      "gzip": 9660
+    },
+    "js": {
+      "bytes": 44227,
+      "gzip": 12630
+    },
+    "wasm": {
+      "bytes": 455197,
+      "gzip": 165885
+    },
+    "total": {
+      "bytes": 499424,
+      "gzip": 178515
+    },
+    "modules": {
+      "BrowserInterop": 24,
+      "bjs": 6,
+      "javascript_kit": 6,
+      "wasi_snapshot_preview1": 1
+    },
+    "coreImports": [],
+    "bundledCoreNames": 50,
+    "unusedCoreNames": [
+      "bjs_core_byteLength",
+      "bjs_core_catch",
+      "bjs_core_continueJobDrain",
+      "bjs_core_enqueueMicrotask",
+      "bjs_core_filter",
+      "bjs_core_finally",
+      "bjs_core_getDate",
+      "bjs_core_getDay",
+      "bjs_core_getFullYear",
+      "bjs_core_getHours",
+      "bjs_core_getMilliseconds",
+      "bjs_core_getMinutes",
+      "bjs_core_getMonth",
+      "bjs_core_getSeconds",
+      "bjs_core_getTimezoneOffset",
+      "bjs_core_getUTCDate",
+      "bjs_core_getUTCDay",
+      "bjs_core_getUTCFullYear",
+      "bjs_core_getUTCHours",
+      "bjs_core_getUTCMilliseconds",
+      "bjs_core_getUTCMinutes",
+      "bjs_core_getUTCMonth",
+      "bjs_core_getUTCSeconds",
+      "bjs_core_length",
+      "bjs_core_message",
+      "bjs_core_name",
+      "bjs_core_now",
+      "bjs_core_observePromise",
+      "bjs_core_setDate",
+      "bjs_core_setFullYear",
+      "bjs_core_setHours",
+      "bjs_core_setMilliseconds",
+      "bjs_core_setMinutes",
+      "bjs_core_setMonth",
+      "bjs_core_setSeconds",
+      "bjs_core_setTimeout2",
+      "bjs_core_setUTCDate",
+      "bjs_core_setUTCFullYear",
+      "bjs_core_setUTCHours",
+      "bjs_core_setUTCMilliseconds",
+      "bjs_core_setUTCMinutes",
+      "bjs_core_setUTCMonth",
+      "bjs_core_setUTCSeconds",
+      "bjs_core_then",
+      "bjs_core_then2",
+      "bjs_core_toISOString",
+      "bjs_core_toLocaleDateString",
+      "bjs_core_toLocaleTimeString",
+      "bjs_core_toUTCString",
+      "bjs_core_valueOf"
+    ]
+  },
+  "control-PerformanceBenchmarks": {
+    "glue": {
+      "bytes": 22382,
+      "gzip": 3411
+    },
+    "runtime": {
+      "bytes": 51916,
+      "gzip": 9660
+    },
+    "js": {
+      "bytes": 40046,
+      "gzip": 11820
+    },
+    "wasm": {
+      "bytes": 333896,
+      "gzip": 123204
+    },
+    "total": {
+      "bytes": 373942,
+      "gzip": 135024
+    },
+    "modules": {
+      "BrowserInterop": 21,
+      "bjs": 5,
+      "javascript_kit": 6,
+      "wasi_snapshot_preview1": 4
+    },
+    "coreImports": [],
+    "bundledCoreNames": 0,
+    "unusedCoreNames": []
+  },
+  "control-Swiftle": {
+    "glue": {
+      "bytes": 23534,
+      "gzip": 3517
+    },
+    "runtime": {
+      "bytes": 51916,
+      "gzip": 9660
+    },
+    "js": {
+      "bytes": 40384,
+      "gzip": 11859
+    },
+    "wasm": {
+      "bytes": 455197,
+      "gzip": 165885
+    },
+    "total": {
+      "bytes": 495581,
+      "gzip": 177744
+    },
+    "modules": {
+      "BrowserInterop": 24,
+      "bjs": 6,
+      "javascript_kit": 6,
+      "wasi_snapshot_preview1": 1
+    },
+    "coreImports": [],
+    "bundledCoreNames": 0,
+    "unusedCoreNames": []
+  }
+}
