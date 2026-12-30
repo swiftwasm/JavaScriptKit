@@ -7,7 +7,7 @@ import Testing
 @testable import BridgeJSSkeleton
 
 @Suite struct DiagnosticsTests {
-    private func moduleDiagnostics(source: String) -> BridgeJSCoreDiagnosticError? {
+    private func moduleDiagnostics(source: String, extensionSource: String? = nil) -> BridgeJSCoreDiagnosticError? {
         let swiftAPI = SwiftToSkeleton(
             progress: .silent,
             moduleName: "TestModule",
@@ -15,6 +15,9 @@ import Testing
             externalModuleIndex: .empty
         )
         swiftAPI.addSourceFile(Parser.parse(source: source), inputFilePath: "test.swift")
+        if let extensionSource {
+            swiftAPI.addSourceFile(Parser.parse(source: extensionSource), inputFilePath: "extension.swift")
+        }
         do {
             _ = try swiftAPI.finalize()
             return nil
@@ -161,6 +164,38 @@ import Testing
             """
         let diagnostics = try #require(moduleDiagnostics(source: source))
         #expect(diagnostics.description.contains("is not supported on a class member"))
+    }
+
+    @Test(arguments: [
+        "@JSFunction(from: .global) init() throws(JSException)",
+        "@JSFunction(from: .module(\"node:fs\")) func method() throws(JSException)",
+        "@JSFunction(from: .global) static func staticMethod() throws(JSException)",
+        "@JSGetter(from: .snippet(\"/missing.js\")) var value: Int",
+        "@JSSetter(from: .global) func setValue(_ value: Int) throws(JSException)",
+    ])
+    func importOriginIsRejectedForClassMember(member: String) throws {
+        let extensionSource = """
+            extension Wrapper {
+            \(member)
+            }
+            """
+        let diagnostics = try #require(
+            moduleDiagnostics(source: "@JSClass(from: .global) struct Wrapper {}", extensionSource: extensionSource)
+        )
+        let column = try #require(member.range(of: "from:")).lowerBound.utf16Offset(in: member) + 1
+        #expect(diagnostics.diagnostics.count == 1)
+        #expect(diagnostics.description.contains("'from:' is not supported on members of @JSClass types."))
+        #expect(diagnostics.description.contains("extension.swift:2:\(column):"))
+    }
+
+    @Test
+    func explicitNilImportOriginIsAcceptedForClassMember() throws {
+        let source = """
+            @JSClass(from: .global) struct Wrapper {
+                @JSFunction(from: nil) func method() throws(JSException)
+            }
+            """
+        #expect(moduleDiagnostics(source: source) == nil)
     }
 
     /// `jsName: nil` is valid Swift and means the same as omitting the argument.
