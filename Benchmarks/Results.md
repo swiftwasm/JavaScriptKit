@@ -10,28 +10,28 @@ wasm-opt, Node 24.24.0, Ryzen 9 5900HX. Lower is better.
 
 | Case (ms per run) | main | This branch | Ratio |
 | --- | ---: | ---: | ---: |
-| Date getter | 55.76 | 2.46 | 22.7× |
-| Date setter | 74.70 | 3.75 | 19.9× |
-| Array length | 36.25 | 1.24 | 29.2× |
-| Typed array byte length | 54.89 | 1.88 | 29.2× |
-| Date string | 172.48 | 93.83 | 1.8× |
-| Error message | 96.63 | 40.22 | 2.4× |
-| Symbol key | 5.25 | 3.21 | 1.6× |
-| BigInt round trip | 87.14 | 28.27 | 3.1× |
-| Callback | 40.39 | 16.92 | 2.4× |
-| One-shot create and call | 14.80 | 14.54 | 1.0× |
-| Promise then registration | 1.92 | 1.81 | 1.1× |
-| Call, 0 / 1 / 3 / 12 arguments | 5.48 / 14.27 / 18.08 / 33.72 | 5.91 / 7.14 / 9.11 / 16.18 | 0.9× / 2.0× / 2.0× / 2.1× |
-| Throwing call, 0 / 1 / 3 / 12 arguments | 6.08 / 23.17 / 34.91 / 86.69 | 6.10 / 8.30 / 9.98 / 17.42 | 1.0× / 2.8× / 3.5× / 5.0× |
+| Date getter | 54.21 | 2.46 | 22.0× |
+| Date setter | 73.31 | 3.86 | 19.0× |
+| Array length | 34.83 | 1.23 | 28.3× |
+| Typed array byte length | 54.80 | 1.93 | 28.4× |
+| Date string | 170.23 | 92.75 | 1.8× |
+| Error message | 95.36 | 40.68 | 2.3× |
+| Symbol key | 5.09 | 3.13 | 1.6× |
+| BigInt round trip | 86.04 | 27.61 | 3.1× |
+| Callback | 39.13 | 21.61 | 1.8× |
+| One-shot create and call | 14.17 | 16.41 | 0.9× |
+| Promise then registration | 1.69 | 1.64 | 1.0× |
+| Call, 0 / 1 / 3 / 12 arguments | 5.30 / 13.77 / 17.70 / 33.37 | 5.58 / 7.34 / 9.37 / 16.41 | 0.9× / 1.9× / 1.9× / 2.0× |
+| Throwing call, 0 / 1 / 3 / 12 arguments | 5.95 / 22.48 / 33.93 / 84.28 | 5.96 / 8.38 / 10.45 / 17.66 | 1.0× / 2.7× / 3.2× / 4.8× |
 
 | Event loop (ns per operation) | main | This branch | Ratio |
 | --- | ---: | ---: | ---: |
-| Microtask chain | 2,167 | 210 | 10.3× |
-| Promise resume | 6,149 | 1,995 | 3.1× |
-| Host task yield | 22,360 | 14,818 | 1.5× |
-| Timer batch | 1,946 | 1,999 | 1.0× |
-| Task.yield | 450 | 442 | 1.0× |
-| Task create and join | 604 | 615 | 1.0× |
+| Microtask chain | 2,374 | 203 | 11.7× |
+| Promise resume | 6,198 | 1,958 | 3.2× |
+| Host task yield | 22,220 | 12,175 | 1.8× |
+| Timer batch | 1,927 | 2,061 | 0.9× |
+| Task.yield | 440 | 448 | 1.0× |
+| Task create and join | 606 | 614 | 1.0× |
 
 Run `js -c release` in this directory, then `node run.js --filter Core/` and
 `node scheduler.js 7`. `node profile-core.js` counts the calls into JavaScript.
