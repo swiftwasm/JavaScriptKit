@@ -57,7 +57,7 @@ The [measurements](Benchmarks/Core-results.md) cover the local series. The main 
 ### Suggested PR boundaries
 
 1. Benchmarks and transitional `jsObject` accessors. Downstream code can migrate while inheritance still works.
-2. Core import generation, packaged runtime and typed wrappers. Rebuild the Wasm module and ship runtime version 709 together. Run `make regenerate_core` after editing the generator. Consumers need no new build plugin.
+2. Core import generation, packaged runtime and typed wrappers. Rebuild the Wasm module and ship the matching runtime together (709 for the original core series, 710 with the scheduler bindings). Run `make regenerate_core` after editing the generator. Consumers need no new build plugin.
 3. Shared dynamic invocation and the throwing overload for preconverted arrays.
 4. Generated tags and dynamic imports. Keep the existing variable-length buffer ABI for arbitrary calls.
 5. Primitive composition and shared property lifting.
