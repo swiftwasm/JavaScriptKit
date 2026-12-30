@@ -862,13 +862,13 @@ export async function createInstantiator(options, swift) {
         createExports: (instance) => {
             const js = swift.memory.heap;
             const exports = {
-                exportNode: function bjs_exportNode(node) {
-                    const ret = instance.exports.bjs_exportNode(swift.memory.retain(node));
+                exportNode: function bjs_10TestModule_exportNode(node) {
+                    const ret = instance.exports.bjs_10TestModule_exportNode(swift.memory.retain(node));
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                exportOptionalNode: function bjs_exportOptionalNode(node) {
+                exportOptionalNode: function bjs_10TestModule_exportOptionalNode(node) {
                     const isSome = node != null;
                     let result;
                     if (isSome) {
@@ -876,12 +876,12 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    instance.exports.bjs_exportOptionalNode(+isSome, result);
+                    instance.exports.bjs_10TestModule_exportOptionalNode(+isSome, result);
                     const optValue = __bjs_codec_Optional_UniqueNode.lift();
                     return optValue;
                 },
-                exportBorrowedNode: function bjs_exportBorrowedNode(node) {
-                    instance.exports.bjs_exportBorrowedNode(swift.memory.retain(node));
+                exportBorrowedNode: function bjs_10TestModule_exportBorrowedNode(node) {
+                    instance.exports.bjs_10TestModule_exportBorrowedNode(swift.memory.retain(node));
                 },
             };
             _exports = exports;

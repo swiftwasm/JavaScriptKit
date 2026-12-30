@@ -237,7 +237,7 @@ export async function createInstantiator(options, swift) {
                 promise[__bjs_promiseSettlers] = { resolve, reject };
                 return swift.memory.retain(promise);
             }
-            bjs["promise_resolve_TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
+            bjs["promise_resolve_10TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
                 try {
                     const string = decodeString(valueWord0, valueWord1, valueWord2);
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(string);
@@ -652,13 +652,13 @@ export async function createInstantiator(options, swift) {
         createExports: (instance) => {
             const js = swift.memory.heap;
             const exports = {
-                runValidator: function bjs_runValidator(cb) {
+                runValidator: function bjs_10TestModule_runValidator(cb) {
                     const callbackId = swift.memory.retain(cb);
-                    instance.exports.bjs_runValidator(callbackId);
+                    instance.exports.bjs_10TestModule_runValidator(callbackId);
                 },
-                loadEach: function bjs_loadEach(fetch) {
+                loadEach: function bjs_10TestModule_loadEach(fetch) {
                     const callbackId = swift.memory.retain(fetch);
-                    instance.exports.bjs_loadEach(callbackId);
+                    instance.exports.bjs_10TestModule_loadEach(callbackId);
                 },
             };
             _exports = exports;

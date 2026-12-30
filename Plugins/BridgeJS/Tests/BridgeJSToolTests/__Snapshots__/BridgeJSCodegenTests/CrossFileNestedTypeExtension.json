@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Workspace_init",
+          "abiName" : "bjs_10TestModule_Workspace_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -26,7 +26,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Workspace_describe",
+            "abiName" : "bjs_10TestModule_Workspace_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,

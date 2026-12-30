@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_ClassB_init")
-@_cdecl("bjs_ClassB_init")
-public func _bjs_ClassB_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_ClassB_init")
+@_cdecl("bjs_10TestModule_ClassB_init")
+public func _bjs_10TestModule_ClassB_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = ClassB()
     return ret.bridgeJSLowerReturn()
@@ -9,9 +9,9 @@ public func _bjs_ClassB_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_ClassB_deinit")
-@_cdecl("bjs_ClassB_deinit")
-public func _bjs_ClassB_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_ClassB_deinit")
+@_cdecl("bjs_10TestModule_ClassB_deinit")
+public func _bjs_10TestModule_ClassB_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ClassB>.fromOpaque(pointer).release()
     #else
@@ -40,9 +40,9 @@ fileprivate func _bjs_ClassB_wrap_extern(_ pointer: UnsafeMutableRawPointer) -> 
     return _bjs_ClassB_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_ClassA_linkedB_get")
-@_cdecl("bjs_ClassA_linkedB_get")
-public func _bjs_ClassA_linkedB_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_ClassA_linkedB_get")
+@_cdecl("bjs_10TestModule_ClassA_linkedB_get")
+public func _bjs_10TestModule_ClassA_linkedB_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = ClassA.bridgeJSLiftParameter(_self)
     let ret = _self.linkedB
@@ -52,9 +52,9 @@ public func _bjs_ClassA_linkedB_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ClassA_linkedB_set")
-@_cdecl("bjs_ClassA_linkedB_set")
-public func _bjs_ClassA_linkedB_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_ClassA_linkedB_set")
+@_cdecl("bjs_10TestModule_ClassA_linkedB_set")
+public func _bjs_10TestModule_ClassA_linkedB_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Optional<ClassB>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = ClassA.bridgeJSLiftParameter(_self)
@@ -64,9 +64,9 @@ public func _bjs_ClassA_linkedB_set(_ _self: UnsafeMutableRawPointer, _ valueIsS
     #endif
 }
 
-@_expose(wasm, "bjs_ClassA_deinit")
-@_cdecl("bjs_ClassA_deinit")
-public func _bjs_ClassA_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_ClassA_deinit")
+@_cdecl("bjs_10TestModule_ClassA_deinit")
+public func _bjs_10TestModule_ClassA_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ClassA>.fromOpaque(pointer).release()
     #else

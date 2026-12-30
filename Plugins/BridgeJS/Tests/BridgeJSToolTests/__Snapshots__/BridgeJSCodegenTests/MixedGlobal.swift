@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_GlobalAPI_globalFunction")
-@_cdecl("bjs_GlobalAPI_globalFunction")
-public func _bjs_GlobalAPI_globalFunction() -> Void {
+@_expose(wasm, "bjs_10TestModule_GlobalAPI_globalFunction")
+@_cdecl("bjs_10TestModule_GlobalAPI_globalFunction")
+public func _bjs_10TestModule_GlobalAPI_globalFunction() -> Void {
     #if arch(wasm32)
     let ret = globalFunction()
     return ret.bridgeJSLowerReturn()
@@ -9,9 +9,9 @@ public func _bjs_GlobalAPI_globalFunction() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_GlobalAPI_GlobalClass_init")
-@_cdecl("bjs_GlobalAPI_GlobalClass_init")
-public func _bjs_GlobalAPI_GlobalClass_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_GlobalAPI_GlobalClass_init")
+@_cdecl("bjs_10TestModule_GlobalAPI_GlobalClass_init")
+public func _bjs_10TestModule_GlobalAPI_GlobalClass_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = GlobalClass()
     return ret.bridgeJSLowerReturn()
@@ -20,9 +20,9 @@ public func _bjs_GlobalAPI_GlobalClass_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_GlobalAPI_GlobalClass_greet")
-@_cdecl("bjs_GlobalAPI_GlobalClass_greet")
-public func _bjs_GlobalAPI_GlobalClass_greet(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_GlobalAPI_GlobalClass_greet")
+@_cdecl("bjs_10TestModule_GlobalAPI_GlobalClass_greet")
+public func _bjs_10TestModule_GlobalAPI_GlobalClass_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = GlobalClass.bridgeJSLiftParameter(_self)
     let ret = _self.greet()
@@ -32,9 +32,9 @@ public func _bjs_GlobalAPI_GlobalClass_greet(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_GlobalAPI_GlobalClass_deinit")
-@_cdecl("bjs_GlobalAPI_GlobalClass_deinit")
-public func _bjs_GlobalAPI_GlobalClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_GlobalAPI_GlobalClass_deinit")
+@_cdecl("bjs_10TestModule_GlobalAPI_GlobalClass_deinit")
+public func _bjs_10TestModule_GlobalAPI_GlobalClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<GlobalClass>.fromOpaque(pointer).release()
     #else

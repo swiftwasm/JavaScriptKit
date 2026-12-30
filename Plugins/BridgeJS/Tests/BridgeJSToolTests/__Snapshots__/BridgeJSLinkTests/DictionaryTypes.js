@@ -475,10 +475,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Counters"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Counters"] = function(objectId) {
                 structHelpers.M10TestModuleT8Counters.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Counters"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Counters"] = function() {
                 const value = structHelpers.M10TestModuleT8Counters.lift();
                 return swift.memory.retain(value);
             }
@@ -814,7 +814,7 @@ export async function createInstantiator(options, swift) {
             }
             class Box extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Box_deinit, Box.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Box_deinit, Box.prototype, null);
                 }
 
             }
@@ -822,39 +822,39 @@ export async function createInstantiator(options, swift) {
             structHelpers.M10TestModuleT8Counters = __bjs_helpers_M10TestModuleT8Counters;
 
             const exports = {
-                mirrorDictionary: function bjs_mirrorDictionary(values) {
+                mirrorDictionary: function bjs_10TestModule_mirrorDictionary(values) {
                     __bjs_codec_Dict_Int.lower(values);
-                    instance.exports.bjs_mirrorDictionary();
+                    instance.exports.bjs_10TestModule_mirrorDictionary();
                     const dictResult = __bjs_codec_Dict_Int.lift();
                     return dictResult;
                 },
-                optionalDictionary: function bjs_optionalDictionary(values) {
+                optionalDictionary: function bjs_10TestModule_optionalDictionary(values) {
                     __bjs_codec_Optional_Dict_String.lower(values);
-                    instance.exports.bjs_optionalDictionary();
+                    instance.exports.bjs_10TestModule_optionalDictionary();
                     const optValue = __bjs_codec_Optional_Dict_String.lift();
                     return optValue;
                 },
-                nestedDictionary: function bjs_nestedDictionary(values) {
+                nestedDictionary: function bjs_10TestModule_nestedDictionary(values) {
                     __bjs_codec_Dict_Array_Int.lower(values);
-                    instance.exports.bjs_nestedDictionary();
+                    instance.exports.bjs_10TestModule_nestedDictionary();
                     const dictResult = __bjs_codec_Dict_Array_Int.lift();
                     return dictResult;
                 },
-                boxDictionary: function bjs_boxDictionary(boxes) {
+                boxDictionary: function bjs_10TestModule_boxDictionary(boxes) {
                     __bjs_codec_Dict_M10TestModuleT3Box.lower(boxes);
-                    instance.exports.bjs_boxDictionary();
+                    instance.exports.bjs_10TestModule_boxDictionary();
                     const dictResult = __bjs_codec_Dict_M10TestModuleT3Box.lift();
                     return dictResult;
                 },
-                optionalBoxDictionary: function bjs_optionalBoxDictionary(boxes) {
+                optionalBoxDictionary: function bjs_10TestModule_optionalBoxDictionary(boxes) {
                     __bjs_codec_Dict_Optional_M10TestModuleT3Box.lower(boxes);
-                    instance.exports.bjs_optionalBoxDictionary();
+                    instance.exports.bjs_10TestModule_optionalBoxDictionary();
                     const dictResult = __bjs_codec_Dict_Optional_M10TestModuleT3Box.lift();
                     return dictResult;
                 },
-                roundtripCounters: function bjs_roundtripCounters(counters) {
+                roundtripCounters: function bjs_10TestModule_roundtripCounters(counters) {
                     structHelpers.M10TestModuleT8Counters.lower(counters);
-                    instance.exports.bjs_roundtripCounters();
+                    instance.exports.bjs_10TestModule_roundtripCounters();
                     const structValue = structHelpers.M10TestModuleT8Counters.lift();
                     return structValue;
                 },

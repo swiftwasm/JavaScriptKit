@@ -58,7 +58,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_asyncRoundTripAssociatedValueEnum",
+        "abiName" : "bjs_10TestModule_asyncRoundTripAssociatedValueEnum",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -83,7 +83,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripOptionalAssociatedValueEnum",
+        "abiName" : "bjs_10TestModule_asyncRoundTripOptionalAssociatedValueEnum",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,

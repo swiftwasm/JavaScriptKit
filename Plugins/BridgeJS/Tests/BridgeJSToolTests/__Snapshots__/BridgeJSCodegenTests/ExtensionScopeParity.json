@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_app_Toolbox_Mallet_init",
+          "abiName" : "bjs_10TestModule_app_Toolbox_Mallet_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -31,7 +31,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_app_Toolbox_Hammer_init",
+          "abiName" : "bjs_10TestModule_app_Toolbox_Hammer_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -106,7 +106,7 @@
     "structs" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Meta_init",
+          "abiName" : "bjs_10TestModule_Meta_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -132,6 +132,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "note",
             "type" : {
               "string" : {

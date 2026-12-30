@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Library_init",
+          "abiName" : "bjs_10TestModule_Library_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -26,7 +26,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Library_describe",
+            "abiName" : "bjs_10TestModule_Library_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -43,7 +43,7 @@
             }
           },
           {
-            "abiName" : "bjs_Library_rename",
+            "abiName" : "bjs_10TestModule_Library_rename",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -68,7 +68,7 @@
             }
           },
           {
-            "abiName" : "bjs_Library_shelf",
+            "abiName" : "bjs_10TestModule_Library_shelf",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -98,6 +98,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -202,7 +203,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_roundTripMessage",
+        "abiName" : "bjs_10TestModule_roundTripMessage",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -233,7 +234,7 @@
     "structs" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Library_Shelf_init",
+          "abiName" : "bjs_10TestModule_Library_Shelf_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -253,7 +254,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Library_Shelf_describeShelf",
+            "abiName" : "bjs_10TestModule_Library_Shelf_describeShelf",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -278,6 +279,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "label",
             "namespace" : [
               "Library"
@@ -291,6 +293,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "capacity",
             "staticContext" : {
               "structName" : {
@@ -311,7 +314,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Library_Shelf_Divider_init",
+          "abiName" : "bjs_10TestModule_Library_Shelf_Divider_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -344,6 +347,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "slot",
             "namespace" : [
               "Library",

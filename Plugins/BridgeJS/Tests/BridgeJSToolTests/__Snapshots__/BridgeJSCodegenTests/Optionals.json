@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Greeter_init",
+          "abiName" : "bjs_10TestModule_Greeter_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -31,7 +31,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Greeter_greet",
+            "abiName" : "bjs_10TestModule_Greeter_greet",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -48,7 +48,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_changeName",
+            "abiName" : "bjs_10TestModule_Greeter_changeName",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -83,6 +83,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "nullable" : {
@@ -100,7 +101,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_OptionalPropertyHolder_init",
+          "abiName" : "bjs_10TestModule_OptionalPropertyHolder_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -118,6 +119,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "optionalName",
             "type" : {
               "nullable" : {
@@ -133,6 +135,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "optionalAge",
             "type" : {
               "nullable" : {
@@ -151,6 +154,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "optionalGreeter",
             "type" : {
               "nullable" : {
@@ -173,7 +177,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_roundTripOptionalClass",
+        "abiName" : "bjs_10TestModule_roundTripOptionalClass",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -208,7 +212,7 @@
         }
       },
       {
-        "abiName" : "bjs_testOptionalPropertyRoundtrip",
+        "abiName" : "bjs_10TestModule_testOptionalPropertyRoundtrip",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -243,7 +247,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripExportedOptionalJSObject",
+        "abiName" : "bjs_10TestModule_roundTripExportedOptionalJSObject",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -278,7 +282,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripExportedOptionalJSClass",
+        "abiName" : "bjs_10TestModule_roundTripExportedOptionalJSClass",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -313,7 +317,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripString",
+        "abiName" : "bjs_10TestModule_roundTripString",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -348,7 +352,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripInt",
+        "abiName" : "bjs_10TestModule_roundTripInt",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -389,7 +393,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripInt8",
+        "abiName" : "bjs_10TestModule_roundTripInt8",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -430,7 +434,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripUInt8",
+        "abiName" : "bjs_10TestModule_roundTripUInt8",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -471,7 +475,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripInt16",
+        "abiName" : "bjs_10TestModule_roundTripInt16",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -512,7 +516,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripUInt16",
+        "abiName" : "bjs_10TestModule_roundTripUInt16",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -553,7 +557,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripInt32",
+        "abiName" : "bjs_10TestModule_roundTripInt32",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -594,7 +598,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripUInt32",
+        "abiName" : "bjs_10TestModule_roundTripUInt32",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -635,7 +639,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripBool",
+        "abiName" : "bjs_10TestModule_roundTripBool",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -670,7 +674,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripFloat",
+        "abiName" : "bjs_10TestModule_roundTripFloat",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -705,7 +709,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripDouble",
+        "abiName" : "bjs_10TestModule_roundTripDouble",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -740,7 +744,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripSyntax",
+        "abiName" : "bjs_10TestModule_roundTripSyntax",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -775,7 +779,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripMixSyntax",
+        "abiName" : "bjs_10TestModule_roundTripMixSyntax",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -810,7 +814,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripSwiftSyntax",
+        "abiName" : "bjs_10TestModule_roundTripSwiftSyntax",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -845,7 +849,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripMixedSwiftSyntax",
+        "abiName" : "bjs_10TestModule_roundTripMixedSwiftSyntax",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -880,7 +884,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripWithSpaces",
+        "abiName" : "bjs_10TestModule_roundTripWithSpaces",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -915,7 +919,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripAlias",
+        "abiName" : "bjs_10TestModule_roundTripAlias",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -956,7 +960,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalAlias",
+        "abiName" : "bjs_10TestModule_roundTripOptionalAlias",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -991,7 +995,7 @@
         }
       },
       {
-        "abiName" : "bjs_testMixedOptionals",
+        "abiName" : "bjs_10TestModule_testMixedOptionals",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

@@ -52,9 +52,9 @@ extension InnerTag: _BridgedSwiftAssociatedValueEnum {
     }
 }
 
-@_expose(wasm, "bjs_roundtripPolygon")
-@_cdecl("bjs_roundtripPolygon")
-public func _bjs_roundtripPolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_roundtripPolygon")
+@_cdecl("bjs_10TestModule_roundtripPolygon")
+public func _bjs_10TestModule_roundtripPolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let polygon = Polygon.bridgeJSLiftParameter(polygon)
     let ret = roundtripPolygon(_: polygon)
@@ -64,9 +64,9 @@ public func _bjs_roundtripPolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_optionalPolygon")
-@_cdecl("bjs_optionalPolygon")
-public func _bjs_optionalPolygon(_ polygonIsSome: Int32, _ polygonValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_optionalPolygon")
+@_cdecl("bjs_10TestModule_optionalPolygon")
+public func _bjs_10TestModule_optionalPolygon(_ polygonIsSome: Int32, _ polygonValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let polygon = Optional<Polygon>.bridgeJSLiftParameter(polygonIsSome, polygonValue)
     let ret = optionalPolygon(_: polygon)
@@ -76,9 +76,9 @@ public func _bjs_optionalPolygon(_ polygonIsSome: Int32, _ polygonValue: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_polygonArray")
-@_cdecl("bjs_polygonArray")
-public func _bjs_polygonArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_polygonArray")
+@_cdecl("bjs_10TestModule_polygonArray")
+public func _bjs_10TestModule_polygonArray() -> Void {
     #if arch(wasm32)
     let polygons = [Polygon].bridgeJSStackPop()
     let ret = polygonArray(_: polygons)
@@ -88,9 +88,9 @@ public func _bjs_polygonArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_validatePolygon")
-@_cdecl("bjs_validatePolygon")
-public func _bjs_validatePolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_validatePolygon")
+@_cdecl("bjs_10TestModule_validatePolygon")
+public func _bjs_10TestModule_validatePolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let polygon = Polygon.bridgeJSLiftParameter(polygon)
     do {
@@ -114,9 +114,9 @@ public func _bjs_validatePolygon(_ polygon: UnsafeMutableRawPointer) -> UnsafeMu
     #endif
 }
 
-@_expose(wasm, "bjs_makeTag")
-@_cdecl("bjs_makeTag")
-public func _bjs_makeTag(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_makeTag")
+@_cdecl("bjs_10TestModule_makeTag")
+public func _bjs_10TestModule_makeTag(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = makeTag(_: name)
@@ -126,9 +126,9 @@ public func _bjs_makeTag(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripTags")
-@_cdecl("bjs_roundtripTags")
-public func _bjs_roundtripTags() -> Void {
+@_expose(wasm, "bjs_10TestModule_roundtripTags")
+@_cdecl("bjs_10TestModule_roundtripTags")
+public func _bjs_10TestModule_roundtripTags() -> Void {
     #if arch(wasm32)
     let xs = [Optional<AliasedTag>].bridgeJSStackPop()
     let ret = roundtripTags(_: xs)
@@ -138,9 +138,9 @@ public func _bjs_roundtripTags() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_describeUser")
-@_cdecl("bjs_describeUser")
-public func _bjs_describeUser(_ owner: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_describeUser")
+@_cdecl("bjs_10TestModule_describeUser")
+public func _bjs_10TestModule_describeUser(_ owner: Int32) -> Int32 {
     #if arch(wasm32)
     let owner = AnyHasOptionalUserId.bridgeJSLiftParameter(owner)
     let ret = _bridgeJSUnwrapProtocolExportable(describeUser(_: owner), "HasOptionalUserId")
@@ -150,9 +150,9 @@ public func _bjs_describeUser(_ owner: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_init")
-@_cdecl("bjs_PolygonReference_init")
-public func _bjs_PolygonReference_init(_ underlying: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_PolygonReference_init")
+@_cdecl("bjs_10TestModule_PolygonReference_init")
+public func _bjs_10TestModule_PolygonReference_init(_ underlying: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let underlying = Polygon.bridgeJSLiftParameter(underlying)
     let ret = PolygonReference(underlying: underlying)
@@ -162,9 +162,9 @@ public func _bjs_PolygonReference_init(_ underlying: UnsafeMutableRawPointer) ->
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_snapshot")
-@_cdecl("bjs_PolygonReference_snapshot")
-public func _bjs_PolygonReference_snapshot(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_PolygonReference_snapshot")
+@_cdecl("bjs_10TestModule_PolygonReference_snapshot")
+public func _bjs_10TestModule_PolygonReference_snapshot(_ _self: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let _self = PolygonReference.bridgeJSLiftParameter(_self)
     let ret = _self.snapshot()
@@ -174,9 +174,9 @@ public func _bjs_PolygonReference_snapshot(_ _self: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_merge")
-@_cdecl("bjs_PolygonReference_merge")
-public func _bjs_PolygonReference_merge(_ _self: UnsafeMutableRawPointer, _ other: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_PolygonReference_merge")
+@_cdecl("bjs_10TestModule_PolygonReference_merge")
+public func _bjs_10TestModule_PolygonReference_merge(_ _self: UnsafeMutableRawPointer, _ other: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let other = Polygon.bridgeJSLiftParameter(other)
     let _self = PolygonReference.bridgeJSLiftParameter(_self)
@@ -187,9 +187,9 @@ public func _bjs_PolygonReference_merge(_ _self: UnsafeMutableRawPointer, _ othe
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_static_origin")
-@_cdecl("bjs_PolygonReference_static_origin")
-public func _bjs_PolygonReference_static_origin() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_PolygonReference_static_origin")
+@_cdecl("bjs_10TestModule_PolygonReference_static_origin")
+public func _bjs_10TestModule_PolygonReference_static_origin() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = PolygonReference.origin()
     return ret.bridgeJSLowerReturn()
@@ -198,9 +198,9 @@ public func _bjs_PolygonReference_static_origin() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_deinit")
-@_cdecl("bjs_PolygonReference_deinit")
-public func _bjs_PolygonReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_PolygonReference_deinit")
+@_cdecl("bjs_10TestModule_PolygonReference_deinit")
+public func _bjs_10TestModule_PolygonReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PolygonReference>.fromOpaque(pointer).release()
     #else
@@ -229,9 +229,9 @@ fileprivate func _bjs_PolygonReference_wrap_extern(_ pointer: UnsafeMutableRawPo
     return _bjs_PolygonReference_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_TagReference_init")
-@_cdecl("bjs_TagReference_init")
-public func _bjs_TagReference_init(_ underlying: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_TagReference_init")
+@_cdecl("bjs_10TestModule_TagReference_init")
+public func _bjs_10TestModule_TagReference_init(_ underlying: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let underlying = Tag.bridgeJSLiftParameter(underlying)
     let ret = TagReference(underlying: underlying)
@@ -241,9 +241,9 @@ public func _bjs_TagReference_init(_ underlying: UnsafeMutableRawPointer) -> Uns
     #endif
 }
 
-@_expose(wasm, "bjs_TagReference_deinit")
-@_cdecl("bjs_TagReference_deinit")
-public func _bjs_TagReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_TagReference_deinit")
+@_cdecl("bjs_10TestModule_TagReference_deinit")
+public func _bjs_10TestModule_TagReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<TagReference>.fromOpaque(pointer).release()
     #else

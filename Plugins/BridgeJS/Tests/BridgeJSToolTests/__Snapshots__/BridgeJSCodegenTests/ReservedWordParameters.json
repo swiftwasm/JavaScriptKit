@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_ReservedWordBox_init",
+          "abiName" : "bjs_10TestModule_ReservedWordBox_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -29,7 +29,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_ReservedWordBox_run",
+            "abiName" : "bjs_10TestModule_ReservedWordBox_run",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -57,7 +57,7 @@
             }
           },
           {
-            "abiName" : "bjs_ReservedWordBox_static_make",
+            "abiName" : "bjs_10TestModule_ReservedWordBox_static_make",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -106,7 +106,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_check",
+        "abiName" : "bjs_10TestModule_check",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -161,7 +161,7 @@
         }
       },
       {
-        "abiName" : "bjs_checkEscaped",
+        "abiName" : "bjs_10TestModule_checkEscaped",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -186,7 +186,7 @@
         }
       },
       {
-        "abiName" : "bjs_checkEscapedCollision",
+        "abiName" : "bjs_10TestModule_checkEscapedCollision",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -226,7 +226,7 @@
         }
       },
       {
-        "abiName" : "bjs_checkGlueNameCollision",
+        "abiName" : "bjs_10TestModule_checkGlueNameCollision",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

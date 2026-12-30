@@ -120,9 +120,9 @@ fileprivate func bjs_BacktickedLabelDelegate_handle_extern(_ jsObject: Int32, _ 
     return bjs_BacktickedLabelDelegate_handle_extern(jsObject, `in`)
 }
 
-@_expose(wasm, "bjs_check")
-@_cdecl("bjs_check")
-public func _bjs_check(_ `extension`: Int32, _ `break`: Float64, _ function: Int32, _ inBytes: Int32, _ inLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_check")
+@_cdecl("bjs_10TestModule_check")
+public func _bjs_10TestModule_check(_ `extension`: Int32, _ `break`: Float64, _ function: Int32, _ inBytes: Int32, _ inLength: Int32) -> Void {
     #if arch(wasm32)
     let `in` = String.bridgeJSLiftParameter(inBytes, inLength)
     let function = Bool.bridgeJSLiftParameter(function)
@@ -134,9 +134,9 @@ public func _bjs_check(_ `extension`: Int32, _ `break`: Float64, _ function: Int
     #endif
 }
 
-@_expose(wasm, "bjs_checkEscaped")
-@_cdecl("bjs_checkEscaped")
-public func _bjs_checkEscaped(_ inBytes: Int32, _ inLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_checkEscaped")
+@_cdecl("bjs_10TestModule_checkEscaped")
+public func _bjs_10TestModule_checkEscaped(_ inBytes: Int32, _ inLength: Int32) -> Void {
     #if arch(wasm32)
     let `in` = String.bridgeJSLiftParameter(inBytes, inLength)
     checkEscaped(_: `in`)
@@ -145,9 +145,9 @@ public func _bjs_checkEscaped(_ inBytes: Int32, _ inLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_checkEscapedCollision")
-@_cdecl("bjs_checkEscapedCollision")
-public func _bjs_checkEscapedCollision(_ `in`: Int32, _ _in: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_checkEscapedCollision")
+@_cdecl("bjs_10TestModule_checkEscapedCollision")
+public func _bjs_10TestModule_checkEscapedCollision(_ `in`: Int32, _ _in: Int32) -> Void {
     #if arch(wasm32)
     let _in = Int.bridgeJSLiftParameter(_in)
     let `in` = Int.bridgeJSLiftParameter(`in`)
@@ -157,9 +157,9 @@ public func _bjs_checkEscapedCollision(_ `in`: Int32, _ _in: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_checkGlueNameCollision")
-@_cdecl("bjs_checkGlueNameCollision")
-public func _bjs_checkGlueNameCollision(_ instance: Int32, _ swiftBytes: Int32, _ swiftLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_checkGlueNameCollision")
+@_cdecl("bjs_10TestModule_checkGlueNameCollision")
+public func _bjs_10TestModule_checkGlueNameCollision(_ instance: Int32, _ swiftBytes: Int32, _ swiftLength: Int32) -> Void {
     #if arch(wasm32)
     let swift = String.bridgeJSLiftParameter(swiftBytes, swiftLength)
     let instance = Int.bridgeJSLiftParameter(instance)
@@ -169,9 +169,9 @@ public func _bjs_checkGlueNameCollision(_ instance: Int32, _ swiftBytes: Int32, 
     #endif
 }
 
-@_expose(wasm, "bjs_ReservedWordBox_init")
-@_cdecl("bjs_ReservedWordBox_init")
-public func _bjs_ReservedWordBox_init(_ `in`: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_ReservedWordBox_init")
+@_cdecl("bjs_10TestModule_ReservedWordBox_init")
+public func _bjs_10TestModule_ReservedWordBox_init(_ `in`: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let `in` = Int.bridgeJSLiftParameter(`in`)
     let ret = ReservedWordBox(in: `in`)
@@ -181,9 +181,9 @@ public func _bjs_ReservedWordBox_init(_ `in`: Int32) -> UnsafeMutableRawPointer 
     #endif
 }
 
-@_expose(wasm, "bjs_ReservedWordBox_run")
-@_cdecl("bjs_ReservedWordBox_run")
-public func _bjs_ReservedWordBox_run(_ _self: UnsafeMutableRawPointer, _ `for`: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_ReservedWordBox_run")
+@_cdecl("bjs_10TestModule_ReservedWordBox_run")
+public func _bjs_10TestModule_ReservedWordBox_run(_ _self: UnsafeMutableRawPointer, _ `for`: Int32) -> Void {
     #if arch(wasm32)
     let `for` = Int.bridgeJSLiftParameter(`for`)
     let _self = ReservedWordBox.bridgeJSLiftParameter(_self)
@@ -193,9 +193,9 @@ public func _bjs_ReservedWordBox_run(_ _self: UnsafeMutableRawPointer, _ `for`: 
     #endif
 }
 
-@_expose(wasm, "bjs_ReservedWordBox_static_make")
-@_cdecl("bjs_ReservedWordBox_static_make")
-public func _bjs_ReservedWordBox_static_make(_ `default`: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_ReservedWordBox_static_make")
+@_cdecl("bjs_10TestModule_ReservedWordBox_static_make")
+public func _bjs_10TestModule_ReservedWordBox_static_make(_ `default`: Int32) -> Int32 {
     #if arch(wasm32)
     let `default` = Int.bridgeJSLiftParameter(`default`)
     let ret = ReservedWordBox.make(default: `default`)
@@ -205,9 +205,9 @@ public func _bjs_ReservedWordBox_static_make(_ `default`: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_ReservedWordBox_deinit")
-@_cdecl("bjs_ReservedWordBox_deinit")
-public func _bjs_ReservedWordBox_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_ReservedWordBox_deinit")
+@_cdecl("bjs_10TestModule_ReservedWordBox_deinit")
+public func _bjs_10TestModule_ReservedWordBox_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ReservedWordBox>.fromOpaque(pointer).release()
     #else

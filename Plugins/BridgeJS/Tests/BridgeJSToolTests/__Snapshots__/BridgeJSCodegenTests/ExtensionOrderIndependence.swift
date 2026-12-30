@@ -21,7 +21,7 @@ extension Depot.Crate: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Depot_Crate")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Depot_Crate")
 fileprivate func _bjs_struct_lower_Depot_Crate_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Depot_Crate_extern(_ objectId: Int32) -> Void {
@@ -33,7 +33,7 @@ fileprivate func _bjs_struct_lower_Depot_Crate_extern(_ objectId: Int32) -> Void
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Depot_Crate")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Depot_Crate")
 fileprivate func _bjs_struct_lift_Depot_Crate_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Depot_Crate_extern() -> Int32 {
@@ -44,9 +44,9 @@ fileprivate func _bjs_struct_lift_Depot_Crate_extern() -> Int32 {
     return _bjs_struct_lift_Depot_Crate_extern()
 }
 
-@_expose(wasm, "bjs_Depot_Crate_init")
-@_cdecl("bjs_Depot_Crate_init")
-public func _bjs_Depot_Crate_init(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Depot_Crate_init")
+@_cdecl("bjs_10TestModule_Depot_Crate_init")
+public func _bjs_10TestModule_Depot_Crate_init(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
     #if arch(wasm32)
     let label = String.bridgeJSLiftParameter(labelBytes, labelLength)
     let ret = Depot.Crate(label: label)
@@ -56,9 +56,9 @@ public func _bjs_Depot_Crate_init(_ labelBytes: Int32, _ labelLength: Int32) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_Depot_Crate_describeCrate")
-@_cdecl("bjs_Depot_Crate_describeCrate")
-public func _bjs_Depot_Crate_describeCrate() -> Void {
+@_expose(wasm, "bjs_10TestModule_Depot_Crate_describeCrate")
+@_cdecl("bjs_10TestModule_Depot_Crate_describeCrate")
+public func _bjs_10TestModule_Depot_Crate_describeCrate() -> Void {
     #if arch(wasm32)
     let _self = Depot.Crate.bridgeJSLiftParameter()
     let ret = _self.describeCrate()
@@ -68,9 +68,9 @@ public func _bjs_Depot_Crate_describeCrate() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Depot_init")
-@_cdecl("bjs_Depot_init")
-public func _bjs_Depot_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Depot_init")
+@_cdecl("bjs_10TestModule_Depot_init")
+public func _bjs_10TestModule_Depot_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Depot()
     return ret.bridgeJSLowerReturn()
@@ -79,9 +79,9 @@ public func _bjs_Depot_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Depot_deinit")
-@_cdecl("bjs_Depot_deinit")
-public func _bjs_Depot_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Depot_deinit")
+@_cdecl("bjs_10TestModule_Depot_deinit")
+public func _bjs_10TestModule_Depot_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Depot>.fromOpaque(pointer).release()
     #else

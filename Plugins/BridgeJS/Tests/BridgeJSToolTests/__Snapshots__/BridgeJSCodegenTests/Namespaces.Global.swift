@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_plainFunction")
-@_cdecl("bjs_plainFunction")
-public func _bjs_plainFunction() -> Void {
+@_expose(wasm, "bjs_10TestModule_plainFunction")
+@_cdecl("bjs_10TestModule_plainFunction")
+public func _bjs_10TestModule_plainFunction() -> Void {
     #if arch(wasm32)
     let ret = plainFunction()
     return ret.bridgeJSLowerReturn()
@@ -9,9 +9,9 @@ public func _bjs_plainFunction() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_MyModule_Utils_namespacedFunction")
-@_cdecl("bjs_MyModule_Utils_namespacedFunction")
-public func _bjs_MyModule_Utils_namespacedFunction() -> Void {
+@_expose(wasm, "bjs_10TestModule_MyModule_Utils_namespacedFunction")
+@_cdecl("bjs_10TestModule_MyModule_Utils_namespacedFunction")
+public func _bjs_10TestModule_MyModule_Utils_namespacedFunction() -> Void {
     #if arch(wasm32)
     let ret = namespacedFunction()
     return ret.bridgeJSLowerReturn()
@@ -20,9 +20,9 @@ public func _bjs_MyModule_Utils_namespacedFunction() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_Greeter_init")
-@_cdecl("bjs___Swift_Foundation_Greeter_init")
-public func _bjs___Swift_Foundation_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule___Swift_Foundation_Greeter_init")
+@_cdecl("bjs_10TestModule___Swift_Foundation_Greeter_init")
+public func _bjs_10TestModule___Swift_Foundation_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Greeter(name: name)
@@ -32,9 +32,9 @@ public func _bjs___Swift_Foundation_Greeter_init(_ nameBytes: Int32, _ nameLengt
     #endif
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_Greeter_greet")
-@_cdecl("bjs___Swift_Foundation_Greeter_greet")
-public func _bjs___Swift_Foundation_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule___Swift_Foundation_Greeter_greet")
+@_cdecl("bjs_10TestModule___Swift_Foundation_Greeter_greet")
+public func _bjs_10TestModule___Swift_Foundation_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greet()
@@ -44,9 +44,9 @@ public func _bjs___Swift_Foundation_Greeter_greet(_ _self: UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_Greeter_static_makeDefault")
-@_cdecl("bjs___Swift_Foundation_Greeter_static_makeDefault")
-public func _bjs___Swift_Foundation_Greeter_static_makeDefault() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule___Swift_Foundation_Greeter_static_makeDefault")
+@_cdecl("bjs_10TestModule___Swift_Foundation_Greeter_static_makeDefault")
+public func _bjs_10TestModule___Swift_Foundation_Greeter_static_makeDefault() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Greeter.makeDefault()
     return ret.bridgeJSLowerReturn()
@@ -55,9 +55,9 @@ public func _bjs___Swift_Foundation_Greeter_static_makeDefault() -> UnsafeMutabl
     #endif
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_Greeter_static_defaultGreeting_get")
-@_cdecl("bjs___Swift_Foundation_Greeter_static_defaultGreeting_get")
-public func _bjs___Swift_Foundation_Greeter_static_defaultGreeting_get() -> Void {
+@_expose(wasm, "bjs_10TestModule___Swift_Foundation_Greeter_static_defaultGreeting_get")
+@_cdecl("bjs_10TestModule___Swift_Foundation_Greeter_static_defaultGreeting_get")
+public func _bjs_10TestModule___Swift_Foundation_Greeter_static_defaultGreeting_get() -> Void {
     #if arch(wasm32)
     let ret = Greeter.defaultGreeting
     return ret.bridgeJSLowerReturn()
@@ -66,9 +66,9 @@ public func _bjs___Swift_Foundation_Greeter_static_defaultGreeting_get() -> Void
     #endif
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_Greeter_deinit")
-@_cdecl("bjs___Swift_Foundation_Greeter_deinit")
-public func _bjs___Swift_Foundation_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule___Swift_Foundation_Greeter_deinit")
+@_cdecl("bjs_10TestModule___Swift_Foundation_Greeter_deinit")
+public func _bjs_10TestModule___Swift_Foundation_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Greeter>.fromOpaque(pointer).release()
     #else
@@ -97,9 +97,9 @@ fileprivate func _bjs___Swift_Foundation_Greeter_wrap_extern(_ pointer: UnsafeMu
     return _bjs___Swift_Foundation_Greeter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Utils_Converters_Converter_init")
-@_cdecl("bjs_Utils_Converters_Converter_init")
-public func _bjs_Utils_Converters_Converter_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Utils_Converters_Converter_init")
+@_cdecl("bjs_10TestModule_Utils_Converters_Converter_init")
+public func _bjs_10TestModule_Utils_Converters_Converter_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Converter()
     return ret.bridgeJSLowerReturn()
@@ -108,9 +108,9 @@ public func _bjs_Utils_Converters_Converter_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converters_Converter_toString")
-@_cdecl("bjs_Utils_Converters_Converter_toString")
-public func _bjs_Utils_Converters_Converter_toString(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Utils_Converters_Converter_toString")
+@_cdecl("bjs_10TestModule_Utils_Converters_Converter_toString")
+public func _bjs_10TestModule_Utils_Converters_Converter_toString(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = Converter.bridgeJSLiftParameter(_self)
@@ -121,9 +121,9 @@ public func _bjs_Utils_Converters_Converter_toString(_ _self: UnsafeMutableRawPo
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converters_Converter_deinit")
-@_cdecl("bjs_Utils_Converters_Converter_deinit")
-public func _bjs_Utils_Converters_Converter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Utils_Converters_Converter_deinit")
+@_cdecl("bjs_10TestModule_Utils_Converters_Converter_deinit")
+public func _bjs_10TestModule_Utils_Converters_Converter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Converter>.fromOpaque(pointer).release()
     #else
@@ -152,9 +152,9 @@ fileprivate func _bjs_Utils_Converters_Converter_wrap_extern(_ pointer: UnsafeMu
     return _bjs_Utils_Converters_Converter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_UUID_uuidString")
-@_cdecl("bjs___Swift_Foundation_UUID_uuidString")
-public func _bjs___Swift_Foundation_UUID_uuidString(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule___Swift_Foundation_UUID_uuidString")
+@_cdecl("bjs_10TestModule___Swift_Foundation_UUID_uuidString")
+public func _bjs_10TestModule___Swift_Foundation_UUID_uuidString(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = UUID.bridgeJSLiftParameter(_self)
     let ret = _self.uuidString()
@@ -164,9 +164,9 @@ public func _bjs___Swift_Foundation_UUID_uuidString(_ _self: UnsafeMutableRawPoi
     #endif
 }
 
-@_expose(wasm, "bjs___Swift_Foundation_UUID_deinit")
-@_cdecl("bjs___Swift_Foundation_UUID_deinit")
-public func _bjs___Swift_Foundation_UUID_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule___Swift_Foundation_UUID_deinit")
+@_cdecl("bjs_10TestModule___Swift_Foundation_UUID_deinit")
+public func _bjs_10TestModule___Swift_Foundation_UUID_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<UUID>.fromOpaque(pointer).release()
     #else
@@ -195,9 +195,9 @@ fileprivate func _bjs___Swift_Foundation_UUID_wrap_extern(_ pointer: UnsafeMutab
     return _bjs___Swift_Foundation_UUID_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Collections_Container_init")
-@_cdecl("bjs_Collections_Container_init")
-public func _bjs_Collections_Container_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Collections_Container_init")
+@_cdecl("bjs_10TestModule_Collections_Container_init")
+public func _bjs_10TestModule_Collections_Container_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Container()
     return ret.bridgeJSLowerReturn()
@@ -206,9 +206,9 @@ public func _bjs_Collections_Container_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Collections_Container_getItems")
-@_cdecl("bjs_Collections_Container_getItems")
-public func _bjs_Collections_Container_getItems(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Collections_Container_getItems")
+@_cdecl("bjs_10TestModule_Collections_Container_getItems")
+public func _bjs_10TestModule_Collections_Container_getItems(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Container.bridgeJSLiftParameter(_self)
     let ret = _self.getItems()
@@ -218,9 +218,9 @@ public func _bjs_Collections_Container_getItems(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_Collections_Container_addItem")
-@_cdecl("bjs_Collections_Container_addItem")
-public func _bjs_Collections_Container_addItem(_ _self: UnsafeMutableRawPointer, _ item: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Collections_Container_addItem")
+@_cdecl("bjs_10TestModule_Collections_Container_addItem")
+public func _bjs_10TestModule_Collections_Container_addItem(_ _self: UnsafeMutableRawPointer, _ item: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let item = Greeter.bridgeJSLiftParameter(item)
     let _self = Container.bridgeJSLiftParameter(_self)
@@ -230,9 +230,9 @@ public func _bjs_Collections_Container_addItem(_ _self: UnsafeMutableRawPointer,
     #endif
 }
 
-@_expose(wasm, "bjs_Collections_Container_deinit")
-@_cdecl("bjs_Collections_Container_deinit")
-public func _bjs_Collections_Container_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Collections_Container_deinit")
+@_cdecl("bjs_10TestModule_Collections_Container_deinit")
+public func _bjs_10TestModule_Collections_Container_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Container>.fromOpaque(pointer).release()
     #else

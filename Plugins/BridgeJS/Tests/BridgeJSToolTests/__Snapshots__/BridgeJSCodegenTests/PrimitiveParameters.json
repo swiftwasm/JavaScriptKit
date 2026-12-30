@@ -12,7 +12,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_check",
+        "abiName" : "bjs_10TestModule_check",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

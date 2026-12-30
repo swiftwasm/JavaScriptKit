@@ -12,7 +12,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_exportNode",
+        "abiName" : "bjs_10TestModule_exportNode",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -37,7 +37,7 @@
         }
       },
       {
-        "abiName" : "bjs_exportOptionalNode",
+        "abiName" : "bjs_10TestModule_exportOptionalNode",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -72,7 +72,7 @@
         }
       },
       {
-        "abiName" : "bjs_exportBorrowedNode",
+        "abiName" : "bjs_10TestModule_exportBorrowedNode",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

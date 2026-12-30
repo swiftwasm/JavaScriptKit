@@ -24,7 +24,7 @@ extension Signal.Meta: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Meta")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Meta")
 fileprivate func _bjs_struct_lower_Meta_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Meta_extern(_ objectId: Int32) -> Void {
@@ -36,7 +36,7 @@ fileprivate func _bjs_struct_lower_Meta_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Meta")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Meta")
 fileprivate func _bjs_struct_lift_Meta_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Meta_extern() -> Int32 {
@@ -47,9 +47,9 @@ fileprivate func _bjs_struct_lift_Meta_extern() -> Int32 {
     return _bjs_struct_lift_Meta_extern()
 }
 
-@_expose(wasm, "bjs_Meta_init")
-@_cdecl("bjs_Meta_init")
-public func _bjs_Meta_init(_ noteBytes: Int32, _ noteLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Meta_init")
+@_cdecl("bjs_10TestModule_Meta_init")
+public func _bjs_10TestModule_Meta_init(_ noteBytes: Int32, _ noteLength: Int32) -> Void {
     #if arch(wasm32)
     let note = String.bridgeJSLiftParameter(noteBytes, noteLength)
     let ret = Signal.Meta(note: note)
@@ -59,9 +59,9 @@ public func _bjs_Meta_init(_ noteBytes: Int32, _ noteLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_app_Toolbox_Mallet_init")
-@_cdecl("bjs_app_Toolbox_Mallet_init")
-public func _bjs_app_Toolbox_Mallet_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_app_Toolbox_Mallet_init")
+@_cdecl("bjs_10TestModule_app_Toolbox_Mallet_init")
+public func _bjs_10TestModule_app_Toolbox_Mallet_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Toolbox.Mallet()
     return ret.bridgeJSLowerReturn()
@@ -70,9 +70,9 @@ public func _bjs_app_Toolbox_Mallet_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_app_Toolbox_Mallet_deinit")
-@_cdecl("bjs_app_Toolbox_Mallet_deinit")
-public func _bjs_app_Toolbox_Mallet_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_app_Toolbox_Mallet_deinit")
+@_cdecl("bjs_10TestModule_app_Toolbox_Mallet_deinit")
+public func _bjs_10TestModule_app_Toolbox_Mallet_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Toolbox.Mallet>.fromOpaque(pointer).release()
     #else
@@ -101,9 +101,9 @@ fileprivate func _bjs_app_Toolbox_Mallet_wrap_extern(_ pointer: UnsafeMutableRaw
     return _bjs_app_Toolbox_Mallet_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_app_Toolbox_Hammer_init")
-@_cdecl("bjs_app_Toolbox_Hammer_init")
-public func _bjs_app_Toolbox_Hammer_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_app_Toolbox_Hammer_init")
+@_cdecl("bjs_10TestModule_app_Toolbox_Hammer_init")
+public func _bjs_10TestModule_app_Toolbox_Hammer_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Toolbox.Hammer()
     return ret.bridgeJSLowerReturn()
@@ -112,9 +112,9 @@ public func _bjs_app_Toolbox_Hammer_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_app_Toolbox_Hammer_deinit")
-@_cdecl("bjs_app_Toolbox_Hammer_deinit")
-public func _bjs_app_Toolbox_Hammer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_app_Toolbox_Hammer_deinit")
+@_cdecl("bjs_10TestModule_app_Toolbox_Hammer_deinit")
+public func _bjs_10TestModule_app_Toolbox_Hammer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Toolbox.Hammer>.fromOpaque(pointer).release()
     #else

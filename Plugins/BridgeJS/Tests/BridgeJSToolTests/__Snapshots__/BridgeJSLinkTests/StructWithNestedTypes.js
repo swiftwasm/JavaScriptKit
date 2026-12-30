@@ -166,31 +166,31 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Shape"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Shape"] = function(objectId) {
                 structHelpers.M10TestModuleT5Shape.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Shape"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Shape"] = function() {
                 const value = structHelpers.M10TestModuleT5Shape.lift();
                 return swift.memory.retain(value);
             }
-            bjs["swift_js_struct_lower_Widget"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Widget"] = function(objectId) {
                 structHelpers.M10TestModuleT6Widget.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Widget"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Widget"] = function() {
                 const value = structHelpers.M10TestModuleT6Widget.lift();
                 return swift.memory.retain(value);
             }
-            bjs["swift_js_struct_lower_Widget_Layout"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Widget_Layout"] = function(objectId) {
                 structHelpers.M10TestModuleT6WidgetT6Layout.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Widget_Layout"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Widget_Layout"] = function() {
                 const value = structHelpers.M10TestModuleT6WidgetT6Layout.lift();
                 return swift.memory.retain(value);
             }
-            bjs["swift_js_struct_lower_Widget_Bounds"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Widget_Bounds"] = function(objectId) {
                 structHelpers.M10TestModuleT6WidgetT6Bounds.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Widget_Bounds"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Widget_Bounds"] = function() {
                 const value = structHelpers.M10TestModuleT6WidgetT6Bounds.lift();
                 return swift.memory.retain(value);
             }
@@ -468,7 +468,7 @@ export async function createInstantiator(options, swift) {
                     init: function(label) {
                         const labelBytes = textEncoder.encode(label);
                         const labelId = swift.memory.retain(labelBytes);
-                        instance.exports.bjs_Shape_init(labelId, labelBytes.length);
+                        instance.exports.bjs_10TestModule_Shape_init(labelId, labelBytes.length);
                         const structValue = structHelpers.M10TestModuleT5Shape.lift();
                         return structValue;
                     },
@@ -478,23 +478,23 @@ export async function createInstantiator(options, swift) {
                     init: function(name) {
                         const nameBytes = textEncoder.encode(name);
                         const nameId = swift.memory.retain(nameBytes);
-                        instance.exports.bjs_Widget_init(nameId, nameBytes.length);
+                        instance.exports.bjs_10TestModule_Widget_init(nameId, nameBytes.length);
                         const structValue = structHelpers.M10TestModuleT6Widget.lift();
                         return structValue;
                     },
                     Variant: VariantValues,
                     Bounds: {
                         init: function(width, height) {
-                            instance.exports.bjs_Widget_Bounds_init(width, height);
+                            instance.exports.bjs_10TestModule_Widget_Bounds_init(width, height);
                             const structValue = structHelpers.M10TestModuleT6WidgetT6Bounds.lift();
                             return structValue;
                         },
                         get dimensions() {
-                            const ret = instance.exports.bjs_Widget_Bounds_static_dimensions_get();
+                            const ret = instance.exports.bjs_10TestModule_Widget_Bounds_static_dimensions_get();
                             return ret;
                         },
                         zero: function() {
-                            instance.exports.bjs_Widget_Bounds_static_zero();
+                            instance.exports.bjs_10TestModule_Widget_Bounds_static_zero();
                             const structValue = structHelpers.M10TestModuleT6WidgetT6Bounds.lift();
                             return structValue;
                         },

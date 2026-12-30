@@ -572,10 +572,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Point"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Point"] = function(objectId) {
                 structHelpers.M10TestModuleT5Point.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Point"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Point"] = function() {
                 const value = structHelpers.M10TestModuleT5Point.lift();
                 return swift.memory.retain(value);
             }
@@ -963,28 +963,28 @@ export async function createInstantiator(options, swift) {
             }
             class Item extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Item_deinit, Item.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Item_deinit, Item.prototype, null);
                 }
 
             }
             class MultiArrayContainer extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_MultiArrayContainer_deinit, MultiArrayContainer.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_MultiArrayContainer_deinit, MultiArrayContainer.prototype, null);
                 }
 
                 constructor(nums, strs) {
                     __bjs_codec_Array_Int.lower(nums);
                     __bjs_codec_Array_String.lower(strs);
-                    const ret = instance.exports.bjs_MultiArrayContainer_init();
+                    const ret = instance.exports.bjs_10TestModule_MultiArrayContainer_init();
                     return MultiArrayContainer.__construct(ret);
                 }
                 get numbers() {
-                    instance.exports.bjs_MultiArrayContainer_numbers_get(this.pointer);
+                    instance.exports.bjs_10TestModule_MultiArrayContainer_numbers_get(this.pointer);
                     const arrayResult = __bjs_codec_Array_Int.lift();
                     return arrayResult;
                 }
                 get strings() {
-                    instance.exports.bjs_MultiArrayContainer_strings_get(this.pointer);
+                    instance.exports.bjs_10TestModule_MultiArrayContainer_strings_get(this.pointer);
                     const arrayResult = __bjs_codec_Array_String.lift();
                     return arrayResult;
                 }
@@ -993,179 +993,179 @@ export async function createInstantiator(options, swift) {
             structHelpers.M10TestModuleT5Point = __bjs_helpers_M10TestModuleT5Point;
 
             const exports = {
-                processIntArray: function bjs_processIntArray(values) {
+                processIntArray: function bjs_10TestModule_processIntArray(values) {
                     __bjs_codec_Array_Int.lower(values);
-                    instance.exports.bjs_processIntArray();
+                    instance.exports.bjs_10TestModule_processIntArray();
                     const arrayResult = __bjs_codec_Array_Int.lift();
                     return arrayResult;
                 },
-                processUInt64Array: function bjs_processUInt64Array(values) {
+                processUInt64Array: function bjs_10TestModule_processUInt64Array(values) {
                     __bjs_codec_Array_UInt64.lower(values);
-                    instance.exports.bjs_processUInt64Array();
+                    instance.exports.bjs_10TestModule_processUInt64Array();
                     const arrayResult = __bjs_codec_Array_UInt64.lift();
                     return arrayResult;
                 },
-                processStringArray: function bjs_processStringArray(values) {
+                processStringArray: function bjs_10TestModule_processStringArray(values) {
                     __bjs_codec_Array_String.lower(values);
-                    instance.exports.bjs_processStringArray();
+                    instance.exports.bjs_10TestModule_processStringArray();
                     const arrayResult = __bjs_codec_Array_String.lift();
                     return arrayResult;
                 },
-                processDoubleArray: function bjs_processDoubleArray(values) {
+                processDoubleArray: function bjs_10TestModule_processDoubleArray(values) {
                     __bjs_codec_Array_Double.lower(values);
-                    instance.exports.bjs_processDoubleArray();
+                    instance.exports.bjs_10TestModule_processDoubleArray();
                     const arrayResult = __bjs_codec_Array_Double.lift();
                     return arrayResult;
                 },
-                processBoolArray: function bjs_processBoolArray(values) {
+                processBoolArray: function bjs_10TestModule_processBoolArray(values) {
                     __bjs_codec_Array_Bool.lower(values);
-                    instance.exports.bjs_processBoolArray();
+                    instance.exports.bjs_10TestModule_processBoolArray();
                     const arrayResult = __bjs_codec_Array_Bool.lift();
                     return arrayResult;
                 },
-                processPointArray: function bjs_processPointArray(points) {
+                processPointArray: function bjs_10TestModule_processPointArray(points) {
                     __bjs_codec_Array_M10TestModuleT5Point.lower(points);
-                    instance.exports.bjs_processPointArray();
+                    instance.exports.bjs_10TestModule_processPointArray();
                     const arrayResult = __bjs_codec_Array_M10TestModuleT5Point.lift();
                     return arrayResult;
                 },
-                processDirectionArray: function bjs_processDirectionArray(directions) {
+                processDirectionArray: function bjs_10TestModule_processDirectionArray(directions) {
                     __bjs_codec_Array_M10TestModuleT9Direction.lower(directions);
-                    instance.exports.bjs_processDirectionArray();
+                    instance.exports.bjs_10TestModule_processDirectionArray();
                     const arrayResult = __bjs_codec_Array_M10TestModuleT9Direction.lift();
                     return arrayResult;
                 },
-                processStatusArray: function bjs_processStatusArray(statuses) {
+                processStatusArray: function bjs_10TestModule_processStatusArray(statuses) {
                     __bjs_codec_Array_M10TestModuleT6Status.lower(statuses);
-                    instance.exports.bjs_processStatusArray();
+                    instance.exports.bjs_10TestModule_processStatusArray();
                     const arrayResult = __bjs_codec_Array_M10TestModuleT6Status.lift();
                     return arrayResult;
                 },
-                sumIntArray: function bjs_sumIntArray(values) {
+                sumIntArray: function bjs_10TestModule_sumIntArray(values) {
                     __bjs_codec_Array_Int.lower(values);
-                    const ret = instance.exports.bjs_sumIntArray();
+                    const ret = instance.exports.bjs_10TestModule_sumIntArray();
                     return ret;
                 },
-                findFirstPoint: function bjs_findFirstPoint(points, matching) {
+                findFirstPoint: function bjs_10TestModule_findFirstPoint(points, matching) {
                     __bjs_codec_Array_M10TestModuleT5Point.lower(points);
                     const matchingBytes = textEncoder.encode(matching);
                     const matchingId = swift.memory.retain(matchingBytes);
-                    instance.exports.bjs_findFirstPoint(matchingId, matchingBytes.length);
+                    instance.exports.bjs_10TestModule_findFirstPoint(matchingId, matchingBytes.length);
                     const structValue = structHelpers.M10TestModuleT5Point.lift();
                     return structValue;
                 },
-                processUnsafeRawPointerArray: function bjs_processUnsafeRawPointerArray(values) {
+                processUnsafeRawPointerArray: function bjs_10TestModule_processUnsafeRawPointerArray(values) {
                     __bjs_codec_Array_Surp.lower(values);
-                    instance.exports.bjs_processUnsafeRawPointerArray();
+                    instance.exports.bjs_10TestModule_processUnsafeRawPointerArray();
                     const arrayResult = __bjs_codec_Array_Surp.lift();
                     return arrayResult;
                 },
-                processUnsafeMutableRawPointerArray: function bjs_processUnsafeMutableRawPointerArray(values) {
+                processUnsafeMutableRawPointerArray: function bjs_10TestModule_processUnsafeMutableRawPointerArray(values) {
                     __bjs_codec_Array_Sumrp.lower(values);
-                    instance.exports.bjs_processUnsafeMutableRawPointerArray();
+                    instance.exports.bjs_10TestModule_processUnsafeMutableRawPointerArray();
                     const arrayResult = __bjs_codec_Array_Sumrp.lift();
                     return arrayResult;
                 },
-                processOpaquePointerArray: function bjs_processOpaquePointerArray(values) {
+                processOpaquePointerArray: function bjs_10TestModule_processOpaquePointerArray(values) {
                     __bjs_codec_Array_Sop.lower(values);
-                    instance.exports.bjs_processOpaquePointerArray();
+                    instance.exports.bjs_10TestModule_processOpaquePointerArray();
                     const arrayResult = __bjs_codec_Array_Sop.lift();
                     return arrayResult;
                 },
-                processOptionalIntArray: function bjs_processOptionalIntArray(values) {
+                processOptionalIntArray: function bjs_10TestModule_processOptionalIntArray(values) {
                     __bjs_codec_Array_Optional_Int.lower(values);
-                    instance.exports.bjs_processOptionalIntArray();
+                    instance.exports.bjs_10TestModule_processOptionalIntArray();
                     const arrayResult = __bjs_codec_Array_Optional_Int.lift();
                     return arrayResult;
                 },
-                processOptionalStringArray: function bjs_processOptionalStringArray(values) {
+                processOptionalStringArray: function bjs_10TestModule_processOptionalStringArray(values) {
                     __bjs_codec_Array_Optional_String.lower(values);
-                    instance.exports.bjs_processOptionalStringArray();
+                    instance.exports.bjs_10TestModule_processOptionalStringArray();
                     const arrayResult = __bjs_codec_Array_Optional_String.lift();
                     return arrayResult;
                 },
-                processOptionalArray: function bjs_processOptionalArray(values) {
+                processOptionalArray: function bjs_10TestModule_processOptionalArray(values) {
                     __bjs_codec_Optional_Array_Int.lower(values);
-                    instance.exports.bjs_processOptionalArray();
+                    instance.exports.bjs_10TestModule_processOptionalArray();
                     const optValue = __bjs_codec_Optional_Array_Int.lift();
                     return optValue;
                 },
-                processOptionalPointArray: function bjs_processOptionalPointArray(points) {
+                processOptionalPointArray: function bjs_10TestModule_processOptionalPointArray(points) {
                     __bjs_codec_Array_Optional_M10TestModuleT5Point.lower(points);
-                    instance.exports.bjs_processOptionalPointArray();
+                    instance.exports.bjs_10TestModule_processOptionalPointArray();
                     const arrayResult = __bjs_codec_Array_Optional_M10TestModuleT5Point.lift();
                     return arrayResult;
                 },
-                processOptionalDirectionArray: function bjs_processOptionalDirectionArray(directions) {
+                processOptionalDirectionArray: function bjs_10TestModule_processOptionalDirectionArray(directions) {
                     __bjs_codec_Array_Optional_M10TestModuleT9Direction.lower(directions);
-                    instance.exports.bjs_processOptionalDirectionArray();
+                    instance.exports.bjs_10TestModule_processOptionalDirectionArray();
                     const arrayResult = __bjs_codec_Array_Optional_M10TestModuleT9Direction.lift();
                     return arrayResult;
                 },
-                processOptionalStatusArray: function bjs_processOptionalStatusArray(statuses) {
+                processOptionalStatusArray: function bjs_10TestModule_processOptionalStatusArray(statuses) {
                     __bjs_codec_Array_Optional_M10TestModuleT6Status.lower(statuses);
-                    instance.exports.bjs_processOptionalStatusArray();
+                    instance.exports.bjs_10TestModule_processOptionalStatusArray();
                     const arrayResult = __bjs_codec_Array_Optional_M10TestModuleT6Status.lift();
                     return arrayResult;
                 },
-                processNestedIntArray: function bjs_processNestedIntArray(values) {
+                processNestedIntArray: function bjs_10TestModule_processNestedIntArray(values) {
                     __bjs_codec_Array_Array_Int.lower(values);
-                    instance.exports.bjs_processNestedIntArray();
+                    instance.exports.bjs_10TestModule_processNestedIntArray();
                     const arrayResult = __bjs_codec_Array_Array_Int.lift();
                     return arrayResult;
                 },
-                processNestedStringArray: function bjs_processNestedStringArray(values) {
+                processNestedStringArray: function bjs_10TestModule_processNestedStringArray(values) {
                     __bjs_codec_Array_Array_String.lower(values);
-                    instance.exports.bjs_processNestedStringArray();
+                    instance.exports.bjs_10TestModule_processNestedStringArray();
                     const arrayResult = __bjs_codec_Array_Array_String.lift();
                     return arrayResult;
                 },
-                processNestedPointArray: function bjs_processNestedPointArray(points) {
+                processNestedPointArray: function bjs_10TestModule_processNestedPointArray(points) {
                     __bjs_codec_Array_Array_M10TestModuleT5Point.lower(points);
-                    instance.exports.bjs_processNestedPointArray();
+                    instance.exports.bjs_10TestModule_processNestedPointArray();
                     const arrayResult = __bjs_codec_Array_Array_M10TestModuleT5Point.lift();
                     return arrayResult;
                 },
-                processItemArray: function bjs_processItemArray(items) {
+                processItemArray: function bjs_10TestModule_processItemArray(items) {
                     __bjs_codec_Array_M10TestModuleT4Item.lower(items);
-                    instance.exports.bjs_processItemArray();
+                    instance.exports.bjs_10TestModule_processItemArray();
                     const arrayResult = __bjs_codec_Array_M10TestModuleT4Item.lift();
                     return arrayResult;
                 },
-                processNestedItemArray: function bjs_processNestedItemArray(items) {
+                processNestedItemArray: function bjs_10TestModule_processNestedItemArray(items) {
                     __bjs_codec_Array_Array_M10TestModuleT4Item.lower(items);
-                    instance.exports.bjs_processNestedItemArray();
+                    instance.exports.bjs_10TestModule_processNestedItemArray();
                     const arrayResult = __bjs_codec_Array_Array_M10TestModuleT4Item.lift();
                     return arrayResult;
                 },
-                processJSObjectArray: function bjs_processJSObjectArray(objects) {
+                processJSObjectArray: function bjs_10TestModule_processJSObjectArray(objects) {
                     __bjs_codec_Array_JSObject.lower(objects);
-                    instance.exports.bjs_processJSObjectArray();
+                    instance.exports.bjs_10TestModule_processJSObjectArray();
                     const arrayResult = __bjs_codec_Array_JSObject.lift();
                     return arrayResult;
                 },
-                processOptionalJSObjectArray: function bjs_processOptionalJSObjectArray(objects) {
+                processOptionalJSObjectArray: function bjs_10TestModule_processOptionalJSObjectArray(objects) {
                     __bjs_codec_Array_Optional_JSObject.lower(objects);
-                    instance.exports.bjs_processOptionalJSObjectArray();
+                    instance.exports.bjs_10TestModule_processOptionalJSObjectArray();
                     const arrayResult = __bjs_codec_Array_Optional_JSObject.lift();
                     return arrayResult;
                 },
-                processNestedJSObjectArray: function bjs_processNestedJSObjectArray(objects) {
+                processNestedJSObjectArray: function bjs_10TestModule_processNestedJSObjectArray(objects) {
                     __bjs_codec_Array_Array_JSObject.lower(objects);
-                    instance.exports.bjs_processNestedJSObjectArray();
+                    instance.exports.bjs_10TestModule_processNestedJSObjectArray();
                     const arrayResult = __bjs_codec_Array_Array_JSObject.lift();
                     return arrayResult;
                 },
-                multiArrayParams: function bjs_multiArrayParams(nums, strs) {
+                multiArrayParams: function bjs_10TestModule_multiArrayParams(nums, strs) {
                     __bjs_codec_Array_Int.lower(nums);
                     __bjs_codec_Array_String.lower(strs);
-                    const ret = instance.exports.bjs_multiArrayParams();
+                    const ret = instance.exports.bjs_10TestModule_multiArrayParams();
                     return ret;
                 },
-                multiOptionalArrayParams: function bjs_multiOptionalArrayParams(a, b) {
+                multiOptionalArrayParams: function bjs_10TestModule_multiOptionalArrayParams(a, b) {
                     __bjs_codec_Optional_Array_Int.lower(a);
                     __bjs_codec_Optional_Array_String.lower(b);
-                    const ret = instance.exports.bjs_multiOptionalArrayParams();
+                    const ret = instance.exports.bjs_10TestModule_multiOptionalArrayParams();
                     return ret;
                 },
                 Direction: DirectionValues,

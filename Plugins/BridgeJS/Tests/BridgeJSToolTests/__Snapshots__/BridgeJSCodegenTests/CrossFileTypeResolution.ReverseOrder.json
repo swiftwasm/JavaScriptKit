@@ -13,6 +13,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "linkedB",
             "type" : {
               "nullable" : {
@@ -30,7 +31,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_ClassB_init",
+          "abiName" : "bjs_10TestModule_ClassB_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,

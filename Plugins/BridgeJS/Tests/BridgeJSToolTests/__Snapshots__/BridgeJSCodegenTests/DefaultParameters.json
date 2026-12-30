@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_DefaultGreeter_init",
+          "abiName" : "bjs_10TestModule_DefaultGreeter_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -32,6 +32,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -44,7 +45,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_EmptyGreeter_init",
+          "abiName" : "bjs_10TestModule_EmptyGreeter_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -65,7 +66,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_ConstructorDefaults_init",
+          "abiName" : "bjs_10TestModule_ConstructorDefaults_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -161,6 +162,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -171,6 +173,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "count",
             "type" : {
               "integer" : {
@@ -184,6 +187,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "enabled",
             "type" : {
               "bool" : {
@@ -194,6 +198,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "status",
             "type" : {
               "caseEnum" : {
@@ -204,6 +209,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "tag",
             "type" : {
               "nullable" : {
@@ -258,7 +264,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_testStringDefault",
+        "abiName" : "bjs_10TestModule_testStringDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -288,7 +294,7 @@
         }
       },
       {
-        "abiName" : "bjs_testNegativeIntDefault",
+        "abiName" : "bjs_10TestModule_testNegativeIntDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -324,7 +330,7 @@
         }
       },
       {
-        "abiName" : "bjs_testBoolDefault",
+        "abiName" : "bjs_10TestModule_testBoolDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -354,7 +360,7 @@
         }
       },
       {
-        "abiName" : "bjs_testNegativeFloatDefault",
+        "abiName" : "bjs_10TestModule_testNegativeFloatDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -384,7 +390,7 @@
         }
       },
       {
-        "abiName" : "bjs_testDoubleDefault",
+        "abiName" : "bjs_10TestModule_testDoubleDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -414,7 +420,7 @@
         }
       },
       {
-        "abiName" : "bjs_testOptionalDefault",
+        "abiName" : "bjs_10TestModule_testOptionalDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -454,7 +460,7 @@
         }
       },
       {
-        "abiName" : "bjs_testOptionalStringDefault",
+        "abiName" : "bjs_10TestModule_testOptionalStringDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -494,7 +500,7 @@
         }
       },
       {
-        "abiName" : "bjs_testMultipleDefaults",
+        "abiName" : "bjs_10TestModule_testMultipleDefaults",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -555,7 +561,7 @@
         }
       },
       {
-        "abiName" : "bjs_testEnumDefault",
+        "abiName" : "bjs_10TestModule_testEnumDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -586,7 +592,7 @@
         }
       },
       {
-        "abiName" : "bjs_testComplexInit",
+        "abiName" : "bjs_10TestModule_testComplexInit",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -623,7 +629,7 @@
         }
       },
       {
-        "abiName" : "bjs_testEmptyInit",
+        "abiName" : "bjs_10TestModule_testEmptyInit",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -653,7 +659,7 @@
         }
       },
       {
-        "abiName" : "bjs_testOptionalStructDefault",
+        "abiName" : "bjs_10TestModule_testOptionalStructDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -693,7 +699,7 @@
         }
       },
       {
-        "abiName" : "bjs_testOptionalStructWithValueDefault",
+        "abiName" : "bjs_10TestModule_testOptionalStructWithValueDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -759,7 +765,7 @@
         }
       },
       {
-        "abiName" : "bjs_testIntArrayDefault",
+        "abiName" : "bjs_10TestModule_testIntArrayDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -819,7 +825,7 @@
         }
       },
       {
-        "abiName" : "bjs_testStringArrayDefault",
+        "abiName" : "bjs_10TestModule_testStringArrayDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -873,7 +879,7 @@
         }
       },
       {
-        "abiName" : "bjs_testDoubleArrayDefault",
+        "abiName" : "bjs_10TestModule_testDoubleArrayDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -927,7 +933,7 @@
         }
       },
       {
-        "abiName" : "bjs_testBoolArrayDefault",
+        "abiName" : "bjs_10TestModule_testBoolArrayDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -981,7 +987,7 @@
         }
       },
       {
-        "abiName" : "bjs_testEmptyArrayDefault",
+        "abiName" : "bjs_10TestModule_testEmptyArrayDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1027,7 +1033,7 @@
         }
       },
       {
-        "abiName" : "bjs_testMixedWithArrayDefault",
+        "abiName" : "bjs_10TestModule_testMixedWithArrayDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1121,6 +1127,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -1131,6 +1138,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "value",
             "type" : {
               "integer" : {
@@ -1144,6 +1152,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "enabled",
             "type" : {
               "bool" : {
@@ -1156,7 +1165,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_MathOperations_init",
+          "abiName" : "bjs_10TestModule_MathOperations_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -1181,7 +1190,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_MathOperations_add",
+            "abiName" : "bjs_10TestModule_MathOperations_add",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1220,7 +1229,7 @@
             }
           },
           {
-            "abiName" : "bjs_MathOperations_multiply",
+            "abiName" : "bjs_10TestModule_MathOperations_multiply",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1254,7 +1263,7 @@
             }
           },
           {
-            "abiName" : "bjs_MathOperations_static_subtract",
+            "abiName" : "bjs_10TestModule_MathOperations_static_subtract",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -1303,6 +1312,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "baseValue",
             "type" : {
               "double" : {

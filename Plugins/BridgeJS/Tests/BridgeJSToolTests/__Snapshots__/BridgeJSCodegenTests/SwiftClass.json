@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Greeter_init",
+          "abiName" : "bjs_10TestModule_Greeter_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -26,7 +26,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Greeter_greet",
+            "abiName" : "bjs_10TestModule_Greeter_greet",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -43,7 +43,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_changeName",
+            "abiName" : "bjs_10TestModule_Greeter_changeName",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -68,7 +68,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_greetEnthusiastically",
+            "abiName" : "bjs_10TestModule_Greeter_greetEnthusiastically",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -85,7 +85,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_static_greetAnonymously",
+            "abiName" : "bjs_10TestModule_Greeter_static_greetAnonymously",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -112,6 +112,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -122,6 +123,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "greetingCount",
             "type" : {
               "integer" : {
@@ -135,6 +137,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "defaultName",
             "staticContext" : {
               "className" : {
@@ -150,6 +153,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "nameCount",
             "type" : {
               "integer" : {
@@ -163,6 +167,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "defaultGreeting",
             "staticContext" : {
               "className" : {
@@ -207,7 +212,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_takeGreeter",
+        "abiName" : "bjs_10TestModule_takeGreeter",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

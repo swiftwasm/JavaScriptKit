@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_JSValueHolder_init",
+          "abiName" : "bjs_10TestModule_JSValueHolder_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -40,7 +40,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_JSValueHolder_update",
+            "abiName" : "bjs_10TestModule_JSValueHolder_update",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -79,7 +79,7 @@
             }
           },
           {
-            "abiName" : "bjs_JSValueHolder_echo",
+            "abiName" : "bjs_10TestModule_JSValueHolder_echo",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -104,7 +104,7 @@
             }
           },
           {
-            "abiName" : "bjs_JSValueHolder_echoOptional",
+            "abiName" : "bjs_10TestModule_JSValueHolder_echoOptional",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -144,6 +144,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "value",
             "type" : {
               "jsValue" : {
@@ -154,6 +155,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "optionalValue",
             "type" : {
               "nullable" : {
@@ -176,7 +178,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_roundTripJSValue",
+        "abiName" : "bjs_10TestModule_roundTripJSValue",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -201,7 +203,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalJSValue",
+        "abiName" : "bjs_10TestModule_roundTripOptionalJSValue",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -236,7 +238,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripJSValueArray",
+        "abiName" : "bjs_10TestModule_roundTripJSValueArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -269,7 +271,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalJSValueArray",
+        "abiName" : "bjs_10TestModule_roundTripOptionalJSValueArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

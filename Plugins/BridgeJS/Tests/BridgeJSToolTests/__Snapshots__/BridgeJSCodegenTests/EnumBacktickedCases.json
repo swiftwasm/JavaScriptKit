@@ -117,7 +117,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_roundTripKeywordMode",
+        "abiName" : "bjs_10TestModule_roundTripKeywordMode",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -148,7 +148,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripKeywordTheme",
+        "abiName" : "bjs_10TestModule_roundTripKeywordTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -181,7 +181,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripKeywordPayload",
+        "abiName" : "bjs_10TestModule_roundTripKeywordPayload",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

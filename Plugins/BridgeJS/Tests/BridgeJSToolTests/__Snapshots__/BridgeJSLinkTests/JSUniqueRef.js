@@ -908,11 +908,11 @@ export async function createInstantiator(options, swift) {
             }
             class UniqueRefOwner extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_UniqueRefOwner_deinit, UniqueRefOwner.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_UniqueRefOwner_deinit, UniqueRefOwner.prototype, null);
                 }
 
                 constructor(ref) {
-                    const ret = instance.exports.bjs_UniqueRefOwner_init(swift.memory.retain(ref));
+                    const ret = instance.exports.bjs_10TestModule_UniqueRefOwner_init(swift.memory.retain(ref));
                     return UniqueRefOwner.__construct(ret);
                 }
                 replace(ref) {
@@ -923,22 +923,22 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    instance.exports.bjs_UniqueRefOwner_replace(this.pointer, +isSome, result);
+                    instance.exports.bjs_10TestModule_UniqueRefOwner_replace(this.pointer, +isSome, result);
                     const optValue = __bjs_codec_Optional_JSObject.lift();
                     return optValue;
                 }
             }
             const exports = {
-                exportBorrow: function bjs_exportBorrow(ref) {
-                    instance.exports.bjs_exportBorrow(swift.memory.retain(ref));
+                exportBorrow: function bjs_10TestModule_exportBorrow(ref) {
+                    instance.exports.bjs_10TestModule_exportBorrow(swift.memory.retain(ref));
                 },
-                exportRoundTrip: function bjs_exportRoundTrip(ref) {
-                    const ret = instance.exports.bjs_exportRoundTrip(swift.memory.retain(ref));
+                exportRoundTrip: function bjs_10TestModule_exportRoundTrip(ref) {
+                    const ret = instance.exports.bjs_10TestModule_exportRoundTrip(swift.memory.retain(ref));
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                exportOptionalRoundTrip: function bjs_exportOptionalRoundTrip(ref) {
+                exportOptionalRoundTrip: function bjs_10TestModule_exportOptionalRoundTrip(ref) {
                     const isSome = ref != null;
                     let result;
                     if (isSome) {
@@ -946,12 +946,12 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    instance.exports.bjs_exportOptionalRoundTrip(+isSome, result);
+                    instance.exports.bjs_10TestModule_exportOptionalRoundTrip(+isSome, result);
                     const optValue = __bjs_codec_Optional_JSObject.lift();
                     return optValue;
                 },
-                exportThrows: function bjs_exportThrows(ref) {
-                    const ret = instance.exports.bjs_exportThrows(swift.memory.retain(ref));
+                exportThrows: function bjs_10TestModule_exportThrows(ref) {
+                    const ret = instance.exports.bjs_10TestModule_exportThrows(swift.memory.retain(ref));
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);

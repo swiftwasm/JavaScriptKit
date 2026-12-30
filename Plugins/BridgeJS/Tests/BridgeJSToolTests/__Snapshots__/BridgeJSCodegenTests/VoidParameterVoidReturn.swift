@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_check")
-@_cdecl("bjs_check")
-public func _bjs_check() -> Void {
+@_expose(wasm, "bjs_10TestModule_check")
+@_cdecl("bjs_10TestModule_check")
+public func _bjs_10TestModule_check() -> Void {
     #if arch(wasm32)
     check()
     #else

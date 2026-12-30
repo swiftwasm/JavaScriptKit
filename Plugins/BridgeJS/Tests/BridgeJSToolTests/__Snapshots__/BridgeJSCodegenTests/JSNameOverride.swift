@@ -33,9 +33,9 @@ extension RenamedEnumMembers: _BridgedSwiftCaseEnum {
     }
 }
 
-@_expose(wasm, "bjs_RenamedEnumMembers_static_describeCase")
-@_cdecl("bjs_RenamedEnumMembers_static_describeCase")
-public func _bjs_RenamedEnumMembers_static_describeCase() -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedEnumMembers_static_describeCase")
+@_cdecl("bjs_10TestModule_RenamedEnumMembers_static_describeCase")
+public func _bjs_10TestModule_RenamedEnumMembers_static_describeCase() -> Void {
     #if arch(wasm32)
     let ret = RenamedEnumMembers.describe()
     return ret.bridgeJSLowerReturn()
@@ -44,9 +44,9 @@ public func _bjs_RenamedEnumMembers_static_describeCase() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedEnumMembers_static_defaultValue_get")
-@_cdecl("bjs_RenamedEnumMembers_static_defaultValue_get")
-public func _bjs_RenamedEnumMembers_static_defaultValue_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedEnumMembers_static_defaultValue_get")
+@_cdecl("bjs_10TestModule_RenamedEnumMembers_static_defaultValue_get")
+public func _bjs_10TestModule_RenamedEnumMembers_static_defaultValue_get() -> Void {
     #if arch(wasm32)
     let ret = RenamedEnumMembers.defaultValue
     return ret.bridgeJSLowerReturn()
@@ -55,9 +55,9 @@ public func _bjs_RenamedEnumMembers_static_defaultValue_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedEnumMembers_static_defaultValue_set")
-@_cdecl("bjs_RenamedEnumMembers_static_defaultValue_set")
-public func _bjs_RenamedEnumMembers_static_defaultValue_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedEnumMembers_static_defaultValue_set")
+@_cdecl("bjs_10TestModule_RenamedEnumMembers_static_defaultValue_set")
+public func _bjs_10TestModule_RenamedEnumMembers_static_defaultValue_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     RenamedEnumMembers.defaultValue = value
@@ -66,9 +66,9 @@ public func _bjs_RenamedEnumMembers_static_defaultValue_set(_ valueBytes: Int32,
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedNamespaceMembers_static_plus")
-@_cdecl("bjs_RenamedNamespaceMembers_static_plus")
-public func _bjs_RenamedNamespaceMembers_static_plus(_ a: Int32, _ b: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_RenamedNamespaceMembers_static_plus")
+@_cdecl("bjs_10TestModule_RenamedNamespaceMembers_static_plus")
+public func _bjs_10TestModule_RenamedNamespaceMembers_static_plus(_ a: Int32, _ b: Int32) -> Int32 {
     #if arch(wasm32)
     let b = Int.bridgeJSLiftParameter(b)
     let a = Int.bridgeJSLiftParameter(a)
@@ -79,9 +79,9 @@ public func _bjs_RenamedNamespaceMembers_static_plus(_ a: Int32, _ b: Int32) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedNamespaceMembers_static_answer_get")
-@_cdecl("bjs_RenamedNamespaceMembers_static_answer_get")
-public func _bjs_RenamedNamespaceMembers_static_answer_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_RenamedNamespaceMembers_static_answer_get")
+@_cdecl("bjs_10TestModule_RenamedNamespaceMembers_static_answer_get")
+public func _bjs_10TestModule_RenamedNamespaceMembers_static_answer_get() -> Int32 {
     #if arch(wasm32)
     let ret = RenamedNamespaceMembers.answer
     return ret.bridgeJSLowerReturn()
@@ -90,9 +90,9 @@ public func _bjs_RenamedNamespaceMembers_static_answer_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedNamespaceMembers_static_answer_set")
-@_cdecl("bjs_RenamedNamespaceMembers_static_answer_set")
-public func _bjs_RenamedNamespaceMembers_static_answer_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedNamespaceMembers_static_answer_set")
+@_cdecl("bjs_10TestModule_RenamedNamespaceMembers_static_answer_set")
+public func _bjs_10TestModule_RenamedNamespaceMembers_static_answer_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     RenamedNamespaceMembers.answer = value
@@ -126,7 +126,7 @@ extension RenamedVector: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_RenamedVector")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_RenamedVector")
 fileprivate func _bjs_struct_lower_RenamedVector_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_RenamedVector_extern(_ objectId: Int32) -> Void {
@@ -138,7 +138,7 @@ fileprivate func _bjs_struct_lower_RenamedVector_extern(_ objectId: Int32) -> Vo
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_RenamedVector")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_RenamedVector")
 fileprivate func _bjs_struct_lift_RenamedVector_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_RenamedVector_extern() -> Int32 {
@@ -149,9 +149,9 @@ fileprivate func _bjs_struct_lift_RenamedVector_extern() -> Int32 {
     return _bjs_struct_lift_RenamedVector_extern()
 }
 
-@_expose(wasm, "bjs_RenamedVector_static_origin_get")
-@_cdecl("bjs_RenamedVector_static_origin_get")
-public func _bjs_RenamedVector_static_origin_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedVector_static_origin_get")
+@_cdecl("bjs_10TestModule_RenamedVector_static_origin_get")
+public func _bjs_10TestModule_RenamedVector_static_origin_get() -> Void {
     #if arch(wasm32)
     let ret = RenamedVector.origin
     return ret.bridgeJSLowerReturn()
@@ -160,9 +160,9 @@ public func _bjs_RenamedVector_static_origin_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedVector_magnitude")
-@_cdecl("bjs_RenamedVector_magnitude")
-public func _bjs_RenamedVector_magnitude() -> Float64 {
+@_expose(wasm, "bjs_10TestModule_RenamedVector_magnitude")
+@_cdecl("bjs_10TestModule_RenamedVector_magnitude")
+public func _bjs_10TestModule_RenamedVector_magnitude() -> Float64 {
     #if arch(wasm32)
     let _self = RenamedVector.bridgeJSLiftParameter()
     let ret = _self.length()
@@ -172,9 +172,9 @@ public func _bjs_RenamedVector_magnitude() -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedVector_static_fromPolar")
-@_cdecl("bjs_RenamedVector_static_fromPolar")
-public func _bjs_RenamedVector_static_fromPolar(_ radius: Float64, _ angle: Float64) -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedVector_static_fromPolar")
+@_cdecl("bjs_10TestModule_RenamedVector_static_fromPolar")
+public func _bjs_10TestModule_RenamedVector_static_fromPolar(_ radius: Float64, _ angle: Float64) -> Void {
     #if arch(wasm32)
     let angle = Double.bridgeJSLiftParameter(angle)
     let radius = Double.bridgeJSLiftParameter(radius)
@@ -185,9 +185,9 @@ public func _bjs_RenamedVector_static_fromPolar(_ radius: Float64, _ angle: Floa
     #endif
 }
 
-@_expose(wasm, "bjs_makeGreeting")
-@_cdecl("bjs_makeGreeting")
-public func _bjs_makeGreeting(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_makeGreeting")
+@_cdecl("bjs_10TestModule_makeGreeting")
+public func _bjs_10TestModule_makeGreeting(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = renderGreeting(name: name)
@@ -197,9 +197,9 @@ public func _bjs_makeGreeting(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_greetName")
-@_cdecl("bjs_greetName")
-public func _bjs_greetName(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_greetName")
+@_cdecl("bjs_10TestModule_greetName")
+public func _bjs_10TestModule_greetName(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = greet(_: name)
@@ -209,9 +209,9 @@ public func _bjs_greetName(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_greetCount")
-@_cdecl("bjs_greetCount")
-public func _bjs_greetCount(_ count: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_greetCount")
+@_cdecl("bjs_10TestModule_greetCount")
+public func _bjs_10TestModule_greetCount(_ count: Int32) -> Void {
     #if arch(wasm32)
     let count = Int.bridgeJSLiftParameter(count)
     let ret = greet(_: count)
@@ -221,9 +221,9 @@ public func _bjs_greetCount(_ count: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Text_namespacedRenamed")
-@_cdecl("bjs_Utils_Text_namespacedRenamed")
-public func _bjs_Utils_Text_namespacedRenamed() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Utils_Text_namespacedRenamed")
+@_cdecl("bjs_10TestModule_Utils_Text_namespacedRenamed")
+public func _bjs_10TestModule_Utils_Text_namespacedRenamed() -> Int32 {
     #if arch(wasm32)
     let ret = namespacedFunction()
     return ret.bridgeJSLowerReturn()
@@ -232,9 +232,9 @@ public func _bjs_Utils_Text_namespacedRenamed() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedMembers_init")
-@_cdecl("bjs_RenamedMembers_init")
-public func _bjs_RenamedMembers_init(_ titleBytes: Int32, _ titleLength: Int32, _ count: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_RenamedMembers_init")
+@_cdecl("bjs_10TestModule_RenamedMembers_init")
+public func _bjs_10TestModule_RenamedMembers_init(_ titleBytes: Int32, _ titleLength: Int32, _ count: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let count = Int.bridgeJSLiftParameter(count)
     let title = String.bridgeJSLiftParameter(titleBytes, titleLength)
@@ -245,9 +245,9 @@ public func _bjs_RenamedMembers_init(_ titleBytes: Int32, _ titleLength: Int32, 
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedMembers_makeGreeting")
-@_cdecl("bjs_RenamedMembers_makeGreeting")
-public func _bjs_RenamedMembers_makeGreeting(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedMembers_makeGreeting")
+@_cdecl("bjs_10TestModule_RenamedMembers_makeGreeting")
+public func _bjs_10TestModule_RenamedMembers_makeGreeting(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = RenamedMembers.bridgeJSLiftParameter(_self)
     let ret = _self.greet()
@@ -257,9 +257,9 @@ public func _bjs_RenamedMembers_makeGreeting(_ _self: UnsafeMutableRawPointer) -
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedMembers_static_makeDefault")
-@_cdecl("bjs_RenamedMembers_static_makeDefault")
-public func _bjs_RenamedMembers_static_makeDefault() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_RenamedMembers_static_makeDefault")
+@_cdecl("bjs_10TestModule_RenamedMembers_static_makeDefault")
+public func _bjs_10TestModule_RenamedMembers_static_makeDefault() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = RenamedMembers.createDefault()
     return ret.bridgeJSLowerReturn()
@@ -268,9 +268,9 @@ public func _bjs_RenamedMembers_static_makeDefault() -> UnsafeMutableRawPointer 
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedMembers_title_get")
-@_cdecl("bjs_RenamedMembers_title_get")
-public func _bjs_RenamedMembers_title_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedMembers_title_get")
+@_cdecl("bjs_10TestModule_RenamedMembers_title_get")
+public func _bjs_10TestModule_RenamedMembers_title_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = RenamedMembers.bridgeJSLiftParameter(_self)
     let ret = _self.title
@@ -280,9 +280,9 @@ public func _bjs_RenamedMembers_title_get(_ _self: UnsafeMutableRawPointer) -> V
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedMembers_title_set")
-@_cdecl("bjs_RenamedMembers_title_set")
-public func _bjs_RenamedMembers_title_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedMembers_title_set")
+@_cdecl("bjs_10TestModule_RenamedMembers_title_set")
+public func _bjs_10TestModule_RenamedMembers_title_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = RenamedMembers.bridgeJSLiftParameter(_self)
@@ -292,9 +292,9 @@ public func _bjs_RenamedMembers_title_set(_ _self: UnsafeMutableRawPointer, _ va
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedMembers_count_get")
-@_cdecl("bjs_RenamedMembers_count_get")
-public func _bjs_RenamedMembers_count_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_RenamedMembers_count_get")
+@_cdecl("bjs_10TestModule_RenamedMembers_count_get")
+public func _bjs_10TestModule_RenamedMembers_count_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = RenamedMembers.bridgeJSLiftParameter(_self)
     let ret = _self.count
@@ -304,9 +304,9 @@ public func _bjs_RenamedMembers_count_get(_ _self: UnsafeMutableRawPointer) -> I
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedMembers_static_sharedCount_get")
-@_cdecl("bjs_RenamedMembers_static_sharedCount_get")
-public func _bjs_RenamedMembers_static_sharedCount_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_RenamedMembers_static_sharedCount_get")
+@_cdecl("bjs_10TestModule_RenamedMembers_static_sharedCount_get")
+public func _bjs_10TestModule_RenamedMembers_static_sharedCount_get() -> Int32 {
     #if arch(wasm32)
     let ret = RenamedMembers.sharedCount
     return ret.bridgeJSLowerReturn()
@@ -315,9 +315,9 @@ public func _bjs_RenamedMembers_static_sharedCount_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedMembers_static_sharedCount_set")
-@_cdecl("bjs_RenamedMembers_static_sharedCount_set")
-public func _bjs_RenamedMembers_static_sharedCount_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedMembers_static_sharedCount_set")
+@_cdecl("bjs_10TestModule_RenamedMembers_static_sharedCount_set")
+public func _bjs_10TestModule_RenamedMembers_static_sharedCount_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     RenamedMembers.sharedCount = value
@@ -326,9 +326,9 @@ public func _bjs_RenamedMembers_static_sharedCount_set(_ value: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedMembers_static_limit_get")
-@_cdecl("bjs_RenamedMembers_static_limit_get")
-public func _bjs_RenamedMembers_static_limit_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_RenamedMembers_static_limit_get")
+@_cdecl("bjs_10TestModule_RenamedMembers_static_limit_get")
+public func _bjs_10TestModule_RenamedMembers_static_limit_get() -> Int32 {
     #if arch(wasm32)
     let ret = RenamedMembers.limit
     return ret.bridgeJSLowerReturn()
@@ -337,9 +337,9 @@ public func _bjs_RenamedMembers_static_limit_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_RenamedMembers_deinit")
-@_cdecl("bjs_RenamedMembers_deinit")
-public func _bjs_RenamedMembers_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_RenamedMembers_deinit")
+@_cdecl("bjs_10TestModule_RenamedMembers_deinit")
+public func _bjs_10TestModule_RenamedMembers_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<RenamedMembers>.fromOpaque(pointer).release()
     #else

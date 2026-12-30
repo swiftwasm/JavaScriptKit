@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_PropertyClass_init",
+          "abiName" : "bjs_10TestModule_PropertyClass_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -24,6 +24,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "staticConstant",
             "staticContext" : {
               "className" : {
@@ -39,6 +40,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "staticVariable",
             "staticContext" : {
               "className" : {
@@ -57,6 +59,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "jsObjectProperty",
             "staticContext" : {
               "className" : {
@@ -72,6 +75,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "classVariable",
             "staticContext" : {
               "className" : {
@@ -87,6 +91,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "computedProperty",
             "staticContext" : {
               "className" : {
@@ -102,6 +107,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "readOnlyComputed",
             "staticContext" : {
               "className" : {
@@ -120,6 +126,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "optionalProperty",
             "staticContext" : {
               "className" : {
@@ -166,6 +173,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "enumProperty",
             "staticContext" : {
               "enumName" : {
@@ -181,6 +189,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "enumConstant",
             "staticContext" : {
               "enumName" : {
@@ -199,6 +208,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "computedEnum",
             "staticContext" : {
               "enumName" : {
@@ -228,6 +238,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "namespaceProperty",
             "namespace" : [
               "PropertyNamespace"
@@ -246,6 +257,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "namespaceConstant",
             "namespace" : [
               "PropertyNamespace"
@@ -281,6 +293,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "nestedProperty",
             "namespace" : [
               "PropertyNamespace",
@@ -303,6 +316,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "nestedConstant",
             "namespace" : [
               "PropertyNamespace",
@@ -322,6 +336,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "nestedDouble",
             "namespace" : [
               "PropertyNamespace",

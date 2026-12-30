@@ -23,7 +23,7 @@ extension Point: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Point")
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
@@ -35,7 +35,7 @@ fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Point")
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {

@@ -346,9 +346,9 @@ public func _invoke_swift_closure_TestModule_10TestModulesSS_y(_ boxPtr: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_runValidator")
-@_cdecl("bjs_runValidator")
-public func _bjs_runValidator(_ cb: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_runValidator")
+@_cdecl("bjs_10TestModule_runValidator")
+public func _bjs_10TestModule_runValidator(_ cb: Int32) -> Void {
     #if arch(wasm32)
     let cb = _BJS_Closure_10TestModuleKSS_Sb.bridgeJSLift(cb)
     runValidator(_: cb)
@@ -357,9 +357,9 @@ public func _bjs_runValidator(_ cb: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_loadEach")
-@_cdecl("bjs_loadEach")
-public func _bjs_loadEach(_ fetch: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_loadEach")
+@_cdecl("bjs_10TestModule_loadEach")
+public func _bjs_10TestModule_loadEach(_ fetch: Int32) -> Void {
     #if arch(wasm32)
     let fetch = _BJS_Closure_10TestModuleYaKSS_SS.bridgeJSLift(fetch)
     loadEach(_: fetch)
@@ -392,21 +392,21 @@ func _$Promise_reject(_ promise: JSObject, _ value: JSValue) throws(JSException)
 @JSFunction func Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_SS")
-fileprivate func promise_resolve_TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_SS")
+fileprivate func promise_resolve_10TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_SS(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
-    return promise_resolve_TestModule_SS_extern(promise, valueWord0, valueWord1, valueWord2)
+@inline(never) fileprivate func promise_resolve_10TestModule_SS(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+    return promise_resolve_10TestModule_SS_extern(promise, valueWord0, valueWord1, valueWord2)
 }
 
 func _$Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSException) -> Void {
     value.bridgeJSWithLoweredParameter { (valueWord0, valueWord1, valueWord2) in
         let promiseValue = promise.bridgeJSLowerParameter()
-        promise_resolve_TestModule_SS(promiseValue, valueWord0, valueWord1, valueWord2)
+        promise_resolve_10TestModule_SS(promiseValue, valueWord0, valueWord1, valueWord2)
     }
     if let error = _swift_js_take_exception() { throw error }
 }

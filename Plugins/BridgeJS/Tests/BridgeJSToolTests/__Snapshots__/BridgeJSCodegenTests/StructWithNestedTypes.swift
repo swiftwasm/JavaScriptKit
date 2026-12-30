@@ -30,7 +30,7 @@ extension Shape: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Shape")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Shape")
 fileprivate func _bjs_struct_lower_Shape_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Shape_extern(_ objectId: Int32) -> Void {
@@ -42,7 +42,7 @@ fileprivate func _bjs_struct_lower_Shape_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Shape")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Shape")
 fileprivate func _bjs_struct_lift_Shape_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Shape_extern() -> Int32 {
@@ -53,9 +53,9 @@ fileprivate func _bjs_struct_lift_Shape_extern() -> Int32 {
     return _bjs_struct_lift_Shape_extern()
 }
 
-@_expose(wasm, "bjs_Shape_init")
-@_cdecl("bjs_Shape_init")
-public func _bjs_Shape_init(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Shape_init")
+@_cdecl("bjs_10TestModule_Shape_init")
+public func _bjs_10TestModule_Shape_init(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
     #if arch(wasm32)
     let label = String.bridgeJSLiftParameter(labelBytes, labelLength)
     let ret = Shape(label: label)
@@ -88,7 +88,7 @@ extension Widget: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Widget")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Widget")
 fileprivate func _bjs_struct_lower_Widget_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Widget_extern(_ objectId: Int32) -> Void {
@@ -100,7 +100,7 @@ fileprivate func _bjs_struct_lower_Widget_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Widget")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Widget")
 fileprivate func _bjs_struct_lift_Widget_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Widget_extern() -> Int32 {
@@ -111,9 +111,9 @@ fileprivate func _bjs_struct_lift_Widget_extern() -> Int32 {
     return _bjs_struct_lift_Widget_extern()
 }
 
-@_expose(wasm, "bjs_Widget_init")
-@_cdecl("bjs_Widget_init")
-public func _bjs_Widget_init(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Widget_init")
+@_cdecl("bjs_10TestModule_Widget_init")
+public func _bjs_10TestModule_Widget_init(_ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Widget(name: name)
@@ -146,7 +146,7 @@ extension Widget.Layout: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Widget_Layout")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Widget_Layout")
 fileprivate func _bjs_struct_lower_Widget_Layout_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Widget_Layout_extern(_ objectId: Int32) -> Void {
@@ -158,7 +158,7 @@ fileprivate func _bjs_struct_lower_Widget_Layout_extern(_ objectId: Int32) -> Vo
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Widget_Layout")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Widget_Layout")
 fileprivate func _bjs_struct_lift_Widget_Layout_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Widget_Layout_extern() -> Int32 {
@@ -194,7 +194,7 @@ extension Widget.Bounds: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Widget_Bounds")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Widget_Bounds")
 fileprivate func _bjs_struct_lower_Widget_Bounds_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Widget_Bounds_extern(_ objectId: Int32) -> Void {
@@ -206,7 +206,7 @@ fileprivate func _bjs_struct_lower_Widget_Bounds_extern(_ objectId: Int32) -> Vo
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Widget_Bounds")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Widget_Bounds")
 fileprivate func _bjs_struct_lift_Widget_Bounds_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Widget_Bounds_extern() -> Int32 {
@@ -217,9 +217,9 @@ fileprivate func _bjs_struct_lift_Widget_Bounds_extern() -> Int32 {
     return _bjs_struct_lift_Widget_Bounds_extern()
 }
 
-@_expose(wasm, "bjs_Widget_Bounds_init")
-@_cdecl("bjs_Widget_Bounds_init")
-public func _bjs_Widget_Bounds_init(_ width: Int32, _ height: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Widget_Bounds_init")
+@_cdecl("bjs_10TestModule_Widget_Bounds_init")
+public func _bjs_10TestModule_Widget_Bounds_init(_ width: Int32, _ height: Int32) -> Void {
     #if arch(wasm32)
     let height = Int.bridgeJSLiftParameter(height)
     let width = Int.bridgeJSLiftParameter(width)
@@ -230,9 +230,9 @@ public func _bjs_Widget_Bounds_init(_ width: Int32, _ height: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Widget_Bounds_static_dimensions_get")
-@_cdecl("bjs_Widget_Bounds_static_dimensions_get")
-public func _bjs_Widget_Bounds_static_dimensions_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Widget_Bounds_static_dimensions_get")
+@_cdecl("bjs_10TestModule_Widget_Bounds_static_dimensions_get")
+public func _bjs_10TestModule_Widget_Bounds_static_dimensions_get() -> Int32 {
     #if arch(wasm32)
     let ret = Widget.Bounds.dimensions
     return ret.bridgeJSLowerReturn()
@@ -241,9 +241,9 @@ public func _bjs_Widget_Bounds_static_dimensions_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_Widget_Bounds_static_zero")
-@_cdecl("bjs_Widget_Bounds_static_zero")
-public func _bjs_Widget_Bounds_static_zero() -> Void {
+@_expose(wasm, "bjs_10TestModule_Widget_Bounds_static_zero")
+@_cdecl("bjs_10TestModule_Widget_Bounds_static_zero")
+public func _bjs_10TestModule_Widget_Bounds_static_zero() -> Void {
     #if arch(wasm32)
     let ret = Widget.Bounds.zero()
     return ret.bridgeJSLowerReturn()

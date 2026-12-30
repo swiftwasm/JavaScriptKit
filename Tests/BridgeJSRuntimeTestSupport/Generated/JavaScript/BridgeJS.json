@@ -1,0 +1,187 @@
+{
+  "exported" : {
+    "aliases" : [
+
+    ],
+    "classes" : [
+      {
+        "constructor" : {
+          "abiName" : "bjs_26BridgeJSRuntimeTestSupport_SupportSameName_Counter_init",
+          "effects" : {
+            "isAsync" : false,
+            "isStatic" : false,
+            "isThrows" : false
+          },
+          "parameters" : [
+            {
+              "label" : "label",
+              "name" : "label",
+              "type" : {
+                "string" : {
+
+                }
+              }
+            }
+          ]
+        },
+        "explicitAccessControl" : "public",
+        "isFinal" : true,
+        "methods" : [
+          {
+            "abiName" : "bjs_26BridgeJSRuntimeTestSupport_SupportSameName_Counter_next",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "name" : "next",
+            "parameters" : [
+
+            ],
+            "returnType" : {
+              "string" : {
+
+              }
+            }
+          }
+        ],
+        "name" : "Counter",
+        "namespace" : [
+          "SupportSameName"
+        ],
+        "properties" : [
+
+        ],
+        "swiftCallName" : "Counter"
+      }
+    ],
+    "enums" : [
+      {
+        "cases" : [
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              }
+            ],
+            "name" : "text"
+          },
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "empty"
+          }
+        ],
+        "emitStyle" : "const",
+        "explicitAccessControl" : "public",
+        "name" : "Figure",
+        "namespace" : [
+          "SupportSameName"
+        ],
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "Figure",
+        "tsFullPath" : "SupportSameName.Figure"
+      }
+    ],
+    "exposeToGlobal" : false,
+    "functions" : [
+      {
+        "abiName" : "bjs_26BridgeJSRuntimeTestSupport_SupportSameName_copyMarker",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "copyMarker",
+        "namespace" : [
+          "SupportSameName"
+        ],
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "marker",
+            "type" : {
+              "jsObject" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsObject" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_26BridgeJSRuntimeTestSupport_SupportSameName_roundTripFigure",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripFigure",
+        "namespace" : [
+          "SupportSameName"
+        ],
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "figure",
+            "type" : {
+              "associatedValueEnum" : {
+                "_0" : "Figure"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "associatedValueEnum" : {
+            "_0" : "Figure"
+          }
+        }
+      }
+    ],
+    "protocols" : [
+
+    ],
+    "structs" : [
+      {
+        "explicitAccessControl" : "public",
+        "jsName" : "SupportMarker",
+        "methods" : [
+
+        ],
+        "name" : "Marker",
+        "properties" : [
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTestSupport",
+            "name" : "label",
+            "type" : {
+              "string" : {
+
+              }
+            }
+          }
+        ],
+        "swiftCallName" : "Marker"
+      }
+    ]
+  },
+  "moduleName" : "BridgeJSRuntimeTestSupport",
+  "usedExternalModules" : [
+
+  ]
+}

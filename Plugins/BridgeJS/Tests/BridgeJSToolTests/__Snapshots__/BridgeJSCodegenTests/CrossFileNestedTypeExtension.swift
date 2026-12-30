@@ -1,9 +1,9 @@
 extension Workspace.Kind: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {
 }
 
-@_expose(wasm, "bjs_Workspace_init")
-@_cdecl("bjs_Workspace_init")
-public func _bjs_Workspace_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Workspace_init")
+@_cdecl("bjs_10TestModule_Workspace_init")
+public func _bjs_10TestModule_Workspace_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Workspace(name: name)
@@ -13,9 +13,9 @@ public func _bjs_Workspace_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsa
     #endif
 }
 
-@_expose(wasm, "bjs_Workspace_describe")
-@_cdecl("bjs_Workspace_describe")
-public func _bjs_Workspace_describe(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Workspace_describe")
+@_cdecl("bjs_10TestModule_Workspace_describe")
+public func _bjs_10TestModule_Workspace_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Workspace.bridgeJSLiftParameter(_self)
     let ret = _self.describe()
@@ -25,9 +25,9 @@ public func _bjs_Workspace_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Workspace_deinit")
-@_cdecl("bjs_Workspace_deinit")
-public func _bjs_Workspace_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Workspace_deinit")
+@_cdecl("bjs_10TestModule_Workspace_deinit")
+public func _bjs_10TestModule_Workspace_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Workspace>.fromOpaque(pointer).release()
     #else

@@ -23,7 +23,7 @@ extension User.Stats: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_User_Stats")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_User_Stats")
 fileprivate func _bjs_struct_lower_User_Stats_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_User_Stats_extern(_ objectId: Int32) -> Void {
@@ -35,7 +35,7 @@ fileprivate func _bjs_struct_lower_User_Stats_extern(_ objectId: Int32) -> Void 
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_User_Stats")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_User_Stats")
 fileprivate func _bjs_struct_lift_User_Stats_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_User_Stats_extern() -> Int32 {
@@ -71,7 +71,7 @@ extension Player.Stats: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Player_Stats")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Player_Stats")
 fileprivate func _bjs_struct_lower_Player_Stats_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Player_Stats_extern(_ objectId: Int32) -> Void {
@@ -83,7 +83,7 @@ fileprivate func _bjs_struct_lower_Player_Stats_extern(_ objectId: Int32) -> Voi
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Player_Stats")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Player_Stats")
 fileprivate func _bjs_struct_lift_Player_Stats_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Player_Stats_extern() -> Int32 {
@@ -94,9 +94,9 @@ fileprivate func _bjs_struct_lift_Player_Stats_extern() -> Int32 {
     return _bjs_struct_lift_Player_Stats_extern()
 }
 
-@_expose(wasm, "bjs_User_getName")
-@_cdecl("bjs_User_getName")
-public func _bjs_User_getName(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_User_getName")
+@_cdecl("bjs_10TestModule_User_getName")
+public func _bjs_10TestModule_User_getName(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = User.bridgeJSLiftParameter(_self)
     let ret = _self.getName()
@@ -106,9 +106,9 @@ public func _bjs_User_getName(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_User_deinit")
-@_cdecl("bjs_User_deinit")
-public func _bjs_User_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_User_deinit")
+@_cdecl("bjs_10TestModule_User_deinit")
+public func _bjs_10TestModule_User_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<User>.fromOpaque(pointer).release()
     #else
@@ -137,9 +137,9 @@ fileprivate func _bjs_User_wrap_extern(_ pointer: UnsafeMutableRawPointer) -> In
     return _bjs_User_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Player_getTag")
-@_cdecl("bjs_Player_getTag")
-public func _bjs_Player_getTag(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Player_getTag")
+@_cdecl("bjs_10TestModule_Player_getTag")
+public func _bjs_10TestModule_Player_getTag(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Player.bridgeJSLiftParameter(_self)
     let ret = _self.getTag()
@@ -149,9 +149,9 @@ public func _bjs_Player_getTag(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Player_deinit")
-@_cdecl("bjs_Player_deinit")
-public func _bjs_Player_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Player_deinit")
+@_cdecl("bjs_10TestModule_Player_deinit")
+public func _bjs_10TestModule_Player_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Player>.fromOpaque(pointer).release()
     #else

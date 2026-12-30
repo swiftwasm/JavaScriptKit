@@ -26,7 +26,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_takeEntry",
+        "abiName" : "bjs_10TestModule_takeEntry",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -51,7 +51,7 @@
         }
       },
       {
-        "abiName" : "bjs_takeCatalogEntry",
+        "abiName" : "bjs_10TestModule_takeCatalogEntry",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -82,7 +82,7 @@
     "structs" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Catalog_Entry_init",
+          "abiName" : "bjs_10TestModule_Catalog_Entry_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -111,6 +111,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "title",
             "namespace" : [
               "Catalog"
@@ -126,7 +127,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Entry_init",
+          "abiName" : "bjs_10TestModule_Entry_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -155,6 +156,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "identifier",
             "type" : {
               "integer" : {

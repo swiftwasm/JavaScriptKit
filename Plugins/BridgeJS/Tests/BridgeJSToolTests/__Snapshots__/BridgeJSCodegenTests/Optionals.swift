@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_roundTripOptionalClass")
-@_cdecl("bjs_roundTripOptionalClass")
-public func _bjs_roundTripOptionalClass(_ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalClass")
+@_cdecl("bjs_10TestModule_roundTripOptionalClass")
+public func _bjs_10TestModule_roundTripOptionalClass(_ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Optional<Greeter>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripOptionalClass(value: value)
@@ -10,9 +10,9 @@ public func _bjs_roundTripOptionalClass(_ valueIsSome: Int32, _ valueValue: Unsa
     #endif
 }
 
-@_expose(wasm, "bjs_testOptionalPropertyRoundtrip")
-@_cdecl("bjs_testOptionalPropertyRoundtrip")
-public func _bjs_testOptionalPropertyRoundtrip(_ holderIsSome: Int32, _ holderValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_testOptionalPropertyRoundtrip")
+@_cdecl("bjs_10TestModule_testOptionalPropertyRoundtrip")
+public func _bjs_10TestModule_testOptionalPropertyRoundtrip(_ holderIsSome: Int32, _ holderValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let holder = Optional<OptionalPropertyHolder>.bridgeJSLiftParameter(holderIsSome, holderValue)
     let ret = testOptionalPropertyRoundtrip(_: holder)
@@ -22,9 +22,9 @@ public func _bjs_testOptionalPropertyRoundtrip(_ holderIsSome: Int32, _ holderVa
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripExportedOptionalJSObject")
-@_cdecl("bjs_roundTripExportedOptionalJSObject")
-public func _bjs_roundTripExportedOptionalJSObject(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripExportedOptionalJSObject")
+@_cdecl("bjs_10TestModule_roundTripExportedOptionalJSObject")
+public func _bjs_10TestModule_roundTripExportedOptionalJSObject(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<JSObject>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripExportedOptionalJSObject(value: value)
@@ -34,9 +34,9 @@ public func _bjs_roundTripExportedOptionalJSObject(_ valueIsSome: Int32, _ value
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripExportedOptionalJSClass")
-@_cdecl("bjs_roundTripExportedOptionalJSClass")
-public func _bjs_roundTripExportedOptionalJSClass(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripExportedOptionalJSClass")
+@_cdecl("bjs_10TestModule_roundTripExportedOptionalJSClass")
+public func _bjs_10TestModule_roundTripExportedOptionalJSClass(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<WithOptionalJSClass>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripExportedOptionalJSClass(value: value)
@@ -46,9 +46,9 @@ public func _bjs_roundTripExportedOptionalJSClass(_ valueIsSome: Int32, _ valueV
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripString")
-@_cdecl("bjs_roundTripString")
-public func _bjs_roundTripString(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripString")
+@_cdecl("bjs_10TestModule_roundTripString")
+public func _bjs_10TestModule_roundTripString(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = Optional<String>.bridgeJSLiftParameter(nameIsSome, nameBytes, nameLength)
     let ret = roundTripString(name: name)
@@ -58,9 +58,9 @@ public func _bjs_roundTripString(_ nameIsSome: Int32, _ nameBytes: Int32, _ name
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripInt")
-@_cdecl("bjs_roundTripInt")
-public func _bjs_roundTripInt(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripInt")
+@_cdecl("bjs_10TestModule_roundTripInt")
+public func _bjs_10TestModule_roundTripInt(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<Int>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripInt(value: value)
@@ -70,9 +70,9 @@ public func _bjs_roundTripInt(_ valueIsSome: Int32, _ valueValue: Int32) -> Void
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripInt8")
-@_cdecl("bjs_roundTripInt8")
-public func _bjs_roundTripInt8(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripInt8")
+@_cdecl("bjs_10TestModule_roundTripInt8")
+public func _bjs_10TestModule_roundTripInt8(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<Int8>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripInt8(value: value)
@@ -82,9 +82,9 @@ public func _bjs_roundTripInt8(_ valueIsSome: Int32, _ valueValue: Int32) -> Voi
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUInt8")
-@_cdecl("bjs_roundTripUInt8")
-public func _bjs_roundTripUInt8(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripUInt8")
+@_cdecl("bjs_10TestModule_roundTripUInt8")
+public func _bjs_10TestModule_roundTripUInt8(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<UInt8>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripUInt8(value: value)
@@ -94,9 +94,9 @@ public func _bjs_roundTripUInt8(_ valueIsSome: Int32, _ valueValue: Int32) -> Vo
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripInt16")
-@_cdecl("bjs_roundTripInt16")
-public func _bjs_roundTripInt16(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripInt16")
+@_cdecl("bjs_10TestModule_roundTripInt16")
+public func _bjs_10TestModule_roundTripInt16(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<Int16>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripInt16(value: value)
@@ -106,9 +106,9 @@ public func _bjs_roundTripInt16(_ valueIsSome: Int32, _ valueValue: Int32) -> Vo
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUInt16")
-@_cdecl("bjs_roundTripUInt16")
-public func _bjs_roundTripUInt16(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripUInt16")
+@_cdecl("bjs_10TestModule_roundTripUInt16")
+public func _bjs_10TestModule_roundTripUInt16(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<UInt16>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripUInt16(value: value)
@@ -118,9 +118,9 @@ public func _bjs_roundTripUInt16(_ valueIsSome: Int32, _ valueValue: Int32) -> V
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripInt32")
-@_cdecl("bjs_roundTripInt32")
-public func _bjs_roundTripInt32(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripInt32")
+@_cdecl("bjs_10TestModule_roundTripInt32")
+public func _bjs_10TestModule_roundTripInt32(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<Int32>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripInt32(value: value)
@@ -130,9 +130,9 @@ public func _bjs_roundTripInt32(_ valueIsSome: Int32, _ valueValue: Int32) -> Vo
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUInt32")
-@_cdecl("bjs_roundTripUInt32")
-public func _bjs_roundTripUInt32(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripUInt32")
+@_cdecl("bjs_10TestModule_roundTripUInt32")
+public func _bjs_10TestModule_roundTripUInt32(_ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<UInt32>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripUInt32(value: value)
@@ -142,9 +142,9 @@ public func _bjs_roundTripUInt32(_ valueIsSome: Int32, _ valueValue: Int32) -> V
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripBool")
-@_cdecl("bjs_roundTripBool")
-public func _bjs_roundTripBool(_ flagIsSome: Int32, _ flagValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripBool")
+@_cdecl("bjs_10TestModule_roundTripBool")
+public func _bjs_10TestModule_roundTripBool(_ flagIsSome: Int32, _ flagValue: Int32) -> Void {
     #if arch(wasm32)
     let flag = Optional<Bool>.bridgeJSLiftParameter(flagIsSome, flagValue)
     let ret = roundTripBool(flag: flag)
@@ -154,9 +154,9 @@ public func _bjs_roundTripBool(_ flagIsSome: Int32, _ flagValue: Int32) -> Void 
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripFloat")
-@_cdecl("bjs_roundTripFloat")
-public func _bjs_roundTripFloat(_ numberIsSome: Int32, _ numberValue: Float32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripFloat")
+@_cdecl("bjs_10TestModule_roundTripFloat")
+public func _bjs_10TestModule_roundTripFloat(_ numberIsSome: Int32, _ numberValue: Float32) -> Void {
     #if arch(wasm32)
     let number = Optional<Float>.bridgeJSLiftParameter(numberIsSome, numberValue)
     let ret = roundTripFloat(number: number)
@@ -166,9 +166,9 @@ public func _bjs_roundTripFloat(_ numberIsSome: Int32, _ numberValue: Float32) -
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripDouble")
-@_cdecl("bjs_roundTripDouble")
-public func _bjs_roundTripDouble(_ precisionIsSome: Int32, _ precisionValue: Float64) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripDouble")
+@_cdecl("bjs_10TestModule_roundTripDouble")
+public func _bjs_10TestModule_roundTripDouble(_ precisionIsSome: Int32, _ precisionValue: Float64) -> Void {
     #if arch(wasm32)
     let precision = Optional<Double>.bridgeJSLiftParameter(precisionIsSome, precisionValue)
     let ret = roundTripDouble(precision: precision)
@@ -178,9 +178,9 @@ public func _bjs_roundTripDouble(_ precisionIsSome: Int32, _ precisionValue: Flo
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripSyntax")
-@_cdecl("bjs_roundTripSyntax")
-public func _bjs_roundTripSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripSyntax")
+@_cdecl("bjs_10TestModule_roundTripSyntax")
+public func _bjs_10TestModule_roundTripSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = Optional<String>.bridgeJSLiftParameter(nameIsSome, nameBytes, nameLength)
     let ret = roundTripSyntax(name: name)
@@ -190,9 +190,9 @@ public func _bjs_roundTripSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _ name
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripMixSyntax")
-@_cdecl("bjs_roundTripMixSyntax")
-public func _bjs_roundTripMixSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripMixSyntax")
+@_cdecl("bjs_10TestModule_roundTripMixSyntax")
+public func _bjs_10TestModule_roundTripMixSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = Optional<String>.bridgeJSLiftParameter(nameIsSome, nameBytes, nameLength)
     let ret = roundTripMixSyntax(name: name)
@@ -202,9 +202,9 @@ public func _bjs_roundTripMixSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _ n
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripSwiftSyntax")
-@_cdecl("bjs_roundTripSwiftSyntax")
-public func _bjs_roundTripSwiftSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripSwiftSyntax")
+@_cdecl("bjs_10TestModule_roundTripSwiftSyntax")
+public func _bjs_10TestModule_roundTripSwiftSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = Optional<String>.bridgeJSLiftParameter(nameIsSome, nameBytes, nameLength)
     let ret = roundTripSwiftSyntax(name: name)
@@ -214,9 +214,9 @@ public func _bjs_roundTripSwiftSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripMixedSwiftSyntax")
-@_cdecl("bjs_roundTripMixedSwiftSyntax")
-public func _bjs_roundTripMixedSwiftSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripMixedSwiftSyntax")
+@_cdecl("bjs_10TestModule_roundTripMixedSwiftSyntax")
+public func _bjs_10TestModule_roundTripMixedSwiftSyntax(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = Optional<String>.bridgeJSLiftParameter(nameIsSome, nameBytes, nameLength)
     let ret = roundTripMixedSwiftSyntax(name: name)
@@ -226,9 +226,9 @@ public func _bjs_roundTripMixedSwiftSyntax(_ nameIsSome: Int32, _ nameBytes: Int
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripWithSpaces")
-@_cdecl("bjs_roundTripWithSpaces")
-public func _bjs_roundTripWithSpaces(_ valueIsSome: Int32, _ valueValue: Float64) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripWithSpaces")
+@_cdecl("bjs_10TestModule_roundTripWithSpaces")
+public func _bjs_10TestModule_roundTripWithSpaces(_ valueIsSome: Int32, _ valueValue: Float64) -> Void {
     #if arch(wasm32)
     let value = Optional<Double>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let ret = roundTripWithSpaces(value: value)
@@ -238,9 +238,9 @@ public func _bjs_roundTripWithSpaces(_ valueIsSome: Int32, _ valueValue: Float64
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripAlias")
-@_cdecl("bjs_roundTripAlias")
-public func _bjs_roundTripAlias(_ ageIsSome: Int32, _ ageValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripAlias")
+@_cdecl("bjs_10TestModule_roundTripAlias")
+public func _bjs_10TestModule_roundTripAlias(_ ageIsSome: Int32, _ ageValue: Int32) -> Void {
     #if arch(wasm32)
     let age = Optional<Int>.bridgeJSLiftParameter(ageIsSome, ageValue)
     let ret = roundTripAlias(age: age)
@@ -250,9 +250,9 @@ public func _bjs_roundTripAlias(_ ageIsSome: Int32, _ ageValue: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalAlias")
-@_cdecl("bjs_roundTripOptionalAlias")
-public func _bjs_roundTripOptionalAlias(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalAlias")
+@_cdecl("bjs_10TestModule_roundTripOptionalAlias")
+public func _bjs_10TestModule_roundTripOptionalAlias(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = Optional<String>.bridgeJSLiftParameter(nameIsSome, nameBytes, nameLength)
     let ret = roundTripOptionalAlias(name: name)
@@ -262,9 +262,9 @@ public func _bjs_roundTripOptionalAlias(_ nameIsSome: Int32, _ nameBytes: Int32,
     #endif
 }
 
-@_expose(wasm, "bjs_testMixedOptionals")
-@_cdecl("bjs_testMixedOptionals")
-public func _bjs_testMixedOptionals(_ firstNameIsSome: Int32, _ firstNameBytes: Int32, _ firstNameLength: Int32, _ lastNameIsSome: Int32, _ lastNameBytes: Int32, _ lastNameLength: Int32, _ ageIsSome: Int32, _ ageValue: Int32, _ active: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_testMixedOptionals")
+@_cdecl("bjs_10TestModule_testMixedOptionals")
+public func _bjs_10TestModule_testMixedOptionals(_ firstNameIsSome: Int32, _ firstNameBytes: Int32, _ firstNameLength: Int32, _ lastNameIsSome: Int32, _ lastNameBytes: Int32, _ lastNameLength: Int32, _ ageIsSome: Int32, _ ageValue: Int32, _ active: Int32) -> Void {
     #if arch(wasm32)
     let active = Bool.bridgeJSLiftParameter(active)
     let age = Optional<Int>.bridgeJSLiftParameter(ageIsSome, ageValue)
@@ -277,9 +277,9 @@ public func _bjs_testMixedOptionals(_ firstNameIsSome: Int32, _ firstNameBytes: 
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_init")
-@_cdecl("bjs_Greeter_init")
-public func _bjs_Greeter_init(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Greeter_init")
+@_cdecl("bjs_10TestModule_Greeter_init")
+public func _bjs_10TestModule_Greeter_init(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = Optional<String>.bridgeJSLiftParameter(nameIsSome, nameBytes, nameLength)
     let ret = Greeter(name: name)
@@ -289,9 +289,9 @@ public func _bjs_Greeter_init(_ nameIsSome: Int32, _ nameBytes: Int32, _ nameLen
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greet")
-@_cdecl("bjs_Greeter_greet")
-public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_greet")
+@_cdecl("bjs_10TestModule_Greeter_greet")
+public func _bjs_10TestModule_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greet()
@@ -301,9 +301,9 @@ public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_changeName")
-@_cdecl("bjs_Greeter_changeName")
-public func _bjs_Greeter_changeName(_ _self: UnsafeMutableRawPointer, _ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_changeName")
+@_cdecl("bjs_10TestModule_Greeter_changeName")
+public func _bjs_10TestModule_Greeter_changeName(_ _self: UnsafeMutableRawPointer, _ nameIsSome: Int32, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = Optional<String>.bridgeJSLiftParameter(nameIsSome, nameBytes, nameLength)
     let _self = Greeter.bridgeJSLiftParameter(_self)
@@ -313,9 +313,9 @@ public func _bjs_Greeter_changeName(_ _self: UnsafeMutableRawPointer, _ nameIsSo
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_name_get")
-@_cdecl("bjs_Greeter_name_get")
-public func _bjs_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_name_get")
+@_cdecl("bjs_10TestModule_Greeter_name_get")
+public func _bjs_10TestModule_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -325,9 +325,9 @@ public func _bjs_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_name_set")
-@_cdecl("bjs_Greeter_name_set")
-public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_name_set")
+@_cdecl("bjs_10TestModule_Greeter_name_set")
+public func _bjs_10TestModule_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<String>.bridgeJSLiftParameter(valueIsSome, valueBytes, valueLength)
     let _self = Greeter.bridgeJSLiftParameter(_self)
@@ -337,9 +337,9 @@ public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueIsSom
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_deinit")
-@_cdecl("bjs_Greeter_deinit")
-public func _bjs_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_deinit")
+@_cdecl("bjs_10TestModule_Greeter_deinit")
+public func _bjs_10TestModule_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Greeter>.fromOpaque(pointer).release()
     #else
@@ -368,9 +368,9 @@ fileprivate func _bjs_Greeter_wrap_extern(_ pointer: UnsafeMutableRawPointer) ->
     return _bjs_Greeter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_init")
-@_cdecl("bjs_OptionalPropertyHolder_init")
-public func _bjs_OptionalPropertyHolder_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_OptionalPropertyHolder_init")
+@_cdecl("bjs_10TestModule_OptionalPropertyHolder_init")
+public func _bjs_10TestModule_OptionalPropertyHolder_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = OptionalPropertyHolder()
     return ret.bridgeJSLowerReturn()
@@ -379,9 +379,9 @@ public func _bjs_OptionalPropertyHolder_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalName_get")
-@_cdecl("bjs_OptionalPropertyHolder_optionalName_get")
-public func _bjs_OptionalPropertyHolder_optionalName_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_OptionalPropertyHolder_optionalName_get")
+@_cdecl("bjs_10TestModule_OptionalPropertyHolder_optionalName_get")
+public func _bjs_10TestModule_OptionalPropertyHolder_optionalName_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.optionalName
@@ -391,9 +391,9 @@ public func _bjs_OptionalPropertyHolder_optionalName_get(_ _self: UnsafeMutableR
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalName_set")
-@_cdecl("bjs_OptionalPropertyHolder_optionalName_set")
-public func _bjs_OptionalPropertyHolder_optionalName_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_OptionalPropertyHolder_optionalName_set")
+@_cdecl("bjs_10TestModule_OptionalPropertyHolder_optionalName_set")
+public func _bjs_10TestModule_OptionalPropertyHolder_optionalName_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<String>.bridgeJSLiftParameter(valueIsSome, valueBytes, valueLength)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
@@ -403,9 +403,9 @@ public func _bjs_OptionalPropertyHolder_optionalName_set(_ _self: UnsafeMutableR
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalAge_get")
-@_cdecl("bjs_OptionalPropertyHolder_optionalAge_get")
-public func _bjs_OptionalPropertyHolder_optionalAge_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_OptionalPropertyHolder_optionalAge_get")
+@_cdecl("bjs_10TestModule_OptionalPropertyHolder_optionalAge_get")
+public func _bjs_10TestModule_OptionalPropertyHolder_optionalAge_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.optionalAge
@@ -415,9 +415,9 @@ public func _bjs_OptionalPropertyHolder_optionalAge_get(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalAge_set")
-@_cdecl("bjs_OptionalPropertyHolder_optionalAge_set")
-public func _bjs_OptionalPropertyHolder_optionalAge_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_OptionalPropertyHolder_optionalAge_set")
+@_cdecl("bjs_10TestModule_OptionalPropertyHolder_optionalAge_set")
+public func _bjs_10TestModule_OptionalPropertyHolder_optionalAge_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<Int>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
@@ -427,9 +427,9 @@ public func _bjs_OptionalPropertyHolder_optionalAge_set(_ _self: UnsafeMutableRa
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalGreeter_get")
-@_cdecl("bjs_OptionalPropertyHolder_optionalGreeter_get")
-public func _bjs_OptionalPropertyHolder_optionalGreeter_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_OptionalPropertyHolder_optionalGreeter_get")
+@_cdecl("bjs_10TestModule_OptionalPropertyHolder_optionalGreeter_get")
+public func _bjs_10TestModule_OptionalPropertyHolder_optionalGreeter_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
     let ret = _self.optionalGreeter
@@ -439,9 +439,9 @@ public func _bjs_OptionalPropertyHolder_optionalGreeter_get(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_optionalGreeter_set")
-@_cdecl("bjs_OptionalPropertyHolder_optionalGreeter_set")
-public func _bjs_OptionalPropertyHolder_optionalGreeter_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_OptionalPropertyHolder_optionalGreeter_set")
+@_cdecl("bjs_10TestModule_OptionalPropertyHolder_optionalGreeter_set")
+public func _bjs_10TestModule_OptionalPropertyHolder_optionalGreeter_set(_ _self: UnsafeMutableRawPointer, _ valueIsSome: Int32, _ valueValue: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let value = Optional<Greeter>.bridgeJSLiftParameter(valueIsSome, valueValue)
     let _self = OptionalPropertyHolder.bridgeJSLiftParameter(_self)
@@ -451,9 +451,9 @@ public func _bjs_OptionalPropertyHolder_optionalGreeter_set(_ _self: UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_OptionalPropertyHolder_deinit")
-@_cdecl("bjs_OptionalPropertyHolder_deinit")
-public func _bjs_OptionalPropertyHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_OptionalPropertyHolder_deinit")
+@_cdecl("bjs_10TestModule_OptionalPropertyHolder_deinit")
+public func _bjs_10TestModule_OptionalPropertyHolder_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<OptionalPropertyHolder>.fromOpaque(pointer).release()
     #else
