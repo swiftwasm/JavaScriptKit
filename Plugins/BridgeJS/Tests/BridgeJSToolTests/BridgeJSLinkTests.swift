@@ -14,7 +14,28 @@ import Testing
         function: String = #function,
         sourceLocation: Testing.SourceLocation = #_sourceLocation
     ) throws {
-        let output = try bridgeJSLink.link()
+        // The intrinsics are the same for every input, so `snapshotIntrinsics` covers them once. What the
+        // rest of the glue needs from them is still printed.
+        let intrinsics = try assignedImports(BridgeJSLink().link().outputJs)
+        let usedImports = try assignedImports(bridgeJSLink.link().outputJs).reduce(into: [:]) { result, entry in
+            result[entry.key] = entry.value.subtracting(intrinsics[entry.key, default: []])
+        }
+        try assertSnapshots(
+            of: bridgeJSLink.link(usedImports: usedImports),
+            name: name,
+            filePath: filePath,
+            function: function,
+            sourceLocation: sourceLocation
+        )
+    }
+
+    private func assertSnapshots(
+        of output: (outputJs: String, outputDts: String),
+        name: String?,
+        filePath: String = #filePath,
+        function: String = #function,
+        sourceLocation: Testing.SourceLocation = #_sourceLocation
+    ) throws {
         try assertSnapshot(
             name: name,
             filePath: filePath,
@@ -52,6 +73,12 @@ import Testing
         let fileManager = FileManager.default
         let inputs = try! fileManager.contentsOfDirectory(atPath: Self.inputsDirectory.path)
         return inputs.filter { $0.hasSuffix(`extension`) }
+    }
+
+    /// The glue for the imports that JavaScriptKit itself declares, which PackageToJS trims to those an app uses.
+    @Test
+    func snapshotIntrinsics() throws {
+        try assertSnapshots(of: BridgeJSLink().link(), name: "Intrinsics")
     }
 
     @Test(arguments: collectInputs(extension: ".swift"))

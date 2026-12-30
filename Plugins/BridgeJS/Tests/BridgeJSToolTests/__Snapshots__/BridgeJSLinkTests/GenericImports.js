@@ -29,14 +29,6 @@ export async function createInstantiator(options, swift) {
     const immortalStrings = new Map();
     const textDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
     const textEncoder = new TextEncoder("utf-8");
-    let tmpRetString;
-    let tmpRetBytes;
-    let tmpRetException;
-    let tmpRetOptionalBool;
-    let tmpRetOptionalInt;
-    let tmpRetOptionalFloat;
-    let tmpRetOptionalDouble;
-    let tmpRetOptionalHeapObject;
     let strStack = [];
     let i32Stack = [];
     let i64Stack = [];
@@ -515,103 +507,12 @@ export async function createInstantiator(options, swift) {
             bjs = {};
             importObject["bjs"] = bjs;
             const imports = options.getImports(importsContext);
-            bjs["swift_js_return_string"] = function(word0, word1, word2) {
-                tmpRetString = decodeString(word0, word1, word2);
-            }
-            bjs["swift_js_init_memory"] = function(sourceId, bytesPtr) {
-                const source = swift.memory.getObject(sourceId);
-                swift.memory.release(sourceId);
-                const bytes = new Uint8Array(memory.buffer, bytesPtr >>> 0);
-                bytes.set(source);
-            }
-            bjs["swift_js_make_js_string"] = function(word0, word1, word2) {
-                return swift.memory.retain(decodeString(word0, word1, word2));
-            }
-            bjs["swift_js_init_memory_with_result"] = function(ptr, len) {
-                const target = new Uint8Array(memory.buffer, ptr >>> 0, len >>> 0);
-                target.set(tmpRetBytes);
-                tmpRetBytes = undefined;
-            }
-            bjs["swift_js_throw"] = function(id) {
-                tmpRetException = swift.memory.retainByRef(id);
-            }
-            bjs["swift_js_retain"] = function(id) {
-                return swift.memory.retainByRef(id);
-            }
-            bjs["swift_js_release"] = function(id) {
-                swift.memory.release(id);
-            }
-            bjs["swift_js_push_i32"] = function(v) {
-                i32Stack.push(v | 0);
-            }
-            bjs["swift_js_push_f32"] = function(v) {
-                f32Stack.push(Math.fround(v));
-            }
-            bjs["swift_js_push_f64"] = function(v) {
-                f64Stack.push(v);
-            }
-            bjs["swift_js_push_string"] = function(word0, word1, word2) {
-                const value = decodeString(word0, word1, word2);
-                strStack.push(value);
-            }
-            bjs["swift_js_pop_i32"] = function() {
-                return i32Stack.pop();
-            }
-            bjs["swift_js_pop_f32"] = function() {
-                return f32Stack.pop();
-            }
-            bjs["swift_js_pop_f64"] = function() {
-                return f64Stack.pop();
-            }
-            bjs["swift_js_push_pointer"] = function(pointer) {
-                ptrStack.push(pointer);
-            }
-            bjs["swift_js_pop_pointer"] = function() {
-                return ptrStack.pop();
-            }
-            bjs["swift_js_push_i64"] = function(v) {
-                i64Stack.push(v);
-            }
-            bjs["swift_js_pop_i64"] = function() {
-                return i64Stack.pop();
-            }
-            const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
-            bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
-                const Ctor = taCtors[kind];
-                const byteLen = count * Ctor.BYTES_PER_ELEMENT;
-                const start = ptr >>> 0;
-                const copy = memory.buffer.slice(start, start + byteLen);
-                taStack.push(Array.from(new Ctor(copy)));
-            }
             bjs["swift_js_struct_lower_GenericPoint"] = function(objectId) {
                 structHelpers.M10TestModuleT12GenericPoint.lower(swift.memory.getObject(objectId));
             }
             bjs["swift_js_struct_lift_GenericPoint"] = function() {
                 const value = structHelpers.M10TestModuleT12GenericPoint.lift();
                 return swift.memory.retain(value);
-            }
-            bjs["bjs_core_register_type_handles"] = function(base, count) {
-                const codecs = [
-                    __bjs_primitiveCodecs.Bool,
-                    __bjs_primitiveCodecs.Int,
-                    __bjs_primitiveCodecs.Int8,
-                    __bjs_primitiveCodecs.UInt8,
-                    __bjs_primitiveCodecs.Int16,
-                    __bjs_primitiveCodecs.UInt16,
-                    __bjs_primitiveCodecs.Int32,
-                    __bjs_primitiveCodecs.UInt32,
-                    __bjs_primitiveCodecs.UInt,
-                    __bjs_primitiveCodecs.Int64,
-                    __bjs_primitiveCodecs.UInt64,
-                    __bjs_primitiveCodecs.Float,
-                    __bjs_primitiveCodecs.Double,
-                    __bjs_primitiveCodecs.String,
-                    __bjs_primitiveCodecs.JSValue,
-                ];
-                const typeIds = new Int32Array(memory.buffer, base >>> 0, count >>> 0);
-                for (let i = 0; i < count; i++) {
-                    __bjs_codecByTypeId.set(typeIds[i], codecs[i]);
-                }
             }
             bjs["bjs_TestModule_register_type_handles"] = function(base, count) {
                 const codecs = [
@@ -628,103 +529,6 @@ export async function createInstantiator(options, swift) {
                     __bjs_codecByTypeId.set(typeIds[i], codecs[i]);
                 }
             }
-            const __bjs_promiseSettlers = Symbol("JavaScriptKit.promiseSettlers");
-            bjs["swift_js_make_promise"] = function() {
-                let resolve, reject;
-                const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
-                promise[__bjs_promiseSettlers] = { resolve, reject };
-                return swift.memory.retain(promise);
-            }
-            bjs["swift_js_return_optional_bool"] = function(isSome, value) {
-                if (isSome === 0) {
-                    tmpRetOptionalBool = null;
-                } else {
-                    tmpRetOptionalBool = value !== 0;
-                }
-            }
-            bjs["swift_js_return_optional_int"] = function(isSome, value) {
-                if (isSome === 0) {
-                    tmpRetOptionalInt = null;
-                } else {
-                    tmpRetOptionalInt = value | 0;
-                }
-            }
-            bjs["swift_js_return_optional_float"] = function(isSome, value) {
-                if (isSome === 0) {
-                    tmpRetOptionalFloat = null;
-                } else {
-                    tmpRetOptionalFloat = Math.fround(value);
-                }
-            }
-            bjs["swift_js_return_optional_double"] = function(isSome, value) {
-                if (isSome === 0) {
-                    tmpRetOptionalDouble = null;
-                } else {
-                    tmpRetOptionalDouble = value;
-                }
-            }
-            bjs["swift_js_return_optional_string"] = function(isSome, word0, word1, word2) {
-                if (isSome === 0) {
-                    tmpRetString = null;
-                } else {
-                    tmpRetString = decodeString(word0, word1, word2);
-                }
-            }
-            bjs["swift_js_return_optional_object"] = function(isSome, objectId) {
-                if (isSome === 0) {
-                    tmpRetString = null;
-                } else {
-                    tmpRetString = swift.memory.getObject(objectId);
-                }
-            }
-            bjs["swift_js_return_optional_heap_object"] = function(isSome, pointer) {
-                if (isSome === 0) {
-                    tmpRetOptionalHeapObject = null;
-                } else {
-                    tmpRetOptionalHeapObject = pointer;
-                }
-            }
-            bjs["swift_js_get_optional_int_presence"] = function() {
-                return tmpRetOptionalInt != null ? 1 : 0;
-            }
-            bjs["swift_js_get_optional_int_value"] = function() {
-                const value = tmpRetOptionalInt;
-                tmpRetOptionalInt = undefined;
-                return value;
-            }
-            bjs["swift_js_get_optional_string"] = function() {
-                const str = tmpRetString;
-                tmpRetString = undefined;
-                if (str == null) {
-                    return -1;
-                } else {
-                    const bytes = textEncoder.encode(str);
-                    tmpRetBytes = bytes;
-                    return bytes.length;
-                }
-            }
-            bjs["swift_js_get_optional_float_presence"] = function() {
-                return tmpRetOptionalFloat != null ? 1 : 0;
-            }
-            bjs["swift_js_get_optional_float_value"] = function() {
-                const value = tmpRetOptionalFloat;
-                tmpRetOptionalFloat = undefined;
-                return value;
-            }
-            bjs["swift_js_get_optional_double_presence"] = function() {
-                return tmpRetOptionalDouble != null ? 1 : 0;
-            }
-            bjs["swift_js_get_optional_double_value"] = function() {
-                const value = tmpRetOptionalDouble;
-                tmpRetOptionalDouble = undefined;
-                return value;
-            }
-            bjs["swift_js_get_optional_heap_object_pointer"] = function() {
-                const pointer = tmpRetOptionalHeapObject;
-                tmpRetOptionalHeapObject = undefined;
-                return pointer || 0;
-            }
-            bjs["swift_js_closure_unregister"] = function(funcRef) {}
             // Wrapper functions for module: TestModule
             if (!importObject["TestModule"]) {
                 importObject["TestModule"] = {};
