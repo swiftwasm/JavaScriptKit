@@ -8,6 +8,28 @@ import _CJavaScriptEventLoop
 
 #if compiler(>=5.5)
 
+/// FIFO for work without priorities. Each element moves between stacks at most
+/// once. The common single-wakeup path only touches the incoming stack.
+struct EventLoopFIFO<Element> {
+    private var incoming: [Element] = []
+    private var ready: [Element] = []
+
+    mutating func append(_ element: Element) {
+        incoming.append(element)
+    }
+
+    mutating func popFirst() -> Element? {
+        if ready.isEmpty {
+            if incoming.count <= 1 { return incoming.popLast() }
+            swap(&ready, &incoming)
+            ready.reverse()
+        }
+        return ready.popLast()
+    }
+}
+
+extension EventLoopFIFO: Sendable where Element: Sendable {}
+
 @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
 struct QueueState: Sendable {
     fileprivate var headJob: UnownedJob? = nil

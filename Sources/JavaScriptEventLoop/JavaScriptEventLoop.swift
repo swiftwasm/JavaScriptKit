@@ -60,10 +60,8 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     /// ```
     public var yieldInterval: Duration?
 
-    // Swift retains each callback until its own host microtask fires. Two stacks
-    // keep enqueue/dequeue amortized O(1) and release completed captures promptly.
-    private var incoming: [() -> Void] = []
-    private var ready: [() -> Void] = []
+    // Retain each callback until its own host microtask fires.
+    private var microtasks = EventLoopFIFO<() -> Void>()
 
     #if hasFeature(Embedded)
     /// Cached `performance.now` used by ``yieldInterval`` in Embedded Swift.
@@ -118,17 +116,14 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     }
 
     static func scheduleMicrotask(_ body: @escaping () -> Void) {
-        shared.incoming.append(body)
+        shared.microtasks.append(body)
         // One notification per callback preserves ordering with unrelated JS microtasks.
         core_enqueueMicrotask()
     }
 
     fileprivate func runMicrotask() {
-        if ready.isEmpty {
-            swap(&ready, &incoming)
-            ready.reverse()
-        }
-        let callback = ready.removeLast()
+        // End the mutable access before invoking a potentially reentrant callback.
+        let callback = microtasks.popFirst()!
         callback()
     }
 

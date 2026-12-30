@@ -1,4 +1,4 @@
-import JavaScriptEventLoop
+@testable import JavaScriptEventLoop
 import JavaScriptKit
 import XCTest
 
@@ -388,5 +388,21 @@ extension JavaScriptEventLoopTests {
             XCTAssertTrue(order.isEmpty)
         }
         XCTAssertEqual(order, [1, 2, 3, 4])
+    }
+}
+
+extension JavaScriptEventLoopTests {
+    func testFIFOKeepsEarlierWorkAheadOfNewArrivals() {
+        var queue = EventLoopFIFO<Int>()
+        XCTAssertNil(queue.popFirst())
+        queue.append(-1)
+        XCTAssertEqual(queue.popFirst(), -1)
+        for i in 0..<4_000 { queue.append(i) }
+        for i in 0..<4_000 {
+            XCTAssertEqual(queue.popFirst(), i)
+            queue.append(i + 4_000)
+        }
+        for i in 4_000..<8_000 { XCTAssertEqual(queue.popFirst(), i) }
+        XCTAssertNil(queue.popFirst())
     }
 }

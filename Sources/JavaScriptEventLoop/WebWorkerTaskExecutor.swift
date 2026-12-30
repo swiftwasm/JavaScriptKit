@@ -161,8 +161,7 @@ public final class WebWorkerTaskExecutor: TaskExecutor {
             case terminated = 3
         }
         let state: Atomic<State> = Atomic(.idle)
-        /// TODO: Rewrite it to use real queue :-)
-        let jobQueue: Mutex<[UnownedJob]> = Mutex([])
+        let jobQueue = Mutex(EventLoopFIFO<UnownedJob>())
         /// The TaskExecutor that spawned this worker.
         /// This variable must be set only once when the worker is started.
         nonisolated(unsafe) weak var parentTaskExecutor: WebWorkerTaskExecutor.Executor?
@@ -318,10 +317,7 @@ public final class WebWorkerTaskExecutor: TaskExecutor {
             while true {
                 // Pop a job from the queue.
                 let job = jobQueue.withLock { queue -> UnownedJob? in
-                    if let job = queue.first {
-                        queue.removeFirst()
-                        return job
-                    }
+                    if let job = queue.popFirst() { return job }
                     // No more jobs to run now.
                     let (exchanged, original) = state.compareExchange(
                         expected: .running,
