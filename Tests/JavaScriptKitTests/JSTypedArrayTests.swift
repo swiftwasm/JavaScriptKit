@@ -1,5 +1,6 @@
-import JavaScriptKit
+@_spi(JSObject_id) import JavaScriptKit
 import XCTest
+import _CJavaScriptKit
 
 final class JSTypedArrayTests: XCTestCase {
     func testEmptyArray() {
@@ -109,6 +110,31 @@ final class JSTypedArrayTests: XCTestCase {
             XCTAssertEqual(typedArray[i], Float32(i))
         }
     }
+
+    // Swift 6.3 synthesizes the `RawSpan` overload only with the experimental `SafeInteropWrappers` feature.
+    #if compiler(>=6.4)
+    func testCreateTypedArrayFromRawSpan() {
+        func create(_ bytes: RawSpan, count: Int) -> JSTypedArray<Int32> {
+            let constructor = JSTypedArray<Int32>.constructor!
+            let ref = withExtendedLifetime(constructor) {
+                swjs_create_typed_array(
+                    constructor.id,
+                    bytes,
+                    Int32(count),
+                    Int32(MemoryLayout<Int32>.stride)
+                )
+            }
+            return JSTypedArray(unsafelyWrapping: JSObject(id: ref))
+        }
+
+        let elements: [Int32] = [1, -2, .max, .min]
+        let array = create(elements.span.bytes, count: elements.count)
+        XCTAssertEqual(array.withUnsafeBytes { Array($0) }, elements)
+
+        let emptyBuffer = UnsafeRawBufferPointer(start: nil, count: 0)
+        XCTAssertEqual(create(emptyBuffer.bytes, count: 0).length, 0)
+    }
+    #endif
 
     func testTypedArrayWithByteOffset() {
         // A view over part of a larger `ArrayBuffer`: `byteOffset` is non-zero and
