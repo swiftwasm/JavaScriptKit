@@ -20,20 +20,19 @@ _ = document.body.appendChild(divElement)
 
 let clickMeElement = document.createElement("button")
 clickMeElement.innerText = "Click me"
-clickMeElement.onclick = JSValue.object(
+clickMeElement.onclick =
     JSClosure { _ in
         count += 1
         divElement.innerText = .string("Count \(count)")
         return .undefined
-    }
-)
+    }.jsValue
 _ = document.body.appendChild(clickMeElement)
 
 let encodeResultElement = document.createElement("pre")
 let textInputElement = document.createElement("input")
 textInputElement.type = "text"
 textInputElement.placeholder = "Enter text to encode to UTF-8"
-textInputElement.oninput = JSValue.object(
+textInputElement.oninput =
     JSClosure { _ in
         let textEncoder = JSObject.global.TextEncoder.object!.new()
         let encode = textEncoder.encode.object!
@@ -46,8 +45,7 @@ textInputElement.oninput = JSValue.object(
             }
         )
         return .undefined
-    }
-)
+    }.jsValue
 let encoderContainer = document.createElement("div")
 _ = encoderContainer.appendChild(textInputElement)
 _ = encoderContainer.appendChild(encodeResultElement)

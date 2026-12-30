@@ -33,10 +33,10 @@ _ = document.body.appendChild(div)
 // Handle events with Swift closures
 var button = document.createElement("button")
 button.innerText = "Click me"
-button.onclick = .object(JSClosure { _ in
+button.onclick = JSClosure { _ in
     JSObject.global.alert!("Button clicked!")
     return .undefined
-})
+}.jsValue
 _ = document.body.appendChild(button)
 ```
 

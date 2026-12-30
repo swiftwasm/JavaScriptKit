@@ -600,10 +600,10 @@ class SwiftRuntime {
             output = result;
         });
         const alreadyReleased = this.exports.swjs_call_host_function(host_func_id, argv, argc, callback_func_ref);
+        this.exports.swjs_cleanup_host_function_call(argv);
         if (alreadyReleased) {
             throw new Error(`The JSClosure has been already released by Swift side. The closure is created at ${file}:${line} @${host_func_id}`);
         }
-        this.exports.swjs_cleanup_host_function_call(argv);
         return output;
     }
     get wasmImports() {

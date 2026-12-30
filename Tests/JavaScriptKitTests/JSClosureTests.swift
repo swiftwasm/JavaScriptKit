@@ -58,7 +58,7 @@ class JSClosureTests: XCTestCase {
             return .number(1)
         }
 
-        setJSValue(this: prop_6Ref, name: "host_func_1", value: .object(hostFunc1))
+        setJSValue(this: prop_6Ref, name: "host_func_1", value: hostFunc1.jsValue)
 
         let call_host_1 = getJSValue(this: prop_6Ref, name: "call_host_1")
         let call_host_1Func = try! XCTUnwrap(call_host_1.function)
@@ -135,5 +135,47 @@ class JSClosureTests: XCTestCase {
         for i in 0..<numberOfSourceClosures {
             XCTAssertEqual(obj["c\(i)"].function!(), .number(Double(i)))
         }
+    }
+}
+
+extension JSClosureTests {
+    func testCopiesShareTheSameFunctionAndRegistration() {
+        let callback = JSClosure { $0[0] }
+        let copy = callback
+        XCTAssertTrue(copy.jsObject === callback.jsObject)
+        XCTAssertEqual(copy(7), .number(7))
+        XCTAssertEqual(callback.jsValue.object, copy.jsObject)
+        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+        copy.release()
+        callback.release()
+        #endif
+
+        let once = JSOneshotClosure { _ in .number(42) }
+        let alias = once
+        XCTAssertTrue(alias.jsObject === once.jsObject)
+        XCTAssertEqual(alias(), .number(42))
+        once.release()
+    }
+}
+
+extension JSClosureTests {
+    func testOneShotCannotReenterThroughACopy() {
+        let holder = JSObject()
+        var calls = 0
+        let callback = JSOneshotClosure { _ in
+            calls += 1
+            if calls == 1 {
+                do {
+                    _ = try holder.callback.object!.throws()
+                    XCTFail("A one-shot closure ran twice")
+                } catch {
+                    XCTAssertTrue(error is JSException)
+                }
+            }
+            return .undefined
+        }
+        holder.callback = callback.jsValue
+        callback()
+        XCTAssertEqual(calls, 1)
     }
 }

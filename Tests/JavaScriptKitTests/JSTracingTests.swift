@@ -93,7 +93,7 @@ final class JSTracingTests: XCTestCase {
         let globalObject1 = JSObject.global.globalObject1
         let prop6 = try XCTUnwrap(globalObject1.prop_6.object)
         let closure = JSClosure(file: "TracingTests.swift", line: 4242) { _ in .number(7) }
-        prop6.host_func_1 = .object(closure)
+        prop6.host_func_1 = closure.jsValue
 
         let callHost = try XCTUnwrap(prop6.call_host_1.function)
         XCTAssertEqual(callHost(), .number(7))

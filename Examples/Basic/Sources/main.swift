@@ -10,12 +10,11 @@ _ = document.body.appendChild(divElement)
 
 let buttonElement = document.createElement("button")
 buttonElement.innerText = "Alert demo"
-buttonElement.onclick = .object(
+buttonElement.onclick =
     JSClosure { _ in
         alert("Swift is running on browser!")
         return .undefined
-    }
-)
+    }.jsValue
 
 _ = document.body.appendChild(buttonElement)
 
@@ -32,7 +31,7 @@ struct Response: Decodable {
 
 let asyncButtonElement = document.createElement("button")
 asyncButtonElement.innerText = "Fetch UUID demo"
-asyncButtonElement.onclick = .object(
+asyncButtonElement.onclick =
     JSClosure { _ in
         Task {
             do {
@@ -46,7 +45,6 @@ asyncButtonElement.onclick = .object(
         }
 
         return .undefined
-    }
-)
+    }.jsValue
 
 _ = document.body.appendChild(asyncButtonElement)

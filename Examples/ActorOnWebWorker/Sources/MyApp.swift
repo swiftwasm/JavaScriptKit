@@ -144,21 +144,19 @@ final class App {
     }
 
     private func setupEventHandlers() {
-        indexButton.onclick = .object(
+        indexButton.onclick =
             JSClosure { [weak self] _ in
                 guard let self else { return .undefined }
                 self.performIndex()
                 return .undefined
-            }
-        )
+            }.jsValue
 
-        searchButton.onclick = .object(
+        searchButton.onclick =
             JSClosure { [weak self] _ in
                 guard let self else { return .undefined }
                 self.performSearch()
                 return .undefined
-            }
-        )
+            }.jsValue
     }
 
     private func performIndex() {

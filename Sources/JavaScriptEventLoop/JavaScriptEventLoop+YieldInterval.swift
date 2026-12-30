@@ -65,7 +65,7 @@ extension JavaScriptEventLoop {
                 pending.runAll()
                 return .undefined
             }
-            channel.port2.object!.onmessage = .object(receiver)
+            channel.port2.object!.onmessage = receiver.jsValue
             return { body in
                 pending.bodies.append(body)
                 // Keep `receiver` alive as long as the scheduler.

@@ -15,7 +15,7 @@ import _CJavaScriptKit
 /// The lifetime of this object is managed by the JavaScript and Swift runtime bridge library with
 /// reference counting system.
 @dynamicMemberLookup
-public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
+public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     internal static var constructor: JSObject { _constructor.wrappedValue }
     private static let _constructor = LazyThreadLocal(initialize: { JSObject.global.Object.object! })
 
@@ -52,7 +52,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     /// Creates a new object with the key-value pairs in the dictionary literal.
     ///
     /// - Parameter elements: A variadic list of key-value pairs where all keys are strings
-    public convenience required init(dictionaryLiteral elements: (String, JSValue)...) {
+    public convenience init(dictionaryLiteral elements: (String, JSValue)...) {
         self.init()
         for (key, value) in elements { self[key] = value }
     }
@@ -296,8 +296,8 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
         return swjs_value_strict_equals(lhs.id, rhs.id)
     }
 
-    public static func construct(from value: JSValue) -> Self? {
-        value.object as? Self
+    public static func construct(from value: JSValue) -> JSObject? {
+        value.object
     }
 
     public var jsValue: JSValue {

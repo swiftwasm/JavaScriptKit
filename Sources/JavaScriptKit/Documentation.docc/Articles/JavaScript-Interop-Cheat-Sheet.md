@@ -113,7 +113,7 @@ appendChild(this: document.body.object!, document.createElement!("div"))
 When JavaScript APIs require an options object, create one using ``JSObject``:
 
 ```swift
-public class JSObject: ExpressibleByDictionaryLiteral {
+public final class JSObject: ExpressibleByDictionaryLiteral {
     /// Creates an empty JavaScript object (equivalent to {} or new Object())
     public init()
     
@@ -264,7 +264,8 @@ let user = try JSValueDecoder().decode(User.self, from: jsValue)
 ## Pass Swift Closures back to JavaScript
 
 ```swift
-public class JSClosure: JSObject, JSClosureProtocol {
+public struct JSClosure: JSClosureProtocol {
+    public let jsObject: JSObject
     public init(_ body: @escaping (sending [JSValue]) -> JSValue)
     public static func async(
         priority: TaskPriority? = nil,
@@ -273,7 +274,8 @@ public class JSClosure: JSObject, JSClosureProtocol {
     public func release()
 }
 
-public class JSOneshotClosure: JSObject, JSClosureProtocol {
+public struct JSOneshotClosure: JSClosureProtocol {
+    public let jsObject: JSObject
     public init(_ body: @escaping (sending [JSValue]) -> JSValue)
     public static func async(
         priority: TaskPriority? = nil,
