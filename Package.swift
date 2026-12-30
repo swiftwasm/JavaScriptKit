@@ -59,7 +59,7 @@ let package = Package(
         .target(
             name: "JavaScriptKit",
             dependencies: ["_CJavaScriptKit", "BridgeJSMacros"],
-            exclude: ["Generated/JavaScript"] + (useLegacyResourceBundling ? [] : ["Runtime"]),
+            exclude: ["Generated/JavaScript", "JavaScript"] + (useLegacyResourceBundling ? [] : ["Runtime"]),
             resources: useLegacyResourceBundling ? [.copy("Runtime")] : [],
             cSettings: shouldBuildForEmbedded
                 ? [
@@ -97,14 +97,15 @@ let package = Package(
 
         .target(
             name: "JavaScriptBigIntSupport",
-            dependencies: ["_CJavaScriptBigIntSupport", "JavaScriptKit"],
-            swiftSettings: shouldBuildForEmbedded
-                ? [
-                    .enableExperimentalFeature("Embedded"),
-                    .unsafeFlags(["-Xfrontend", "-emit-empty-object-file"]),
-                ] : []
+            dependencies: ["JavaScriptKit"],
+            exclude: ["Generated/JavaScript", "JavaScript"],
+            swiftSettings: [.enableExperimentalFeature("Extern")]
+                + (shouldBuildForEmbedded
+                    ? [
+                        .enableExperimentalFeature("Embedded"),
+                        .unsafeFlags(["-Xfrontend", "-emit-empty-object-file"]),
+                    ] : [])
         ),
-        .target(name: "_CJavaScriptBigIntSupport", dependencies: ["_CJavaScriptKit"]),
         .testTarget(
             name: "JavaScriptBigIntSupportTests",
             dependencies: ["JavaScriptBigIntSupport", "JavaScriptKit"],

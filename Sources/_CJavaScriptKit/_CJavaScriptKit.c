@@ -23,43 +23,6 @@ int swjs_library_version(void) {
     return 710;
 }
 
-__attribute__((export_name("swjs_prepare_host_function_call")))
-void *swjs_prepare_host_function_call(const int argc) {
-    return malloc(argc * sizeof(RawJSValue));
-}
-
-__attribute__((export_name("swjs_cleanup_host_function_call")))
-void swjs_cleanup_host_function_call(void *argv_buffer) {
-    free(argv_buffer);
-}
-
-# if defined(__wasi__) && !defined(__EMBEDDED_SWIFT__)
-bool _call_host_function_impl(const JavaScriptHostFuncRef host_func_ref,
-                              const RawJSValue *argv, const int argc,
-                              const JavaScriptObjectRef callback_func);
-
-__attribute__((export_name("swjs_call_host_function")))
-bool swjs_call_host_function(const JavaScriptHostFuncRef host_func_ref,
-                             const RawJSValue *argv, const int argc,
-                             const JavaScriptObjectRef callback_func) {
-    return _call_host_function_impl(host_func_ref, argv, argc, callback_func);
-}
-
-void _free_host_function_impl(const JavaScriptHostFuncRef host_func_ref);
-
-__attribute__((export_name("swjs_free_host_function")))
-void swjs_free_host_function(const JavaScriptHostFuncRef host_func_ref) {
-    _free_host_function_impl(host_func_ref);
-}
-
-int _library_features(void);
-
-__attribute__((export_name("swjs_library_features")))
-int swjs_library_features(void) {
-    return _library_features();
-}
-# endif
-
 WASM_GLOBAL_DEFINE_STORAGE(_swift_js_exception, i32)
 WASM_EXPORT_NAME(_swift_js_exception, _swift_js_exception)
 #endif

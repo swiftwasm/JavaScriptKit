@@ -48,10 +48,16 @@ private func _swift_js_throw_extern(_ id: Int32) {
         return nil
     }
     _swift_js_exception_set(0)
-    return JSException(JSObject(id: UInt32(bitPattern: value)).jsValue)
+    return JSException(_bjs_thrownValue(value))
     #else
     _onlyAvailableOnWasm()
     #endif
+}
+
+/// Takes over the reference `id` to a thrown value, which can be of any type.
+@usableFromInline @inline(never)
+func _bjs_thrownValue(_ id: Int32) -> JSValue {
+    try! makeJSValue(JSObject(id: UInt32(bitPattern: id)))
 }
 
 /// Traps if a JavaScript function called through a non-throwing signature threw.
@@ -1046,43 +1052,123 @@ extension Optional where Wrapped: _JSUniqueBridgedClass & ~Copyable {
     }
 }
 
+/// How a `JSValue` is represented in memory and in Wasm parameters.
+///
+/// `JSValueKind` in `JSGlueGen.swift` and the `swift_js_{push,pop}_jsvalues` glue mirror it.
+struct _BridgeJSRawValue {
+    enum Kind: Int32 {
+        case boolean = 0
+        case string = 1
+        case number = 2
+        case object = 3
+        case null = 4
+        case undefined = 5
+        case symbol = 7
+        case bigInt = 8
+    }
+
+    var kind: Int32
+    /// The Boolean, or a reference to a string, object, symbol or BigInt.
+    var payload1: Int32
+    var payload2: Double
+
+    init(kind: Int32, payload1: Int32, payload2: Double) {
+        self.kind = kind
+        self.payload1 = payload1
+        self.payload2 = payload2
+    }
+
+    init(_ kind: Kind, _ payload1: Int32 = 0, _ payload2: Double = 0) {
+        self.init(kind: kind.rawValue, payload1: payload1, payload2: payload2)
+    }
+
+    init(_ kind: Kind, borrowing object: JSObject) {
+        self.init(kind, Int32(bitPattern: object.id))
+    }
+
+    /// The value, which takes over the reference.
+    func take() -> JSValue {
+        let reference = JavaScriptObjectRef(bitPattern: payload1)
+        switch Kind(rawValue: kind) {
+        case .boolean: return .boolean(payload1 != 0)
+        case .number: return .number(payload2)
+        case .null: return .null
+        case .undefined: return .undefined
+        case .string: return .string(JSString(jsRef: reference))
+        case .object: return .object(JSObject(id: reference))
+        case .symbol: return .symbol(JSSymbol(id: reference))
+        case .bigInt: return .bigInt(JSBigInt(id: reference))
+        case nil: fatalError("Invalid JSValue kind: \(kind)")
+        }
+    }
+}
+
 extension JSValue: _BridgedSwiftStackType {
     public typealias StackLiftResult = JSValue
 
-    @_transparent
-    private static func bridgeJSRetainPayloadIfNeeded(kind: Int32, payload1: Int32) -> Int32 {
-        guard let kindEnum = JavaScriptValueKind(rawValue: UInt32(kind)) else {
-            return payload1
+    /// The representation of this value, which must stay alive while the reference is used.
+    private var borrowed: _BridgeJSRawValue {
+        switch storage {
+        case .boolean(let value): return .init(.boolean, value ? 1 : 0)
+        case .number(let value): return .init(.number, 0, value)
+        case .null: return .init(.null)
+        case .undefined: return .init(.undefined)
+        case .string(let value): return .init(.string, borrowing: value.guts.jsObject)
+        case .object(let value): return .init(.object, borrowing: value)
+        case .symbol(let value): return .init(.symbol, borrowing: value.jsObject)
+        case .bigInt(let value): return .init(.bigInt, borrowing: value.jsObject)
         }
-        return kindEnum.ownsReference ? _swift_js_retain(payload1) : payload1
     }
 
     @_spi(BridgeJS) public static func bridgeJSStackPop() -> JSValue {
-        let payload2 = _swift_js_pop_f64()
-        let payload1 = _swift_js_pop_i32()
-        let kind = _swift_js_pop_i32()
-        return bridgeJSLiftParameter(kind, payload1, payload2)
+        // One call moves all three parts through memory. Popping them separately takes three.
+        var raw = _BridgeJSRawValue(.undefined)
+        withUnsafeMutablePointer(to: &raw) { _swift_js_pop_jsvalues($0, 1) }
+        return raw.take()
     }
 
-    @_spi(BridgeJS) public consuming func bridgeJSStackPush() -> Void {
-        // Retain inside `withRawJSValue` so `self` still owns the JS reference.
-        withRawJSValue { raw in
-            let kind = Int32(raw.kind.rawValue)
-            let payload1 = Int32(bitPattern: raw.payload1)
-            _swift_js_push_i32(kind)
-            _swift_js_push_i32(Self.bridgeJSRetainPayloadIfNeeded(kind: kind, payload1: payload1))
-            _swift_js_push_f64(raw.payload2)
+    @_spi(BridgeJS) public static func bridgeJSStackPopAsArray() -> [JSValue] {
+        let count = Int(_swift_js_pop_i32())
+        guard count > 0 else { return [] }
+        return withUnsafeTemporaryAllocation(of: _BridgeJSRawValue.self, capacity: count) { buffer in
+            let base = buffer.baseAddress.unsafelyUnwrapped
+            _swift_js_pop_jsvalues(base, Int32(count))
+            var values: [JSValue] = []
+            values.reserveCapacity(count)
+            for i in 0..<count {
+                values.append(base[i].take())
+            }
+            return values
+        }
+    }
+
+    @_spi(BridgeJS) public consuming func bridgeJSStackPush() {
+        withExtendedLifetime(self) { value in
+            let raw = value.borrowed
+            _swift_js_push_jsvalue(raw.kind, raw.payload1, raw.payload2)
+        }
+    }
+
+    @_spi(BridgeJS) public static func bridgeJSStackPushAsArray(_ value: consuming [JSValue]) {
+        guard !value.isEmpty else {
+            _swift_js_push_i32(0)
+            return
+        }
+        // JavaScript reads the values during the call, so the references are only lent.
+        withExtendedLifetime(value) { value in
+            withUnsafeTemporaryAllocation(of: _BridgeJSRawValue.self, capacity: value.count) { buffer in
+                let base = buffer.baseAddress.unsafelyUnwrapped
+                for i in 0..<value.count {
+                    base.advanced(by: i).initialize(to: value[i].borrowed)
+                }
+                _swift_js_push_jsvalues(base, Int32(value.count))
+            }
         }
     }
 
     @_spi(BridgeJS) public consuming func bridgeJSLowerParameter() -> (kind: Int32, payload1: Int32, payload2: Double) {
-        return withRawJSValue { raw in
-            (
-                kind: Int32(raw.kind.rawValue),
-                payload1: Int32(bitPattern: raw.payload1),
-                payload2: raw.payload2
-            )
-        }
+        let raw = borrowed
+        return (raw.kind, raw.payload1, raw.payload2)
     }
 
     /// Takes ownership of the payload reference that JavaScript retained when it lowered the value.
@@ -1091,19 +1177,20 @@ extension JSValue: _BridgedSwiftStackType {
         _ payload1: Int32,
         _ payload2: Double
     ) -> JSValue {
-        guard let kindEnum = JavaScriptValueKind(rawValue: UInt32(kind)) else {
-            fatalError("Invalid JSValue kind: \(kind)")
-        }
-        let rawValue = RawJSValue(
-            kind: kindEnum,
-            payload1: JavaScriptPayload1(UInt32(bitPattern: payload1)),
-            payload2: payload2
-        )
-        return rawValue.jsValue
+        _BridgeJSRawValue(kind: kind, payload1: payload1, payload2: payload2).take()
     }
 
     @_spi(BridgeJS) public static func bridgeJSLiftReturn() -> JSValue {
-        bridgeJSStackPop()
+        var payload: Double = 0
+        return withUnsafeMutableBytes(of: &payload) { bytes in
+            let base = bytes.baseAddress.unsafelyUnwrapped
+            let kind = _swift_js_take_jsvalue(base)
+            return _BridgeJSRawValue(
+                kind: kind,
+                payload1: base.load(as: Int32.self),
+                payload2: base.load(as: Double.self)
+            ).take()
+        }
     }
 
     @_spi(BridgeJS) public consuming func bridgeJSLowerReturn() {
@@ -1553,6 +1640,62 @@ private func _swift_js_pop_f64_extern() -> Float64 {
 }
 
 // MARK: Typed array bulk push extern
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_take_jsvalue")
+private func _swift_js_take_jsvalue_extern(_ payload: UnsafeMutableRawPointer) -> Int32
+#else
+private func _swift_js_take_jsvalue_extern(_ payload: UnsafeMutableRawPointer) -> Int32 {
+    _onlyAvailableOnWasm()
+}
+#endif
+
+/// Takes the value the last import returned. Writes its 8-byte payload and returns its kind.
+@inline(never) func _swift_js_take_jsvalue(_ payload: UnsafeMutableRawPointer) -> Int32 {
+    _swift_js_take_jsvalue_extern(payload)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_push_jsvalue")
+private func _swift_js_push_jsvalue_extern(_ kind: Int32, _ payload1: Int32, _ payload2: Double)
+#else
+private func _swift_js_push_jsvalue_extern(_ kind: Int32, _ payload1: Int32, _ payload2: Double) {
+    _onlyAvailableOnWasm()
+}
+#endif
+
+/// Pushes one value. JavaScript retains its reference.
+@inline(never) func _swift_js_push_jsvalue(_ kind: Int32, _ payload1: Int32, _ payload2: Double) {
+    _swift_js_push_jsvalue_extern(kind, payload1, payload2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_push_jsvalues")
+private func _swift_js_push_jsvalues_extern(_ ptr: UnsafePointer<_BridgeJSRawValue>, _ count: Int32)
+#else
+private func _swift_js_push_jsvalues_extern(_ ptr: UnsafePointer<_BridgeJSRawValue>, _ count: Int32) {
+    _onlyAvailableOnWasm()
+}
+#endif
+
+/// Pushes an array of `count` values, which JavaScript reads from memory during the call.
+@inline(never) func _swift_js_push_jsvalues(_ ptr: UnsafePointer<_BridgeJSRawValue>, _ count: Int32) {
+    _swift_js_push_jsvalues_extern(ptr, count)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_pop_jsvalues")
+private func _swift_js_pop_jsvalues_extern(_ ptr: UnsafeMutablePointer<_BridgeJSRawValue>, _ count: Int32)
+#else
+private func _swift_js_pop_jsvalues_extern(_ ptr: UnsafeMutablePointer<_BridgeJSRawValue>, _ count: Int32) {
+    _onlyAvailableOnWasm()
+}
+#endif
+
+/// Pops `count` values into memory in the order they were pushed. Swift owns their references.
+@inline(never) func _swift_js_pop_jsvalues(_ ptr: UnsafeMutablePointer<_BridgeJSRawValue>, _ count: Int32) {
+    _swift_js_pop_jsvalues_extern(ptr, count)
+}
 
 #if arch(wasm32)
 @_extern(wasm, module: "bjs", name: "swift_js_push_typed_array")

@@ -1705,7 +1705,7 @@ extension BridgeType {
             let paramTypes = signature.parameters.enumerated().map { index, type in
                 signature.ownershipSpecifier(at: index) + type.swiftType
             }.joined(separator: ", ")
-            let effectsStr = (signature.isAsync ? " async" : "") + (signature.isThrows ? " throws" : "")
+            let effectsStr = (signature.isAsync ? " async" : "") + (signature.isThrows ? " throws(JSException)" : "")
             let closureType = "(\(paramTypes))\(effectsStr) -> \(signature.returnType.swiftType)"
             return useJSTypedClosure ? "JSTypedClosure<\(closureType)>" : closureType
         case .alias(let name, _): return name

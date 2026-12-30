@@ -1,5 +1,3 @@
-import _CJavaScriptKit
-
 /// `JSValue` represents a value in JavaScript.
 @dynamicMemberLookup
 public struct JSValue: Equatable {
@@ -236,58 +234,28 @@ extension JSValue: ExpressibleByNilLiteral {
     }
 }
 
-/// Property imports return a tag directly and write the two payloads through pointers.
-/// Like BridgeJS parameters, reference payloads arrive with one owned retain.
-@inline(__always)
-private func readProperty(
-    _ read: (UnsafeMutablePointer<JavaScriptPayload1>, UnsafeMutablePointer<JavaScriptPayload2>) -> UInt32
-) -> JSValue {
-    var payload1: JavaScriptPayload1 = 0
-    var payload2: JavaScriptPayload2 = 0
-    let kind = read(&payload1, &payload2)
-    return JSValue.bridgeJSLiftParameter(Int32(bitPattern: kind), Int32(bitPattern: payload1), payload2)
-}
-
 public func getJSValue(this: JSObject, name: JSString) -> JSValue {
-    withExtendedLifetime((this, name)) {
-        readProperty { swjs_get_prop(this.id, name.asInternalJSRef(), $0, $1) }
-    }
+    try! getKeyedProperty(this, name.guts.jsObject)
 }
 
 public func setJSValue(this: JSObject, name: JSString, value: JSValue) {
-    withExtendedLifetime((this, name)) {
-        value.withRawJSValue {
-            swjs_set_prop(this.id, name.asInternalJSRef(), $0.kind, $0.payload1, $0.payload2)
-        }
-    }
+    try! setKeyedProperty(this, name.guts.jsObject, value)
 }
 
 public func getJSValue(this: JSObject, index: Int32) -> JSValue {
-    withExtendedLifetime(this) {
-        readProperty { swjs_get_subscript(this.id, index, $0, $1) }
-    }
+    try! getElement(this, index)
 }
 
 public func setJSValue(this: JSObject, index: Int32, value: JSValue) {
-    withExtendedLifetime(this) {
-        value.withRawJSValue {
-            swjs_set_subscript(this.id, index, $0.kind, $0.payload1, $0.payload2)
-        }
-    }
+    try! setElement(this, index, value)
 }
 
 public func getJSValue(this: JSObject, symbol: JSSymbol) -> JSValue {
-    withExtendedLifetime((this, symbol)) {
-        readProperty { swjs_get_prop(this.id, symbol.jsObject.id, $0, $1) }
-    }
+    try! getKeyedProperty(this, symbol.jsObject)
 }
 
 public func setJSValue(this: JSObject, symbol: JSSymbol, value: JSValue) {
-    withExtendedLifetime((this, symbol)) {
-        value.withRawJSValue {
-            swjs_set_prop(this.id, symbol.jsObject.id, $0.kind, $0.payload1, $0.payload2)
-        }
-    }
+    try! setKeyedProperty(this, symbol.jsObject, value)
 }
 
 extension JSValue {
@@ -309,7 +277,7 @@ extension JSValue: CustomStringConvertible {
     public var description: String {
         // per https://tc39.es/ecma262/multipage/text-processing.html#sec-string-constructor-string-value
         // this always returns a string
-        JSObject.global.String.object!(self).string!
+        try! describe(self)
     }
 }
 

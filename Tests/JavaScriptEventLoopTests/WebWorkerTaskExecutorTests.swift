@@ -801,7 +801,7 @@ final class WebWorkerTaskExecutorTests: XCTestCase {
 
         // Force JS ref allocation on the main thread so ownerTid = main thread.
         var string: JSString? = JSString("main-thread-owned-key")
-        _ = string!.asInternalJSRef()
+        _ = string!.guts.jsObject
 
         let box = Box(string!)
         string = nil

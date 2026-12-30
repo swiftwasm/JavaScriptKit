@@ -11,3 +11,7 @@ export function moduleThrow() {
 }
 
 export const version = "module-v1";
+
+export function moduleThrowValue(value) {
+    throw value;
+}

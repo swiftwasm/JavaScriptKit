@@ -16,9 +16,6 @@ import _CJavaScriptKit
 /// reference counting system.
 @dynamicMemberLookup
 public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
-    internal static var constructor: JSObject { _constructor.wrappedValue }
-    private static let _constructor = LazyThreadLocal(initialize: { JSObject.global.Object.object! })
-
     /// The reference this object owns. Releasing it is left to `JSUniqueRef`'s `deinit`.
     @usableFromInline
     internal var _ref: JSUniqueRef
@@ -46,7 +43,7 @@ public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
 
     /// Creates an empty JavaScript object.
     public convenience init() {
-        self.init(id: swjs_create_object())
+        self.init(try! createObject())
     }
 
     /// Creates a new object with the key-value pairs in the dictionary literal.
@@ -98,15 +95,7 @@ public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     public subscript(_ name: String) -> ((ConvertibleToJSValue...) -> JSValue)? {
         guard let function = self[name].function else { return nil }
         return { (arguments: ConvertibleToJSValue...) in
-            #if Tracing
-            return function.invokeNonThrowingJSFunction(
-                arguments: arguments,
-                this: self,
-                tracedMethodName: name
-            ).jsValue
-            #else
-            return function.invokeNonThrowingJSFunction(arguments: arguments, this: self).jsValue
-            #endif
+            try! function.invoke(arguments.map { $0.jsValue }, this: self, methodName: name)
         }
     }
 
@@ -124,15 +113,7 @@ public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     public subscript(_ name: JSString) -> ((ConvertibleToJSValue...) -> JSValue)? {
         guard let function = self[name].function else { return nil }
         return { (arguments: ConvertibleToJSValue...) in
-            #if Tracing
-            return function.invokeNonThrowingJSFunction(
-                arguments: arguments,
-                this: self,
-                tracedMethodName: String(name)
-            ).jsValue
-            #else
-            return function.invokeNonThrowingJSFunction(arguments: arguments, this: self).jsValue
-            #endif
+            try! function.invoke(arguments.map { $0.jsValue }, this: self, methodName: name.description)
         }
     }
 
@@ -161,7 +142,7 @@ public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
             let traceEnd = JSTracingHooks.beginJSCall(.propertyGet(receiver: self, propertyName: name))
             defer { traceEnd?() }
             #endif
-            return getJSValue(this: self, name: JSString(name))
+            return try! getProperty(self, name)
         }
         set {
             assertOnOwnerThread(hint: "writing '\(name)' property")
@@ -169,7 +150,7 @@ public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
             let traceEnd = JSTracingHooks.beginJSCall(.propertySet(receiver: self, propertyName: name, value: newValue))
             defer { traceEnd?() }
             #endif
-            setJSValue(this: self, name: JSString(name), value: newValue)
+            try! setProperty(self, name, newValue)
         }
     }
 
@@ -273,7 +254,7 @@ public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     /// - Returns: The result of `instanceof` in the JavaScript environment.
     public func isInstanceOf(_ constructor: JSObject) -> Bool {
         assertOnOwnerThread(hint: "calling 'isInstanceOf'")
-        return swjs_instanceof(id, constructor.id)
+        return try! JavaScriptKit.isInstance(self, constructor)
     }
 
     static let _JS_Predef_Value_Global: JavaScriptObjectRef = 1
@@ -293,7 +274,7 @@ public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     public static func == (lhs: JSObject, rhs: JSObject) -> Bool {
         assertSameOwnerThread(lhs: lhs, rhs: rhs, hint: "comparing two JSObjects for equality")
         lhs.assertOnOwnerThread(hint: "comparing two JSObjects for equality")
-        return swjs_value_strict_equals(lhs.id, rhs.id)
+        return try! strictEquals(lhs, rhs)
     }
 
     public static func construct(from value: JSValue) -> JSObject? {
@@ -306,7 +287,7 @@ public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
 }
 
 extension JSObject: CustomStringConvertible {
-    public var description: String { self.toString!().string! }
+    public var description: String { try! HostObject(unsafelyWrapping: self).toString() }
 }
 
 #if !hasFeature(Embedded) || compiler(>=6.4)

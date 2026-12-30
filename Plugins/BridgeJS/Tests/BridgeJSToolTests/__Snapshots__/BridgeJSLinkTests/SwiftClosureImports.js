@@ -15,6 +15,7 @@ export async function createInstantiator(options, swift) {
     const textEncoder = new TextEncoder("utf-8");
     let tmpRetString;
     let tmpRetBytes;
+    let tmpRetJSValue;
     let tmpRetException;
     let tmpRetOptionalBool;
     let tmpRetOptionalInt;
@@ -31,6 +32,240 @@ export async function createInstantiator(options, swift) {
     let bjs = null;
 
     let _exports = null;
+    const __bjs_arrayCodecCache = new WeakMap();
+    function __bjs_arrayCodec(elementCodec) {
+        let codec = __bjs_arrayCodecCache.get(elementCodec);
+        if (codec !== undefined) {
+            return codec;
+        }
+        codec = {
+            lower(value) {
+                for (let i = 0; i < value.length; i++) {
+                    elementCodec.lower(value[i]);
+                }
+                i32Stack.push(value.length);
+            },
+            lift() {
+                const count = i32Stack.pop();
+                if (count === -1) {
+                    return taStack.pop();
+                }
+                const result = new Array(count);
+                for (let i = count - 1; i >= 0; i--) {
+                    result[i] = elementCodec.lift();
+                }
+                return result;
+            },
+        };
+        __bjs_arrayCodecCache.set(elementCodec, codec);
+        return codec;
+    }
+    const __bjs_optionalCodecCache = new WeakMap();
+    const __bjs_optionalCodecUndefinedOrCache = new WeakMap();
+    function __bjs_optionalCodec(elementCodec, isUndefinedOr = false) {
+        const cache = isUndefinedOr ? __bjs_optionalCodecUndefinedOrCache : __bjs_optionalCodecCache;
+        let codec = cache.get(elementCodec);
+        if (codec !== undefined) {
+            return codec;
+        }
+        codec = {
+            lower(value) {
+                const isSome = isUndefinedOr ? value !== undefined : value != null;
+                if (isSome) {
+                    elementCodec.lower(value);
+                    i32Stack.push(1);
+                } else {
+                    i32Stack.push(0);
+                }
+            },
+            lift() {
+                if (i32Stack.pop() === 0) {
+                    return isUndefinedOr ? undefined : null;
+                }
+                return elementCodec.lift();
+            },
+        };
+        cache.set(elementCodec, codec);
+        return codec;
+    }
+    const __bjs_dictCodecCache = new WeakMap();
+    function __bjs_dictCodec(valueCodec) {
+        let codec = __bjs_dictCodecCache.get(valueCodec);
+        if (codec !== undefined) {
+            return codec;
+        }
+        codec = {
+            lower(value) {
+                const keys = Object.keys(value);
+                for (let i = 0; i < keys.length; i++) {
+                    __bjs_stringCodec.lower(keys[i]);
+                    valueCodec.lower(value[keys[i]]);
+                }
+                i32Stack.push(keys.length);
+            },
+            lift() {
+                const count = i32Stack.pop();
+                const result = {};
+                for (let i = 0; i < count; i++) {
+                    const value = valueCodec.lift();
+                    const key = __bjs_stringCodec.lift();
+                    result[key] = value;
+                }
+                return result;
+            },
+        };
+        __bjs_dictCodecCache.set(valueCodec, codec);
+        return codec;
+    }
+
+    const __bjs_stringCodec = {
+        lower: (v) => {
+            const bytes = textEncoder.encode(v);
+            const id = swift.memory.retain(bytes);
+            i32Stack.push(bytes.length);
+            i32Stack.push(id);
+        },
+        lift: () => {
+            const string = strStack.pop();
+            return string;
+        },
+    };
+    const __bjs_primitiveCodecs = {
+        Bool: {
+            lower: (v) => {
+                i32Stack.push(v ? 1 : 0);
+            },
+            lift: () => {
+                const bool = i32Stack.pop() !== 0;
+                return bool;
+            },
+        },
+        Int: {
+            lower: (v) => {
+                i32Stack.push((v | 0));
+            },
+            lift: () => {
+                const int = i32Stack.pop();
+                return int;
+            },
+        },
+        Int8: {
+            lower: (v) => {
+                i32Stack.push((v | 0));
+            },
+            lift: () => {
+                const int = i32Stack.pop();
+                return int;
+            },
+        },
+        UInt8: {
+            lower: (v) => {
+                i32Stack.push((v | 0));
+            },
+            lift: () => {
+                const int = i32Stack.pop() >>> 0;
+                return int;
+            },
+        },
+        Int16: {
+            lower: (v) => {
+                i32Stack.push((v | 0));
+            },
+            lift: () => {
+                const int = i32Stack.pop();
+                return int;
+            },
+        },
+        UInt16: {
+            lower: (v) => {
+                i32Stack.push((v | 0));
+            },
+            lift: () => {
+                const int = i32Stack.pop() >>> 0;
+                return int;
+            },
+        },
+        Int32: {
+            lower: (v) => {
+                i32Stack.push((v | 0));
+            },
+            lift: () => {
+                const int = i32Stack.pop();
+                return int;
+            },
+        },
+        UInt32: {
+            lower: (v) => {
+                i32Stack.push((v | 0));
+            },
+            lift: () => {
+                const int = i32Stack.pop() >>> 0;
+                return int;
+            },
+        },
+        UInt: {
+            lower: (v) => {
+                i32Stack.push((v | 0));
+            },
+            lift: () => {
+                const int = i32Stack.pop() >>> 0;
+                return int;
+            },
+        },
+        Int64: {
+            lower: (v) => {
+                i64Stack.push(v);
+            },
+            lift: () => {
+                const int = i64Stack.pop();
+                return int;
+            },
+        },
+        UInt64: {
+            lower: (v) => {
+                i64Stack.push(v);
+            },
+            lift: () => {
+                const int = BigInt.asUintN(64, i64Stack.pop());
+                return int;
+            },
+        },
+        Float: {
+            lower: (v) => {
+                f32Stack.push(Math.fround(v));
+            },
+            lift: () => {
+                const f32 = f32Stack.pop();
+                return f32;
+            },
+        },
+        Double: {
+            lower: (v) => {
+                f64Stack.push(v);
+            },
+            lift: () => {
+                const f64 = f64Stack.pop();
+                return f64;
+            },
+        },
+        String: __bjs_stringCodec,
+        JSValue: {
+            lower: (v) => {
+                const [vKind, vPayload1, vPayload2] = __bjs_jsValueLower(v);
+                i32Stack.push(vKind);
+                i32Stack.push(vPayload1);
+                f64Stack.push(vPayload2);
+            },
+            lift: () => {
+                const jsValuePayload2 = f64Stack.pop();
+                const jsValuePayload1 = i32Stack.pop();
+                const jsValueKind = i32Stack.pop();
+                const jsValue = __bjs_jsValueTake(jsValueKind, jsValuePayload1, jsValuePayload2);
+                return jsValue;
+            },
+        },
+    };
+
     function __bjs_jsValueLower(value) {
         let kind;
         let payload1;
@@ -152,6 +387,8 @@ export async function createInstantiator(options, swift) {
         return swift.memory.retain(real);
     };
 
+    const __bjs_codec_Array_JSValue = __bjs_arrayCodec(__bjs_primitiveCodecs.JSValue);
+
 
     return {
         /**
@@ -220,6 +457,60 @@ export async function createInstantiator(options, swift) {
             }
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
+            }
+            bjs["swift_js_push_jsvalue"] = function(kind, payload1, payload2) {
+                if (kind === 1 || kind === 3 || kind === 7 || kind === 8) { swift.memory.retainByRef(payload1); }
+                i32Stack.push(kind, payload1);
+                f64Stack.push(payload2);
+            }
+            bjs["swift_js_take_jsvalue"] = function(payloadPtr) {
+                const value = tmpRetJSValue;
+                tmpRetJSValue = undefined;
+                if (value === null) { return 4; }
+                switch (typeof value) {
+                    case "undefined":
+                        return 5;
+                    case "number":
+                        swift.getDataView().setFloat64(payloadPtr >>> 0, value, true);
+                        return 2;
+                    case "boolean":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, value ? 1 : 0, true);
+                        return 0;
+                    case "object":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, swift.memory.retain(value), true);
+                        return 3;
+                    case "function":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, swift.memory.retain(value), true);
+                        return 3;
+                    case "string":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, swift.memory.retain(value), true);
+                        return 1;
+                    case "symbol":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, swift.memory.retain(value), true);
+                        return 7;
+                    case "bigint":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, swift.memory.retain(value), true);
+                        return 8;
+                    default:
+                        throw new TypeError("Unsupported JSValue type");
+                }
+            }
+            bjs["swift_js_push_jsvalues"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 16) {
+                    values[i] = __bjs_jsValueLift(view.getUint32(base, true), view.getInt32(base + 4, true), view.getFloat64(base + 8, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_jsvalues"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 16 * i; i >= 0; i--, base -= 16) {
+                    view.setFloat64(base + 8, f64Stack.pop(), true);
+                    view.setInt32(base + 4, i32Stack.pop(), true);
+                    view.setUint32(base, i32Stack.pop(), true);
+                }
             }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
@@ -372,6 +663,34 @@ export async function createInstantiator(options, swift) {
                 };
                 return makeClosure(boxPtr, file, line, lower_closure_TestModule_10TestModuleKSS_Sb);
             }
+            bjs["invoke_js_callback_TestModule_10TestModuleKSa7JSValueV_7JSValueV"] = function(callbackId) {
+                try {
+                    const callback = swift.memory.getObject(callbackId);
+                    const arrayResult = __bjs_codec_Array_JSValue.lift();
+                    let ret = callback(arrayResult);
+                    tmpRetJSValue = ret;
+                } catch (error) {
+                    setException(error);
+                }
+            }
+            bjs["make_swift_closure_TestModule_10TestModuleKSa7JSValueV_7JSValueV"] = function(boxPtr, file, line) {
+                const lower_closure_TestModule_10TestModuleKSa7JSValueV_7JSValueV = function(param0) {
+                    __bjs_codec_Array_JSValue.lower(param0);
+                    instance.exports.invoke_swift_closure_TestModule_10TestModuleKSa7JSValueV_7JSValueV(boxPtr);
+                    if (tmpRetException) {
+                        const error = swift.memory.getObject(tmpRetException);
+                        swift.memory.release(tmpRetException);
+                        tmpRetException = undefined;
+                        throw error;
+                    }
+                    const jsValuePayload2 = f64Stack.pop();
+                    const jsValuePayload1 = i32Stack.pop();
+                    const jsValueKind = i32Stack.pop();
+                    const jsValue = __bjs_jsValueTake(jsValueKind, jsValuePayload1, jsValuePayload2);
+                    return jsValue;
+                };
+                return makeClosure(boxPtr, file, line, lower_closure_TestModule_10TestModuleKSa7JSValueV_7JSValueV);
+            }
             bjs["invoke_js_callback_TestModule_10TestModuleSi_Si"] = function(callbackId, param0) {
                 try {
                     const callback = swift.memory.getObject(callbackId);
@@ -484,6 +803,15 @@ export async function createInstantiator(options, swift) {
                     if (typeof ret !== "function") {
                         throw new TypeError("Expected a function")
                     }
+                    return swift.memory.retain(ret);
+                } catch (error) {
+                    setException(error);
+                    return 0
+                }
+            }
+            TestModule["bjs_applyThrowing"] = function bjs_applyThrowing(body) {
+                try {
+                    let ret = imports.applyThrowing(swift.memory.getObject(body));
                     return swift.memory.retain(ret);
                 } catch (error) {
                     setException(error);

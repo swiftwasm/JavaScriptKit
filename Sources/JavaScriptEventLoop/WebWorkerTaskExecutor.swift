@@ -618,7 +618,7 @@ func _swjs_wake_worker_thread() {
 @inline(__always)
 private func trace(_ message: @autoclosure () -> String) {
     #if JAVASCRIPTKIT_TRACE
-    _ = JSObject.global.console.warn("[trace tid=\(swjs_get_worker_thread_id())] \(message())\n")
+    try! console.warn("[trace tid=\(swjs_get_worker_thread_id())] \(message())\n")
     #endif
 }
 

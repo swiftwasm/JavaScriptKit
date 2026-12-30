@@ -13,11 +13,7 @@ extension JavaScriptEventLoop {
     typealias DrainInstant = Double
 
     func drainClockNow() -> DrainInstant {
-        if performanceNow == nil {
-            let performance = JSObject.global.performance.object!
-            performanceNow = (performance, performance.now.function!)
-        }
-        return performanceNow!.now(this: performanceNow!.performance).number!
+        try! performance.now()
     }
 
     func drainElapsed(since start: DrainInstant) -> Duration {

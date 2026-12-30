@@ -1,13 +1,4 @@
-import { dynamicCalls } from "./dynamic-calls.js";
-import { SwiftClosureDeallocator } from "./closure-heap.js";
-import {
-    LibraryFeatures,
-    ExportedFunctions,
-    ref,
-    pointer,
-    MAIN_THREAD_TID,
-} from "./types.js";
-import * as JSValue from "./js-value.js";
+import { ExportedFunctions, ref, pointer, MAIN_THREAD_TID } from "./types.js";
 import {
     deserializeError,
     MainToWorkerMessage,
@@ -19,7 +10,7 @@ import {
     SwiftRuntimeThreadChannel,
     WorkerToMainMessage,
 } from "./itc.js";
-import { decodeObjectRefs } from "./js-value.js";
+import { decodeObjectRefs } from "./object-refs.js";
 import { JSObjectSpace } from "./object-heap.js";
 export { SwiftRuntimeThreadChannel };
 
@@ -39,12 +30,9 @@ export type SwiftRuntimeOptions = {
 export class SwiftRuntime {
     private _instance: WebAssembly.Instance | null;
     private readonly memory: JSObjectSpace;
-    private _closureDeallocator: SwiftClosureDeallocator | null;
     private options: SwiftRuntimeOptions;
     private version: number = 710;
 
-    private textDecoder = new TextDecoder("utf-8");
-    private textEncoder = new TextEncoder(); // Only support utf-8
     /** The thread ID of the current thread. */
     private tid: number | null;
     private getDataView: () => DataView;
@@ -56,7 +44,6 @@ export class SwiftRuntime {
     constructor(options?: SwiftRuntimeOptions) {
         this._instance = null;
         this.memory = new JSObjectSpace();
-        this._closureDeallocator = null;
         this.tid = null;
         this.options = options || {};
         this.getDataView = () => {
@@ -202,63 +189,6 @@ export class SwiftRuntime {
         return this.instance.exports as any as ExportedFunctions;
     }
 
-    private get closureDeallocator(): SwiftClosureDeallocator | null {
-        if (this._closureDeallocator) return this._closureDeallocator;
-
-        const features = this.exports.swjs_library_features();
-        const librarySupportsWeakRef =
-            (features & LibraryFeatures.WeakRefs) != 0;
-        if (librarySupportsWeakRef) {
-            this._closureDeallocator = new SwiftClosureDeallocator(
-                this.exports,
-            );
-        }
-        return this._closureDeallocator;
-    }
-
-    private callHostFunction(
-        host_func_id: number,
-        line: number,
-        file: string,
-        args: any[],
-    ) {
-        const argc = args.length;
-        const argv = this.exports.swjs_prepare_host_function_call(argc);
-        const memory = this.memory;
-        const dataView = this.getDataView();
-        for (let index = 0; index < args.length; index++) {
-            const argument = args[index];
-            const base = argv + 16 * index;
-            JSValue.write(
-                argument,
-                base,
-                base + 4,
-                base + 8,
-                false,
-                dataView,
-                memory,
-            );
-        }
-        let output: any;
-        // This ref is released by the swjs_call_host_function implementation
-        const callback_func_ref = memory.retain((result: any) => {
-            output = result;
-        });
-        const alreadyReleased = this.exports.swjs_call_host_function(
-            host_func_id,
-            argv,
-            argc,
-            callback_func_ref,
-        );
-        this.exports.swjs_cleanup_host_function_call(argv);
-        if (alreadyReleased) {
-            throw new Error(
-                `The JSClosure has been already released by Swift side. The closure is created at ${file}:${line} @${host_func_id}`,
-            );
-        }
-        return output;
-    }
-
     /** @deprecated Use `wasmImports` instead */
     importObjects = () => this.wasmImports;
 
@@ -383,213 +313,7 @@ export class SwiftRuntime {
             broker = newBroker;
             return newBroker;
         };
-        const calls = dynamicCalls(this.memory, () => this.getDataView());
-        return Object.assign(calls, {
-            swjs_set_prop: (
-                ref: ref,
-                name: ref,
-                kind: JSValue.Kind,
-                payload1: number,
-                payload2: number,
-            ) => {
-                const memory = this.memory;
-                const obj = memory.getObject(ref);
-                const key = memory.getObject(name);
-                const value = JSValue.decode(kind, payload1, payload2, memory);
-                obj[key] = value;
-            },
-            swjs_get_prop: (
-                ref: ref,
-                name: ref,
-                payload1_ptr: pointer,
-                payload2_ptr: pointer,
-            ) => {
-                const memory = this.memory;
-                const obj = memory.getObject(ref);
-                const key = memory.getObject(name);
-                const result = obj[key];
-                return JSValue.writeAndReturnKindBits(
-                    result,
-                    payload1_ptr,
-                    payload2_ptr,
-                    false,
-                    this.getDataView(),
-                    this.memory,
-                );
-            },
-
-            swjs_set_subscript: (
-                ref: ref,
-                index: number,
-                kind: JSValue.Kind,
-                payload1: number,
-                payload2: number,
-            ) => {
-                const memory = this.memory;
-                const obj = memory.getObject(ref);
-                const value = JSValue.decode(kind, payload1, payload2, memory);
-                obj[index] = value;
-            },
-            swjs_get_subscript: (
-                ref: ref,
-                index: number,
-                payload1_ptr: pointer,
-                payload2_ptr: pointer,
-            ) => {
-                const obj = this.memory.getObject(ref);
-                const result = obj[index];
-                return JSValue.writeAndReturnKindBits(
-                    result,
-                    payload1_ptr,
-                    payload2_ptr,
-                    false,
-                    this.getDataView(),
-                    this.memory,
-                );
-            },
-
-            swjs_encode_string: (ref: ref, bytes_ptr_result: pointer) => {
-                const memory = this.memory;
-                const bytes = this.textEncoder.encode(memory.getObject(ref));
-                const bytes_ptr = memory.retain(bytes);
-                this.getDataView().setUint32(
-                    bytes_ptr_result >>> 0,
-                    bytes_ptr,
-                    true,
-                );
-                return bytes.length;
-            },
-            swjs_decode_string:
-                // NOTE: TextDecoder can't decode typed arrays backed by SharedArrayBuffer
-                this.options.sharedMemory == true
-                    ? (bytes_ptr: pointer, length: number) => {
-                          const bytesOffset = bytes_ptr >>> 0;
-                          const byteLength = length >>> 0;
-                          const bytes = this.getUint8Array().slice(
-                              bytesOffset,
-                              bytesOffset + byteLength,
-                          );
-                          const string = this.textDecoder.decode(bytes);
-                          return this.memory.retain(string);
-                      }
-                    : (bytes_ptr: pointer, length: number) => {
-                          const bytesOffset = bytes_ptr >>> 0;
-                          const byteLength = length >>> 0;
-                          const bytes = this.getUint8Array().subarray(
-                              bytesOffset,
-                              bytesOffset + byteLength,
-                          );
-                          const string = this.textDecoder.decode(bytes);
-                          return this.memory.retain(string);
-                      },
-            swjs_load_string: (ref: ref, buffer: pointer) => {
-                const bytes = this.memory.getObject(ref);
-                this.getUint8Array().set(bytes, buffer >>> 0);
-            },
-
-            swjs_call_new: (ref: ref, argv: pointer, argc: number) => {
-                const memory = this.memory;
-                const constructor = memory.getObject(ref);
-                const args = JSValue.decodeArray(
-                    argv,
-                    argc,
-                    this.getDataView(),
-                    memory,
-                );
-                const instance = new constructor(...args);
-                return this.memory.retain(instance);
-            },
-            swjs_call_throwing_new: (
-                ref: ref,
-                argv: pointer,
-                argc: number,
-                exception_kind_ptr: pointer,
-                exception_payload1_ptr: pointer,
-                exception_payload2_ptr: pointer,
-            ) => {
-                let memory = this.memory;
-                const constructor = memory.getObject(ref);
-                let result: any;
-                try {
-                    const args = JSValue.decodeArray(
-                        argv,
-                        argc,
-                        this.getDataView(),
-                        memory,
-                    );
-                    result = new constructor(...args);
-                } catch (error) {
-                    JSValue.write(
-                        error,
-                        exception_kind_ptr,
-                        exception_payload1_ptr,
-                        exception_payload2_ptr,
-                        true,
-                        this.getDataView(),
-                        this.memory,
-                    );
-                    return -1;
-                }
-                memory = this.memory;
-                JSValue.write(
-                    null,
-                    exception_kind_ptr,
-                    exception_payload1_ptr,
-                    exception_payload2_ptr,
-                    false,
-                    this.getDataView(),
-                    memory,
-                );
-                return memory.retain(result);
-            },
-
-            swjs_instanceof: (obj_ref: ref, constructor_ref: ref) => {
-                const memory = this.memory;
-                const obj = memory.getObject(obj_ref);
-                const constructor = memory.getObject(constructor_ref);
-                return obj instanceof constructor;
-            },
-
-            swjs_value_equals: (lhs_ref: ref, rhs_ref: ref) => {
-                const memory = this.memory;
-                const lhs = memory.getObject(lhs_ref);
-                const rhs = memory.getObject(rhs_ref);
-                return lhs == rhs;
-            },
-
-            swjs_value_strict_equals: (lhs_ref: ref, rhs_ref: ref) => {
-                const memory = this.memory;
-                return memory.getObject(lhs_ref) === memory.getObject(rhs_ref);
-            },
-
-            swjs_create_function: (
-                host_func_id: number,
-                line: number,
-                file: ref,
-            ) => {
-                const fileString = this.memory.getObject(file) as string;
-                const func = (...args: any[]) =>
-                    this.callHostFunction(host_func_id, line, fileString, args);
-                const func_ref = this.memory.retain(func);
-                this.closureDeallocator?.track(func, host_func_id);
-                return func_ref;
-            },
-
-            swjs_create_oneshot_function: (
-                host_func_id: number,
-                line: number,
-                file: ref,
-            ) => {
-                const fileString = this.memory.getObject(file) as string;
-                const func = (...args: any[]) =>
-                    this.callHostFunction(host_func_id, line, fileString, args);
-                const func_ref = this.memory.retain(func);
-                // A oneshot closure frees itself when called. This covers the ones
-                // that JavaScript drops without calling.
-                this.closureDeallocator?.track(func, host_func_id);
-                return func_ref;
-            },
-
+        return {
             swjs_create_typed_array: <
                 T extends
                     | Int8Array
@@ -634,10 +358,6 @@ export class SwiftRuntime {
                 );
                 // Call `.slice()` to copy the memory
                 return this.memory.retain(array.slice());
-            },
-
-            swjs_create_object: () => {
-                return this.memory.retain({});
             },
 
             swjs_load_typed_array: (ref: ref, buffer: pointer) => {
@@ -685,41 +405,6 @@ export class SwiftRuntime {
                 });
             },
 
-            swjs_i64_to_bigint: (value: bigint, signed: number) => {
-                return this.memory.retain(
-                    signed ? value : BigInt.asUintN(64, value),
-                );
-            },
-            swjs_bigint_to_i64: (ref: ref, signed: number) => {
-                const object = this.memory.getObject(ref);
-                if (typeof object !== "bigint") {
-                    throw new Error(
-                        `Expected a BigInt, but got ${typeof object}`,
-                    );
-                }
-                if (signed) {
-                    return object;
-                } else {
-                    if (object < BigInt(0)) {
-                        return BigInt(0);
-                    }
-                    return BigInt.asIntN(64, object);
-                }
-            },
-            swjs_i64_to_bigint_slow: (
-                lower: number,
-                upper: number,
-                signed: number,
-            ) => {
-                const value =
-                    BigInt.asUintN(32, BigInt(lower)) +
-                    (BigInt.asUintN(32, BigInt(upper)) << BigInt(32));
-                return this.memory.retain(
-                    signed
-                        ? BigInt.asIntN(64, value)
-                        : BigInt.asUintN(64, value),
-                );
-            },
             swjs_unsafe_event_loop_yield: () => {
                 throw new UnsafeEventLoopYield();
             },
@@ -914,7 +599,7 @@ export class SwiftRuntime {
                     },
                 });
             },
-        });
+        };
     }
 
     private postMessageToMainThread(

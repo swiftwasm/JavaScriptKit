@@ -71,11 +71,6 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     // Retain each callback until its own host microtask fires.
     private var microtasks = EventLoopFIFO<() -> Void>()
 
-    #if hasFeature(Embedded)
-    /// Cached `performance.now` used by ``yieldInterval`` in Embedded Swift.
-    var performanceNow: (performance: JSObject, now: JSFunction)?
-    #endif
-
     /// A mutable state to manage internal job queue
     /// Note that this should be guarded atomically when supporting multi-threaded environment.
     var queueState = QueueState()

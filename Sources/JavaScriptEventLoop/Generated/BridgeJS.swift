@@ -70,6 +70,46 @@ public func _invoke_swift_closure_JavaScriptEventLoop_19JavaScriptEventLoopy_y(_
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "JavaScriptEventLoop", name: "bjs_performance_get")
+fileprivate func bjs_performance_get_extern() -> Int32
+#else
+fileprivate func bjs_performance_get_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_performance_get() -> Int32 {
+    return bjs_performance_get_extern()
+}
+
+func _$performance_get() throws(JSException) -> HostPerformance {
+    let ret = bjs_performance_get()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return HostPerformance.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptEventLoop", name: "bjs_console_get")
+fileprivate func bjs_console_get_extern() -> Int32
+#else
+fileprivate func bjs_console_get_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_console_get() -> Int32 {
+    return bjs_console_get_extern()
+}
+
+func _$console_get() throws(JSException) -> HostConsole {
+    let ret = bjs_console_get()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return HostConsole.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "JavaScriptEventLoop", name: "bjs_scheduleHostTimeout")
 fileprivate func bjs_scheduleHostTimeout_extern(_ callback: Int32, _ delay: Float64) -> Void
 #else
@@ -168,6 +208,49 @@ func _$HostScheduler_enqueueMicrotask(_ self: JSObject) throws(JSException) -> V
 func _$HostScheduler_continueJobDrain(_ self: JSObject) throws(JSException) -> Void {
     let selfValue = self.bridgeJSLowerParameter()
     bjs_HostScheduler_continueJobDrain(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptEventLoop", name: "bjs_HostPerformance_now")
+fileprivate func bjs_HostPerformance_now_extern(_ self: Int32) -> Float64
+#else
+fileprivate func bjs_HostPerformance_now_extern(_ self: Int32) -> Float64 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_HostPerformance_now(_ self: Int32) -> Float64 {
+    return bjs_HostPerformance_now_extern(self)
+}
+
+func _$HostPerformance_now(_ self: JSObject) throws(JSException) -> Double {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_HostPerformance_now(selfValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return Double.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptEventLoop", name: "bjs_HostConsole_warn")
+fileprivate func bjs_HostConsole_warn_extern(_ self: Int32, _ messageWord0: Int32, _ messageWord1: Int32, _ messageWord2: Int32) -> Void
+#else
+fileprivate func bjs_HostConsole_warn_extern(_ self: Int32, _ messageWord0: Int32, _ messageWord1: Int32, _ messageWord2: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_HostConsole_warn(_ self: Int32, _ messageWord0: Int32, _ messageWord1: Int32, _ messageWord2: Int32) -> Void {
+    return bjs_HostConsole_warn_extern(self, messageWord0, messageWord1, messageWord2)
+}
+
+func _$HostConsole_warn(_ self: JSObject, _ message: String) throws(JSException) -> Void {
+    message.bridgeJSWithLoweredParameter { (messageWord0, messageWord1, messageWord2) in
+        let selfValue = self.bridgeJSLowerParameter()
+        bjs_HostConsole_warn(selfValue, messageWord0, messageWord1, messageWord2)
+    }
     if let error = _swift_js_take_exception() {
         throw error
     }

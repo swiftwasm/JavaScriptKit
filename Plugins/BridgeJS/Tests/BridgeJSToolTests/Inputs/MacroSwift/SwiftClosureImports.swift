@@ -5,3 +5,7 @@
 @JS func runValidator(_ cb: (String) throws(JSException) -> Bool)
 
 @JS func loadEach(_ fetch: (String) async throws(JSException) -> String)
+
+@JSFunction func applyThrowing(
+    _ body: JSTypedClosure<([JSValue]) throws(JSException) -> JSValue>
+) throws(JSException) -> JSObject

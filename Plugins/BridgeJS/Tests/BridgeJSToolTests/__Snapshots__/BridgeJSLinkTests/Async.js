@@ -25,6 +25,7 @@ export async function createInstantiator(options, swift) {
     const textEncoder = new TextEncoder("utf-8");
     let tmpRetString;
     let tmpRetBytes;
+    let tmpRetJSValue;
     let tmpRetException;
     let tmpRetOptionalBool;
     let tmpRetOptionalInt;
@@ -474,6 +475,60 @@ export async function createInstantiator(options, swift) {
             }
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
+            }
+            bjs["swift_js_push_jsvalue"] = function(kind, payload1, payload2) {
+                if (kind === 1 || kind === 3 || kind === 7 || kind === 8) { swift.memory.retainByRef(payload1); }
+                i32Stack.push(kind, payload1);
+                f64Stack.push(payload2);
+            }
+            bjs["swift_js_take_jsvalue"] = function(payloadPtr) {
+                const value = tmpRetJSValue;
+                tmpRetJSValue = undefined;
+                if (value === null) { return 4; }
+                switch (typeof value) {
+                    case "undefined":
+                        return 5;
+                    case "number":
+                        swift.getDataView().setFloat64(payloadPtr >>> 0, value, true);
+                        return 2;
+                    case "boolean":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, value ? 1 : 0, true);
+                        return 0;
+                    case "object":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, swift.memory.retain(value), true);
+                        return 3;
+                    case "function":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, swift.memory.retain(value), true);
+                        return 3;
+                    case "string":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, swift.memory.retain(value), true);
+                        return 1;
+                    case "symbol":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, swift.memory.retain(value), true);
+                        return 7;
+                    case "bigint":
+                        swift.getDataView().setInt32(payloadPtr >>> 0, swift.memory.retain(value), true);
+                        return 8;
+                    default:
+                        throw new TypeError("Unsupported JSValue type");
+                }
+            }
+            bjs["swift_js_push_jsvalues"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 16) {
+                    values[i] = __bjs_jsValueLift(view.getUint32(base, true), view.getInt32(base + 4, true), view.getFloat64(base + 8, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_jsvalues"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 16 * i; i >= 0; i--, base -= 16) {
+                    view.setFloat64(base + 8, f64Stack.pop(), true);
+                    view.setInt32(base + 4, i32Stack.pop(), true);
+                    view.setUint32(base, i32Stack.pop(), true);
+                }
             }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {

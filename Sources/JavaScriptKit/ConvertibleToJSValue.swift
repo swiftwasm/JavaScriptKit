@@ -1,5 +1,3 @@
-import _CJavaScriptKit
-
 /// Objects that can be converted to a JavaScript value, preferably in a lossless manner.
 public protocol ConvertibleToJSValue {
     /// Create a JSValue that represents this object
@@ -81,15 +79,10 @@ extension JSString: ConvertibleToJSValue {
 
 extension JSObject: JSValueCompatible {}
 
-private let _objectConstructor = LazyThreadLocal(initialize: { JSObject.global.Object.object! })
-private var objectConstructor: JSObject { _objectConstructor.wrappedValue }
-private let _arrayConstructor = LazyThreadLocal(initialize: { JSObject.global.Array.object! })
-private var arrayConstructor: JSObject { _arrayConstructor.wrappedValue }
-
 #if !hasFeature(Embedded) || compiler(>=6.4)
 extension Dictionary where Value == ConvertibleToJSValue, Key == String {
     public var jsValue: JSValue {
-        let object = objectConstructor.new()
+        let object = JSObject()
         for (key, value) in self {
             object[key] = value.jsValue
         }
@@ -100,7 +93,7 @@ extension Dictionary where Value == ConvertibleToJSValue, Key == String {
 
 extension Dictionary: ConvertibleToJSValue where Value: ConvertibleToJSValue, Key == String {
     public var jsValue: JSValue {
-        let object = objectConstructor.new()
+        let object = JSObject()
         for (key, value) in self {
             object[key] = value.jsValue
         }
@@ -111,9 +104,9 @@ extension Dictionary: ConvertibleToJSValue where Value: ConvertibleToJSValue, Ke
 extension Dictionary: ConstructibleFromJSValue where Value: ConstructibleFromJSValue, Key == String {
     public static func construct(from value: JSValue) -> Self? {
         guard
-            let objectRef = value.object,
-            let keys: [String] = objectConstructor.keys!(objectRef.jsValue).fromJSValue()
+            let objectRef = value.object
         else { return nil }
+        let keys = try! HostObject.keys(objectRef)
 
         var entries = [(String, Value)]()
         entries.reserveCapacity(keys.count)
@@ -150,22 +143,14 @@ extension Optional: ConvertibleToJSValue where Wrapped: ConvertibleToJSValue {
 
 extension Array: ConvertibleToJSValue where Element: ConvertibleToJSValue {
     public var jsValue: JSValue {
-        let array = arrayConstructor.new(count)
-        for (index, element) in enumerated() {
-            array[index] = element.jsValue
-        }
-        return .object(array)
+        .object(try! makeJSArray(map { $0.jsValue }))
     }
 }
 
 #if !hasFeature(Embedded) || compiler(>=6.4)
 extension Array where Element == ConvertibleToJSValue {
     public var jsValue: JSValue {
-        let array = arrayConstructor.new(count)
-        for (index, element) in enumerated() {
-            array[index] = element.jsValue
-        }
-        return .object(array)
+        .object(try! makeJSArray(map { $0.jsValue }))
     }
 }
 #endif
@@ -174,48 +159,17 @@ extension Array: ConstructibleFromJSValue where Element: ConstructibleFromJSValu
     public static func construct(from value: JSValue) -> [Element]? {
         guard
             let objectRef = value.object,
-            objectRef.isInstanceOf(JSObject.global.Array.object!)
+            try! HostArray.isArray(objectRef)
         else { return nil }
 
-        let count: Int = objectRef.length.fromJSValue()!
+        let values = try! makeSwiftArray(objectRef)
         var array = [Element]()
-        array.reserveCapacity(count)
-
-        for i in 0..<count {
-            guard let value: Element = objectRef[i].fromJSValue() else { return nil }
-            array.append(value)
+        array.reserveCapacity(values.count)
+        for value in values {
+            guard let element: Element = value.fromJSValue() else { return nil }
+            array.append(element)
         }
 
         return array
     }
 }
-
-extension JSValue {
-    func withRawJSValue<T>(_ body: (RawJSValue) -> T) -> T {
-        // The raw value holds this value's reference without owning it.
-        withExtendedLifetime(self) { body(convertToRawJSValue()) }
-    }
-}
-
-extension Array where Element == JSValue {
-    /// Borrow every handle until the import returns. Small calls need no heap buffer.
-    func withRawJSValues<T>(_ body: (UnsafeBufferPointer<RawJSValue>) -> T) -> T {
-        withExtendedLifetime(self) {
-            withUnsafeTemporaryAllocation(of: RawJSValue.self, capacity: count) { buffer in
-                for i in indices {
-                    buffer.baseAddress!.advanced(by: i).initialize(to: self[i].convertToRawJSValue())
-                }
-                defer { buffer.deinitialize() }
-                return body(UnsafeBufferPointer(buffer))
-            }
-        }
-    }
-}
-
-#if !hasFeature(Embedded) || compiler(>=6.4)
-extension Array where Element == ConvertibleToJSValue {
-    func withRawJSValues<T>(_ body: (UnsafeBufferPointer<RawJSValue>) -> T) -> T {
-        map { $0.jsValue }.withRawJSValues(body)
-    }
-}
-#endif

@@ -13,7 +13,7 @@ public final class JSPromise: JSBridgedClass {
     }
 
     public static var constructor: JSObject? {
-        JSObject.global.Promise.object!
+        try! promiseConstructor
     }
 
     /// This private initializer assumes that the passed object is a JavaScript `Promise`
@@ -67,7 +67,7 @@ public final class JSPromise: JSBridgedClass {
             }
             return .undefined
         }
-        self.init(unsafelyWrapping: Self.constructor!.new(closure))
+        self.init(unsafelyWrapping: try! HostPromise(closure.jsObject).jsObject)
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
@@ -110,19 +110,19 @@ public final class JSPromise: JSBridgedClass {
 
     #if !hasFeature(Embedded)
     public static func resolve(_ value: ConvertibleToJSValue) -> JSPromise {
-        self.init(unsafelyWrapping: Self.constructor!.resolve!(value).object!)
+        self.init(unsafelyWrapping: try! HostPromise.resolve(value.jsValue))
     }
 
     public static func reject(_ reason: ConvertibleToJSValue) -> JSPromise {
-        self.init(unsafelyWrapping: Self.constructor!.reject!(reason).object!)
+        self.init(unsafelyWrapping: try! HostPromise.reject(reason.jsValue))
     }
     #else
     public static func resolve(_ value: some ConvertibleToJSValue) -> JSPromise {
-        self.init(unsafelyWrapping: constructor!.resolve!(value).object!)
+        self.init(unsafelyWrapping: try! HostPromise.resolve(value.jsValue))
     }
 
     public static func reject(_ reason: some ConvertibleToJSValue) -> JSPromise {
-        self.init(unsafelyWrapping: constructor!.reject!(reason).object!)
+        self.init(unsafelyWrapping: try! HostPromise.reject(reason.jsValue))
     }
     #endif
 

@@ -225,6 +225,53 @@
                 "useJSTypedClosure" : false
               }
             }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "applyThrowing",
+            "parameters" : [
+              {
+                "name" : "body",
+                "type" : {
+                  "closure" : {
+                    "_0" : {
+                      "isAsync" : false,
+                      "isThrows" : true,
+                      "mangleName" : "10TestModuleKSa7JSValueV_7JSValueV",
+                      "moduleName" : "TestModule",
+                      "parameters" : [
+                        {
+                          "array" : {
+                            "_0" : {
+                              "jsValue" : {
+
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "returnType" : {
+                        "jsValue" : {
+
+                        }
+                      },
+                      "sendingParameters" : false
+                    },
+                    "useJSTypedClosure" : true
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsObject" : {
+
+              }
+            }
           }
         ],
         "types" : [

@@ -17,3 +17,17 @@ struct HostScheduler {
     @JSFunction func enqueueMicrotask() throws(JSException)
     @JSFunction func continueJobDrain() throws(JSException)
 }
+
+@JSGetter(from: .global) var performance: HostPerformance
+
+@JSClass
+struct HostPerformance {
+    @JSFunction func now() throws(JSException) -> Double
+}
+
+@JSGetter(from: .global) var console: HostConsole
+
+@JSClass
+struct HostConsole {
+    @JSFunction func warn(_ message: String) throws(JSException)
+}

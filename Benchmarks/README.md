@@ -57,8 +57,8 @@ node --expose-gc run.js --filter=Identity/none
 
 Run `node run.js --filter Core/ --runs 9 --output=core.json` after the release build. Run `node profile-core.js` separately to count imports, reference acquisitions, releases and peak outstanding references without perturbing the timed runner. The profiler uses the packaged runtime's internal heap and should be updated when its API changes.
 
-See [the BridgeJS series measurements](Core-results.md) for the environment, per-commit comparisons, sample distributions and size changes.
-
 ## JavaScriptEventLoop
 
-Run `node scheduler.js 7` after packaging for wasip1 or wasip1-threads. The threaded build also measures a real worker, with startup excluded. The argument is the number of timed rounds after one warmup. See [scheduler results and reproduction instructions](Scheduler-results.md).
+Run `node scheduler.js 7` after packaging for wasip1 or wasip1-threads. The threaded build also measures a real worker, with startup excluded. The argument is the number of timed rounds after one warmup.
+
+See [Results.md](Results.md) for a comparison with main.

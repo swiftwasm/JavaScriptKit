@@ -2,11 +2,10 @@
 /// class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
 /// that exposes its properties in a type-safe and Swifty way.
 public class JSArray: JSBridgedClass {
-    public static var constructor: JSObject? { _constructor.wrappedValue }
-    private static let _constructor = LazyThreadLocal(initialize: { JSObject.global.Array.object })
+    public static var constructor: JSObject? { try! arrayConstructor }
 
     static func isArray(_ object: JSObject) -> Bool {
-        constructor!.isArray!(object).boolean!
+        try! HostArray.isArray(object)
     }
 
     public let jsObject: JSObject
@@ -52,7 +51,7 @@ extension JSArray: RandomAccessCollection {
                 return nil
             }
             index += 1
-            guard jsObject.hasOwnProperty!(currentIndex).boolean! else {
+            guard try! HostArray(unsafelyWrapping: jsObject).hasOwnProperty(currentIndex) else {
                 return next()
             }
             let value = jsObject[currentIndex]

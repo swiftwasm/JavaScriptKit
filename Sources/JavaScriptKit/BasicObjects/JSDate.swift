@@ -7,8 +7,7 @@
 /// property if you need those.
 public final class JSDate: JSBridgedClass {
     /// The constructor function used to create new `Date` objects.
-    public static var constructor: JSObject? { _constructor.wrappedValue }
-    private static let _constructor = LazyThreadLocal(initialize: { JSObject.global.Date.object })
+    public static var constructor: JSObject? { try! dateConstructor }
 
     /// The underlying JavaScript `Date` object.
     public let jsObject: JSObject
@@ -17,11 +16,7 @@ public final class JSDate: JSBridgedClass {
      that passed since midnight 01 January 1970 UTC.
      */
     public init(millisecondsSinceEpoch: Double? = nil) {
-        if let milliseconds = millisecondsSinceEpoch {
-            jsObject = Self.constructor!.new(milliseconds)
-        } else {
-            jsObject = Self.constructor!.new()
-        }
+        jsObject = try! HostDate(millisecondsSinceEpoch ?? HostDate.now()).jsObject
     }
 
     /** According to the standard, `monthIndex` is zero-indexed, where `11` is December. `day`

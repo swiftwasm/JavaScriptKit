@@ -1,6 +1,4 @@
 #if !hasFeature(Embedded) || compiler(>=6.4)
-import _CJavaScriptKit
-
 /// A `JSFunction` wrapper that enables throwing function calls.
 /// Exceptions produced by JavaScript functions will be thrown as `JSValue`.
 public class JSThrowingFunction {
@@ -16,13 +14,13 @@ public class JSThrowingFunction {
     /// - Returns: The result of this call.
     @discardableResult
     public func callAsFunction(this: JSObject? = nil, arguments: [ConvertibleToJSValue]) throws -> JSValue {
-        try invokeJSFunction(base, arguments: arguments.map { $0.jsValue }, this: this)
+        try base.invoke(arguments.map { $0.jsValue }, this: this, methodName: nil)
     }
 
     /// Calls with already converted values need no existential argument array.
     @discardableResult
     public func callAsFunction(this: JSObject? = nil, arguments: [JSValue]) throws -> JSValue {
-        try invokeJSFunction(base, arguments: arguments, this: this)
+        try base.invoke(arguments, this: this, methodName: nil)
     }
 
     /// A variadic arguments version of `callAsFunction`.
@@ -42,59 +40,12 @@ public class JSThrowingFunction {
     /// - Parameter arguments: Arguments to be passed to this constructor function.
     /// - Returns: A new instance of this constructor.
     public func new(arguments: [ConvertibleToJSValue]) throws -> JSObject {
-        try arguments.withRawJSValues { bufferPointer -> Result<JSObject, JSException> in
-            let argv = bufferPointer.baseAddress
-            let argc = bufferPointer.count
-
-            var exceptionRawKind = JavaScriptRawValueKindAndFlags()
-            var exceptionPayload1 = JavaScriptPayload1()
-            var exceptionPayload2 = JavaScriptPayload2()
-            let resultObj = swjs_call_throwing_new(
-                self.base.id,
-                argv,
-                Int32(argc),
-                &exceptionRawKind,
-                &exceptionPayload1,
-                &exceptionPayload2
-            )
-            let exceptionKind = JavaScriptValueKindAndFlags(bitPattern: exceptionRawKind)
-            if exceptionKind.isException {
-                let exception = RawJSValue(
-                    kind: exceptionKind.kind,
-                    payload1: exceptionPayload1,
-                    payload2: exceptionPayload2
-                )
-                return .failure(JSException(exception.jsValue))
-            }
-            return .success(JSObject(id: resultObj))
-        }.get()
+        try base.invokeConstructor(arguments.map { $0.jsValue })
     }
 
     /// A variadic arguments version of `new`.
     public func new(_ arguments: ConvertibleToJSValue...) throws -> JSObject {
         try new(arguments: arguments)
     }
-}
-
-private func invokeJSFunction(
-    _ jsFunc: JSObject,
-    arguments jsValues: [JSValue],
-    this: JSObject?
-) throws -> JSValue {
-    #if Tracing
-    let traceEnd = JSTracingHooks.beginJSCall(
-        this.map {
-            .method(receiver: $0, methodName: nil, arguments: jsValues)
-        } ?? .function(function: jsFunc, arguments: jsValues)
-    )
-    defer { traceEnd?() }
-    #endif
-    let (result, isException) = jsValues.withRawJSValues {
-        jsFunc.invokeRaw($0, this: this, catching: true)
-    }
-    if isException {
-        throw JSException(result.jsValue)
-    }
-    return result.jsValue
 }
 #endif
