@@ -7,6 +7,7 @@ private var Symbol: JSObject { _Symbol.wrappedValue }
 /// class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
 /// that exposes its properties in a type-safe and Swifty way.
 public class JSSymbol: JSObject {
+    public var jsObject: JSObject { self }
     public var name: String? { self["description"].string }
 
     public init(_ description: JSString) {

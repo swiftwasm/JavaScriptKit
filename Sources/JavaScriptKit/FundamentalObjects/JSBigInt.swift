@@ -6,6 +6,7 @@ private var constructor: JSObject { JSObject.global.BigInt.object! }
 /// class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
 /// that exposes its properties in a type-safe and Swifty way.
 public final class JSBigInt: JSObject {
+    public var jsObject: JSObject { self }
     override public init(_ ref: consuming JSUniqueRef) {
         super.init(ref)
     }

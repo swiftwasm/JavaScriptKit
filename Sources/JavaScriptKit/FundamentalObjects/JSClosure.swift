@@ -16,6 +16,7 @@ public protocol JSClosureProtocol: JSValueCompatible {
 /// `JSOneshotClosure` is a JavaScript function that can be called only once. This class can be used
 /// for optimized memory management when compared to the common `JSClosure`.
 public class JSOneshotClosure: JSObject, JSClosureProtocol {
+    public var jsObject: JSObject { self }
     private let hostFuncRef: JavaScriptHostFuncRef
 
     public init(
@@ -130,6 +131,7 @@ public class JSOneshotClosure: JSObject, JSClosureProtocol {
 /// ```
 ///
 public class JSClosure: JSObject, JSClosureProtocol {
+    public var jsObject: JSObject { self }
 
     /// The Swift closures that JavaScript functions created on this thread can call.
     ///
