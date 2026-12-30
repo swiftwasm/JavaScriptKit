@@ -56,15 +56,19 @@ BridgeJS glue handles exceptions in each function and is larger than the custom 
 Median of two alternating processes per build on a quiet machine, Swift
 DEVELOPMENT-SNAPSHOT-2026-08-11-a, Node 24.24.0. Seven rounds per process for the
 scheduler (ns per operation) and five for the wrappers (ms per run). The baseline
-wrapper column has one process and matches main. The baseline scheduler values come
-from Scheduler-results.json. They were measured at 1994e355, after the first core
-refactor, so they are not measurements of main.
+wrapper column has one process. The single-threaded scheduler baseline is main at
+94274dbb with SchedulerBenchmarks.swift added, alternated with the `@JS` build. The
+custom table column comes from an earlier pairing, in which `@JS` measured 232 ns for
+the microtask chain, 3,022 for Promise resume and 476 for Task.yield.
 
 | Case | Baseline | Custom table | `@JS` |
 | --- | ---: | ---: | ---: |
-| Microtask chain | 1,587 | 186 | 232 |
-| Promise resume | 5,337 | 2,785 | 3,022 |
-| Task.yield | 460 | 486 | 476 |
+| Microtask chain | 2,400 | 186 | 211 |
+| Promise resume | 6,687 | 2,785 | 2,796 |
+| Host task yield | 34,426 | 14,681 | 14,620 |
+| Timer batch | 2,957 | 2,707 | 2,732 |
+| Task create and join | 647 | 655 | 632 |
+| Task.yield | 472 | 486 | 452 |
 | Threaded microtask chain | | 279 | 288 |
 | Threaded Promise resume | | 3,802 | 3,833 |
 | Date getter | 55.57 | 2.51 | 2.96 |
