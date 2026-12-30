@@ -98,8 +98,9 @@ import ArgumentParser
                     skeleton: $0
                 ).finalize()
             }
+            let promiseHelpers = try PromiseHelperCodegen().render(for: skeleton)
             let typeRegistration = GenericTypeRegistrationCodegen().render(for: skeleton)
-            let combinedSwift = [exported, imported, typeRegistration].compactMap { $0 }
+            let combinedSwift = [exported, promiseHelpers, imported, typeRegistration].compactMap { $0 }
             print(combinedSwift.joined(separator: "\n\n"))
         }
     }

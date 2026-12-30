@@ -70,6 +70,7 @@ import class Foundation.JSONDecoder
             let importTS = ImportTS(progress: .silent, moduleName: moduleName, skeleton: $0)
             return try importTS.finalize()
         }
+        let promiseHelpers = try PromiseHelperCodegen().render(for: skeleton)
         let linker = BridgeJSLink(skeletons: [skeleton])
         let linked = try linker.link()
 
@@ -77,7 +78,7 @@ import class Foundation.JSONDecoder
             outputJs: linked.outputJs,
             outputDts: linked.outputDts,
             importSwiftMacroDecls: importSwiftMacroDecls,
-            swiftGlue: (importResult ?? "") + "\n\n" + (exportResult ?? "")
+            swiftGlue: [importResult, exportResult, promiseHelpers].compactMap { $0 }.joined(separator: "\n\n")
         )
     }
 

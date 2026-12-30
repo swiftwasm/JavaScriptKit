@@ -1349,53 +1349,6 @@ public struct ExportedSkeleton: Codable {
     public var isEmpty: Bool {
         functions.isEmpty && classes.isEmpty && enums.isEmpty && structs.isEmpty && protocols.isEmpty && aliases.isEmpty
     }
-
-    /// Distinct `async` return types needing a `Promise_resolve_<mangled>` helper, deduplicated
-    /// by mangled name. Shared by the Swift codegen and JS link.
-    public var asyncPromiseResolveReturnTypes: [BridgeType] {
-        var seen = Set<String>()
-        var result: [BridgeType] = []
-        func consider(_ returnType: BridgeType, _ effects: Effects) {
-            guard effects.isAsync, returnType.isAsyncResolvable,
-                seen.insert(returnType.mangleTypeName).inserted
-            else { return }
-            result.append(returnType)
-        }
-        for function in functions { consider(function.returnType, function.effects) }
-        for klass in classes {
-            for method in klass.methods { consider(method.returnType, method.effects) }
-        }
-        for structDef in structs {
-            for method in structDef.methods { consider(method.returnType, method.effects) }
-        }
-        for enumDef in enums {
-            for method in enumDef.staticMethods { consider(method.returnType, method.effects) }
-        }
-        for returnType in asyncClosureResolveReturnTypes {
-            consider(returnType, Effects(isAsync: true, isThrows: false))
-        }
-        return result
-    }
-
-    private var asyncClosureResolveReturnTypes: [BridgeType] {
-        let collector = AsyncClosureReturnTypeCollector()
-        var walker = BridgeSkeletonWalker(visitor: collector)
-        walker.walk(self)
-        return walker.visitor.returnTypes
-    }
-}
-
-private struct AsyncClosureReturnTypeCollector: BridgeSkeletonVisitor {
-    private(set) var returnTypes: [BridgeType] = []
-
-    mutating func visitClosure(
-        _ signature: ClosureSignature,
-        useJSTypedClosure: Bool,
-        accessLevel: BridgeJSAccessLevel
-    ) {
-        guard signature.isAsync else { return }
-        returnTypes.append(signature.returnType)
-    }
 }
 
 // MARK: - Imported Skeleton
@@ -2014,6 +1967,58 @@ public struct BridgeJSSkeleton: Codable {
         self.exported = exported
         self.imported = imported
         self.usedExternalModules = usedExternalModules
+    }
+
+    /// Distinct `async` return types needing a `Promise_resolve_<mangled>` helper, deduplicated
+    /// by mangled name. Shared by the Swift codegen and JS link.
+    ///
+    /// This covers the whole module, because an imported declaration can take or return an
+    /// `async` closure too.
+    public var asyncPromiseResolveReturnTypes: [BridgeType] {
+        var seen = Set<String>()
+        var result: [BridgeType] = []
+        func consider(_ returnType: BridgeType, _ effects: Effects) {
+            guard effects.isAsync, returnType.isAsyncResolvable,
+                seen.insert(returnType.mangleTypeName).inserted
+            else { return }
+            result.append(returnType)
+        }
+        if let exported {
+            for function in exported.functions { consider(function.returnType, function.effects) }
+            for klass in exported.classes {
+                for method in klass.methods { consider(method.returnType, method.effects) }
+            }
+            for structDef in exported.structs {
+                for method in structDef.methods { consider(method.returnType, method.effects) }
+            }
+            for enumDef in exported.enums {
+                for method in enumDef.staticMethods { consider(method.returnType, method.effects) }
+            }
+        }
+        for returnType in asyncClosureResolveReturnTypes {
+            consider(returnType, Effects(isAsync: true, isThrows: false))
+        }
+        return result
+    }
+
+    private var asyncClosureResolveReturnTypes: [BridgeType] {
+        let collector = AsyncClosureReturnTypeCollector()
+        var walker = BridgeSkeletonWalker(visitor: collector)
+        walker.walk(self)
+        return walker.visitor.returnTypes
+    }
+}
+
+private struct AsyncClosureReturnTypeCollector: BridgeSkeletonVisitor {
+    private(set) var returnTypes: [BridgeType] = []
+
+    mutating func visitClosure(
+        _ signature: ClosureSignature,
+        useJSTypedClosure: Bool,
+        accessLevel: BridgeJSAccessLevel
+    ) {
+        guard signature.isAsync else { return }
+        returnTypes.append(signature.returnType)
     }
 }
 

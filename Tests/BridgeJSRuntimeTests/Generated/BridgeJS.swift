@@ -18042,6 +18042,28 @@ extension AnyGenericRTNode: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = AnyGenericRTNode.bridgeJSMakeTypeHandle()
 }
 
+extension Polygon: _BridgedSwiftAlias, _BridgedSwiftStackType {}
+
+extension Tag: _BridgedSwiftAlias, _BridgedSwiftStackType {}
+
+extension TagHolder: _BridgedSwiftAlias, _BridgedSwiftStackType {}
+
+extension Coordinate: _BridgedSwiftAlias, _BridgedSwiftStruct {}
+
+extension Priority: _BridgedSwiftAlias, _BridgedSwiftStackType {}
+
+extension Alert: _BridgedSwiftAlias, _BridgedSwiftCaseEnum {}
+
+extension UserId: _BridgedSwiftAlias, _BridgedSwiftStackType {}
+
+extension Tagged: _BridgedSwiftAlias, _BridgedSwiftStackType {}
+
+extension Canvas: _BridgedSwiftAlias, _BridgedSwiftStackType {}
+
+extension AliasedTag: _BridgedSwiftAlias, _BridgedSwiftAssociatedValueEnum {}
+
+extension Boxed: _BridgedSwiftAlias, _BridgedSwiftStackType {}
+
 @JSFunction func Promise_reject(_ promise: JSObject, _ value: JSValue) throws(JSException)
 
 #if arch(wasm32)
@@ -18652,28 +18674,6 @@ func _$Promise_resolve_9DataPointV(_ promise: JSObject, _ value: DataPoint) thro
     promise_resolve_BridgeJSRuntimeTests_9DataPointV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
-
-extension Polygon: _BridgedSwiftAlias, _BridgedSwiftStackType {}
-
-extension Tag: _BridgedSwiftAlias, _BridgedSwiftStackType {}
-
-extension TagHolder: _BridgedSwiftAlias, _BridgedSwiftStackType {}
-
-extension Coordinate: _BridgedSwiftAlias, _BridgedSwiftStruct {}
-
-extension Priority: _BridgedSwiftAlias, _BridgedSwiftStackType {}
-
-extension Alert: _BridgedSwiftAlias, _BridgedSwiftCaseEnum {}
-
-extension UserId: _BridgedSwiftAlias, _BridgedSwiftStackType {}
-
-extension Tagged: _BridgedSwiftAlias, _BridgedSwiftStackType {}
-
-extension Canvas: _BridgedSwiftAlias, _BridgedSwiftStackType {}
-
-extension AliasedTag: _BridgedSwiftAlias, _BridgedSwiftAssociatedValueEnum {}
-
-extension Boxed: _BridgedSwiftAlias, _BridgedSwiftStackType {}
 
 #if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_Surface_init")

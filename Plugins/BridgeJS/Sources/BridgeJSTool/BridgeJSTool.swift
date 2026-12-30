@@ -281,12 +281,18 @@ import BridgeJSUtilities
                 return try exporter?.finalize()
             }
 
+            // Promise helpers are shared by async exports and async closures on either side.
+            let promiseHelpers = try withSpan("PromiseHelperCodegen.render") {
+                return try PromiseHelperCodegen().render(for: skeleton)
+            }
+
             // Type-handle registration is shared by exported types and generic imports.
             let typeRegistration = GenericTypeRegistrationCodegen().render(for: skeleton)
 
             // Combine and write unified Swift output
             let outputSwiftURL = outputDirectory.appending(path: "BridgeJS.swift")
-            let combinedSwift = [closureSupport, exportResult, importResult, typeRegistration].compactMap { $0 }
+            let combinedSwift = [closureSupport, exportResult, promiseHelpers, importResult, typeRegistration]
+                .compactMap { $0 }
             let outputSwift = combineGeneratedSwift(
                 combinedSwift,
                 importingExternalModules: skeleton.usedExternalModules

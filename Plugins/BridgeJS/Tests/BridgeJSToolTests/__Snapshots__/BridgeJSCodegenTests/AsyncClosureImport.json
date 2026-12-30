@@ -1,0 +1,154 @@
+{
+  "imported" : {
+    "children" : [
+      {
+        "functions" : [
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "importTransform",
+            "parameters" : [
+
+            ],
+            "returnType" : {
+              "closure" : {
+                "_0" : {
+                  "isAsync" : true,
+                  "isThrows" : false,
+                  "mangleName" : "10TestModuleYaSS_SS",
+                  "moduleName" : "TestModule",
+                  "parameters" : [
+                    {
+                      "string" : {
+
+                      }
+                    }
+                  ],
+                  "returnType" : {
+                    "string" : {
+
+                    }
+                  },
+                  "sendingParameters" : false
+                },
+                "useJSTypedClosure" : false
+              }
+            }
+          }
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+
+            ],
+            "methods" : [
+
+            ],
+            "name" : "MessageBuffer",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "constructor" : {
+              "accessLevel" : "internal",
+              "parameters" : [
+                {
+                  "name" : "transform",
+                  "type" : {
+                    "closure" : {
+                      "_0" : {
+                        "isAsync" : true,
+                        "isThrows" : false,
+                        "mangleName" : "10TestModuleYa13MessageBufferC_13MessageBufferC",
+                        "moduleName" : "TestModule",
+                        "parameters" : [
+                          {
+                            "jsObject" : {
+                              "_0" : "MessageBuffer"
+                            }
+                          }
+                        ],
+                        "returnType" : {
+                          "jsObject" : {
+                            "_0" : "MessageBuffer"
+                          }
+                        },
+                        "sendingParameters" : false
+                      },
+                      "useJSTypedClosure" : true
+                    }
+                  }
+                }
+              ]
+            },
+            "getters" : [
+
+            ],
+            "methods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "onClose",
+                "parameters" : [
+                  {
+                    "name" : "body",
+                    "type" : {
+                      "closure" : {
+                        "_0" : {
+                          "isAsync" : true,
+                          "isThrows" : false,
+                          "mangleName" : "10TestModuleYay_y",
+                          "moduleName" : "TestModule",
+                          "parameters" : [
+
+                          ],
+                          "returnType" : {
+                            "void" : {
+
+                            }
+                          },
+                          "sendingParameters" : false
+                        },
+                        "useJSTypedClosure" : true
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "void" : {
+
+                  }
+                }
+              }
+            ],
+            "name" : "MessagePort",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "moduleName" : "TestModule",
+  "usedExternalModules" : [
+
+  ]
+}

@@ -902,8 +902,7 @@ public struct BridgeJSLink {
             printer.write("}")
         }
         for skeleton in skeletons {
-            guard let exported = skeleton.exported else { continue }
-            let asyncResolveTypes = exported.asyncPromiseResolveReturnTypes
+            let asyncResolveTypes = skeleton.asyncPromiseResolveReturnTypes
             guard !asyncResolveTypes.isEmpty else { continue }
             for type in asyncResolveTypes {
                 try definePromiseSettleHandler(

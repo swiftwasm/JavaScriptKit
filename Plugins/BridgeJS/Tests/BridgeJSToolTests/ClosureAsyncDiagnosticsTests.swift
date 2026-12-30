@@ -88,7 +88,7 @@ import Testing
                 }
                 """
         )
-        let resolveTypes = try #require(app.exported?.asyncPromiseResolveReturnTypes)
+        let resolveTypes = app.asyncPromiseResolveReturnTypes
         #expect(resolveTypes.contains { $0.mangleTypeName == "5PointV" })
     }
 
@@ -102,7 +102,7 @@ import Testing
                 }
                 """
         )
-        let resolveTypes = try #require(app.exported?.asyncPromiseResolveReturnTypes)
+        let resolveTypes = app.asyncPromiseResolveReturnTypes
         #expect(resolveTypes.contains { $0.mangleTypeName == "5PointV" })
     }
 
@@ -114,7 +114,7 @@ import Testing
                 @JS public func process(_ cb: (Int) async -> Shape) {}
                 """
         )
-        let resolveTypes = try #require(app.exported?.asyncPromiseResolveReturnTypes)
+        let resolveTypes = app.asyncPromiseResolveReturnTypes
         #expect(resolveTypes.contains { $0.mangleTypeName == "5ShapeO" })
     }
 
@@ -128,7 +128,7 @@ import Testing
                 }
                 """
         )
-        let resolveTypes = try #require(app.exported?.asyncPromiseResolveReturnTypes)
+        let resolveTypes = app.asyncPromiseResolveReturnTypes
         #expect(resolveTypes.contains { $0.mangleTypeName == "5ShapeO" })
     }
 
@@ -144,8 +144,22 @@ import Testing
                 }
                 """
         )
-        let resolveTypes = try #require(app.exported?.asyncPromiseResolveReturnTypes)
+        let resolveTypes = app.asyncPromiseResolveReturnTypes
         #expect(resolveTypes.count == 2)
+    }
+
+    @Test
+    func importedAsyncClosuresGetPromiseResolversWithoutExports() throws {
+        let app = try resolveApp(
+            source: """
+                @JSClass struct Stream {
+                    @JSFunction init(_ transform: JSTypedClosure<(String) async -> String>) throws(JSException)
+                }
+                @JSFunction func makeCounter() throws(JSException) -> () async -> Int
+                """
+        )
+        #expect(app.exported == nil)
+        #expect(Set(app.asyncPromiseResolveReturnTypes.map(\.mangleTypeName)) == ["SS", "Si"])
     }
 
     // MARK: - Utilities
