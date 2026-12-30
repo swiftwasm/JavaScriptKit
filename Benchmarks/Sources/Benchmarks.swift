@@ -490,6 +490,7 @@ class IdentityCacheBenchmarkIdentity {
 
 @JS func run() {
     runJSObjectBenchmarks()
+    runCoreBenchmarks()
 
     let call = Benchmark("Call")
 

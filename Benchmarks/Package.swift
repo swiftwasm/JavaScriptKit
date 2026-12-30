@@ -12,7 +12,7 @@ let package = Package(
         .macCatalyst(.v13),
     ],
     dependencies: [
-        .package(path: "../")
+        .package(name: "JavaScriptKit", path: "../")
     ],
     targets: [
         .executableTarget(
