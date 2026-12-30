@@ -217,6 +217,7 @@ let package = Package(
                 "Modules",
             ],
             swiftSettings: [
+                .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
                 .enableExperimentalFeature("Extern")
             ],
             linkerSettings: testingLinkerFlags
