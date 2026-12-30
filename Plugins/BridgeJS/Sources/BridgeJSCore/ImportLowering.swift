@@ -117,8 +117,9 @@ final class ImportLowering {
         var constructor: ImportedConstructorSkeleton?
         for initializer in context.sourceOrdered(type.initializers) {
             guard let initNode = initializer.swiftDecl.as(InitializerDeclSyntax.self),
-                initNode.attributes.hasAttribute(name: "JSFunction")
+                let jsFunction = initNode.attributes.firstAttribute(named: "JSFunction")
             else { continue }
+            diagnoseMemberImportFrom(in: jsFunction, file: initializer.sourceFilePath ?? file)
             if constructor != nil {
                 diagnose(
                     node: initNode,
@@ -137,6 +138,7 @@ final class ImportLowering {
             guard let methodNode = method.swiftDecl.as(FunctionDeclSyntax.self) else { continue }
             let isStaticMember = methodNode.modifiers.containsStaticOrClass
             if let jsFunction = methodNode.attributes.firstAttribute(named: "JSFunction") {
+                diagnoseMemberImportFrom(in: jsFunction, file: method.sourceFilePath ?? file)
                 if let imported = parseFunction(
                     method,
                     node: methodNode,
@@ -151,6 +153,7 @@ final class ImportLowering {
                     }
                 }
             } else if let jsSetter = methodNode.attributes.firstAttribute(named: "JSSetter") {
+                diagnoseMemberImportFrom(in: jsSetter, file: method.sourceFilePath ?? file)
                 if isStaticMember {
                     diagnose(
                         node: methodNode,
@@ -169,6 +172,7 @@ final class ImportLowering {
             guard let varNode = variable.swiftDecl.as(VariableDeclSyntax.self),
                 let jsGetter = varNode.attributes.firstAttribute(named: "JSGetter")
             else { continue }
+            diagnoseMemberImportFrom(in: jsGetter, file: variable.sourceFilePath ?? file)
             if varNode.modifiers.containsStaticOrClass {
                 diagnose(
                     node: varNode,
@@ -236,7 +240,7 @@ final class ImportLowering {
 
         let baseName = SwiftToSkeleton.normalizeIdentifier(node.name.text)
         let extractedJSName = extractJSName(from: jsFunction, file: file)
-        let from = extractJSImportFrom(from: jsFunction, file: file)
+        let from = inClassBody ? nil : extractJSImportFrom(from: jsFunction, file: file)
         validateDefaultExportUsage(extractedJSName, from: from, node: node, file: file, inClassBody: inClassBody)
         let jsName = extractedJSName?.memberName
 
@@ -408,7 +412,7 @@ final class ImportLowering {
         }
         let propertyName = SwiftToSkeleton.normalizeIdentifier(identifier.identifier.text)
         let extractedJSName = extractJSName(from: jsGetter, file: file)
-        let from = extractJSImportFrom(from: jsGetter, file: file)
+        let from = inClassBody ? nil : extractJSImportFrom(from: jsGetter, file: file)
         validateDefaultExportUsage(extractedJSName, from: from, node: node, file: file, inClassBody: inClassBody)
         let accessLevel = Self.bridgeAccessLevel(from: node.modifiers)
         return ImportedGetterSkeleton(
@@ -809,10 +813,24 @@ final class ImportLowering {
         }
     }
 
+    private func importFromArgument(of attribute: AttributeSyntax) -> LabeledExprSyntax? {
+        attribute.arguments?.as(LabeledExprListSyntax.self)?.first(where: { $0.label?.text == "from" })
+    }
+
+    private func diagnoseMemberImportFrom(in attribute: AttributeSyntax, file: String) {
+        guard let argument = importFromArgument(of: attribute),
+            !argument.expression.is(NilLiteralExprSyntax.self)
+        else { return }
+        diagnose(
+            node: argument,
+            file: file,
+            message: "'from:' is not supported on members of @JSClass types.",
+            hint: "Remove it, or specify 'from:' on the enclosing @JSClass."
+        )
+    }
+
     private func extractJSImportFrom(from attribute: AttributeSyntax, file: String) -> JSImportFrom? {
-        guard let arguments = attribute.arguments?.as(LabeledExprListSyntax.self),
-            let argument = arguments.first(where: { $0.label?.text == "from" })
-        else {
+        guard let argument = importFromArgument(of: attribute) else {
             return nil
         }
 
