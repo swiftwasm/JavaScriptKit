@@ -1,4 +1,4 @@
-import JavaScriptEventLoop
+@testable import JavaScriptEventLoop
 import JavaScriptKit
 import XCTest
 
@@ -77,6 +77,41 @@ final class JavaScriptEventLoopTests: XCTestCase {
             try await Task.sleep(nanoseconds: 100_000_000)
         }
         XCTAssertGreaterThanOrEqual(shortSleepDiff, 50)
+    }
+
+    func testLongTimeouts() throws {
+        let loop = JavaScriptEventLoop.shared
+        let original = loop.setTimeout
+        defer { loop.setTimeout = original }
+
+        let maximum = Double(Int32.max)
+        let cases: [(Double, [Double])] = [
+            (100, [100]),
+            (maximum, [maximum]),
+            (maximum + 1, [maximum, 1]),
+            (2 * maximum + 42, [maximum, maximum, 42]),
+        ]
+        for (delay, expected) in cases {
+            var pending: (() -> Void)?
+            var delays: [Double] = []
+            loop.setTimeout = { delay, callback in
+                XCTAssertNil(pending)
+                delays.append(delay)
+                pending = callback
+            }
+
+            var runs = 0
+            loop.schedule(afterMilliseconds: delay) { runs += 1 }
+            for _ in expected {
+                XCTAssertEqual(runs, 0)
+                let callback = try XCTUnwrap(pending)
+                pending = nil
+                callback()
+            }
+            XCTAssertEqual(delays, expected)
+            XCTAssertNil(pending)
+            XCTAssertEqual(runs, 1)
+        }
     }
 
     func testTaskPriority() async throws {

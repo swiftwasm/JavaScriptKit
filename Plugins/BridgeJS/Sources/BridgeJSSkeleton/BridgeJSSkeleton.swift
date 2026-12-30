@@ -2253,8 +2253,10 @@ extension BridgeType {
 
     private var requiresSideChannelForOptionalReturnIfWrapped: Bool {
         switch self {
-        case .string, .integer, .float, .double, .swiftProtocol:
+        case .string, .float, .double, .swiftProtocol:
             return true
+        case .integer(let integerType):
+            return !integerType.is64Bit
         case .rawValueEnum(_, let rawType):
             switch rawType {
             case .string, .float, .double:

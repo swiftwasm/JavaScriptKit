@@ -8,35 +8,6 @@
 # https://github.com/swiftwasm/JavaScriptKit/issues/871
 swiftClosure.result.async *
 
-# There is no conversion for an optional 64-bit integer, except in struct fields and enum
-# payloads. Supported-Types.md lists it as supported.
-export.parameter* optional(*int64)
-export.parameter* undefinedOr(*int64)
-export.result* optional(*int64)
-export.result* undefinedOr(*int64)
-export.property optional(*int64)
-export.property undefinedOr(*int64)
-protocol.* optional(*int64)
-protocol.* undefinedOr(*int64)
-import.* optional(*int64)
-import.* undefinedOr(*int64)
-*Closure.* optional(*int64)
-*Closure.* undefinedOr(*int64)
-
-# The same for enums with a 64-bit raw value, but only for results.
-protocol.result optional(rawEnumInt64)
-protocol.result undefinedOr(rawEnumInt64)
-protocol.property optional(rawEnumInt64)
-protocol.property undefinedOr(rawEnumInt64)
-import.result optional(rawEnumInt64)
-import.result undefinedOr(rawEnumInt64)
-import.getter optional(rawEnumInt64)
-import.getter undefinedOr(rawEnumInt64)
-*Closure.result optional(rawEnumInt64)
-*Closure.result undefinedOr(rawEnumInt64)
-swiftClosure.result.throwing optional(rawEnumInt64)
-swiftClosure.result.throwing undefinedOr(rawEnumInt64)
-
 # There is no conversion for an optional pointer.
 * optional(*Pointer)
 * undefinedOr(*Pointer)

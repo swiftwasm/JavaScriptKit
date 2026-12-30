@@ -14,6 +14,15 @@ import JavaScriptEventLoop
     @JSFunction static func jsRoundTripOptionalBoolUndefined(
         _ value: JSUndefinedOr<Bool>
     ) throws(JSException) -> JSUndefinedOr<Bool>
+    @JSFunction static func jsDescribeOptionalInt64(_ value: Int64?) throws(JSException) -> String
+    @JSFunction static func jsDescribeOptionalUInt64(_ value: UInt64?) throws(JSException) -> String
+    @JSFunction static func jsParseOptionalInt64(_ digits: String?) throws(JSException) -> Int64?
+    @JSFunction static func jsParseOptionalUInt64(_ digits: String?) throws(JSException) -> UInt64?
+    @JSFunction static func jsParseOptionalInt64RawValueEnum(_ digits: String?) throws(JSException) -> FileSize?
+    @JSFunction static func jsParseOptionalUInt64RawValueEnum(_ digits: String?) throws(JSException) -> SessionId?
+    @JSFunction static func jsWrapOptionalInt64Closure(
+        _ closure: JSTypedClosure<(Int64?) -> Int64?>
+    ) throws(JSException) -> (Int64?) -> Int64?
     @JSFunction static func jsMakeOptionalBoolHolder(_ value: Bool?) throws(JSException) -> OptionalBoolHolder
     @JSFunction static func jsRoundTripOptionalStringNull(_ name: String?) throws -> String?
     @JSFunction static func jsRoundTripOptionalStringUndefined(
@@ -89,6 +98,41 @@ final class OptionalSupportTests: XCTestCase {
         try roundTripTest(OptionalSupportImports.jsRoundTripOptionalBoolUndefined, false)
     }
 
+    func testOptional64BitIntegerParameters() throws {
+        XCTAssertEqual(try OptionalSupportImports.jsDescribeOptionalInt64(nil), "null")
+        XCTAssertEqual(try OptionalSupportImports.jsDescribeOptionalInt64(.min), "\(Int64.min)")
+        XCTAssertEqual(try OptionalSupportImports.jsDescribeOptionalUInt64(nil), "null")
+        XCTAssertEqual(try OptionalSupportImports.jsDescribeOptionalUInt64(.max), "\(UInt64.max)")
+    }
+
+    func testOptional64BitIntegerReturns() throws {
+        XCTAssertNil(try OptionalSupportImports.jsParseOptionalInt64(nil))
+        XCTAssertEqual(try OptionalSupportImports.jsParseOptionalInt64("\(Int64.min)"), Int64.min)
+        XCTAssertNil(try OptionalSupportImports.jsParseOptionalUInt64(nil))
+        XCTAssertEqual(try OptionalSupportImports.jsParseOptionalUInt64("\(UInt64.max)"), UInt64.max)
+
+        XCTAssertThrowsError(try OptionalSupportImports.jsParseOptionalInt64("not a number"))
+        XCTAssertEqual(try OptionalSupportImports.jsParseOptionalInt64("42"), 42)
+    }
+
+    func testOptional64BitRawValueEnumReturns() throws {
+        XCTAssertNil(try OptionalSupportImports.jsParseOptionalInt64RawValueEnum(nil))
+        XCTAssertEqual(try OptionalSupportImports.jsParseOptionalInt64RawValueEnum("1024"), .tiny)
+        XCTAssertNil(try OptionalSupportImports.jsParseOptionalUInt64RawValueEnum(nil))
+        XCTAssertEqual(
+            try OptionalSupportImports.jsParseOptionalUInt64RawValueEnum("\(UInt64.max)"),
+            .expired
+        )
+    }
+
+    func testOptional64BitIntegerClosure() throws {
+        let closure = JSTypedClosure<(Int64?) -> Int64?> { $0 }
+        defer { closure.release() }
+        let wrapped = try OptionalSupportImports.jsWrapOptionalInt64Closure(closure)
+        XCTAssertNil(wrapped(nil))
+        XCTAssertEqual(wrapped(.min), .min)
+    }
+
     func testOptionalBoolGetter() throws {
         let holder = try OptionalSupportImports.jsMakeOptionalBoolHolder(true)
         XCTAssertEqual(try holder.value, true)
@@ -137,6 +181,8 @@ final class OptionalSupportTests: XCTestCase {
     @JS static func roundTripOptionalCaseEnum(_ v: Status?) -> Status? { v }
     @JS static func roundTripOptionalStringRawValueEnum(_ v: Theme?) -> Theme? { v }
     @JS static func roundTripOptionalIntRawValueEnum(_ v: HttpStatus?) -> HttpStatus? { v }
+    @JS static func roundTripOptionalInt64(_ v: Int64?) -> Int64? { v }
+    @JS static func roundTripOptionalUInt64(_ v: UInt64?) -> UInt64? { v }
     @JS static func roundTripOptionalInt64RawValueEnum(_ v: FileSize?) -> FileSize? { v }
     @JS static func roundTripOptionalUInt64RawValueEnum(_ v: SessionId?) -> SessionId? { v }
     @JS static func roundTripOptionalTSEnum(_ v: TSDirection?) -> TSDirection? { v }
