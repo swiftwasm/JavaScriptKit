@@ -50,6 +50,6 @@ public struct JSDate {
     @JSFunction public func valueOf() throws(JSException) -> Double
 }
 
-extension JSDate: ConvertibleToJSValue {
-    public var jsValue: JSValue { .object(jsObject) }
+extension JSDate: JSBridgedClass {
+    public static var constructor: JSObject? { try! dateConstructor }
 }

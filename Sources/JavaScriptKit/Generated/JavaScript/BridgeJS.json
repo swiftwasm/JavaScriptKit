@@ -8,6 +8,22 @@
         "types" : [
           {
             "accessLevel" : "public",
+            "constructor" : {
+              "accessLevel" : "public",
+              "parameters" : [
+                {
+                  "name" : "length",
+                  "type" : {
+                    "integer" : {
+                      "_0" : {
+                        "isSigned" : true,
+                        "width" : "word"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
             "from" : "global",
             "getters" : [
               {
@@ -1107,32 +1123,6 @@
               "isThrows" : true
             },
             "from" : "global",
-            "jsName" : "String",
-            "name" : "describe",
-            "parameters" : [
-              {
-                "name" : "value",
-                "type" : {
-                  "jsValue" : {
-
-                  }
-                }
-              }
-            ],
-            "returnType" : {
-              "string" : {
-
-              }
-            }
-          },
-          {
-            "accessLevel" : "internal",
-            "effects" : {
-              "isAsync" : false,
-              "isStatic" : false,
-              "isThrows" : true
-            },
-            "from" : "global",
             "jsName" : "Symbol",
             "name" : "makeSymbol",
             "parameters" : [
@@ -1278,6 +1268,34 @@
               "kind" : "snippet",
               "path" : "\/JavaScript\/support.js"
             },
+            "name" : "describe",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsValue" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "string" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
             "name" : "countElements",
             "parameters" : [
               {
@@ -1326,6 +1344,17 @@
             "from" : "global",
             "jsName" : "Array",
             "name" : "arrayConstructor",
+            "type" : {
+              "jsObject" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "from" : "global",
+            "jsName" : "Date",
+            "name" : "dateConstructor",
             "type" : {
               "jsObject" : {
 

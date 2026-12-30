@@ -7,6 +7,18 @@
 // `swift package bridge-js`.
 
 #if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSArray_init")
+fileprivate func bjs_JSArray_init_extern(_ length: Int32) -> Int32
+#else
+fileprivate func bjs_JSArray_init_extern(_ length: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSArray_init(_ length: Int32) -> Int32 {
+    return bjs_JSArray_init_extern(length)
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "JavaScriptKit", name: "bjs_JSArray__isArray_static")
 fileprivate func bjs_JSArray__isArray_static_extern(_ value: Int32) -> Int32
 #else
@@ -40,6 +52,15 @@ fileprivate func bjs_JSArray__hasOwnProperty_extern(_ self: Int32, _ index: Int3
 #endif
 @inline(never) fileprivate func bjs_JSArray__hasOwnProperty(_ self: Int32, _ index: Int32) -> Int32 {
     return bjs_JSArray__hasOwnProperty_extern(self, index)
+}
+
+func _$JSArray_init(_ length: Int) throws(JSException) -> JSObject {
+    let lengthValue = length.bridgeJSLowerParameter()
+    let ret = bjs_JSArray_init(lengthValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
 }
 
 func _$JSArray__isArray(_ value: JSObject) throws(JSException) -> Bool {
@@ -1106,6 +1127,26 @@ func _$arrayConstructor_get() throws(JSException) -> JSObject {
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_dateConstructor_get")
+fileprivate func bjs_dateConstructor_get_extern() -> Int32
+#else
+fileprivate func bjs_dateConstructor_get_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_dateConstructor_get() -> Int32 {
+    return bjs_dateConstructor_get_extern()
+}
+
+func _$dateConstructor_get() throws(JSException) -> JSObject {
+    let ret = bjs_dateConstructor_get()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "JavaScriptKit", name: "bjs_errorConstructor_get")
 fileprivate func bjs_errorConstructor_get_extern() -> Int32
 #else
@@ -1346,27 +1387,6 @@ func _$symbolConstructor_get() throws(JSException) -> _JSSymbolConstructor {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_describe")
-fileprivate func bjs_describe_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32
-#else
-fileprivate func bjs_describe_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_describe(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32 {
-    return bjs_describe_extern(valueKind, valuePayload1, valuePayload2)
-}
-
-func _$describe(_ value: JSValue) throws(JSException) -> String {
-    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
-    let ret = bjs_describe(valueKind, valuePayload1, valuePayload2)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return String.bridgeJSLiftReturn(ret)
-}
-
-#if arch(wasm32)
 @_extern(wasm, module: "JavaScriptKit", name: "bjs_makeSymbol")
 fileprivate func bjs_makeSymbol_extern(_ descriptionKind: Int32, _ descriptionPayload1: Int32, _ descriptionPayload2: Float64) -> Int32
 #else
@@ -1469,6 +1489,27 @@ func _$clearInterval(_ timer: JSValue) throws(JSException) -> Void {
     if let error = _swift_js_take_exception() {
         throw error
     }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_describe")
+fileprivate func bjs_describe_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32
+#else
+fileprivate func bjs_describe_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_describe(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Int32 {
+    return bjs_describe_extern(valueKind, valuePayload1, valuePayload2)
+}
+
+func _$describe(_ value: JSValue) throws(JSException) -> String {
+    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+    let ret = bjs_describe(valueKind, valuePayload1, valuePayload2)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return String.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
