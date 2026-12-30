@@ -1107,32 +1107,6 @@
               "isThrows" : true
             },
             "from" : "global",
-            "jsName" : "String",
-            "name" : "describe",
-            "parameters" : [
-              {
-                "name" : "value",
-                "type" : {
-                  "jsValue" : {
-
-                  }
-                }
-              }
-            ],
-            "returnType" : {
-              "string" : {
-
-              }
-            }
-          },
-          {
-            "accessLevel" : "internal",
-            "effects" : {
-              "isAsync" : false,
-              "isStatic" : false,
-              "isThrows" : true
-            },
-            "from" : "global",
             "jsName" : "Symbol",
             "name" : "makeSymbol",
             "parameters" : [
@@ -1263,6 +1237,34 @@
             ],
             "returnType" : {
               "void" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "describe",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsValue" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "string" : {
 
               }
             }
@@ -1881,6 +1883,17 @@
             "from" : "global",
             "jsName" : "Array",
             "name" : "arrayConstructor",
+            "type" : {
+              "jsObject" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "from" : "global",
+            "jsName" : "Date",
+            "name" : "dateConstructor",
             "type" : {
               "jsObject" : {
 

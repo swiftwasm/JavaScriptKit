@@ -80,7 +80,8 @@ final class JSPromiseTests: XCTestCase {
 
         await withCheckedContinuation { continuation in
             p3?.then { _ in
-                XCTAssertGreaterThanOrEqual(try! JSDate.now(), start + timeoutMilliseconds)
+                // `Date` drops fractions of a millisecond, so a timer can seem to fire up to 1 ms early
+                XCTAssertGreaterThan(try! JSDate.now(), start + timeoutMilliseconds - 1.5)
                 continuation.resume()
                 return JSValue.undefined
             }

@@ -61,7 +61,8 @@ public struct JSException: Error, Equatable, CustomStringConvertible {
     /// to the catching thread even if they are different threads.
     @usableFromInline
     package init(_ thrownValue: JSValue) {
-        if let errorObject = thrownValue.object, let stack = errorObject.stack.string {
+        // `stack` can be a getter that throws, which must not hide the original exception
+        if let errorObject = thrownValue.object, let stack = (try? getProperty(errorObject, "stack"))?.string {
             self.storage = Storage(
                 thrownValue: thrownValue,
                 description: "JSException(\(stack))",

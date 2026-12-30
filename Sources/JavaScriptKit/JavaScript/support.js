@@ -1,3 +1,19 @@
+/**
+ * Converts any value to a string. `String()` throws for objects without a usable
+ * `toString`, such as `Object.create(null)`.
+ */
+export function describe(value) {
+    try {
+        return String(value);
+    } catch {}
+    try {
+        return Object.prototype.toString.call(value);
+    } catch {
+        // `Symbol.toStringTag` can throw too
+        return "[object]";
+    }
+}
+
 /** Counts the elements of `array`, not including holes. */
 export function countElements(array) {
     let count = 0;

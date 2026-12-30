@@ -372,6 +372,33 @@ class JavaScriptKitTests: XCTestCase {
         XCTAssertThrowsError(try invalid.toISOString()) { XCTAssertTrue($0 is JSException) }
     }
 
+    func testDateIsBridgedOnlyFromDates() throws {
+        let date = try JSDate(0)
+        XCTAssertEqual(try JSDate(from: date.jsObject)?.valueOf(), 0)
+        XCTAssertEqual(date.jsValue.fromJSValue(), date)
+        XCTAssertNil(JSDate(from: JSObject()))
+    }
+
+    func testDescribesObjectsWithoutToString() {
+        let function = JSObject.global.Function.object!
+        let bare = function.new("return Object.create(null)")()
+        XCTAssertEqual(bare.description, "[object Object]")
+        let failing = function.new(
+            "return { toString() { throw new Error() }, get [Symbol.toStringTag]() { throw 1 } }"
+        )()
+        XCTAssertEqual(failing.description, "[object]")
+
+        let thrower = function.new("throw Object.create(null)")
+        XCTAssertThrowsError(try thrower.throws()) {
+            XCTAssertEqual(($0 as? JSException)?.description, "JSException([object Object])")
+        }
+
+        let stackThrower = function.new("throw { get stack() { throw 1 } }")
+        XCTAssertThrowsError(try stackThrower.throws()) {
+            XCTAssertNil(($0 as? JSException)?.stack)
+        }
+    }
+
     func testError() {
         let message = "test error"
         let expectedDescription = "Error: test error"
