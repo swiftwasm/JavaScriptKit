@@ -14,7 +14,7 @@ final class JSGlueVariableScope {
     static let reservedInstance = "instance"
     static let reservedMemory = "memory"
 
-    private let intrinsicRegistry: JSIntrinsicRegistry
+    let intrinsicRegistry: JSIntrinsicRegistry
 
     private var variables: Set<String> = Set(
         [reservedSwift, reservedInstance, reservedMemory] + JSSymbol.reservedRuntimeNames
@@ -704,7 +704,7 @@ struct IntrinsicJSFragment: Sendable {
     // MARK: - JSValue Fragments
 
     private static let jsValueLowerHelperName = "__bjs_jsValueLower"
-    private static let jsValueLiftHelperName = "__bjs_jsValueLift"
+    static let jsValueLiftHelperName = "__bjs_jsValueLift"
     private static let jsValueTakeHelperName = "__bjs_jsValueTake"
 
     /// Mirrors `JavaScriptValueKind` in `_CJavaScriptKit.h`.
@@ -727,8 +727,14 @@ struct IntrinsicJSFragment: Sendable {
         }
     }
 
-    private static func registerJSValueHelpers(scope: JSGlueVariableScope) {
-        scope.registerIntrinsic("jsValueHelpers") { helperPrinter in
+    static func jsValueHoldsReference(kind: String) -> String {
+        JSValueKind.allCases.filter(\.holdsReference)
+            .map { "\(kind) === \($0.rawValue)" }
+            .joined(separator: " || ")
+    }
+
+    static func registerJSValueHelpers(registry: JSIntrinsicRegistry) {
+        registry.register(name: "jsValueHelpers") { helperPrinter in
             helperPrinter.write("function \(jsValueLowerHelperName)(value) {")
             helperPrinter.indent {
                 emitJSValueLowerBody(
@@ -743,7 +749,7 @@ struct IntrinsicJSFragment: Sendable {
             helperPrinter.write("}")
             helperPrinter.write("function \(jsValueLiftHelperName)(kind, payload1, payload2) {")
             helperPrinter.indent {
-                let helperScope = scope.makeChildScope()
+                let helperScope = JSGlueVariableScope(intrinsicRegistry: registry)
                 let resultVar = emitJSValueConstruction(
                     kind: "kind",
                     payload1: "payload1",
@@ -757,10 +763,7 @@ struct IntrinsicJSFragment: Sendable {
             helperPrinter.write("function \(jsValueTakeHelperName)(kind, payload1, payload2) {")
             helperPrinter.indent {
                 helperPrinter.write("const value = \(jsValueLiftHelperName)(kind, payload1, payload2);")
-                let holdsReference = JSValueKind.allCases.filter(\.holdsReference)
-                    .map { "kind === \($0.rawValue)" }
-                    .joined(separator: " || ")
-                helperPrinter.write("if (\(holdsReference)) {")
+                helperPrinter.write("if (\(jsValueHoldsReference(kind: "kind"))) {")
                 helperPrinter.indent {
                     helperPrinter.write("\(JSGlueVariableScope.reservedSwift).memory.release(payload1);")
                 }
@@ -846,7 +849,7 @@ struct IntrinsicJSFragment: Sendable {
             let kindVar = scope.variable("\(value)Kind")
             let payload1Var = scope.variable("\(value)Payload1")
             let payload2Var = scope.variable("\(value)Payload2")
-            registerJSValueHelpers(scope: scope)
+            registerJSValueHelpers(registry: scope.intrinsicRegistry)
             printer.write(
                 "const [\(kindVar), \(payload1Var), \(payload2Var)] = \(jsValueLowerHelperName)(\(value));"
             )
@@ -890,22 +893,44 @@ struct IntrinsicJSFragment: Sendable {
         return resultVar
     }
 
-    static func jsValueLowerReturn(context: BridgeContext) -> IntrinsicJSFragment {
-        return IntrinsicJSFragment(
-            parameters: ["value"],
-            printCode: { arguments, context in
-                let (scope, printer) = (context.scope, context.printer)
-                let lowered = try jsValueLower.printCode(arguments, context)
-                let kindVar = lowered[0]
-                let payload1Var = lowered[1]
-                let payload2Var = lowered[2]
-                scope.emitPushI32Parameter(kindVar, printer: printer)
-                scope.emitPushI32Parameter(payload1Var, printer: printer)
-                scope.emitPushF64Parameter(payload2Var, printer: printer)
-                return []
-            }
-        )
+    /// The body of a function that writes the payload of `value` to `pointer` and returns its kind.
+    static func writeJSValuePayloadStatements(value: String, pointer: String) -> [String] {
+        let view = "\(JSGlueVariableScope.reservedSwift).getDataView()"
+        let reference = "\(JSGlueVariableScope.reservedSwift).memory.retain(\(value))"
+        func referenceCase(_ typeName: String, _ kind: JSValueKind) -> [String] {
+            [
+                "    case \"\(typeName)\":",
+                "        \(view).setInt32(\(pointer) >>> 0, \(reference), true);",
+                "        return \(kind.rawValue);",
+            ]
+        }
+        return [
+            "if (\(value) === null) { return \(JSValueKind.null.rawValue); }",
+            "switch (typeof \(value)) {",
+            "    case \"undefined\":",
+            "        return \(JSValueKind.undefined.rawValue);",
+            "    case \"number\":",
+            "        \(view).setFloat64(\(pointer) >>> 0, \(value), true);",
+            "        return \(JSValueKind.number.rawValue);",
+            "    case \"boolean\":",
+            "        \(view).setInt32(\(pointer) >>> 0, \(value) ? 1 : 0, true);",
+            "        return \(JSValueKind.boolean.rawValue);",
+        ] + referenceCase("object", .object) + referenceCase("function", .object) + referenceCase("string", .string)
+            + referenceCase("symbol", .symbol) + referenceCase("bigint", .bigInt) + [
+                "    default:",
+                "        throw new TypeError(\"Unsupported JSValue type\");",
+                "}",
+            ]
     }
+
+    /// Swift takes the value with `swift_js_take_jsvalue` right after the call returns.
+    static let jsValueLowerReturn = IntrinsicJSFragment(
+        parameters: ["value"],
+        printCode: { arguments, context in
+            context.printer.write("\(context.scope.ref(.tmpRetJSValue)) = \(arguments[0]);")
+            return []
+        }
+    )
 
     static let jsValueLift = IntrinsicJSFragment(
         parameters: [],
@@ -918,7 +943,7 @@ struct IntrinsicJSFragment: Sendable {
             printer.write("const \(payload1) = \(scope.popI32());")
             printer.write("const \(kind) = \(scope.popI32());")
             let resultVar = scope.variable("jsValue")
-            registerJSValueHelpers(scope: scope)
+            registerJSValueHelpers(registry: scope.intrinsicRegistry)
             printer.write(
                 "const \(resultVar) = \(jsValueTakeHelperName)(\(kind), \(payload1), \(payload2));"
             )
@@ -931,7 +956,7 @@ struct IntrinsicJSFragment: Sendable {
         printCode: { arguments, context in
             let (scope, printer) = (context.scope, context.printer)
             let resultVar = scope.variable("jsValue")
-            registerJSValueHelpers(scope: scope)
+            registerJSValueHelpers(registry: scope.intrinsicRegistry)
             printer.write(
                 "const \(resultVar) = \(jsValueLiftHelperName)(\(arguments[0]), \(arguments[1]), \(arguments[2]));"
             )
@@ -1802,7 +1827,7 @@ struct IntrinsicJSFragment: Sendable {
             return .identity
         case .string: return .stringLowerReturn
         case .jsObject, .jsUniqueRef: return .jsObjectLowerReturn
-        case .jsValue: return .jsValueLowerReturn(context: context)
+        case .jsValue: return .jsValueLowerReturn
         case .swiftHeapObject: return .swiftHeapObjectLowerReturn
         case .swiftProtocol: return .jsObjectLowerReturn
         case .void: return .void
@@ -2215,7 +2240,7 @@ struct IntrinsicJSFragment: Sendable {
                     printer.write("const \(payload1Var) = \(scope.popI32());")
                     printer.write("const \(kindVar) = \(scope.popI32());")
                     let resultVar = scope.variable("jsValue")
-                    registerJSValueHelpers(scope: scope)
+                    registerJSValueHelpers(registry: scope.intrinsicRegistry)
                     printer.write(
                         "const \(resultVar) = \(jsValueTakeHelperName)(\(kindVar), \(payload1Var), \(payload2Var));"
                     )
@@ -2334,7 +2359,7 @@ struct IntrinsicJSFragment: Sendable {
                 parameters: ["value"],
                 printCode: { arguments, context in
                     let (scope, printer) = (context.scope, context.printer)
-                    registerJSValueHelpers(scope: scope)
+                    registerJSValueHelpers(registry: scope.intrinsicRegistry)
                     let lowered = try jsValueLower.printCode([arguments[0]], context)
                     let kindVar = lowered[0]
                     let payload1Var = lowered[1]

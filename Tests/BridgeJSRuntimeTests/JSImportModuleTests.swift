@@ -10,6 +10,9 @@ func moduleRenamed() throws(JSException) -> String
 @JSFunction(from: .snippet("/Modules/JSImportModule.mjs"))
 func moduleThrow() throws(JSException)
 
+@JSFunction(from: .snippet("/Modules/JSImportModule.mjs"))
+func moduleThrowValue(_ value: JSValue) throws(JSException)
+
 @JSGetter(jsName: "version", from: .snippet("/Modules/JSImportModule.mjs"))
 var moduleVersion: String
 
@@ -32,6 +35,14 @@ final class JSImportModuleTests: XCTestCase {
     func testModuleFunctionPropagatesJavaScriptException() {
         XCTAssertThrowsError(try moduleThrow()) { error in
             XCTAssertTrue(error is JSException)
+        }
+    }
+
+    func testThrownValueKeepsItsType() {
+        for value: JSValue in [.number(3), .string("text"), .boolean(false), .null, .undefined] {
+            XCTAssertThrowsError(try moduleThrowValue(value)) { error in
+                XCTAssertEqual((error as? JSException)?.thrownValue, value)
+            }
         }
     }
 

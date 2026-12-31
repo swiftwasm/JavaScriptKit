@@ -23034,6 +23034,26 @@ func _$moduleThrow() throws(JSException) -> Void {
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_moduleThrowValue")
+fileprivate func bjs_moduleThrowValue_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+#else
+fileprivate func bjs_moduleThrowValue_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_moduleThrowValue(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    return bjs_moduleThrowValue_extern(valueKind, valuePayload1, valuePayload2)
+}
+
+func _$moduleThrowValue(_ value: JSValue) throws(JSException) -> Void {
+    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+    bjs_moduleThrowValue(valueKind, valuePayload1, valuePayload2)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_ModuleCounter_init")
 fileprivate func bjs_ModuleCounter_init_extern(_ value: Int32) -> Int32
 #else
