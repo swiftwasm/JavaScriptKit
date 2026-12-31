@@ -14,9 +14,6 @@
 /// `JavaScriptObjectRef` represents JavaScript object reference that is referenced by Swift side.
 /// This value is an address of `SwiftRuntimeHeap`.
 typedef unsigned int JavaScriptObjectRef;
-/// `JavaScriptHostFuncRef` represents Swift closure that is referenced by JavaScript side.
-/// This value is produced by `JSClosure`.
-typedef uintptr_t JavaScriptHostFuncRef;
 
 /// `JavaScriptValueKind` represents the kind of JavaScript primitive value.
 typedef enum __attribute__((enum_extensibility(closed))) {
@@ -58,10 +55,6 @@ typedef double JavaScriptPayload2;
 ///    payload1: 0
 ///    payload2: 0
 ///
-/// For function value:
-///    payload1: the target `JavaScriptHostFuncRef`
-///    payload2: 0
-///
 /// For symbol and bigint values:
 ///    payload1: `JavaScriptObjectRef`
 ///    payload2: 0
@@ -81,27 +74,6 @@ __attribute__((__import_module__("javascript_kit"), __import_name__(#name))) ext
     abort(); \
   }
 #endif
-
-/// Creates a JavaScript thunk function that calls Swift side closure.
-/// See also comments on JSFunction.swift
-///
-/// @param host_func_id The target Swift side function called by the created thunk function.
-/// @param line The line where the function is created. Will be used for diagnostics
-/// @param file The file name where the function is created. Will be used for diagnostics
-/// @returns A reference to the newly-created JavaScript thunk function
-IMPORT_JS_FUNCTION(swjs_create_function, JavaScriptObjectRef, (const JavaScriptHostFuncRef host_func_id,
-                                                               unsigned int line,
-                                                               JavaScriptObjectRef file))
-
-/// Creates a oneshot JavaScript thunk function that calls Swift side closure.
-///
-/// @param host_func_id The target Swift side function called by the created thunk function.
-/// @param line The line where the function is created. Will be used for diagnostics
-/// @param file The file name where the function is created. Will be used for diagnostics
-/// @returns A reference to the newly-created JavaScript thunk function
-IMPORT_JS_FUNCTION(swjs_create_oneshot_function, JavaScriptObjectRef, (const JavaScriptHostFuncRef host_func_id,
-                                                                       unsigned int line,
-                                                                       JavaScriptObjectRef file))
 
 /// Instantiates a new `TypedArray` object with given elements
 /// This is used to provide an efficient way to create `TypedArray`.

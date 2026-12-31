@@ -180,7 +180,6 @@ type SwiftRuntimeOptions = {
 declare class SwiftRuntime {
     private _instance;
     private readonly memory;
-    private _closureDeallocator;
     private options;
     private version;
     /** The thread ID of the current thread. */
@@ -200,8 +199,6 @@ declare class SwiftRuntime {
     startThread(tid: number, startArg: number): void;
     private get instance();
     private get exports();
-    private get closureDeallocator();
-    private callHostFunction;
     /** @deprecated Use `wasmImports` instead */
     importObjects: () => WebAssembly.ModuleImports;
     get wasmImports(): WebAssembly.ModuleImports;
