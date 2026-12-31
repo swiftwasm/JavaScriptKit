@@ -155,6 +155,7 @@ public class ExportSwift {
             abiName: externName,
             effects: effects,
             returnType: .void,
+            onException: nil,
             context: .importTS
         )
         for parameter in parameters {
@@ -1443,6 +1444,7 @@ struct ProtocolCodegen {
                 abiName: method.abiName,
                 effects: method.effects,
                 returnType: method.returnType,
+                onException: method.effects.isThrows ? nil : .trap,
                 context: .exportSwift
             )
             try builder.lowerParameter(param: Parameter(label: nil, name: "jsObject", type: .jsObject(nil)))
@@ -1545,6 +1547,7 @@ struct ProtocolCodegen {
             abiName: getterAbiName,
             effects: Effects(isAsync: false, isThrows: false),
             returnType: property.type,
+            onException: .trap,
             context: .exportSwift
         )
         try getterBuilder.lowerParameter(param: Parameter(label: nil, name: "jsObject", type: .jsObject(nil)))
@@ -1579,6 +1582,7 @@ struct ProtocolCodegen {
                 abiName: setterAbiName,
                 effects: Effects(isAsync: false, isThrows: false),
                 returnType: .void,
+                onException: .trap,
                 context: .exportSwift
             )
             try setterBuilder.lowerParameter(param: Parameter(label: nil, name: "jsObject", type: .jsObject(nil)))

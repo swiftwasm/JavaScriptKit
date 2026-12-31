@@ -47,6 +47,7 @@ public struct ClosureCodegen {
             abiName: externName,
             effects: Effects(isAsync: signature.isAsync, isThrows: signature.isThrows),
             returnType: signature.returnType,
+            onException: signature.isThrows ? nil : .trap,
             context: .exportSwift
         )
 

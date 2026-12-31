@@ -23054,6 +23054,155 @@ func _$moduleThrowValue(_ value: JSValue) throws(JSException) -> Void {
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_moduleCatch")
+fileprivate func bjs_moduleCatch_extern(_ callback: Int32) -> Void
+#else
+fileprivate func bjs_moduleCatch_extern(_ callback: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_moduleCatch(_ callback: Int32) -> Void {
+    return bjs_moduleCatch_extern(callback)
+}
+
+func _$moduleCatch(_ callback: JSTypedClosure<() -> Void>) throws(JSException) -> JSValue {
+    let callbackFuncRef = callback.bridgeJSLowerParameter()
+    bjs_moduleCatch(callbackFuncRef)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSValue.bridgeJSLiftReturn()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_trappingAdd")
+fileprivate func bjs_trappingAdd_extern(_ lhs: Int32, _ rhs: Int32) -> Int32
+#else
+fileprivate func bjs_trappingAdd_extern(_ lhs: Int32, _ rhs: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_trappingAdd(_ lhs: Int32, _ rhs: Int32) -> Int32 {
+    return bjs_trappingAdd_extern(lhs, rhs)
+}
+
+func _$trappingAdd(_ lhs: Int, _ rhs: Int) -> Int {
+    let rhsValue = rhs.bridgeJSLowerParameter()
+    let lhsValue = lhs.bridgeJSLowerParameter()
+    let ret = bjs_trappingAdd(lhsValue, rhsValue)
+    _swift_js_trap_on_exception()
+    return Int.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_unwindingAdd")
+fileprivate func bjs_unwindingAdd_extern(_ lhs: Int32, _ rhs: Int32) -> Int32
+#else
+fileprivate func bjs_unwindingAdd_extern(_ lhs: Int32, _ rhs: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_unwindingAdd(_ lhs: Int32, _ rhs: Int32) -> Int32 {
+    return bjs_unwindingAdd_extern(lhs, rhs)
+}
+
+func _$unwindingAdd(_ lhs: Int, _ rhs: Int) -> Int {
+    let rhsValue = rhs.bridgeJSLowerParameter()
+    let lhsValue = lhs.bridgeJSLowerParameter()
+    let ret = bjs_unwindingAdd(lhsValue, rhsValue)
+    return Int.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_unwindingThrowValue")
+fileprivate func bjs_unwindingThrowValue_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+#else
+fileprivate func bjs_unwindingThrowValue_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_unwindingThrowValue(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+    return bjs_unwindingThrowValue_extern(valueKind, valuePayload1, valuePayload2)
+}
+
+func _$unwindingThrowValue(_ value: JSValue) -> Void {
+    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+    bjs_unwindingThrowValue(valueKind, valuePayload1, valuePayload2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_ModuleThrower_init")
+fileprivate func bjs_ModuleThrower_init_extern() -> Int32
+#else
+fileprivate func bjs_ModuleThrower_init_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_ModuleThrower_init() -> Int32 {
+    return bjs_ModuleThrower_init_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_ModuleThrower_value_get")
+fileprivate func bjs_ModuleThrower_value_get_extern(_ self: Int32) -> Int32
+#else
+fileprivate func bjs_ModuleThrower_value_get_extern(_ self: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_ModuleThrower_value_get(_ self: Int32) -> Int32 {
+    return bjs_ModuleThrower_value_get_extern(self)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_ModuleThrower_value_set")
+fileprivate func bjs_ModuleThrower_value_set_extern(_ self: Int32, _ newValueWord0: Int32, _ newValueWord1: Int32, _ newValueWord2: Int32) -> Void
+#else
+fileprivate func bjs_ModuleThrower_value_set_extern(_ self: Int32, _ newValueWord0: Int32, _ newValueWord1: Int32, _ newValueWord2: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_ModuleThrower_value_set(_ self: Int32, _ newValueWord0: Int32, _ newValueWord1: Int32, _ newValueWord2: Int32) -> Void {
+    return bjs_ModuleThrower_value_set_extern(self, newValueWord0, newValueWord1, newValueWord2)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_ModuleThrower_method")
+fileprivate func bjs_ModuleThrower_method_extern(_ self: Int32) -> Void
+#else
+fileprivate func bjs_ModuleThrower_method_extern(_ self: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_ModuleThrower_method(_ self: Int32) -> Void {
+    return bjs_ModuleThrower_method_extern(self)
+}
+
+func _$ModuleThrower_init() -> JSObject {
+    let ret = bjs_ModuleThrower_init()
+    _swift_js_trap_on_exception()
+    return JSObject.bridgeJSLiftReturn(ret)
+}
+
+func _$ModuleThrower_value_get(_ self: JSObject) -> String {
+    let selfValue = self.bridgeJSLowerParameter()
+    let ret = bjs_ModuleThrower_value_get(selfValue)
+    return String.bridgeJSLiftReturn(ret)
+}
+
+func _$ModuleThrower_value_set(_ self: JSObject, _ newValue: String) -> Void {
+    newValue.bridgeJSWithLoweredParameter { (newValueWord0, newValueWord1, newValueWord2) in
+        let selfValue = self.bridgeJSLowerParameter()
+        bjs_ModuleThrower_value_set(selfValue, newValueWord0, newValueWord1, newValueWord2)
+    }
+}
+
+func _$ModuleThrower_method(_ self: JSObject) -> Void {
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_ModuleThrower_method(selfValue)
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_ModuleCounter_init")
 fileprivate func bjs_ModuleCounter_init_extern(_ value: Int32) -> Int32
 #else

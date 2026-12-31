@@ -592,6 +592,7 @@ public struct BridgeJSLink {
         let builder = ImportedThunkBuilder(
             effects: Effects(isAsync: false, isThrows: true),
             returnType: .void,
+            onException: nil,
             intrinsicRegistry: intrinsicRegistry
         )
         try builder.liftParameter(param: Parameter(label: nil, name: "promise", type: .jsObject(nil)))
@@ -1321,6 +1322,7 @@ public struct BridgeJSLink {
         let thunkBuilder = ImportedThunkBuilder(
             effects: Effects(isAsync: signature.isAsync, isThrows: signature.isThrows),
             returnType: signature.returnType,
+            onException: signature.isThrows ? nil : .trap,
             context: .exportSwift,
             intrinsicRegistry: intrinsicRegistry
         )
@@ -3025,6 +3027,8 @@ extension BridgeJSLink {
         let effects: Effects
         let returnType: BridgeType
         let context: BridgeContext
+        /// What happens if JavaScript throws, or `nil` to throw a `JSException`.
+        let onException: ImportedExceptionBehavior?
         var parameterNames: [String] = []
         var parameterForwardings: [String] = []
         var returnExpr: String?
@@ -3035,12 +3039,14 @@ extension BridgeJSLink {
         init(
             effects: Effects,
             returnType: BridgeType,
+            onException: ImportedExceptionBehavior?,
             context: BridgeContext = .importTS,
             intrinsicRegistry: JSIntrinsicRegistry
         ) {
             self.body = CodeFragmentPrinter()
             self.scope = JSGlueVariableScope(intrinsicRegistry: intrinsicRegistry)
             self.context = context
+            self.onException = onException
             self.effects = effects
             self.returnType = returnType
             self.printContext = IntrinsicJSFragment.PrintCodeContext(
@@ -3128,13 +3134,18 @@ extension BridgeJSLink {
 
             printer.write("function\(name.map { " \($0)" } ?? "")(\(parameterNames.joined(separator: ", "))) {")
             printer.indent {
-                printer.write("try {")
-                printer.indent {
+                func writeBody() {
                     printer.write(contentsOf: body)
                     if let returnExpr = returnExpr {
                         printer.write("return \(returnExpr);")
                     }
                 }
+                if onException == .unsafeUnwind {
+                    writeBody()
+                    return
+                }
+                printer.write("try {")
+                printer.indent(writeBody)
                 printer.write("} catch (error) {")
                 printer.indent {
                     printer.write("\(scope.ref(.setException))(error);")
@@ -4256,6 +4267,7 @@ extension BridgeJSLink {
             let thunkBuilder = ImportedThunkBuilder(
                 effects: function.effects,
                 returnType: function.returnType,
+                onException: function.onException,
                 intrinsicRegistry: intrinsicRegistry
             )
             let genericParameters = function.genericParameterNames
@@ -4290,6 +4302,7 @@ extension BridgeJSLink {
             let thunkBuilder = ImportedThunkBuilder(
                 effects: Effects(isAsync: false, isThrows: true),
                 returnType: getter.type,
+                onException: getter.onException,
                 intrinsicRegistry: intrinsicRegistry
             )
             let accessExpr = try importedModuleRegistry.memberExpression(
@@ -4411,6 +4424,7 @@ extension BridgeJSLink {
             let thunkBuilder = ImportedThunkBuilder(
                 effects: Effects(isAsync: false, isThrows: true),
                 returnType: BridgeType.jsObject(type.name),
+                onException: constructor.onException,
                 intrinsicRegistry: intrinsicRegistry
             )
             try thunkBuilder.liftParametersAndGenericTypeIds(
@@ -4438,6 +4452,7 @@ extension BridgeJSLink {
         let thunkBuilder = ImportedThunkBuilder(
             effects: Effects(isAsync: false, isThrows: true),
             returnType: getter.type,
+            onException: getter.onException,
             intrinsicRegistry: intrinsicRegistry
         )
         thunkBuilder.liftSelf()
@@ -4454,6 +4469,7 @@ extension BridgeJSLink {
         let thunkBuilder = ImportedThunkBuilder(
             effects: Effects(isAsync: false, isThrows: true),
             returnType: .void,
+            onException: setter.onException,
             intrinsicRegistry: intrinsicRegistry
         )
         thunkBuilder.liftSelf()
@@ -4470,6 +4486,7 @@ extension BridgeJSLink {
         let thunkBuilder = ImportedThunkBuilder(
             effects: method.effects,
             returnType: method.returnType,
+            onException: method.onException,
             intrinsicRegistry: intrinsicRegistry
         )
         try thunkBuilder.liftParametersAndGenericTypeIds(
@@ -4494,6 +4511,7 @@ extension BridgeJSLink {
         let thunkBuilder = ImportedThunkBuilder(
             effects: method.effects,
             returnType: method.returnType,
+            onException: method.onException,
             intrinsicRegistry: intrinsicRegistry
         )
         thunkBuilder.liftSelf()
@@ -4525,6 +4543,7 @@ extension BridgeJSLink {
             let getterThunkBuilder = ImportedThunkBuilder(
                 effects: Effects(isAsync: false, isThrows: true),
                 returnType: property.type,
+                onException: .trap,
                 context: .exportSwift,
                 intrinsicRegistry: intrinsicRegistry
             )
@@ -4545,6 +4564,7 @@ extension BridgeJSLink {
                 let setterThunkBuilder = ImportedThunkBuilder(
                     effects: Effects(isAsync: false, isThrows: false),
                     returnType: .void,
+                    onException: .trap,
                     context: .exportSwift,
                     intrinsicRegistry: intrinsicRegistry
                 )
@@ -4567,6 +4587,7 @@ extension BridgeJSLink {
             let thunkBuilder = ImportedThunkBuilder(
                 effects: method.effects,
                 returnType: method.returnType,
+                onException: method.effects.isThrows ? nil : .trap,
                 context: .exportSwift,
                 intrinsicRegistry: intrinsicRegistry
             )

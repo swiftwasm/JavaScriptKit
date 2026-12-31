@@ -15,7 +15,7 @@ import JavaScriptKit
 @JSFunction func setTitle(_ title: String) throws(JSException)
 ```
 
-To bind a function that lives on the JavaScript global object (e.g. `parseInt`, `setTimeout`), add `from: .global`. Use `jsName` when the Swift name differs from the JavaScript name - see the ``JSFunction(jsName:from:)`` API reference for options.
+To bind a function that lives on the JavaScript global object (e.g. `parseInt`, `setTimeout`), add `from: .global`. Use `jsName` when the Swift name differs from the JavaScript name - see the ``JSFunction(jsName:from:onException:)`` API reference for options.
 
 To ship the function with the Swift target, put it in a `.js` or `.mjs` ECMAScript module and use a target-rooted path:
 
@@ -76,6 +76,20 @@ If you used `from: .global` or `.module`, do not pass the function in `getImport
 ### 3. Handle errors
 
 Bound functions are `throws(JSException)`. Call them with `try` or `try?`; they throw when the JavaScript implementation throws.
+
+Pass `onException` to declare a function that does not throw:
+
+| `onException` | If JavaScript throws |
+|:--|:--|
+| `.throws` (default) | Swift throws a `JSException` |
+| `.trap` | The program stops, like `try!` |
+| `.unsafeUnwind` | The exception passes through Swift to the JavaScript code that called it, without running any Swift cleanup |
+
+```swift
+@JSFunction(from: .global, onException: .trap) func parseFloat(_ text: String) -> Double
+```
+
+`@JSGetter` and `@JSSetter` accept it too. See ``JSExceptionBehavior`` before you use `.unsafeUnwind`: it leaks memory and can leave values half-updated.
 
 ## Generic functions
 

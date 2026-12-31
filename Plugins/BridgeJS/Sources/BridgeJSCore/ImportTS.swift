@@ -66,12 +66,13 @@ public struct ImportTS {
         _ getter: ImportedGetterSkeleton,
         topLevelDecls: inout [DeclSyntax]
     ) throws -> [DeclSyntax] {
-        let effects = Effects(isAsync: false, isThrows: true)
+        let effects = Effects(isAsync: false, isThrows: getter.onException == nil)
         let builder = try CallJSEmission(
             moduleName: moduleName,
             abiName: getter.abiName(context: nil),
             effects: effects,
-            returnType: getter.type
+            returnType: getter.type,
+            onException: getter.onException
         )
         try builder.call()
         try builder.liftReturnValue()
@@ -100,6 +101,8 @@ public struct ImportTS {
         let effects: Effects
         let returnType: BridgeType
         let context: BridgeContext
+        /// What happens if JavaScript throws, or `nil` to throw a `JSException`.
+        let onException: ImportedExceptionBehavior?
 
         var body = CodeFragmentPrinter()
         var abiParameterForwardings: [String] = []
@@ -120,6 +123,7 @@ public struct ImportTS {
             abiName: String,
             effects: Effects,
             returnType: BridgeType,
+            onException: ImportedExceptionBehavior?,
             context: BridgeContext = .importTS
         ) throws {
             self.moduleName = moduleName
@@ -127,6 +131,7 @@ public struct ImportTS {
             self.effects = effects
             self.returnType = returnType
             self.context = context
+            self.onException = onException
             let liftingInfo = try returnType.liftingReturnInfo(context: context)
             if effects.isAsync || returnType == .void || returnType.usesSideChannelForOptionalReturn()
                 || liftingInfo.valueToLift == nil
@@ -287,10 +292,10 @@ public struct ImportTS {
             }
 
             if !effects.isAsync {
-                if context == .importTS || effects.isThrows {
-                    body.write("if let error = _swift_js_take_exception() { throw error }")
-                } else {
-                    body.write("_swift_js_trap_on_exception()")
+                switch onException {
+                case nil: body.write("if let error = _swift_js_take_exception() { throw error }")
+                case .trap: body.write("_swift_js_trap_on_exception()")
+                case .unsafeUnwind: break
                 }
             }
         }
@@ -464,7 +469,8 @@ public struct ImportTS {
             moduleName: moduleName,
             abiName: function.abiName(context: nil),
             effects: function.effects,
-            returnType: function.returnType
+            returnType: function.returnType,
+            onException: function.onException
         )
         for param in function.parameters {
             try builder.lowerParameter(param: param)
@@ -495,7 +501,8 @@ public struct ImportTS {
                 moduleName: moduleName,
                 abiName: method.abiName(context: type),
                 effects: method.effects,
-                returnType: method.returnType
+                returnType: method.returnType,
+                onException: method.onException
             )
             try builder.lowerParameter(param: selfParameter)
             for param in method.parameters {
@@ -522,7 +529,8 @@ public struct ImportTS {
                 moduleName: moduleName,
                 abiName: abiName,
                 effects: method.effects,
-                returnType: method.returnType
+                returnType: method.returnType,
+                onException: method.onException
             )
             for param in method.parameters {
                 try builder.lowerParameter(param: param)
@@ -543,12 +551,13 @@ public struct ImportTS {
         }
 
         func renderConstructorDecl(constructor: ImportedConstructorSkeleton) throws -> [DeclSyntax] {
-            let effects = Effects(isAsync: false, isThrows: true)
+            let effects = Effects(isAsync: false, isThrows: constructor.onException == nil)
             let builder = try CallJSEmission(
                 moduleName: moduleName,
                 abiName: constructor.abiName(context: type),
                 effects: effects,
-                returnType: referenceType
+                returnType: referenceType,
+                onException: constructor.onException
             )
             for param in constructor.parameters {
                 try builder.lowerParameter(param: param)
@@ -569,12 +578,13 @@ public struct ImportTS {
         }
 
         func renderGetterDecl(getter: ImportedGetterSkeleton) throws -> DeclSyntax {
-            let effects = Effects(isAsync: false, isThrows: true)
+            let effects = Effects(isAsync: false, isThrows: getter.onException == nil)
             let builder = try CallJSEmission(
                 moduleName: moduleName,
                 abiName: getter.abiName(context: type),
                 effects: effects,
-                returnType: getter.type
+                returnType: getter.type,
+                onException: getter.onException
             )
             try builder.lowerParameter(param: selfParameter)
             try builder.call()
@@ -591,12 +601,13 @@ public struct ImportTS {
         }
 
         func renderSetterDecl(setter: ImportedSetterSkeleton) throws -> DeclSyntax {
-            let effects = Effects(isAsync: false, isThrows: true)
+            let effects = Effects(isAsync: false, isThrows: setter.onException == nil)
             let builder = try CallJSEmission(
                 moduleName: moduleName,
                 abiName: setter.abiName(context: type),
                 effects: effects,
-                returnType: .void
+                returnType: .void,
+                onException: setter.onException
             )
             let newValue = Parameter(label: nil, name: "newValue", type: setter.type)
             try builder.lowerParameter(param: selfParameter)
