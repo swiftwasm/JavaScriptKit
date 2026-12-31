@@ -1561,6 +1561,14 @@ public enum JSImportFrom: Codable, Equatable, Sendable {
     }
 }
 
+/// What an import that does not throw does if JavaScript throws.
+public enum ImportedExceptionBehavior: String, Codable, Equatable, Sendable {
+    /// Stop with the description of the exception.
+    case trap
+    /// Let the exception unwind the Swift frames without running their cleanup.
+    case unsafeUnwind
+}
+
 public struct ImportedFunctionSkeleton: Codable {
     public let name: String
     /// The JavaScript function/method name to call, if different from `name`.
@@ -1576,6 +1584,8 @@ public struct ImportedFunctionSkeleton: Codable {
     /// closure inits) that surface through this function's signature.
     public let accessLevel: BridgeJSAccessLevel
     public let genericParameters: [GenericParameter]?
+    /// What happens if JavaScript throws, or `nil` to throw a `JSException`.
+    public let onException: ImportedExceptionBehavior?
     public var genericParameterNames: [String] { (genericParameters ?? []).map(\.name) }
     public var isGeneric: Bool { !genericParameterNames.isEmpty }
 
@@ -1590,7 +1600,8 @@ public struct ImportedFunctionSkeleton: Codable {
         effects: Effects = Effects(isAsync: false, isThrows: true),
         documentation: String? = nil,
         accessLevel: BridgeJSAccessLevel = .internal,
-        genericParameters: [GenericParameter]? = nil
+        genericParameters: [GenericParameter]? = nil,
+        onException: ImportedExceptionBehavior?
     ) {
         self.name = name
         self.jsName = jsName
@@ -1601,10 +1612,12 @@ public struct ImportedFunctionSkeleton: Codable {
         self.documentation = documentation
         self.accessLevel = accessLevel
         self.genericParameters = genericParameters
+        self.onException = onException
     }
 
     private enum CodingKeys: String, CodingKey {
-        case name, jsName, from, parameters, returnType, effects, documentation, accessLevel, genericParameters
+        case name, jsName, from, parameters, returnType, effects, documentation, accessLevel, genericParameters,
+            onException
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1618,6 +1631,7 @@ public struct ImportedFunctionSkeleton: Codable {
         self.documentation = try container.decodeIfPresent(String.self, forKey: .documentation)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
         self.genericParameters = try container.decodeIfPresent([GenericParameter].self, forKey: .genericParameters)
+        self.onException = try container.decodeIfPresent(ImportedExceptionBehavior.self, forKey: .onException)
     }
 
     public func abiName(context: ImportedTypeSkeleton?) -> String {
@@ -1639,21 +1653,25 @@ public struct ImportedConstructorSkeleton: Codable {
     /// enclosing `@JSClass` type when not annotated explicitly.
     public let accessLevel: BridgeJSAccessLevel
     public let genericParameters: [GenericParameter]?
+    /// What happens if JavaScript throws, or `nil` to throw a `JSException`.
+    public let onException: ImportedExceptionBehavior?
     public var genericParameterNames: [String] { (genericParameters ?? []).map(\.name) }
     public var isGeneric: Bool { !genericParameterNames.isEmpty }
 
     public init(
         parameters: [Parameter],
         accessLevel: BridgeJSAccessLevel = .internal,
-        genericParameters: [GenericParameter]? = nil
+        genericParameters: [GenericParameter]? = nil,
+        onException: ImportedExceptionBehavior?
     ) {
         self.parameters = parameters
         self.accessLevel = accessLevel
         self.genericParameters = genericParameters
+        self.onException = onException
     }
 
     private enum CodingKeys: String, CodingKey {
-        case parameters, accessLevel, genericParameters
+        case parameters, accessLevel, genericParameters, onException
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1661,6 +1679,7 @@ public struct ImportedConstructorSkeleton: Codable {
         self.parameters = try container.decode([Parameter].self, forKey: .parameters)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
         self.genericParameters = try container.decodeIfPresent([GenericParameter].self, forKey: .genericParameters)
+        self.onException = try container.decodeIfPresent(ImportedExceptionBehavior.self, forKey: .onException)
     }
 
     public func abiName(context: ImportedTypeSkeleton) -> String {
@@ -1683,6 +1702,8 @@ public struct ImportedGetterSkeleton: Codable {
     public let functionName: String?
     /// Source access level of the originating Swift declaration.
     public let accessLevel: BridgeJSAccessLevel
+    /// What happens if JavaScript throws, or `nil` to throw a `JSException`.
+    public let onException: ImportedExceptionBehavior?
 
     public var resolvedJSName: String { jsName ?? name }
 
@@ -1693,7 +1714,8 @@ public struct ImportedGetterSkeleton: Codable {
         type: BridgeType,
         documentation: String? = nil,
         functionName: String? = nil,
-        accessLevel: BridgeJSAccessLevel = .internal
+        accessLevel: BridgeJSAccessLevel = .internal,
+        onException: ImportedExceptionBehavior?
     ) {
         self.name = name
         self.jsName = jsName
@@ -1702,10 +1724,11 @@ public struct ImportedGetterSkeleton: Codable {
         self.documentation = documentation
         self.functionName = functionName
         self.accessLevel = accessLevel
+        self.onException = onException
     }
 
     private enum CodingKeys: String, CodingKey {
-        case name, jsName, from, type, documentation, functionName, accessLevel
+        case name, jsName, from, type, documentation, functionName, accessLevel, onException
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1717,6 +1740,7 @@ public struct ImportedGetterSkeleton: Codable {
         self.documentation = try container.decodeIfPresent(String.self, forKey: .documentation)
         self.functionName = try container.decodeIfPresent(String.self, forKey: .functionName)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
+        self.onException = try container.decodeIfPresent(ImportedExceptionBehavior.self, forKey: .onException)
     }
 
     public func abiName(context: ImportedTypeSkeleton?) -> String {
@@ -1745,6 +1769,8 @@ public struct ImportedSetterSkeleton: Codable {
     public let functionName: String?
     /// Source access level of the originating Swift declaration.
     public let accessLevel: BridgeJSAccessLevel
+    /// What happens if JavaScript throws, or `nil` to throw a `JSException`.
+    public let onException: ImportedExceptionBehavior?
 
     public var resolvedJSName: String { jsName ?? name }
 
@@ -1754,7 +1780,8 @@ public struct ImportedSetterSkeleton: Codable {
         type: BridgeType,
         documentation: String? = nil,
         functionName: String? = nil,
-        accessLevel: BridgeJSAccessLevel = .internal
+        accessLevel: BridgeJSAccessLevel = .internal,
+        onException: ImportedExceptionBehavior?
     ) {
         self.name = name
         self.jsName = jsName
@@ -1762,10 +1789,11 @@ public struct ImportedSetterSkeleton: Codable {
         self.documentation = documentation
         self.functionName = functionName
         self.accessLevel = accessLevel
+        self.onException = onException
     }
 
     private enum CodingKeys: String, CodingKey {
-        case name, jsName, type, documentation, functionName, accessLevel
+        case name, jsName, type, documentation, functionName, accessLevel, onException
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1776,6 +1804,7 @@ public struct ImportedSetterSkeleton: Codable {
         self.documentation = try container.decodeIfPresent(String.self, forKey: .documentation)
         self.functionName = try container.decodeIfPresent(String.self, forKey: .functionName)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
+        self.onException = try container.decodeIfPresent(ImportedExceptionBehavior.self, forKey: .onException)
     }
 
     public func abiName(context: ImportedTypeSkeleton?) -> String {

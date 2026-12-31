@@ -15,7 +15,7 @@ import JavaScriptKit
 @JSGetter(from: .global) var myConfig: String
 ```
 
-To bind a variable that is not on `globalThis`, omit `from: .global` and supply the value in `getImports()` in the next step. Use `jsName` when the Swift name differs from the JavaScript property name - see the ``JSGetter(jsName:from:)`` API reference.
+To bind a variable that is not on `globalThis`, omit `from: .global` and supply the value in `getImports()` in the next step. Use `jsName` when the Swift name differs from the JavaScript property name - see the ``JSGetter(jsName:from:onException:)`` API reference.
 
 A top-level getter can also read a named export from a target-rooted module:
 
@@ -82,5 +82,5 @@ If you used `from: .global` or `.module`, do not pass the variable in `getImport
 
 ## See also
 
-- ``JSGetter(jsName:from:)``
-- ``JSSetter(jsName:from:)``
+- ``JSGetter(jsName:from:onException:)``
+- ``JSSetter(jsName:from:onException:)``

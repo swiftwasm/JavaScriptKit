@@ -13,6 +13,7 @@ enum JSMacroMessage: String, DiagnosticMessage {
     case setterRequiresParameter = "@JSSetter function must have at least one parameter."
     case setterRequiresThrows = "@JSSetter function must declare throws(JSException)."
     case jsFunctionRequiresThrows = "@JSFunction throws must be declared as throws(JSException)."
+    case nonThrowingOnException = "onException: .trap and .unsafeUnwind require a declaration without throws or async."
     case requiresJSClass = "JavaScript members must be declared inside a @JSClass struct."
     case jsClassRequiresAtLeastInternal =
         "@JSClass does not support private/fileprivate access level. Use internal, package, or public."
@@ -170,6 +171,24 @@ enum JSMacroHelper {
         case .actorDecl(let decl): return decl.attributes
         default: return nil
         }
+    }
+
+    /// Whether the attribute has an `onException:` argument other than `.throws`.
+    static func isNonThrowing(_ attribute: AttributeSyntax) -> Bool {
+        guard let arguments = attribute.arguments?.as(LabeledExprListSyntax.self),
+            let argument = arguments.first(where: { $0.label?.text == "onException" }),
+            let name = argument.expression.as(MemberAccessExprSyntax.self)?.declName.baseName.text
+        else { return false }
+        return stripBackticks(name) != "throws"
+    }
+
+    /// Emits a diagnostic if a declaration that does not throw is `throws` or `async`.
+    static func diagnoseNonThrowingEffects(
+        signature: FunctionSignatureSyntax,
+        in context: some MacroExpansionContext
+    ) {
+        guard let effects = signature.effectSpecifiers else { return }
+        context.diagnose(Diagnostic(node: effects, message: JSMacroMessage.nonThrowingOnException))
     }
 
     static func diagnoseThrowsRequiresJSException(

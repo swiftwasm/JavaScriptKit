@@ -53,8 +53,10 @@ extension JSGetterMacro: AccessorMacro {
         if isInstanceMember {
             getterArgs.append("self.\(JSMacroHelper.referencePropertyName(in: context))")
         }
+        let isThrows = !JSMacroHelper.isNonThrowing(node)
+        let prefix = JSMacroHelper.tryAwaitPrefix(isAsync: false, isThrows: isThrows)
         let getterCall: CodeBlockItemSyntax =
-            "return try \(raw: getterName)(\(raw: getterArgs.joined(separator: ", ")))"
+            "return \(raw: prefix)\(raw: getterName)(\(raw: getterArgs.joined(separator: ", ")))"
 
         let throwsClause = ThrowsClauseSyntax(
             throwsSpecifier: .keyword(.throws),
@@ -66,10 +68,8 @@ extension JSGetterMacro: AccessorMacro {
         return [
             AccessorDeclSyntax(
                 accessorSpecifier: .keyword(.get),
-                effectSpecifiers: AccessorEffectSpecifiersSyntax(
-                    asyncSpecifier: nil,
-                    throwsClause: throwsClause
-                ),
+                effectSpecifiers: isThrows
+                    ? AccessorEffectSpecifiersSyntax(asyncSpecifier: nil, throwsClause: throwsClause) : nil,
                 body: CodeBlockSyntax {
                     getterCall
                 }
