@@ -534,10 +534,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_FooContainer"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_FooContainer"] = function(objectId) {
                 structHelpers.M10TestModuleT12FooContainer.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_FooContainer"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_FooContainer"] = function() {
                 const value = structHelpers.M10TestModuleT12FooContainer.lift();
                 return swift.memory.retain(value);
             }
@@ -815,8 +815,8 @@ export async function createInstantiator(options, swift) {
             structHelpers.M10TestModuleT12FooContainer = __bjs_helpers_M10TestModuleT12FooContainer;
 
             const exports = {
-                makeFoo: function bjs_makeFoo() {
-                    const ret = instance.exports.bjs_makeFoo();
+                makeFoo: function bjs_10TestModule_makeFoo() {
+                    const ret = instance.exports.bjs_10TestModule_makeFoo();
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
@@ -827,21 +827,21 @@ export async function createInstantiator(options, swift) {
                     swift.memory.release(ret);
                     return ret1;
                 },
-                processFooArray: function bjs_processFooArray(foos) {
+                processFooArray: function bjs_10TestModule_processFooArray(foos) {
                     __bjs_codec_Array_Foo.lower(foos);
-                    instance.exports.bjs_processFooArray();
+                    instance.exports.bjs_10TestModule_processFooArray();
                     const arrayResult = __bjs_codec_Array_Foo.lift();
                     return arrayResult;
                 },
-                processOptionalFooArray: function bjs_processOptionalFooArray(foos) {
+                processOptionalFooArray: function bjs_10TestModule_processOptionalFooArray(foos) {
                     __bjs_codec_Array_Optional_Foo.lower(foos);
-                    instance.exports.bjs_processOptionalFooArray();
+                    instance.exports.bjs_10TestModule_processOptionalFooArray();
                     const arrayResult = __bjs_codec_Array_Optional_Foo.lift();
                     return arrayResult;
                 },
-                roundtripFooContainer: function bjs_roundtripFooContainer(container) {
+                roundtripFooContainer: function bjs_10TestModule_roundtripFooContainer(container) {
                     structHelpers.M10TestModuleT12FooContainer.lower(container);
-                    instance.exports.bjs_roundtripFooContainer();
+                    instance.exports.bjs_10TestModule_roundtripFooContainer();
                     const structValue = structHelpers.M10TestModuleT12FooContainer.lift();
                     return structValue;
                 },

@@ -660,9 +660,9 @@ public func _invoke_swift_closure_TestModule_10TestModulesSq11ClosureNodeV_y(_ b
     #endif
 }
 
-@_expose(wasm, "bjs_exportAsync")
-@_cdecl("bjs_exportAsync")
-public func _bjs_exportAsync(_ ref: Int32, _ borrowed: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_exportAsync")
+@_cdecl("bjs_10TestModule_exportAsync")
+public func _bjs_10TestModule_exportAsync(_ ref: Int32, _ borrowed: Int32) -> Int32 {
     #if arch(wasm32)
     let borrowed = _BridgeJSNoncopyableBox(ClosureNode.bridgeJSLiftParameter(borrowed))
     let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
@@ -674,9 +674,9 @@ public func _bjs_exportAsync(_ ref: Int32, _ borrowed: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_exportOptionalAsync")
-@_cdecl("bjs_exportOptionalAsync")
-public func _bjs_exportOptionalAsync(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_exportOptionalAsync")
+@_cdecl("bjs_10TestModule_exportOptionalAsync")
+public func _bjs_10TestModule_exportOptionalAsync(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Int32 {
     #if arch(wasm32)
     let node = _BridgeJSNoncopyableBox(Optional<ClosureNode>.bridgeJSLiftParameter(nodeIsSome, nodeValue))
     return _bjs_makePromise(resolve: Promise_resolve_Sq11ClosureNodeV, reject: Promise_reject) { () async throws(JSException) -> Optional<ClosureNode> in
@@ -687,9 +687,9 @@ public func _bjs_exportOptionalAsync(_ nodeIsSome: Int32, _ nodeValue: Int32) ->
     #endif
 }
 
-@_expose(wasm, "bjs_exportVoidAsync")
-@_cdecl("bjs_exportVoidAsync")
-public func _bjs_exportVoidAsync(_ ref: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_exportVoidAsync")
+@_cdecl("bjs_10TestModule_exportVoidAsync")
+public func _bjs_10TestModule_exportVoidAsync(_ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = _BridgeJSNoncopyableBox(JSUniqueRef.bridgeJSLiftParameter(ref))
     return _bjs_makePromise(resolve: Promise_resolve_y, reject: Promise_reject) {
@@ -700,9 +700,9 @@ public func _bjs_exportVoidAsync(_ ref: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_exportClosure")
-@_cdecl("bjs_exportClosure")
-public func _bjs_exportClosure(_ body: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_exportClosure")
+@_cdecl("bjs_10TestModule_exportClosure")
+public func _bjs_10TestModule_exportClosure(_ body: Int32) -> Void {
     #if arch(wasm32)
     let body = _BJS_Closure_10TestModuleK11JSUniqueRefV_11JSUniqueRefV.bridgeJSLift(body)
     exportClosure(_: body)
@@ -711,9 +711,9 @@ public func _bjs_exportClosure(_ body: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_exportAsyncClosure")
-@_cdecl("bjs_exportAsyncClosure")
-public func _bjs_exportAsyncClosure(_ body: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_exportAsyncClosure")
+@_cdecl("bjs_10TestModule_exportAsyncClosure")
+public func _bjs_10TestModule_exportAsyncClosure(_ body: Int32) -> Void {
     #if arch(wasm32)
     let body = _BJS_Closure_10TestModuleYaK11JSUniqueRefVn_11JSUniqueRefV.bridgeJSLift(body)
     exportAsyncClosure(_: body)
@@ -746,62 +746,62 @@ func _$Promise_reject(_ promise: JSObject, _ value: JSValue) throws(JSException)
 @JSFunction func Promise_resolve_11JSUniqueRefV(_ promise: JSObject, _ value: borrowing JSUniqueRef) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_11JSUniqueRefV")
-fileprivate func promise_resolve_TestModule_11JSUniqueRefV_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_11JSUniqueRefV")
+fileprivate func promise_resolve_10TestModule_11JSUniqueRefV_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_11JSUniqueRefV_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_11JSUniqueRefV_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_11JSUniqueRefV(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_TestModule_11JSUniqueRefV_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_10TestModule_11JSUniqueRefV(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_10TestModule_11JSUniqueRefV_extern(promise, value)
 }
 
 func _$Promise_resolve_11JSUniqueRefV(_ promise: JSObject, _ value: borrowing JSUniqueRef) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_11JSUniqueRefV(promiseValue, valueValue)
+    promise_resolve_10TestModule_11JSUniqueRefV(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sq11ClosureNodeV(_ promise: JSObject, _ value: borrowing Optional<ClosureNode>) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_Sq11ClosureNodeV")
-fileprivate func promise_resolve_TestModule_Sq11ClosureNodeV_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_Sq11ClosureNodeV")
+fileprivate func promise_resolve_10TestModule_Sq11ClosureNodeV_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_Sq11ClosureNodeV_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_Sq11ClosureNodeV_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_Sq11ClosureNodeV(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
-    return promise_resolve_TestModule_Sq11ClosureNodeV_extern(promise, valueIsSome, valueValue)
+@inline(never) fileprivate func promise_resolve_10TestModule_Sq11ClosureNodeV(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+    return promise_resolve_10TestModule_Sq11ClosureNodeV_extern(promise, valueIsSome, valueValue)
 }
 
 func _$Promise_resolve_Sq11ClosureNodeV(_ promise: JSObject, _ value: borrowing Optional<ClosureNode>) throws(JSException) -> Void {
     let (valueIsSome, valueValue) = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_Sq11ClosureNodeV(promiseValue, valueIsSome, valueValue)
+    promise_resolve_10TestModule_Sq11ClosureNodeV(promiseValue, valueIsSome, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_y(_ promise: JSObject) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_y")
-fileprivate func promise_resolve_TestModule_y_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_y")
+fileprivate func promise_resolve_10TestModule_y_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_y_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_y_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_y(_ promise: Int32) -> Void {
-    return promise_resolve_TestModule_y_extern(promise)
+@inline(never) fileprivate func promise_resolve_10TestModule_y(_ promise: Int32) -> Void {
+    return promise_resolve_10TestModule_y_extern(promise)
 }
 
 func _$Promise_resolve_y(_ promise: JSObject) throws(JSException) -> Void {
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_y(promiseValue)
+    promise_resolve_10TestModule_y(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 

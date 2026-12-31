@@ -32,7 +32,7 @@ extension DataPoint: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_DataPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_DataPoint")
 fileprivate func _bjs_struct_lower_DataPoint_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_DataPoint_extern(_ objectId: Int32) -> Void {
@@ -44,7 +44,7 @@ fileprivate func _bjs_struct_lower_DataPoint_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_DataPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_DataPoint")
 fileprivate func _bjs_struct_lift_DataPoint_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_DataPoint_extern() -> Int32 {
@@ -55,9 +55,9 @@ fileprivate func _bjs_struct_lift_DataPoint_extern() -> Int32 {
     return _bjs_struct_lift_DataPoint_extern()
 }
 
-@_expose(wasm, "bjs_DataPoint_init")
-@_cdecl("bjs_DataPoint_init")
-public func _bjs_DataPoint_init(_ x: Float64, _ y: Float64, _ labelBytes: Int32, _ labelLength: Int32, _ optCountIsSome: Int32, _ optCountValue: Int32, _ optFlagIsSome: Int32, _ optFlagValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_DataPoint_init")
+@_cdecl("bjs_10TestModule_DataPoint_init")
+public func _bjs_10TestModule_DataPoint_init(_ x: Float64, _ y: Float64, _ labelBytes: Int32, _ labelLength: Int32, _ optCountIsSome: Int32, _ optCountValue: Int32, _ optFlagIsSome: Int32, _ optFlagValue: Int32) -> Void {
     #if arch(wasm32)
     let optFlag = Optional<Bool>.bridgeJSLiftParameter(optFlagIsSome, optFlagValue)
     let optCount = Optional<Int>.bridgeJSLiftParameter(optCountIsSome, optCountValue)
@@ -71,9 +71,9 @@ public func _bjs_DataPoint_init(_ x: Float64, _ y: Float64, _ labelBytes: Int32,
     #endif
 }
 
-@_expose(wasm, "bjs_DataPoint_static_dimensions_get")
-@_cdecl("bjs_DataPoint_static_dimensions_get")
-public func _bjs_DataPoint_static_dimensions_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_DataPoint_static_dimensions_get")
+@_cdecl("bjs_10TestModule_DataPoint_static_dimensions_get")
+public func _bjs_10TestModule_DataPoint_static_dimensions_get() -> Int32 {
     #if arch(wasm32)
     let ret = DataPoint.dimensions
     return ret.bridgeJSLowerReturn()
@@ -82,9 +82,9 @@ public func _bjs_DataPoint_static_dimensions_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_DataPoint_static_origin")
-@_cdecl("bjs_DataPoint_static_origin")
-public func _bjs_DataPoint_static_origin() -> Void {
+@_expose(wasm, "bjs_10TestModule_DataPoint_static_origin")
+@_cdecl("bjs_10TestModule_DataPoint_static_origin")
+public func _bjs_10TestModule_DataPoint_static_origin() -> Void {
     #if arch(wasm32)
     let ret = DataPoint.origin()
     return ret.bridgeJSLowerReturn()
@@ -120,7 +120,7 @@ extension Address: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Address")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Address")
 fileprivate func _bjs_struct_lower_Address_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Address_extern(_ objectId: Int32) -> Void {
@@ -132,7 +132,7 @@ fileprivate func _bjs_struct_lower_Address_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Address")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Address")
 fileprivate func _bjs_struct_lift_Address_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Address_extern() -> Int32 {
@@ -172,7 +172,7 @@ extension Person: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Person")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Person")
 fileprivate func _bjs_struct_lower_Person_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Person_extern(_ objectId: Int32) -> Void {
@@ -184,7 +184,7 @@ fileprivate func _bjs_struct_lower_Person_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Person")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Person")
 fileprivate func _bjs_struct_lift_Person_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Person_extern() -> Int32 {
@@ -220,7 +220,7 @@ extension Session: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Session")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Session")
 fileprivate func _bjs_struct_lower_Session_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Session_extern(_ objectId: Int32) -> Void {
@@ -232,7 +232,7 @@ fileprivate func _bjs_struct_lower_Session_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Session")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Session")
 fileprivate func _bjs_struct_lift_Session_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Session_extern() -> Int32 {
@@ -270,7 +270,7 @@ extension Measurement: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Measurement")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Measurement")
 fileprivate func _bjs_struct_lower_Measurement_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Measurement_extern(_ objectId: Int32) -> Void {
@@ -282,7 +282,7 @@ fileprivate func _bjs_struct_lower_Measurement_extern(_ objectId: Int32) -> Void
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Measurement")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Measurement")
 fileprivate func _bjs_struct_lift_Measurement_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Measurement_extern() -> Int32 {
@@ -314,7 +314,7 @@ extension ConfigStruct: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_ConfigStruct")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_ConfigStruct")
 fileprivate func _bjs_struct_lower_ConfigStruct_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_ConfigStruct_extern(_ objectId: Int32) -> Void {
@@ -326,7 +326,7 @@ fileprivate func _bjs_struct_lower_ConfigStruct_extern(_ objectId: Int32) -> Voi
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_ConfigStruct")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_ConfigStruct")
 fileprivate func _bjs_struct_lift_ConfigStruct_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_ConfigStruct_extern() -> Int32 {
@@ -337,9 +337,9 @@ fileprivate func _bjs_struct_lift_ConfigStruct_extern() -> Int32 {
     return _bjs_struct_lift_ConfigStruct_extern()
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_maxRetries_get")
-@_cdecl("bjs_ConfigStruct_static_maxRetries_get")
-public func _bjs_ConfigStruct_static_maxRetries_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_ConfigStruct_static_maxRetries_get")
+@_cdecl("bjs_10TestModule_ConfigStruct_static_maxRetries_get")
+public func _bjs_10TestModule_ConfigStruct_static_maxRetries_get() -> Int32 {
     #if arch(wasm32)
     let ret = ConfigStruct.maxRetries
     return ret.bridgeJSLowerReturn()
@@ -348,9 +348,9 @@ public func _bjs_ConfigStruct_static_maxRetries_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_defaultConfig_get")
-@_cdecl("bjs_ConfigStruct_static_defaultConfig_get")
-public func _bjs_ConfigStruct_static_defaultConfig_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_ConfigStruct_static_defaultConfig_get")
+@_cdecl("bjs_10TestModule_ConfigStruct_static_defaultConfig_get")
+public func _bjs_10TestModule_ConfigStruct_static_defaultConfig_get() -> Void {
     #if arch(wasm32)
     let ret = ConfigStruct.defaultConfig
     return ret.bridgeJSLowerReturn()
@@ -359,9 +359,9 @@ public func _bjs_ConfigStruct_static_defaultConfig_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_defaultConfig_set")
-@_cdecl("bjs_ConfigStruct_static_defaultConfig_set")
-public func _bjs_ConfigStruct_static_defaultConfig_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_ConfigStruct_static_defaultConfig_set")
+@_cdecl("bjs_10TestModule_ConfigStruct_static_defaultConfig_set")
+public func _bjs_10TestModule_ConfigStruct_static_defaultConfig_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     ConfigStruct.defaultConfig = value
@@ -370,9 +370,9 @@ public func _bjs_ConfigStruct_static_defaultConfig_set(_ valueBytes: Int32, _ va
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_timeout_get")
-@_cdecl("bjs_ConfigStruct_static_timeout_get")
-public func _bjs_ConfigStruct_static_timeout_get() -> Float64 {
+@_expose(wasm, "bjs_10TestModule_ConfigStruct_static_timeout_get")
+@_cdecl("bjs_10TestModule_ConfigStruct_static_timeout_get")
+public func _bjs_10TestModule_ConfigStruct_static_timeout_get() -> Float64 {
     #if arch(wasm32)
     let ret = ConfigStruct.timeout
     return ret.bridgeJSLowerReturn()
@@ -381,9 +381,9 @@ public func _bjs_ConfigStruct_static_timeout_get() -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_timeout_set")
-@_cdecl("bjs_ConfigStruct_static_timeout_set")
-public func _bjs_ConfigStruct_static_timeout_set(_ value: Float64) -> Void {
+@_expose(wasm, "bjs_10TestModule_ConfigStruct_static_timeout_set")
+@_cdecl("bjs_10TestModule_ConfigStruct_static_timeout_set")
+public func _bjs_10TestModule_ConfigStruct_static_timeout_set(_ value: Float64) -> Void {
     #if arch(wasm32)
     let value = Double.bridgeJSLiftParameter(value)
     ConfigStruct.timeout = value
@@ -392,9 +392,9 @@ public func _bjs_ConfigStruct_static_timeout_set(_ value: Float64) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_computedSetting_get")
-@_cdecl("bjs_ConfigStruct_static_computedSetting_get")
-public func _bjs_ConfigStruct_static_computedSetting_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_ConfigStruct_static_computedSetting_get")
+@_cdecl("bjs_10TestModule_ConfigStruct_static_computedSetting_get")
+public func _bjs_10TestModule_ConfigStruct_static_computedSetting_get() -> Void {
     #if arch(wasm32)
     let ret = ConfigStruct.computedSetting
     return ret.bridgeJSLowerReturn()
@@ -403,9 +403,9 @@ public func _bjs_ConfigStruct_static_computedSetting_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_ConfigStruct_static_update")
-@_cdecl("bjs_ConfigStruct_static_update")
-public func _bjs_ConfigStruct_static_update(_ timeout: Float64) -> Float64 {
+@_expose(wasm, "bjs_10TestModule_ConfigStruct_static_update")
+@_cdecl("bjs_10TestModule_ConfigStruct_static_update")
+public func _bjs_10TestModule_ConfigStruct_static_update(_ timeout: Float64) -> Float64 {
     #if arch(wasm32)
     let timeout = Double.bridgeJSLiftParameter(timeout)
     let ret = ConfigStruct.update(_: timeout)
@@ -440,7 +440,7 @@ extension Container: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Container")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Container")
 fileprivate func _bjs_struct_lower_Container_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Container_extern(_ objectId: Int32) -> Void {
@@ -452,7 +452,7 @@ fileprivate func _bjs_struct_lower_Container_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Container")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Container")
 fileprivate func _bjs_struct_lift_Container_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Container_extern() -> Int32 {
@@ -488,7 +488,7 @@ extension Vector2D: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Vector2D")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Vector2D")
 fileprivate func _bjs_struct_lower_Vector2D_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Vector2D_extern(_ objectId: Int32) -> Void {
@@ -500,7 +500,7 @@ fileprivate func _bjs_struct_lower_Vector2D_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Vector2D")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Vector2D")
 fileprivate func _bjs_struct_lift_Vector2D_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Vector2D_extern() -> Int32 {
@@ -511,9 +511,9 @@ fileprivate func _bjs_struct_lift_Vector2D_extern() -> Int32 {
     return _bjs_struct_lift_Vector2D_extern()
 }
 
-@_expose(wasm, "bjs_Vector2D_magnitude")
-@_cdecl("bjs_Vector2D_magnitude")
-public func _bjs_Vector2D_magnitude() -> Float64 {
+@_expose(wasm, "bjs_10TestModule_Vector2D_magnitude")
+@_cdecl("bjs_10TestModule_Vector2D_magnitude")
+public func _bjs_10TestModule_Vector2D_magnitude() -> Float64 {
     #if arch(wasm32)
     let _self = Vector2D.bridgeJSLiftParameter()
     let ret = _self.magnitude()
@@ -523,9 +523,9 @@ public func _bjs_Vector2D_magnitude() -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_Vector2D_scaled")
-@_cdecl("bjs_Vector2D_scaled")
-public func _bjs_Vector2D_scaled(_ factor: Float64) -> Void {
+@_expose(wasm, "bjs_10TestModule_Vector2D_scaled")
+@_cdecl("bjs_10TestModule_Vector2D_scaled")
+public func _bjs_10TestModule_Vector2D_scaled(_ factor: Float64) -> Void {
     #if arch(wasm32)
     let factor = Double.bridgeJSLiftParameter(factor)
     let _self = Vector2D.bridgeJSLiftParameter()
@@ -536,9 +536,9 @@ public func _bjs_Vector2D_scaled(_ factor: Float64) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Vector2D_describe")
-@_cdecl("bjs_Vector2D_describe")
-public func _bjs_Vector2D_describe() -> Void {
+@_expose(wasm, "bjs_10TestModule_Vector2D_describe")
+@_cdecl("bjs_10TestModule_Vector2D_describe")
+public func _bjs_10TestModule_Vector2D_describe() -> Void {
     #if arch(wasm32)
     let _self = Vector2D.bridgeJSLiftParameter()
     let ret = _self.describe()
@@ -548,9 +548,9 @@ public func _bjs_Vector2D_describe() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Vector2D_dot")
-@_cdecl("bjs_Vector2D_dot")
-public func _bjs_Vector2D_dot() -> Float64 {
+@_expose(wasm, "bjs_10TestModule_Vector2D_dot")
+@_cdecl("bjs_10TestModule_Vector2D_dot")
+public func _bjs_10TestModule_Vector2D_dot() -> Float64 {
     #if arch(wasm32)
     let components = [Double].bridgeJSStackPop()
     let _self = Vector2D.bridgeJSLiftParameter()
@@ -586,7 +586,7 @@ extension PublicSize: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_PublicSize")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_PublicSize")
 fileprivate func _bjs_struct_lower_PublicSize_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_PublicSize_extern(_ objectId: Int32) -> Void {
@@ -598,7 +598,7 @@ fileprivate func _bjs_struct_lower_PublicSize_extern(_ objectId: Int32) -> Void 
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_PublicSize")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_PublicSize")
 fileprivate func _bjs_struct_lift_PublicSize_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_PublicSize_extern() -> Int32 {
@@ -609,9 +609,9 @@ fileprivate func _bjs_struct_lift_PublicSize_extern() -> Int32 {
     return _bjs_struct_lift_PublicSize_extern()
 }
 
-@_expose(wasm, "bjs_roundtrip")
-@_cdecl("bjs_roundtrip")
-public func _bjs_roundtrip() -> Void {
+@_expose(wasm, "bjs_10TestModule_roundtrip")
+@_cdecl("bjs_10TestModule_roundtrip")
+public func _bjs_10TestModule_roundtrip() -> Void {
     #if arch(wasm32)
     let session = Person.bridgeJSLiftParameter()
     let ret = roundtrip(_: session)
@@ -621,9 +621,9 @@ public func _bjs_roundtrip() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripContainer")
-@_cdecl("bjs_roundtripContainer")
-public func _bjs_roundtripContainer() -> Void {
+@_expose(wasm, "bjs_10TestModule_roundtripContainer")
+@_cdecl("bjs_10TestModule_roundtripContainer")
+public func _bjs_10TestModule_roundtripContainer() -> Void {
     #if arch(wasm32)
     let container = Container.bridgeJSLiftParameter()
     let ret = roundtripContainer(_: container)
@@ -633,9 +633,9 @@ public func _bjs_roundtripContainer() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_init")
-@_cdecl("bjs_Greeter_init")
-public func _bjs_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Greeter_init")
+@_cdecl("bjs_10TestModule_Greeter_init")
+public func _bjs_10TestModule_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Greeter(name: name)
@@ -645,9 +645,9 @@ public func _bjs_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsafe
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greet")
-@_cdecl("bjs_Greeter_greet")
-public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_greet")
+@_cdecl("bjs_10TestModule_Greeter_greet")
+public func _bjs_10TestModule_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greet()
@@ -657,9 +657,9 @@ public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_name_get")
-@_cdecl("bjs_Greeter_name_get")
-public func _bjs_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_name_get")
+@_cdecl("bjs_10TestModule_Greeter_name_get")
+public func _bjs_10TestModule_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -669,9 +669,9 @@ public func _bjs_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_name_set")
-@_cdecl("bjs_Greeter_name_set")
-public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_name_set")
+@_cdecl("bjs_10TestModule_Greeter_name_set")
+public func _bjs_10TestModule_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = Greeter.bridgeJSLiftParameter(_self)
@@ -681,9 +681,9 @@ public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_deinit")
-@_cdecl("bjs_Greeter_deinit")
-public func _bjs_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_deinit")
+@_cdecl("bjs_10TestModule_Greeter_deinit")
+public func _bjs_10TestModule_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Greeter>.fromOpaque(pointer).release()
     #else

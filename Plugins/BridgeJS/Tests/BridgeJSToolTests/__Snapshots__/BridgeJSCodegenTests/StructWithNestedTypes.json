@@ -109,7 +109,7 @@
     "structs" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Shape_init",
+          "abiName" : "bjs_10TestModule_Shape_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -135,6 +135,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "label",
             "type" : {
               "string" : {
@@ -147,7 +148,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Widget_init",
+          "abiName" : "bjs_10TestModule_Widget_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -173,6 +174,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -195,6 +197,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "padding",
             "namespace" : [
               "Widget"
@@ -213,7 +216,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Widget_Bounds_init",
+          "abiName" : "bjs_10TestModule_Widget_Bounds_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -248,7 +251,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Widget_Bounds_static_zero",
+            "abiName" : "bjs_10TestModule_Widget_Bounds_static_zero",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -278,6 +281,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "width",
             "namespace" : [
               "Widget"
@@ -294,6 +298,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "height",
             "namespace" : [
               "Widget"
@@ -310,6 +315,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "dimensions",
             "staticContext" : {
               "structName" : {

@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Utils_Converter_init",
+          "abiName" : "bjs_10TestModule_Utils_Converter_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -18,7 +18,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Utils_Converter_toString",
+            "abiName" : "bjs_10TestModule_Utils_Converter_toString",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -57,6 +57,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "precision",
             "namespace" : [
               "Utils"
@@ -75,7 +76,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Networking_API_HTTPServer_init",
+          "abiName" : "bjs_10TestModule_Networking_API_HTTPServer_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -87,7 +88,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Networking_API_HTTPServer_call",
+            "abiName" : "bjs_10TestModule_Networking_API_HTTPServer_call",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -128,7 +129,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Networking_APIV2_Internal_TestServer_init",
+          "abiName" : "bjs_10TestModule_Networking_APIV2_Internal_TestServer_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -140,7 +141,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Networking_APIV2_Internal_TestServer_call",
+            "abiName" : "bjs_10TestModule_Networking_APIV2_Internal_TestServer_call",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -183,7 +184,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Formatting_Converter_init",
+          "abiName" : "bjs_10TestModule_Formatting_Converter_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -195,7 +196,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Formatting_Converter_format",
+            "abiName" : "bjs_10TestModule_Formatting_Converter_format",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -504,7 +505,7 @@
         ],
         "staticMethods" : [
           {
-            "abiName" : "bjs_Services_Graph_GraphOperations_static_createGraph",
+            "abiName" : "bjs_10TestModule_Services_Graph_GraphOperations_static_createGraph",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -545,7 +546,7 @@
             }
           },
           {
-            "abiName" : "bjs_Services_Graph_GraphOperations_static_nodeCount",
+            "abiName" : "bjs_10TestModule_Services_Graph_GraphOperations_static_nodeCount",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -586,7 +587,7 @@
             }
           },
           {
-            "abiName" : "bjs_Services_Graph_GraphOperations_static_validate",
+            "abiName" : "bjs_10TestModule_Services_Graph_GraphOperations_static_validate",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,

@@ -13,7 +13,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_ColorBox_init",
+          "abiName" : "bjs_10TestModule_ColorBox_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -48,7 +48,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_roundtripColor",
+        "abiName" : "bjs_10TestModule_roundtripColor",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

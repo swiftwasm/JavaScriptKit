@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Widget_init",
+          "abiName" : "bjs_10TestModule_Widget_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -32,6 +32,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -49,7 +50,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_processRenderable",
+        "abiName" : "bjs_10TestModule_processRenderable",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -102,7 +103,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeRenderableFactory",
+        "abiName" : "bjs_10TestModule_makeRenderableFactory",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -142,7 +143,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripRenderable",
+        "abiName" : "bjs_10TestModule_roundtripRenderable",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -205,7 +206,7 @@
         }
       },
       {
-        "abiName" : "bjs_processOptionalRenderable",
+        "abiName" : "bjs_10TestModule_processOptionalRenderable",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

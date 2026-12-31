@@ -725,17 +725,17 @@ export async function createInstantiator(options, swift) {
             }
             class Widget extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Widget_deinit, Widget.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Widget_deinit, Widget.prototype, null);
                 }
 
                 constructor(name) {
                     const nameBytes = textEncoder.encode(name);
                     const nameId = swift.memory.retain(nameBytes);
-                    const ret = instance.exports.bjs_Widget_init(nameId, nameBytes.length);
+                    const ret = instance.exports.bjs_10TestModule_Widget_init(nameId, nameBytes.length);
                     return Widget.__construct(ret);
                 }
                 get name() {
-                    instance.exports.bjs_Widget_name_get(this.pointer);
+                    instance.exports.bjs_10TestModule_Widget_name_get(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -743,31 +743,31 @@ export async function createInstantiator(options, swift) {
                 set name(value) {
                     const valueBytes = textEncoder.encode(value);
                     const valueId = swift.memory.retain(valueBytes);
-                    instance.exports.bjs_Widget_name_set(this.pointer, valueId, valueBytes.length);
+                    instance.exports.bjs_10TestModule_Widget_name_set(this.pointer, valueId, valueBytes.length);
                 }
             }
             const exports = {
-                processRenderable: function bjs_processRenderable(item, transform) {
+                processRenderable: function bjs_10TestModule_processRenderable(item, transform) {
                     const callbackId = swift.memory.retain(transform);
-                    instance.exports.bjs_processRenderable(swift.memory.retain(item), callbackId);
+                    instance.exports.bjs_10TestModule_processRenderable(swift.memory.retain(item), callbackId);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 },
-                makeRenderableFactory: function bjs_makeRenderableFactory(defaultName) {
+                makeRenderableFactory: function bjs_10TestModule_makeRenderableFactory(defaultName) {
                     const defaultNameBytes = textEncoder.encode(defaultName);
                     const defaultNameId = swift.memory.retain(defaultNameBytes);
-                    const ret = instance.exports.bjs_makeRenderableFactory(defaultNameId, defaultNameBytes.length);
+                    const ret = instance.exports.bjs_10TestModule_makeRenderableFactory(defaultNameId, defaultNameBytes.length);
                     return swift.memory.getObject(ret);
                 },
-                roundtripRenderable: function bjs_roundtripRenderable(callback) {
+                roundtripRenderable: function bjs_10TestModule_roundtripRenderable(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    const ret = instance.exports.bjs_roundtripRenderable(callbackId);
+                    const ret = instance.exports.bjs_10TestModule_roundtripRenderable(callbackId);
                     return swift.memory.getObject(ret);
                 },
-                processOptionalRenderable: function bjs_processOptionalRenderable(callback) {
+                processOptionalRenderable: function bjs_10TestModule_processOptionalRenderable(callback) {
                     const callbackId = swift.memory.retain(callback);
-                    instance.exports.bjs_processOptionalRenderable(callbackId);
+                    instance.exports.bjs_10TestModule_processOptionalRenderable(callbackId);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;

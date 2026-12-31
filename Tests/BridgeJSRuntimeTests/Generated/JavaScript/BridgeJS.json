@@ -96,7 +96,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_PolygonReference_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_PolygonReference_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -130,7 +130,7 @@
         "isFinal" : true,
         "methods" : [
           {
-            "abiName" : "bjs_PolygonReference_vertexCount",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PolygonReference_vertexCount",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -150,7 +150,7 @@
             }
           },
           {
-            "abiName" : "bjs_PolygonReference_summary",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PolygonReference_summary",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -167,7 +167,7 @@
             }
           },
           {
-            "abiName" : "bjs_PolygonReference_snapshot",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PolygonReference_snapshot",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -189,7 +189,7 @@
             }
           },
           {
-            "abiName" : "bjs_PolygonReference_merge",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PolygonReference_merge",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -224,7 +224,7 @@
             }
           },
           {
-            "abiName" : "bjs_PolygonReference_static_origin",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PolygonReference_static_origin",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -269,7 +269,7 @@
         "isFinal" : true,
         "methods" : [
           {
-            "abiName" : "bjs_TagReference_describe",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TagReference_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -294,7 +294,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_TagHolderReference_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_TagHolderReference_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -332,7 +332,7 @@
         "isFinal" : true,
         "methods" : [
           {
-            "abiName" : "bjs_TagHolderReference_describe",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TagHolderReference_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -354,6 +354,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "tag",
             "type" : {
               "alias" : {
@@ -369,6 +370,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "version",
             "type" : {
               "integer" : {
@@ -386,7 +388,7 @@
         "isFinal" : true,
         "methods" : [
           {
-            "abiName" : "bjs_PriorityReference_describe",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PriorityReference_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -403,7 +405,7 @@
             }
           },
           {
-            "abiName" : "bjs_PriorityReference_weight",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PriorityReference_weight",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -423,7 +425,7 @@
             }
           },
           {
-            "abiName" : "bjs_PriorityReference_static_low",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PriorityReference_static_low",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -450,7 +452,7 @@
             }
           },
           {
-            "abiName" : "bjs_PriorityReference_static_medium",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PriorityReference_static_medium",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -477,7 +479,7 @@
             }
           },
           {
-            "abiName" : "bjs_PriorityReference_static_high",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PriorityReference_static_high",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -513,7 +515,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_ClosureSupportExports_static_makeIntToInt",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeIntToInt",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -571,7 +573,7 @@
             }
           },
           {
-            "abiName" : "bjs_ClosureSupportExports_static_makeDoubleToDouble",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeDoubleToDouble",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -620,7 +622,7 @@
             }
           },
           {
-            "abiName" : "bjs_ClosureSupportExports_static_makeStringToString",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeStringToString",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -669,7 +671,7 @@
             }
           },
           {
-            "abiName" : "bjs_ClosureSupportExports_static_makeJSIntToInt",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSIntToInt",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -727,7 +729,7 @@
             }
           },
           {
-            "abiName" : "bjs_ClosureSupportExports_static_makeJSDoubleToDouble",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSDoubleToDouble",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -776,7 +778,7 @@
             }
           },
           {
-            "abiName" : "bjs_ClosureSupportExports_static_makeJSStringToString",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeJSStringToString",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -825,7 +827,7 @@
             }
           },
           {
-            "abiName" : "bjs_ClosureSupportExports_static_makeArrayDifference",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ClosureSupportExports_static_makeArrayDifference",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -896,7 +898,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Workspace_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_Workspace_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -916,7 +918,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Workspace_describe",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Workspace_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -941,7 +943,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_DefaultArgumentConstructorDefaults_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -1031,7 +1033,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_DefaultArgumentConstructorDefaults_describe",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentConstructorDefaults_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1053,6 +1055,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "name",
             "type" : {
               "string" : {
@@ -1063,6 +1066,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "count",
             "type" : {
               "integer" : {
@@ -1076,6 +1080,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "enabled",
             "type" : {
               "bool" : {
@@ -1086,6 +1091,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "status",
             "type" : {
               "caseEnum" : {
@@ -1096,6 +1102,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "tag",
             "type" : {
               "nullable" : {
@@ -1113,7 +1120,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Greeter_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_Greeter_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -1134,7 +1141,7 @@
         "explicitAccessControl" : "public",
         "methods" : [
           {
-            "abiName" : "bjs_Greeter_greet",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Greeter_greet",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1151,7 +1158,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_changeName",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Greeter_changeName",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1176,7 +1183,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_greetWith",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Greeter_greetWith",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1229,7 +1236,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_makeFormatter",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Greeter_makeFormatter",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1273,7 +1280,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_static_makeCreator",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Greeter_static_makeCreator",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -1322,7 +1329,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_makeCustomGreeter",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Greeter_makeCustomGreeter",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1358,7 +1365,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_greetEnthusiastically",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Greeter_greetEnthusiastically",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1375,7 +1382,7 @@
             }
           },
           {
-            "abiName" : "bjs_Greeter_static_greetAnonymously",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Greeter_static_greetAnonymously",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -1402,6 +1409,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "name",
             "type" : {
               "string" : {
@@ -1412,6 +1420,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "prefix",
             "type" : {
               "string" : {
@@ -1422,6 +1431,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "nameCount",
             "type" : {
               "integer" : {
@@ -1435,6 +1445,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "defaultGreeting",
             "staticContext" : {
               "className" : {
@@ -1453,7 +1464,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_Calculator_square",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Calculator_square",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1484,7 +1495,7 @@
             }
           },
           {
-            "abiName" : "bjs_Calculator_add",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Calculator_add",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1527,7 +1538,7 @@
             }
           },
           {
-            "abiName" : "bjs_Calculator_asyncMakePoint",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Calculator_asyncMakePoint",
             "effects" : {
               "isAsync" : true,
               "isStatic" : false,
@@ -1608,7 +1619,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Utils_Converter_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_Utils_Converter_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -1620,7 +1631,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Utils_Converter_toString",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Utils_Converter_toString",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1659,6 +1670,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "precision",
             "namespace" : [
               "Utils"
@@ -1677,7 +1689,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Networking_API_HTTPServer_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -1689,7 +1701,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Networking_API_HTTPServer_call",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Networking_API_HTTPServer_call",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1730,7 +1742,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs___Swift_Foundation_UUID_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -1750,7 +1762,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs___Swift_Foundation_UUID_uuidString",
+            "abiName" : "bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_uuidString",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1767,7 +1779,7 @@
             }
           },
           {
-            "abiName" : "bjs___Swift_Foundation_UUID_static_fromValue",
+            "abiName" : "bjs_20BridgeJSRuntimeTests___Swift_Foundation_UUID_static_fromValue",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -1806,6 +1818,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "placeholder",
             "staticContext" : {
               "className" : {
@@ -1823,7 +1836,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Networking_APIV2_Internal_TestServer_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -1835,7 +1848,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Networking_APIV2_Internal_TestServer_call",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Networking_APIV2_Internal_TestServer_call",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -1878,7 +1891,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_SimplePropertyHolder_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_SimplePropertyHolder_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -1907,6 +1920,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "value",
             "type" : {
               "integer" : {
@@ -1922,7 +1936,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_PropertyHolder_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_PropertyHolder_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -1999,7 +2013,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_PropertyHolder_getAllValues",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_PropertyHolder_getAllValues",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2021,6 +2035,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "intValue",
             "type" : {
               "integer" : {
@@ -2034,6 +2049,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "floatValue",
             "type" : {
               "float" : {
@@ -2044,6 +2060,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "doubleValue",
             "type" : {
               "double" : {
@@ -2054,6 +2071,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "boolValue",
             "type" : {
               "bool" : {
@@ -2064,6 +2082,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "stringValue",
             "type" : {
               "string" : {
@@ -2074,6 +2093,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "readonlyInt",
             "type" : {
               "integer" : {
@@ -2087,6 +2107,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "readonlyFloat",
             "type" : {
               "float" : {
@@ -2097,6 +2118,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "readonlyDouble",
             "type" : {
               "double" : {
@@ -2107,6 +2129,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "readonlyBool",
             "type" : {
               "bool" : {
@@ -2117,6 +2140,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "readonlyString",
             "type" : {
               "string" : {
@@ -2127,6 +2151,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "jsObject",
             "type" : {
               "jsObject" : {
@@ -2137,6 +2162,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "sibling",
             "type" : {
               "swiftHeapObject" : {
@@ -2147,6 +2173,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "lazyValue",
             "type" : {
               "string" : {
@@ -2157,6 +2184,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "computedReadonly",
             "type" : {
               "integer" : {
@@ -2170,6 +2198,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "computedReadWrite",
             "type" : {
               "string" : {
@@ -2180,6 +2209,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "observedProperty",
             "type" : {
               "integer" : {
@@ -2196,7 +2226,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_MathUtils_static_add",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_MathUtils_static_add",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -2244,7 +2274,7 @@
             }
           },
           {
-            "abiName" : "bjs_MathUtils_static_substract",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_MathUtils_static_substract",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -2300,7 +2330,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_StaticPropertyHolder_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_StaticPropertyHolder_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -2318,6 +2348,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "staticConstant",
             "staticContext" : {
               "className" : {
@@ -2333,6 +2364,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "staticVariable",
             "staticContext" : {
               "className" : {
@@ -2351,6 +2383,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "staticString",
             "staticContext" : {
               "className" : {
@@ -2366,6 +2399,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "staticBool",
             "staticContext" : {
               "className" : {
@@ -2381,6 +2415,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "staticFloat",
             "staticContext" : {
               "className" : {
@@ -2396,6 +2431,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "staticDouble",
             "staticContext" : {
               "className" : {
@@ -2411,6 +2447,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "computedProperty",
             "staticContext" : {
               "className" : {
@@ -2426,6 +2463,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "readOnlyComputed",
             "staticContext" : {
               "className" : {
@@ -2444,6 +2482,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalString",
             "staticContext" : {
               "className" : {
@@ -2464,6 +2503,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalInt",
             "staticContext" : {
               "className" : {
@@ -2487,6 +2527,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "jsObjectProperty",
             "staticContext" : {
               "className" : {
@@ -2504,7 +2545,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_DataProcessorManager_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -2524,7 +2565,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_DataProcessorManager_incrementByAmount",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_incrementByAmount",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2552,7 +2593,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_setProcessorLabel",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorLabel",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2586,7 +2627,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_isProcessorEven",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_isProcessorEven",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2603,7 +2644,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_getProcessorLabel",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorLabel",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2620,7 +2661,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_getCurrentValue",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getCurrentValue",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2640,7 +2681,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_incrementBoth",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_incrementBoth",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2657,7 +2698,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_getBackupValue",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getBackupValue",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2682,7 +2723,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_hasBackup",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_hasBackup",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2699,7 +2740,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_getProcessorOptionalTag",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorOptionalTag",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2721,7 +2762,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_setProcessorOptionalTag",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorOptionalTag",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2751,7 +2792,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_getProcessorOptionalCount",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorOptionalCount",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2776,7 +2817,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_setProcessorOptionalCount",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorOptionalCount",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2809,7 +2850,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_getProcessorDirection",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorDirection",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2831,7 +2872,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_setProcessorDirection",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorDirection",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2861,7 +2902,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_getProcessorTheme",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorTheme",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2884,7 +2925,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_setProcessorTheme",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorTheme",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2915,7 +2956,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_getProcessorHttpStatus",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorHttpStatus",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2938,7 +2979,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_setProcessorHttpStatus",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorHttpStatus",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2969,7 +3010,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_getProcessorAPIResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_getProcessorAPIResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -2991,7 +3032,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_setProcessorAPIResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_setProcessorAPIResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3021,7 +3062,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_validateProcessorValue",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_validateProcessorValue",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3052,7 +3093,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_loadProcessorLabel",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_loadProcessorLabel",
             "effects" : {
               "isAsync" : true,
               "isStatic" : false,
@@ -3077,7 +3118,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_resetProcessor",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_resetProcessor",
             "effects" : {
               "isAsync" : true,
               "isStatic" : false,
@@ -3094,7 +3135,7 @@
             }
           },
           {
-            "abiName" : "bjs_DataProcessorManager_fetchProcessorCount",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataProcessorManager_fetchProcessorCount",
             "effects" : {
               "isAsync" : true,
               "isStatic" : false,
@@ -3119,6 +3160,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "processor",
             "type" : {
               "swiftProtocol" : {
@@ -3129,6 +3171,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "backupProcessor",
             "type" : {
               "nullable" : {
@@ -3146,7 +3189,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_SwiftDataProcessor_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -3158,7 +3201,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_SwiftDataProcessor_increment",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_increment",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3186,7 +3229,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_getValue",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getValue",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3206,7 +3249,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_setLabelElements",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_setLabelElements",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3240,7 +3283,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_getLabel",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getLabel",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3257,7 +3300,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_isEven",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_isEven",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3274,7 +3317,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_processGreeter",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_processGreeter",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3299,7 +3342,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_createGreeter",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_createGreeter",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3316,7 +3359,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_processOptionalGreeter",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_processOptionalGreeter",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3346,7 +3389,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_createOptionalGreeter",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_createOptionalGreeter",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3368,7 +3411,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_handleAPIResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_handleAPIResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3398,7 +3441,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_getAPIResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_getAPIResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3420,7 +3463,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_validate",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_validate",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3451,7 +3494,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_loadLabel",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_loadLabel",
             "effects" : {
               "isAsync" : true,
               "isStatic" : false,
@@ -3476,7 +3519,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_reset",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_reset",
             "effects" : {
               "isAsync" : true,
               "isStatic" : false,
@@ -3493,7 +3536,7 @@
             }
           },
           {
-            "abiName" : "bjs_SwiftDataProcessor_fetchCount",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_SwiftDataProcessor_fetchCount",
             "effects" : {
               "isAsync" : true,
               "isStatic" : false,
@@ -3518,6 +3561,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "count",
             "type" : {
               "integer" : {
@@ -3531,6 +3575,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "name",
             "type" : {
               "string" : {
@@ -3541,6 +3586,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalTag",
             "type" : {
               "nullable" : {
@@ -3556,6 +3602,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalCount",
             "type" : {
               "nullable" : {
@@ -3574,6 +3621,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "direction",
             "type" : {
               "nullable" : {
@@ -3589,6 +3637,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalTheme",
             "type" : {
               "nullable" : {
@@ -3605,6 +3654,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "httpStatus",
             "type" : {
               "nullable" : {
@@ -3621,6 +3671,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "apiResult",
             "type" : {
               "nullable" : {
@@ -3636,6 +3687,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "helper",
             "type" : {
               "swiftHeapObject" : {
@@ -3646,6 +3698,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalHelper",
             "type" : {
               "nullable" : {
@@ -3664,7 +3717,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_ProtocolReturnTests_static_createNativeProcessor",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessor",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -3686,7 +3739,7 @@
             }
           },
           {
-            "abiName" : "bjs_ProtocolReturnTests_static_createNativeProcessorOptional",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorOptional",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -3713,7 +3766,7 @@
             }
           },
           {
-            "abiName" : "bjs_ProtocolReturnTests_static_createNativeProcessorNil",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorNil",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -3740,7 +3793,7 @@
             }
           },
           {
-            "abiName" : "bjs_ProtocolReturnTests_static_createNativeProcessorArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -3766,7 +3819,7 @@
             }
           },
           {
-            "abiName" : "bjs_ProtocolReturnTests_static_createNativeProcessorDictionary",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ProtocolReturnTests_static_createNativeProcessorDictionary",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -3800,7 +3853,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_TextProcessor_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -3839,7 +3892,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_TextProcessor_process",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_process",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3864,7 +3917,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processWithCustom",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processWithCustom",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3930,7 +3983,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_getTransform",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_getTransform",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -3966,7 +4019,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processOptionalString",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalString",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4015,7 +4068,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processOptionalInt",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalInt",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4067,7 +4120,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processOptionalGreeter",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalGreeter",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4116,7 +4169,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_makeOptionalStringFormatter",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalStringFormatter",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4157,7 +4210,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_makeOptionalGreeterCreator",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalGreeterCreator",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4194,7 +4247,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processDirection",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processDirection",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4238,7 +4291,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processTheme",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processTheme",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4283,7 +4336,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processHttpStatus",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processHttpStatus",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4334,7 +4387,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processAPIResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processAPIResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4378,7 +4431,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_makeDirectionChecker",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_makeDirectionChecker",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4414,7 +4467,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_makeThemeValidator",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_makeThemeValidator",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4451,7 +4504,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_makeStatusCodeExtractor",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_makeStatusCodeExtractor",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4491,7 +4544,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_makeAPIResultHandler",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_makeAPIResultHandler",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4527,7 +4580,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processOptionalDirection",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalDirection",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4576,7 +4629,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processOptionalTheme",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalTheme",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4626,7 +4679,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processOptionalAPIResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalAPIResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4675,7 +4728,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_makeOptionalDirectionFormatter",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_makeOptionalDirectionFormatter",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4716,7 +4769,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processDataProcessor",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processDataProcessor",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4760,7 +4813,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_makeDataProcessorFactory",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_makeDataProcessorFactory",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4792,7 +4845,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_roundtripDataProcessor",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_roundtripDataProcessor",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4855,7 +4908,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processOptionalDataProcessor",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalDataProcessor",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4904,7 +4957,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processVector",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processVector",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4948,7 +5001,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_processOptionalVector",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_processOptionalVector",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -4997,7 +5050,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_observeVector",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_observeVector",
             "documentation" : "Swift→JS callback with a struct parameter (ExportSwift stack ABI).",
             "effects" : {
               "isAsync" : false,
@@ -5042,7 +5095,7 @@
             }
           },
           {
-            "abiName" : "bjs_TextProcessor_mapVector",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_TextProcessor_mapVector",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -5103,7 +5156,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_NestedTypeHost_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_NestedTypeHost_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -5115,7 +5168,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_NestedTypeHost_describe",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_NestedTypeHost_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -5140,7 +5193,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Library_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_Library_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -5160,7 +5213,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Library_describe",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Library_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -5177,7 +5230,7 @@
             }
           },
           {
-            "abiName" : "bjs_Library_rename",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Library_rename",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -5202,7 +5255,7 @@
             }
           },
           {
-            "abiName" : "bjs_Library_shelf",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Library_shelf",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -5232,6 +5285,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "name",
             "type" : {
               "string" : {
@@ -5244,7 +5298,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_ImportGenericBox_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_ImportGenericBox_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -5268,7 +5322,7 @@
         "isFinal" : true,
         "methods" : [
           {
-            "abiName" : "bjs_ImportGenericBox_get",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ImportGenericBox_get",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -5293,6 +5347,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "value",
             "type" : {
               "integer" : {
@@ -5308,7 +5363,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_JSNameRenamedClass_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -5332,7 +5387,7 @@
         "jsName" : "NamedCounter",
         "methods" : [
           {
-            "abiName" : "bjs_JSNameRenamedClass_doubled",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_doubled",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -5353,7 +5408,7 @@
             }
           },
           {
-            "abiName" : "bjs_JSNameRenamedClass_static_makeWithValue",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_JSNameRenamedClass_static_makeWithValue",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -5393,6 +5448,7 @@
             "isReadonly" : false,
             "isStatic" : false,
             "jsName" : "current",
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "value",
             "type" : {
               "integer" : {
@@ -5408,7 +5464,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_JSUniqueRefOwner_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -5428,7 +5484,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_JSUniqueRefOwner_replace",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_JSUniqueRefOwner_replace",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -5471,7 +5527,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_OptionalHolder_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalHolder_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -5516,6 +5572,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "nullableGreeter",
             "type" : {
               "nullable" : {
@@ -5531,6 +5588,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "undefinedNumber",
             "type" : {
               "nullable" : {
@@ -5548,7 +5606,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_OptionalPropertyHolder_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalPropertyHolder_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -5579,6 +5637,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalName",
             "type" : {
               "nullable" : {
@@ -5594,6 +5653,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalAge",
             "type" : {
               "nullable" : {
@@ -5612,6 +5672,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalGreeter",
             "type" : {
               "nullable" : {
@@ -5629,7 +5690,62 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Container_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_init",
+          "effects" : {
+            "isAsync" : false,
+            "isStatic" : false,
+            "isThrows" : false
+          },
+          "parameters" : [
+            {
+              "label" : "start",
+              "name" : "start",
+              "type" : {
+                "integer" : {
+                  "_0" : {
+                    "isSigned" : true,
+                    "width" : "word"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "isFinal" : true,
+        "methods" : [
+          {
+            "abiName" : "bjs_20BridgeJSRuntimeTests_RuntimeSameName_Counter_next",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "name" : "next",
+            "parameters" : [
+
+            ],
+            "returnType" : {
+              "integer" : {
+                "_0" : {
+                  "isSigned" : true,
+                  "width" : "word"
+                }
+              }
+            }
+          }
+        ],
+        "name" : "Counter",
+        "namespace" : [
+          "RuntimeSameName"
+        ],
+        "properties" : [
+
+        ],
+        "swiftCallName" : "Counter"
+      },
+      {
+        "constructor" : {
+          "abiName" : "bjs_20BridgeJSRuntimeTests_Container_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -5669,6 +5785,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "location",
             "type" : {
               "swiftStruct" : {
@@ -5679,6 +5796,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "config",
             "type" : {
               "nullable" : {
@@ -5696,7 +5814,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_LeakCheck_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_LeakCheck_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -5830,7 +5948,7 @@
         "name" : "ArraySupportExports",
         "staticMethods" : [
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripIntArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripIntArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -5877,7 +5995,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripStringArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStringArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -5918,7 +6036,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripDoubleArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripDoubleArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -5959,7 +6077,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripBoolArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripBoolArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6000,7 +6118,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripUnsafeRawPointerArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeRawPointerArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6045,7 +6163,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripUnsafeMutableRawPointerArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeMutableRawPointerArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6090,7 +6208,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOpaquePointerArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOpaquePointerArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6135,7 +6253,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripUnsafePointerArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafePointerArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6182,7 +6300,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripUnsafeMutablePointerArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUnsafeMutablePointerArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6229,7 +6347,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripJSValueArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSValueArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6270,7 +6388,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripJSObjectArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSObjectArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6311,7 +6429,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripCaseEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripCaseEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6352,7 +6470,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripStringRawValueEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStringRawValueEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6395,7 +6513,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripIntRawValueEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripIntRawValueEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6438,7 +6556,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripInt64RawValueEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripInt64RawValueEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6481,7 +6599,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripUInt64RawValueEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripUInt64RawValueEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6524,7 +6642,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripStructArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripStructArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6565,7 +6683,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripSwiftClassArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripSwiftClassArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6606,7 +6724,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripNamespacedSwiftClassArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNamespacedSwiftClassArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6647,7 +6765,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripProtocolArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripProtocolArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6688,7 +6806,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripJSClassArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripJSClassArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6729,7 +6847,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalIntArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalIntArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6786,7 +6904,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalStringArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStringArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6837,7 +6955,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalJSObjectArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalJSObjectArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6888,7 +7006,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalCaseEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalCaseEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6939,7 +7057,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalStringRawValueEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStringRawValueEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -6992,7 +7110,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalIntRawValueEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalIntRawValueEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7045,7 +7163,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalInt64RawValueEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalInt64RawValueEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7098,7 +7216,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalUInt64RawValueEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalUInt64RawValueEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7151,7 +7269,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalStructArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalStructArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7202,7 +7320,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalSwiftClassArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalSwiftClassArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7253,7 +7371,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripOptionalJSClassArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripOptionalJSClassArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7304,7 +7422,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripNestedIntArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedIntArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7359,7 +7477,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripNestedStringArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedStringArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7408,7 +7526,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripNestedDoubleArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedDoubleArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7457,7 +7575,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripNestedBoolArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedBoolArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7506,7 +7624,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripNestedStructArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedStructArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7555,7 +7673,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripNestedCaseEnumArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedCaseEnumArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7604,7 +7722,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_roundTripNestedSwiftClassArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_roundTripNestedSwiftClassArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7653,7 +7771,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_multiArrayFirst",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiArrayFirst",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7713,7 +7831,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_multiArraySecond",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiArraySecond",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7770,7 +7888,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_multiOptionalArrayFirst",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiOptionalArrayFirst",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -7845,7 +7963,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArraySupportExports_static_multiOptionalArraySecond",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArraySupportExports_static_multiOptionalArraySecond",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8008,7 +8126,7 @@
         "name" : "DefaultArgumentExports",
         "staticMethods" : [
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_testStringDefault",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testStringDefault",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8046,7 +8164,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_testIntDefault",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testIntDefault",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8090,7 +8208,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_testBoolDefault",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testBoolDefault",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8128,7 +8246,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_testOptionalDefault",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testOptionalDefault",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8176,7 +8294,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_testMultipleDefaults",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testMultipleDefaults",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8245,7 +8363,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_testSimpleEnumDefault",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testSimpleEnumDefault",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8284,7 +8402,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_testDirectionDefault",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testDirectionDefault",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8323,7 +8441,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_testRawStringEnumDefault",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testRawStringEnumDefault",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8364,7 +8482,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_testComplexInit",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testComplexInit",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8409,7 +8527,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_testEmptyInit",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_testEmptyInit",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8447,7 +8565,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_createConstructorDefaults",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_createConstructorDefaults",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8550,7 +8668,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_describeConstructorDefaults",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_describeConstructorDefaults",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8583,7 +8701,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_arrayWithDefault",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayWithDefault",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8647,7 +8765,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_arrayWithOptionalDefault",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayWithOptionalDefault",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8700,7 +8818,7 @@
             }
           },
           {
-            "abiName" : "bjs_DefaultArgumentExports_static_arrayMixedDefaults",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DefaultArgumentExports_static_arrayMixedDefaults",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8904,7 +9022,7 @@
         "name" : "EnumBacktickedCaseExports",
         "staticMethods" : [
           {
-            "abiName" : "bjs_EnumBacktickedCaseExports_static_roundTripKeywordMode",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordMode",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8943,7 +9061,7 @@
             }
           },
           {
-            "abiName" : "bjs_EnumBacktickedCaseExports_static_roundTripKeywordTheme",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordTheme",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -8984,7 +9102,7 @@
             }
           },
           {
-            "abiName" : "bjs_EnumBacktickedCaseExports_static_roundTripKeywordPayload",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_EnumBacktickedCaseExports_static_roundTripKeywordPayload",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -9471,7 +9589,7 @@
         ],
         "staticMethods" : [
           {
-            "abiName" : "bjs_Utils_StringUtils_static_uppercase",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Utils_StringUtils_static_uppercase",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -9505,7 +9623,7 @@
             }
           },
           {
-            "abiName" : "bjs_Utils_StringUtils_static_lowercase",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Utils_StringUtils_static_lowercase",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -10421,7 +10539,7 @@
         "name" : "StaticCalculator",
         "staticMethods" : [
           {
-            "abiName" : "bjs_StaticCalculator_static_roundtrip",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StaticCalculator_static_roundtrip",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -10457,7 +10575,7 @@
             }
           },
           {
-            "abiName" : "bjs_StaticCalculator_static_doubleValue",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StaticCalculator_static_doubleValue",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -10497,6 +10615,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "version",
             "staticContext" : {
               "enumName" : {
@@ -10539,7 +10658,7 @@
         ],
         "staticMethods" : [
           {
-            "abiName" : "bjs_StaticUtils_Nested_static_roundtrip",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StaticUtils_Nested_static_roundtrip",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -10591,7 +10710,7 @@
         ],
         "staticMethods" : [
           {
-            "abiName" : "bjs_Services_Graph_GraphOperations_static_createGraph",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Services_Graph_GraphOperations_static_createGraph",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -10632,7 +10751,7 @@
             }
           },
           {
-            "abiName" : "bjs_Services_Graph_GraphOperations_static_nodeCount",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Services_Graph_GraphOperations_static_nodeCount",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -10703,6 +10822,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "enumProperty",
             "staticContext" : {
               "enumName" : {
@@ -10718,6 +10838,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "enumConstant",
             "staticContext" : {
               "enumName" : {
@@ -10736,6 +10857,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "enumBool",
             "staticContext" : {
               "enumName" : {
@@ -10751,6 +10873,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "enumVariable",
             "staticContext" : {
               "enumName" : {
@@ -10769,6 +10892,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "computedReadonly",
             "staticContext" : {
               "enumName" : {
@@ -10787,6 +10911,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "computedReadWrite",
             "staticContext" : {
               "enumName" : {
@@ -10816,6 +10941,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "namespaceProperty",
             "namespace" : [
               "StaticPropertyNamespace"
@@ -10834,6 +10960,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "namespaceConstant",
             "namespace" : [
               "StaticPropertyNamespace"
@@ -10869,6 +10996,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "nestedProperty",
             "namespace" : [
               "StaticPropertyNamespace",
@@ -10891,6 +11019,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "nestedConstant",
             "namespace" : [
               "StaticPropertyNamespace",
@@ -10910,6 +11039,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "nestedDouble",
             "namespace" : [
               "StaticPropertyNamespace",
@@ -10938,7 +11068,7 @@
         "name" : "NestedStructGroupA",
         "staticMethods" : [
           {
-            "abiName" : "bjs_NestedStructGroupA_static_roundtripMetadata",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_NestedStructGroupA_static_roundtripMetadata",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -10985,7 +11115,7 @@
         "name" : "NestedStructGroupB",
         "staticMethods" : [
           {
-            "abiName" : "bjs_NestedStructGroupB_static_roundtripMetadata",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_NestedStructGroupB_static_roundtripMetadata",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11375,7 +11505,7 @@
         "name" : "IntegerTypesSupportExports",
         "staticMethods" : [
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripInt",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11414,7 +11544,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripUInt",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11453,7 +11583,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripInt8",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt8",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11492,7 +11622,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripUInt8",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt8",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11531,7 +11661,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripInt16",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt16",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11570,7 +11700,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripUInt16",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt16",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11609,7 +11739,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripInt32",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt32",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11648,7 +11778,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripUInt32",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt32",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11687,7 +11817,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripInt64",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt64",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11726,7 +11856,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripUInt64",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt64",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11765,7 +11895,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripOptionalUInt32",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripOptionalUInt32",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11814,7 +11944,7 @@
             }
           },
           {
-            "abiName" : "bjs_IntegerTypesSupportExports_static_roundTripUInt64Array",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripUInt64Array",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11879,7 +12009,7 @@
         ],
         "staticMethods" : [
           {
-            "abiName" : "bjs_Renaming_JSNameTools_static_apply",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Renaming_JSNameTools_static_apply",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11942,7 +12072,7 @@
         "name" : "JSTypedArrayExports",
         "staticMethods" : [
           {
-            "abiName" : "bjs_JSTypedArrayExports_static_roundTripUint8Array",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripUint8Array",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -11975,7 +12105,7 @@
             }
           },
           {
-            "abiName" : "bjs_JSTypedArrayExports_static_roundTripFloat32Array",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripFloat32Array",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12008,7 +12138,7 @@
             }
           },
           {
-            "abiName" : "bjs_JSTypedArrayExports_static_roundTripFloat64Array",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripFloat64Array",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12041,7 +12171,7 @@
             }
           },
           {
-            "abiName" : "bjs_JSTypedArrayExports_static_roundTripInt32Array",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_JSTypedArrayExports_static_roundTripInt32Array",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12088,7 +12218,7 @@
         "name" : "OptionalSupportExports",
         "staticMethods" : [
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalString",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalString",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12131,7 +12261,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalInt",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12180,7 +12310,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalBool",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalBool",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12223,7 +12353,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalFloat",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalFloat",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12266,7 +12396,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalDouble",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalDouble",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12309,7 +12439,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalSyntax",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSyntax",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12352,7 +12482,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalCaseEnum",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalCaseEnum",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12395,7 +12525,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalStringRawValueEnum",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalStringRawValueEnum",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12440,7 +12570,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalIntRawValueEnum",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalIntRawValueEnum",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12485,7 +12615,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalInt64",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt64",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12534,7 +12664,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalUInt64",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalUInt64",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12583,7 +12713,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalInt64RawValueEnum",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalInt64RawValueEnum",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12628,7 +12758,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalUInt64RawValueEnum",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalUInt64RawValueEnum",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12673,7 +12803,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalTSEnum",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTSEnum",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12716,7 +12846,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalTSStringEnum",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTSStringEnum",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12761,7 +12891,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalNamespacedEnum",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalNamespacedEnum",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12804,7 +12934,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalSwiftClass",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSwiftClass",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12847,7 +12977,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalIntArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalIntArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12904,7 +13034,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalStringArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalStringArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -12955,7 +13085,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalSwiftClassArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalSwiftClassArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13006,7 +13136,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalAPIResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAPIResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13049,7 +13179,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalTypedPayloadResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalTypedPayloadResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13092,7 +13222,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalComplexResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalComplexResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13135,7 +13265,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalAllTypesResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAllTypesResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13178,7 +13308,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalPayloadResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalPayloadResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13211,7 +13341,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalPayloadResultOpt",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalPayloadResultOpt",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13254,7 +13384,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_roundTripOptionalAPIOptionalResult",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_roundTripOptionalAPIOptionalResult",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13297,7 +13427,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_takeOptionalJSObject",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_takeOptionalJSObject",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13335,7 +13465,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_applyOptionalGreeter",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_applyOptionalGreeter",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13416,7 +13546,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_makeOptionalHolder",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_makeOptionalHolder",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13468,7 +13598,7 @@
             }
           },
           {
-            "abiName" : "bjs_OptionalSupportExports_static_compareAPIResults",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_OptionalSupportExports_static_compareAPIResults",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13764,13 +13894,51 @@
       },
       {
         "cases" : [
+          {
+            "associatedValues" : [
+
+            ],
+            "name" : "dot"
+          },
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ],
+            "name" : "line"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "Figure",
+        "namespace" : [
+          "RuntimeSameName"
+        ],
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "Figure",
+        "tsFullPath" : "RuntimeSameName.Figure"
+      },
+      {
+        "cases" : [
 
         ],
         "emitStyle" : "const",
         "name" : "StringABIExports",
         "staticMethods" : [
           {
-            "abiName" : "bjs_StringABIExports_static_echo",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_echo",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13803,7 +13971,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_echoOptional",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_echoOptional",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13846,7 +14014,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_echoArray",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_echoArray",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13887,7 +14055,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_smallEmpty",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallEmpty",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13912,7 +14080,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_smallASCII",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallASCII",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13937,7 +14105,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_smallEight",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallEight",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13962,7 +14130,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_smallNine",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallNine",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -13987,7 +14155,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_smallTen",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallTen",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -14012,7 +14180,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_smallUTF8",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_smallUTF8",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -14037,7 +14205,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_largeImmortal",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeImmortal",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -14062,7 +14230,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_largeImmortalAgain",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeImmortalAgain",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -14087,7 +14255,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_largeDynamic",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_largeDynamic",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -14112,7 +14280,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_immortalSubstring",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_immortalSubstring",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -14137,7 +14305,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_optionalNone",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_optionalNone",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -14167,7 +14335,7 @@
             }
           },
           {
-            "abiName" : "bjs_StringABIExports_static_optionalSome",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_StringABIExports_static_optionalSome",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -14207,7 +14375,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_makeTag",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeTag",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14237,7 +14405,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripPolygon",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripPolygon",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14272,7 +14440,7 @@
         }
       },
       {
-        "abiName" : "bjs_appendVertex",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_appendVertex",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14316,7 +14484,7 @@
         }
       },
       {
-        "abiName" : "bjs_optionalRoundTripPolygon",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_optionalRoundTripPolygon",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14361,7 +14529,7 @@
         }
       },
       {
-        "abiName" : "bjs_polygonVertexCount",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_polygonVertexCount",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14394,7 +14562,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripPolygonArray",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripPolygonArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14437,7 +14605,7 @@
         }
       },
       {
-        "abiName" : "bjs_concatPolygons",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_concatPolygons",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14476,7 +14644,7 @@
         }
       },
       {
-        "abiName" : "bjs_validatePolygon",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_validatePolygon",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14511,7 +14679,7 @@
         }
       },
       {
-        "abiName" : "bjs_splitPolygon",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_splitPolygon",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14550,7 +14718,7 @@
         }
       },
       {
-        "abiName" : "bjs_makePolygonInspector",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makePolygonInspector",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14594,7 +14762,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalPolygonArray",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOptionalPolygonArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14647,7 +14815,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeTagHolder",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeTagHolder",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14689,7 +14857,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripCoordinate",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripCoordinate",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14724,7 +14892,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripPriority",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripPriority",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14759,7 +14927,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripAlert",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripAlert",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14794,7 +14962,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAlert",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAlert",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14824,7 +14992,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripShape",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripShape",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14849,7 +15017,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeShapePolygon",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeShapePolygon",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14879,7 +15047,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeShapeEmpty",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeShapeEmpty",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14896,7 +15064,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripUserId",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripUserId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14937,7 +15105,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalUserId",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOptionalUserId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -14988,7 +15156,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripUserIdArray",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripUserIdArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15037,7 +15205,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripBoxed",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripBoxed",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15072,7 +15240,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalBoxed",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOptionalBoxed",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15117,7 +15285,7 @@
         }
       },
       {
-        "abiName" : "bjs_awaitAsyncCallback",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_awaitAsyncCallback",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -15161,7 +15329,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAsyncParser",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAsyncParser",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15197,7 +15365,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAsyncEcho",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAsyncEcho",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15233,7 +15401,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAsyncRecorder",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAsyncRecorder",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15269,7 +15437,7 @@
         }
       },
       {
-        "abiName" : "bjs_lastRecordedValue",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_lastRecordedValue",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15286,7 +15454,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAsyncPayloadLoader",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAsyncPayloadLoader",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15322,7 +15490,7 @@
         }
       },
       {
-        "abiName" : "bjs_awaitPayloadCallback",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_awaitPayloadCallback",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -15366,7 +15534,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAsyncPointMaker",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAsyncPointMaker",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15402,7 +15570,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAsyncArraySum",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAsyncArraySum",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15448,7 +15616,7 @@
         }
       },
       {
-        "abiName" : "bjs_awaitArraySum",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_awaitArraySum",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -15505,7 +15673,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeThrowingParser",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeThrowingParser",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15544,7 +15712,7 @@
         }
       },
       {
-        "abiName" : "bjs_runValidator",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_runValidator",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15588,7 +15756,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripVoid",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripVoid",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15605,7 +15773,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripFloat",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripFloat",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15630,7 +15798,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripDouble",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripDouble",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15655,7 +15823,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripBool",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripBool",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15680,7 +15848,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripString",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripString",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15705,7 +15873,7 @@
         }
       },
       {
-        "abiName" : "bjs_describeReservedWordParameters",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_describeReservedWordParameters",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15760,7 +15928,7 @@
         }
       },
       {
-        "abiName" : "bjs_describeBacktickedParameter",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_describeBacktickedParameter",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15785,7 +15953,7 @@
         }
       },
       {
-        "abiName" : "bjs_describeCollidingParameters",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_describeCollidingParameters",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15846,7 +16014,7 @@
         }
       },
       {
-        "abiName" : "bjs_describeWithReservedWordDescriber",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_describeWithReservedWordDescriber",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15871,7 +16039,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripSwiftHeapObject",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripSwiftHeapObject",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15896,7 +16064,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripUnsafeRawPointer",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripUnsafeRawPointer",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15925,7 +16093,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripUnsafeMutableRawPointer",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripUnsafeMutableRawPointer",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15954,7 +16122,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOpaquePointer",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOpaquePointer",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -15983,7 +16151,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripUnsafePointer",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripUnsafePointer",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16014,7 +16182,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripUnsafeMutablePointer",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripUnsafeMutablePointer",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16045,7 +16213,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripJSObject",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripJSObject",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16070,7 +16238,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripDictionaryExport",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripDictionaryExport",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16109,7 +16277,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalDictionaryExport",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOptionalDictionaryExport",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16152,7 +16320,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripJSValue",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripJSValue",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16177,7 +16345,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeJSValueString",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeJSValueString",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16194,7 +16362,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeJSValueObject",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeJSValueObject",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16211,7 +16379,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalJSValue",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValue",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16246,7 +16414,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalJSValueArray",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValueArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16289,7 +16457,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeImportedFoo",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeImportedFoo",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16314,7 +16482,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalImportedClass",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOptionalImportedClass",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16349,7 +16517,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwsSwiftError",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwsSwiftError",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16374,7 +16542,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwsWithIntResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwsWithIntResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16394,7 +16562,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwsWithStringResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwsWithStringResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16411,7 +16579,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwsWithBoolResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwsWithBoolResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16428,7 +16596,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwsWithFloatResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwsWithFloatResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16445,7 +16613,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwsWithDoubleResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwsWithDoubleResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16462,7 +16630,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwsWithSwiftHeapObjectResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwsWithSwiftHeapObjectResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16479,7 +16647,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwsWithJSObjectResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwsWithJSObjectResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16496,7 +16664,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwsBeforeJSObjectResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwsBeforeJSObjectResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16513,7 +16681,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwsBeforeProtocolResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwsBeforeProtocolResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16530,7 +16698,7 @@
         }
       },
       {
-        "abiName" : "bjs_zeroArgAsyncThrows",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_zeroArgAsyncThrows",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -16547,7 +16715,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripVoid",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripVoid",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -16564,7 +16732,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripInt",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripInt",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -16595,7 +16763,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripFloat",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripFloat",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -16620,7 +16788,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripDouble",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripDouble",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -16645,7 +16813,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripBool",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripBool",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -16670,7 +16838,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripString",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripString",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -16695,7 +16863,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripSwiftHeapObject",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripSwiftHeapObject",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -16720,7 +16888,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripJSObject",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripJSObject",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -16745,7 +16913,7 @@
         }
       },
       {
-        "abiName" : "bjs_takeGreeter",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_takeGreeter",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16779,7 +16947,7 @@
         }
       },
       {
-        "abiName" : "bjs_createCalculator",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_createCalculator",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16796,7 +16964,7 @@
         }
       },
       {
-        "abiName" : "bjs_useCalculator",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_useCalculator",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16848,7 +17016,7 @@
         }
       },
       {
-        "abiName" : "bjs_testGreeterToJSValue",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_testGreeterToJSValue",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16865,7 +17033,7 @@
         }
       },
       {
-        "abiName" : "bjs_testCalculatorToJSValue",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_testCalculatorToJSValue",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16882,7 +17050,7 @@
         }
       },
       {
-        "abiName" : "bjs_testSwiftClassAsJSValue",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_testSwiftClassAsJSValue",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16907,7 +17075,7 @@
         }
       },
       {
-        "abiName" : "bjs_setDirection",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_setDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16932,7 +17100,7 @@
         }
       },
       {
-        "abiName" : "bjs_getDirection",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_getDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16949,7 +17117,7 @@
         }
       },
       {
-        "abiName" : "bjs_processDirection",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_processDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -16974,7 +17142,7 @@
         }
       },
       {
-        "abiName" : "bjs_setTheme",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_setTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17001,7 +17169,7 @@
         }
       },
       {
-        "abiName" : "bjs_getTheme",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_getTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17019,7 +17187,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripTheme",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripTheme",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17046,7 +17214,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripDirection",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripDirection",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17071,7 +17239,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripOptionalTheme",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalTheme",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17108,7 +17276,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripOptionalDirection",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalDirection",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17143,7 +17311,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripDirectionArray",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripDirectionArray",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17176,7 +17344,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripDirectionDict",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripDirectionDict",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17209,7 +17377,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripThemeArray",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripThemeArray",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17244,7 +17412,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripThemeDict",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripThemeDict",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17279,7 +17447,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripFileSize",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripFileSize",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17306,7 +17474,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripOptionalFileSize",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalFileSize",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17343,7 +17511,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripAssociatedValueEnum",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripAssociatedValueEnum",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17368,7 +17536,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripOptionalAssociatedValueEnum",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalAssociatedValueEnum",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -17403,7 +17571,7 @@
         }
       },
       {
-        "abiName" : "bjs_setHttpStatus",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_setHttpStatus",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17430,7 +17598,7 @@
         }
       },
       {
-        "abiName" : "bjs_getHttpStatus",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_getHttpStatus",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17448,7 +17616,7 @@
         }
       },
       {
-        "abiName" : "bjs_setFileSize",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_setFileSize",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17475,7 +17643,7 @@
         }
       },
       {
-        "abiName" : "bjs_getFileSize",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_getFileSize",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17493,7 +17661,7 @@
         }
       },
       {
-        "abiName" : "bjs_setSessionId",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_setSessionId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17520,7 +17688,7 @@
         }
       },
       {
-        "abiName" : "bjs_getSessionId",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_getSessionId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17538,7 +17706,7 @@
         }
       },
       {
-        "abiName" : "bjs_processTheme",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_processTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17565,7 +17733,7 @@
         }
       },
       {
-        "abiName" : "bjs_setTSDirection",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_setTSDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17590,7 +17758,7 @@
         }
       },
       {
-        "abiName" : "bjs_getTSDirection",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_getTSDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17607,7 +17775,7 @@
         }
       },
       {
-        "abiName" : "bjs_setTSTheme",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_setTSTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17634,7 +17802,7 @@
         }
       },
       {
-        "abiName" : "bjs_getTSTheme",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_getTSTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17652,7 +17820,7 @@
         }
       },
       {
-        "abiName" : "bjs_createConverter",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_createConverter",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17669,7 +17837,7 @@
         }
       },
       {
-        "abiName" : "bjs_useConverter",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_useConverter",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17706,7 +17874,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripConverterArray",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripConverterArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17739,7 +17907,7 @@
         }
       },
       {
-        "abiName" : "bjs_createHTTPServer",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_createHTTPServer",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17756,7 +17924,7 @@
         }
       },
       {
-        "abiName" : "bjs_createUUID",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_createUUID",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17781,7 +17949,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripUUID",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripUUID",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17806,7 +17974,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripNetworkingAPIMethod",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundtripNetworkingAPIMethod",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17831,7 +17999,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripConfigurationLogLevel",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundtripConfigurationLogLevel",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17858,7 +18026,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripConfigurationPort",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundtripConfigurationPort",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17885,7 +18053,7 @@
         }
       },
       {
-        "abiName" : "bjs_processConfigurationLogLevel",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_processConfigurationLogLevel",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17912,7 +18080,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripInternalSupportedMethod",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundtripInternalSupportedMethod",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17937,7 +18105,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripAPIResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundtripAPIResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17962,7 +18130,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAPIResultSuccess",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAPIResultSuccess",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -17987,7 +18155,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAPIResultFailure",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAPIResultFailure",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18015,7 +18183,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAPIResultInfo",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAPIResultInfo",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18032,7 +18200,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAPIResultFlag",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAPIResultFlag",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18057,7 +18225,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAPIResultRate",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAPIResultRate",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18082,7 +18250,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAPIResultPrecise",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAPIResultPrecise",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18107,7 +18275,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripComplexResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundtripComplexResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18132,7 +18300,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeComplexResultSuccess",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeComplexResultSuccess",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18157,7 +18325,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeComplexResultError",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeComplexResultError",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18194,7 +18362,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeComplexResultLocation",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeComplexResultLocation",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18237,7 +18405,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeComplexResultStatus",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeComplexResultStatus",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18283,7 +18451,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeComplexResultCoordinates",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeComplexResultCoordinates",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18326,7 +18494,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeComplexResultComprehensive",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeComplexResultComprehensive",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18429,7 +18597,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeComplexResultInfo",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeComplexResultInfo",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18446,7 +18614,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeUtilitiesResultSuccess",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeUtilitiesResultSuccess",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18471,7 +18639,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeUtilitiesResultFailure",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeUtilitiesResultFailure",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18508,7 +18676,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeUtilitiesResultStatus",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeUtilitiesResultStatus",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18554,7 +18722,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAPINetworkingResultSuccess",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAPINetworkingResultSuccess",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18579,7 +18747,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAPINetworkingResultFailure",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAPINetworkingResultFailure",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18616,7 +18784,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripUtilitiesResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundtripUtilitiesResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18641,7 +18809,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripAPINetworkingResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundtripAPINetworkingResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18666,7 +18834,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripAllTypesResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripAllTypesResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18691,7 +18859,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripTypedPayloadResult",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripTypedPayloadResult",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18716,7 +18884,7 @@
         }
       },
       {
-        "abiName" : "bjs_createPropertyHolder",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_createPropertyHolder",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18789,7 +18957,7 @@
         }
       },
       {
-        "abiName" : "bjs_testPropertyHolder",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_testPropertyHolder",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18814,7 +18982,7 @@
         }
       },
       {
-        "abiName" : "bjs_resetObserverCounts",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_resetObserverCounts",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18831,7 +18999,7 @@
         }
       },
       {
-        "abiName" : "bjs_getObserverStats",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_getObserverStats",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18848,7 +19016,7 @@
         }
       },
       {
-        "abiName" : "bjs_formatName",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_formatName",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18901,7 +19069,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeFormatter",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeFormatter",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18945,7 +19113,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeAdder",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeAdder",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -18998,7 +19166,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripMessage",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripMessage",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19023,7 +19191,7 @@
         }
       },
       {
-        "abiName" : "bjs_describeRefinedEntity",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_describeRefinedEntity",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19048,7 +19216,7 @@
         }
       },
       {
-        "abiName" : "bjs_describeTaggedEntity",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_describeTaggedEntity",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19073,7 +19241,7 @@
         }
       },
       {
-        "abiName" : "bjs_renamedEcho",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_renamedEcho",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19099,7 +19267,7 @@
         }
       },
       {
-        "abiName" : "bjs_greetName",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_greetName",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19125,7 +19293,7 @@
         }
       },
       {
-        "abiName" : "bjs_greetCount",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_greetCount",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19154,7 +19322,7 @@
         }
       },
       {
-        "abiName" : "bjs_readJSUniqueRef",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_readJSUniqueRef",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19182,7 +19350,7 @@
         }
       },
       {
-        "abiName" : "bjs_dropJSUniqueRef",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_dropJSUniqueRef",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19207,7 +19375,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripJSUniqueRef",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripJSUniqueRef",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19232,7 +19400,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalJSUniqueRef",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOptionalJSUniqueRef",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19267,7 +19435,7 @@
         }
       },
       {
-        "abiName" : "bjs_throwOrRoundTripJSUniqueRef",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_throwOrRoundTripJSUniqueRef",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19301,7 +19469,7 @@
         }
       },
       {
-        "abiName" : "bjs_readNoncopyableNode",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_readNoncopyableNode",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19329,7 +19497,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeNoncopyableNode",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_makeNoncopyableNode",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19357,7 +19525,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripNoncopyableNode",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripNoncopyableNode",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19382,7 +19550,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalNoncopyableNode",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOptionalNoncopyableNode",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19417,7 +19585,7 @@
         }
       },
       {
-        "abiName" : "bjs_callNoncopyableCallback",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_callNoncopyableCallback",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19470,7 +19638,7 @@
         }
       },
       {
-        "abiName" : "bjs_callNoncopyableAsyncCallback",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_callNoncopyableAsyncCallback",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -19526,7 +19694,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripJSUniqueRefAsync",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripJSUniqueRefAsync",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -19551,7 +19719,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalNodeAsync",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripOptionalNodeAsync",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -19586,7 +19754,7 @@
         }
       },
       {
-        "abiName" : "bjs_readNoncopyableNodesAsync",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_readNoncopyableNodesAsync",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -19623,7 +19791,7 @@
         }
       },
       {
-        "abiName" : "bjs_dropAndThrowAsync",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_dropAndThrowAsync",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -19648,7 +19816,119 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripPointerFields",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_RuntimeSameName_copyMarker",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "copyMarker",
+        "namespace" : [
+          "RuntimeSameName"
+        ],
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "marker",
+            "type" : {
+              "jsObject" : {
+
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "jsObject" : {
+
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_20BridgeJSRuntimeTests_RuntimeSameName_roundTripFigure",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "roundTripFigure",
+        "namespace" : [
+          "RuntimeSameName"
+        ],
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "figure",
+            "type" : {
+              "associatedValueEnum" : {
+                "_0" : "Figure"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "associatedValueEnum" : {
+            "_0" : "Figure"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_20BridgeJSRuntimeTests_RuntimeSameName_measureMarker",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "measureMarker",
+        "namespace" : [
+          "RuntimeSameName"
+        ],
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "marker",
+            "type" : {
+              "swiftStruct" : {
+                "_0" : "BridgeJSRuntimeTestSupport::Marker"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "swiftStruct" : {
+            "_0" : "Marker"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_20BridgeJSRuntimeTests_RuntimeSameName_startCounter",
+        "effects" : {
+          "isAsync" : false,
+          "isStatic" : false,
+          "isThrows" : false
+        },
+        "name" : "startCounter",
+        "namespace" : [
+          "RuntimeSameName"
+        ],
+        "parameters" : [
+          {
+            "label" : "_",
+            "name" : "counter",
+            "type" : {
+              "swiftHeapObject" : {
+                "_0" : "BridgeJSRuntimeTestSupport::Counter"
+              }
+            }
+          }
+        ],
+        "returnType" : {
+          "swiftHeapObject" : {
+            "_0" : "Counter"
+          }
+        }
+      },
+      {
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripPointerFields",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19673,7 +19953,7 @@
         }
       },
       {
-        "abiName" : "bjs_testStructDefault",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_testStructDefault",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19745,7 +20025,7 @@
         }
       },
       {
-        "abiName" : "bjs_cartToJSObject",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_cartToJSObject",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19770,7 +20050,7 @@
         }
       },
       {
-        "abiName" : "bjs_nestedCartToJSObject",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_nestedCartToJSObject",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19795,7 +20075,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripDataPoint",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripDataPoint",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19820,7 +20100,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripPublicPoint",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripPublicPoint",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19845,7 +20125,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripPublicSize",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripPublicSize",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -19870,7 +20150,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripPublicPoint",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPoint",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -19895,7 +20175,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripPublicPointThrows",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointThrows",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -19920,7 +20200,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncStructOrThrow",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncStructOrThrow",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -19945,7 +20225,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncCombinePublicPoints",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncCombinePublicPoints",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -19979,7 +20259,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripContact",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripContact",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -20004,7 +20284,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripPublicPointArray",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointArray",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -20037,7 +20317,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripOptionalPublicPoint",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripOptionalPublicPoint",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -20072,7 +20352,7 @@
         }
       },
       {
-        "abiName" : "bjs_asyncRoundTripPublicPointDict",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_asyncRoundTripPublicPointDict",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -20105,7 +20385,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripContact",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripContact",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20130,7 +20410,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripConfig",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripConfig",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20155,7 +20435,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripSessionData",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripSessionData",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20180,7 +20460,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripValidationReport",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripValidationReport",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20205,7 +20485,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripAdvancedConfig",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripAdvancedConfig",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20230,7 +20510,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripMeasurementConfig",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripMeasurementConfig",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20255,7 +20535,7 @@
         }
       },
       {
-        "abiName" : "bjs_updateValidationReport",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_updateValidationReport",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20294,7 +20574,7 @@
         }
       },
       {
-        "abiName" : "bjs_testContainerWithStruct",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_testContainerWithStruct",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20319,7 +20599,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripJSObjectContainer",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripJSObjectContainer",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20344,7 +20624,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripFooContainer",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripFooContainer",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20369,7 +20649,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripArrayMembers",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_roundTripArrayMembers",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20394,7 +20674,7 @@
         }
       },
       {
-        "abiName" : "bjs_arrayMembersSum",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_arrayMembersSum",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -20438,7 +20718,7 @@
         }
       },
       {
-        "abiName" : "bjs_arrayMembersFirst",
+        "abiName" : "bjs_20BridgeJSRuntimeTests_arrayMembersFirst",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -21261,7 +21541,7 @@
     "structs" : [
       {
         "constructor" : {
-          "abiName" : "bjs_JSCoordinate_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_JSCoordinate_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -21296,6 +21576,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "latitude",
             "type" : {
               "double" : {
@@ -21306,6 +21587,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "longitude",
             "type" : {
               "double" : {
@@ -21328,6 +21610,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "label",
             "namespace" : [
               "NestedStructGroupA"
@@ -21341,6 +21624,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "count",
             "namespace" : [
               "NestedStructGroupA"
@@ -21369,6 +21653,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "tag",
             "namespace" : [
               "NestedStructGroupB"
@@ -21382,6 +21667,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "value",
             "namespace" : [
               "NestedStructGroupB"
@@ -21397,7 +21683,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_NestedTypeHost_Label_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -21417,7 +21703,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_NestedTypeHost_Label_static_untitled",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_NestedTypeHost_Label_static_untitled",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -21447,6 +21733,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "text",
             "namespace" : [
               "NestedTypeHost"
@@ -21460,6 +21747,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "maxLength",
             "staticContext" : {
               "structName" : {
@@ -21480,7 +21768,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Library_Shelf_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_Library_Shelf_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -21500,7 +21788,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Library_Shelf_describeShelf",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Library_Shelf_describeShelf",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -21525,6 +21813,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "label",
             "namespace" : [
               "Library"
@@ -21538,6 +21827,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "capacity",
             "staticContext" : {
               "structName" : {
@@ -21558,7 +21848,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Library_Shelf_Divider_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_Library_Shelf_Divider_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -21591,6 +21881,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "slot",
             "namespace" : [
               "Library",
@@ -21611,7 +21902,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_GenericRTPoint_sum",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_GenericRTPoint_sum",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -21636,6 +21927,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "x",
             "type" : {
               "integer" : {
@@ -21649,6 +21941,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "y",
             "type" : {
               "integer" : {
@@ -21674,6 +21967,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "label",
             "namespace" : [
               "GenericRTNamespace"
@@ -21687,6 +21981,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "count",
             "namespace" : [
               "GenericRTNamespace"
@@ -21712,6 +22007,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "x",
             "type" : {
               "integer" : {
@@ -21725,6 +22021,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "y",
             "type" : {
               "integer" : {
@@ -21740,7 +22037,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_JSNameSnapshot_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_JSNameSnapshot_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -21770,6 +22067,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "value",
             "type" : {
               "integer" : {
@@ -21784,8 +22082,46 @@
         "swiftCallName" : "JSNameSnapshot"
       },
       {
+        "jsName" : "RuntimeMarker",
+        "methods" : [
+
+        ],
+        "name" : "Marker",
+        "properties" : [
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
+            "name" : "x",
+            "type" : {
+              "integer" : {
+                "_0" : {
+                  "isSigned" : true,
+                  "width" : "word"
+                }
+              }
+            }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
+            "name" : "y",
+            "type" : {
+              "integer" : {
+                "_0" : {
+                  "isSigned" : true,
+                  "width" : "word"
+                }
+              }
+            }
+          }
+        ],
+        "swiftCallName" : "Marker"
+      },
+      {
         "constructor" : {
-          "abiName" : "bjs_PointerFields_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_PointerFields_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -21859,6 +22195,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "raw",
             "type" : {
               "unsafePointer" : {
@@ -21871,6 +22208,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "mutRaw",
             "type" : {
               "unsafePointer" : {
@@ -21883,6 +22221,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "opaque",
             "type" : {
               "unsafePointer" : {
@@ -21895,6 +22234,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "ptr",
             "type" : {
               "unsafePointer" : {
@@ -21908,6 +22248,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "mutPtr",
             "type" : {
               "unsafePointer" : {
@@ -21923,7 +22264,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_DataPoint_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_DataPoint_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -21992,7 +22333,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_DataPoint_static_origin",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_DataPoint_static_origin",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -22019,6 +22360,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "x",
             "type" : {
               "double" : {
@@ -22029,6 +22371,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "y",
             "type" : {
               "double" : {
@@ -22039,6 +22382,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "label",
             "type" : {
               "string" : {
@@ -22049,6 +22393,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optCount",
             "type" : {
               "nullable" : {
@@ -22067,6 +22412,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optFlag",
             "type" : {
               "nullable" : {
@@ -22082,6 +22428,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "dimensions",
             "staticContext" : {
               "structName" : {
@@ -22102,7 +22449,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_PublicPoint_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_PublicPoint_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -22144,6 +22491,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "x",
             "type" : {
               "integer" : {
@@ -22157,6 +22505,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "y",
             "type" : {
               "integer" : {
@@ -22180,6 +22529,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "width",
             "type" : {
               "double" : {
@@ -22190,6 +22540,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "height",
             "type" : {
               "double" : {
@@ -22209,6 +22560,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "street",
             "type" : {
               "string" : {
@@ -22219,6 +22571,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "city",
             "type" : {
               "string" : {
@@ -22229,6 +22582,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "zipCode",
             "type" : {
               "nullable" : {
@@ -22256,6 +22610,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "name",
             "type" : {
               "string" : {
@@ -22266,6 +22621,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "age",
             "type" : {
               "integer" : {
@@ -22279,6 +22635,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "address",
             "type" : {
               "swiftStruct" : {
@@ -22289,6 +22646,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "email",
             "type" : {
               "nullable" : {
@@ -22304,6 +22662,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "secondaryAddress",
             "type" : {
               "nullable" : {
@@ -22328,6 +22687,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "name",
             "type" : {
               "string" : {
@@ -22338,6 +22698,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "theme",
             "type" : {
               "nullable" : {
@@ -22354,6 +22715,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "direction",
             "type" : {
               "nullable" : {
@@ -22369,6 +22731,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "status",
             "type" : {
               "caseEnum" : {
@@ -22388,6 +22751,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "id",
             "type" : {
               "integer" : {
@@ -22401,6 +22765,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "owner",
             "type" : {
               "nullable" : {
@@ -22425,6 +22790,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "id",
             "type" : {
               "integer" : {
@@ -22438,6 +22804,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "result",
             "type" : {
               "associatedValueEnum" : {
@@ -22448,6 +22815,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "status",
             "type" : {
               "nullable" : {
@@ -22463,6 +22831,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "outcome",
             "type" : {
               "nullable" : {
@@ -22487,6 +22856,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "id",
             "type" : {
               "integer" : {
@@ -22500,6 +22870,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "title",
             "type" : {
               "string" : {
@@ -22510,6 +22881,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "enabled",
             "type" : {
               "bool" : {
@@ -22520,6 +22892,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "theme",
             "type" : {
               "rawValueEnum" : {
@@ -22531,6 +22904,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "status",
             "type" : {
               "caseEnum" : {
@@ -22541,6 +22915,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "result",
             "type" : {
               "nullable" : {
@@ -22556,6 +22931,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "metadata",
             "type" : {
               "nullable" : {
@@ -22571,6 +22947,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "location",
             "type" : {
               "nullable" : {
@@ -22586,6 +22963,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "defaults",
             "type" : {
               "swiftStruct" : {
@@ -22596,6 +22974,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "overrideDefaults",
             "type" : {
               "nullable" : {
@@ -22620,6 +22999,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "precision",
             "type" : {
               "rawValueEnum" : {
@@ -22631,6 +23011,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "ratio",
             "type" : {
               "rawValueEnum" : {
@@ -22642,6 +23023,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalPrecision",
             "type" : {
               "nullable" : {
@@ -22658,6 +23040,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalRatio",
             "type" : {
               "nullable" : {
@@ -22676,7 +23059,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_MathOperations_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_MathOperations_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -22701,7 +23084,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_MathOperations_add",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_MathOperations_add",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -22740,7 +23123,7 @@
             }
           },
           {
-            "abiName" : "bjs_MathOperations_multiply",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_MathOperations_multiply",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -22774,7 +23157,7 @@
             }
           },
           {
-            "abiName" : "bjs_MathOperations_static_subtract",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_MathOperations_static_subtract",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -22823,6 +23206,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "baseValue",
             "type" : {
               "double" : {
@@ -22836,7 +23220,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_CopyableCart_static_fromJSObject",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_CopyableCart_static_fromJSObject",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -22871,6 +23255,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "x",
             "type" : {
               "integer" : {
@@ -22884,6 +23269,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "note",
             "type" : {
               "nullable" : {
@@ -22908,6 +23294,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "sku",
             "type" : {
               "string" : {
@@ -22918,6 +23305,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "quantity",
             "type" : {
               "integer" : {
@@ -22934,7 +23322,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_CopyableNestedCart_static_fromJSObject",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_CopyableNestedCart_static_fromJSObject",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -22969,6 +23357,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "id",
             "type" : {
               "integer" : {
@@ -22982,6 +23371,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "item",
             "type" : {
               "swiftStruct" : {
@@ -22992,6 +23382,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "shippingAddress",
             "type" : {
               "nullable" : {
@@ -23016,6 +23407,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "name",
             "type" : {
               "string" : {
@@ -23026,6 +23418,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "value",
             "type" : {
               "integer" : {
@@ -23039,6 +23432,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "defaultConfig",
             "staticContext" : {
               "structName" : {
@@ -23054,6 +23448,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "maxRetries",
             "staticContext" : {
               "structName" : {
@@ -23072,6 +23467,7 @@
           {
             "isReadonly" : false,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "timeout",
             "staticContext" : {
               "structName" : {
@@ -23087,6 +23483,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "computedSetting",
             "staticContext" : {
               "structName" : {
@@ -23104,7 +23501,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_Vector2D_init",
+          "abiName" : "bjs_20BridgeJSRuntimeTests_Vector2D_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -23133,7 +23530,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Vector2D_magnitude",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Vector2D_magnitude",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -23150,7 +23547,7 @@
             }
           },
           {
-            "abiName" : "bjs_Vector2D_scaled",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Vector2D_scaled",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -23175,7 +23572,7 @@
             }
           },
           {
-            "abiName" : "bjs_Vector2D_describe",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_Vector2D_describe",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -23197,6 +23594,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "dx",
             "type" : {
               "double" : {
@@ -23207,6 +23605,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "dy",
             "type" : {
               "double" : {
@@ -23226,6 +23625,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "object",
             "type" : {
               "jsObject" : {
@@ -23236,6 +23636,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalObject",
             "type" : {
               "nullable" : {
@@ -23260,6 +23661,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "foo",
             "type" : {
               "jsObject" : {
@@ -23270,6 +23672,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optionalFoo",
             "type" : {
               "nullable" : {
@@ -23288,7 +23691,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_ArrayMembers_sumValues",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArrayMembers_sumValues",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -23323,7 +23726,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArrayMembers_firstString",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArrayMembers_firstString",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -23357,7 +23760,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArrayMembers_ownSumAsync",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArrayMembers_ownSumAsync",
             "effects" : {
               "isAsync" : true,
               "isStatic" : false,
@@ -23377,7 +23780,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArrayMembers_sumAsync",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArrayMembers_sumAsync",
             "effects" : {
               "isAsync" : true,
               "isStatic" : false,
@@ -23412,7 +23815,7 @@
             }
           },
           {
-            "abiName" : "bjs_ArrayMembers_requireValues",
+            "abiName" : "bjs_20BridgeJSRuntimeTests_ArrayMembers_requireValues",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -23456,6 +23859,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "ints",
             "type" : {
               "array" : {
@@ -23473,6 +23877,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
             "name" : "optStrings",
             "type" : {
               "nullable" : {
@@ -32155,6 +32560,6 @@
   },
   "moduleName" : "BridgeJSRuntimeTests",
   "usedExternalModules" : [
-
+    "BridgeJSRuntimeTestSupport"
   ]
 }

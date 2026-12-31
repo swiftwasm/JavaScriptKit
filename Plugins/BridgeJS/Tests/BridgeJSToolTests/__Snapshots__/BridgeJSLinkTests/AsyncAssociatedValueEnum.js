@@ -312,7 +312,7 @@ export async function createInstantiator(options, swift) {
                 promise[__bjs_promiseSettlers] = { resolve, reject };
                 return swift.memory.retain(promise);
             }
-            bjs["promise_resolve_TestModule_18AsyncPayloadResultO"] = function(promise, value) {
+            bjs["promise_resolve_10TestModule_18AsyncPayloadResultO"] = function(promise, value) {
                 try {
                     const enumValue = enumHelpers.M10TestModuleT18AsyncPayloadResult.lift(value);
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(enumValue);
@@ -320,7 +320,7 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Sq18AsyncPayloadResultO"] = function(promise, valueIsSome, valueCaseId) {
+            bjs["promise_resolve_10TestModule_Sq18AsyncPayloadResultO"] = function(promise, valueIsSome, valueCaseId) {
                 try {
                     let optResult;
                     if (valueIsSome) {
@@ -598,14 +598,14 @@ export async function createInstantiator(options, swift) {
             enumHelpers.M10TestModuleT18AsyncPayloadResult = __bjs_helpers_M10TestModuleT18AsyncPayloadResult;
 
             const exports = {
-                asyncRoundTripAssociatedValueEnum: function bjs_asyncRoundTripAssociatedValueEnum(value) {
+                asyncRoundTripAssociatedValueEnum: function bjs_10TestModule_asyncRoundTripAssociatedValueEnum(value) {
                     const valueCaseId = enumHelpers.M10TestModuleT18AsyncPayloadResult.lower(value);
-                    const ret = instance.exports.bjs_asyncRoundTripAssociatedValueEnum(valueCaseId);
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripAssociatedValueEnum(valueCaseId);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                asyncRoundTripOptionalAssociatedValueEnum: function bjs_asyncRoundTripOptionalAssociatedValueEnum(value) {
+                asyncRoundTripOptionalAssociatedValueEnum: function bjs_10TestModule_asyncRoundTripOptionalAssociatedValueEnum(value) {
                     const isSome = value != null;
                     let result;
                     if (isSome) {
@@ -614,7 +614,7 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    const ret = instance.exports.bjs_asyncRoundTripOptionalAssociatedValueEnum(+isSome, result);
+                    const ret = instance.exports.bjs_10TestModule_asyncRoundTripOptionalAssociatedValueEnum(+isSome, result);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;

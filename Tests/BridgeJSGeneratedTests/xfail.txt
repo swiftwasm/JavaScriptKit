@@ -8,9 +8,6 @@
 # https://github.com/swiftwasm/JavaScriptKit/issues/871
 swiftClosure.result.async *
 
-# `throws(JSException)` in the type of an imported closure is generated as `throws`.
-swiftClosure.result.throwing *
-
 # There is no conversion for an optional pointer.
 * optional(*Pointer)
 * undefinedOr(*Pointer)
@@ -65,6 +62,7 @@ jsClosure.argument dictionary(protocol)
 jsClosure.result optional(protocol)
 swiftClosure.argument *protocol*
 swiftClosure.result *protocol*
+swiftClosure.result.throwing *protocol*
 returnedClosure.result array(protocol)
 returnedClosure.result dictionary(protocol)
 returnedClosure.result optional(protocol)

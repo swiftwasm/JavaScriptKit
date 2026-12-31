@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Helper_init",
+          "abiName" : "bjs_10TestModule_Helper_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -29,7 +29,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Helper_increment",
+            "abiName" : "bjs_10TestModule_Helper_increment",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -51,6 +51,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "value",
             "type" : {
               "integer" : {
@@ -66,7 +67,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_MyViewController_init",
+          "abiName" : "bjs_10TestModule_MyViewController_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -86,7 +87,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_MyViewController_triggerEvent",
+            "abiName" : "bjs_10TestModule_MyViewController_triggerEvent",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -103,7 +104,7 @@
             }
           },
           {
-            "abiName" : "bjs_MyViewController_updateValue",
+            "abiName" : "bjs_10TestModule_MyViewController_updateValue",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -128,7 +129,7 @@
             }
           },
           {
-            "abiName" : "bjs_MyViewController_updateCount",
+            "abiName" : "bjs_10TestModule_MyViewController_updateCount",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -156,7 +157,7 @@
             }
           },
           {
-            "abiName" : "bjs_MyViewController_updateLabel",
+            "abiName" : "bjs_10TestModule_MyViewController_updateLabel",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -190,7 +191,7 @@
             }
           },
           {
-            "abiName" : "bjs_MyViewController_checkEvenCount",
+            "abiName" : "bjs_10TestModule_MyViewController_checkEvenCount",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -207,7 +208,7 @@
             }
           },
           {
-            "abiName" : "bjs_MyViewController_sendHelper",
+            "abiName" : "bjs_10TestModule_MyViewController_sendHelper",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -232,7 +233,7 @@
             }
           },
           {
-            "abiName" : "bjs_MyViewController_validateValue",
+            "abiName" : "bjs_10TestModule_MyViewController_validateValue",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -263,7 +264,7 @@
             }
           },
           {
-            "abiName" : "bjs_MyViewController_loadLabel",
+            "abiName" : "bjs_10TestModule_MyViewController_loadLabel",
             "effects" : {
               "isAsync" : true,
               "isStatic" : false,
@@ -288,7 +289,7 @@
             }
           },
           {
-            "abiName" : "bjs_MyViewController_validatedDelegate",
+            "abiName" : "bjs_10TestModule_MyViewController_validatedDelegate",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -310,6 +311,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "delegate",
             "type" : {
               "swiftProtocol" : {
@@ -320,6 +322,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "secondDelegate",
             "type" : {
               "nullable" : {
@@ -337,7 +340,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_DelegateManager_init",
+          "abiName" : "bjs_10TestModule_DelegateManager_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -361,7 +364,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_DelegateManager_notifyAll",
+            "abiName" : "bjs_10TestModule_DelegateManager_notifyAll",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -383,6 +386,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "delegates",
             "type" : {
               "array" : {
@@ -397,6 +401,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "delegatesByName",
             "type" : {
               "dictionary" : {
@@ -561,7 +566,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_processDelegates",
+        "abiName" : "bjs_10TestModule_processDelegates",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -594,7 +599,7 @@
         }
       },
       {
-        "abiName" : "bjs_processDelegatesByName",
+        "abiName" : "bjs_10TestModule_processDelegatesByName",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

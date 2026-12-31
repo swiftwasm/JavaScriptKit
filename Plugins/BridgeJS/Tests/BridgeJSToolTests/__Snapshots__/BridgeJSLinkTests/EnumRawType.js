@@ -874,18 +874,18 @@ export async function createInstantiator(options, swift) {
         createExports: (instance) => {
             const js = swift.memory.heap;
             const exports = {
-                setTheme: function bjs_setTheme(theme) {
+                setTheme: function bjs_10TestModule_setTheme(theme) {
                     const themeBytes = textEncoder.encode(theme);
                     const themeId = swift.memory.retain(themeBytes);
-                    instance.exports.bjs_setTheme(themeId, themeBytes.length);
+                    instance.exports.bjs_10TestModule_setTheme(themeId, themeBytes.length);
                 },
-                getTheme: function bjs_getTheme() {
-                    instance.exports.bjs_getTheme();
+                getTheme: function bjs_10TestModule_getTheme() {
+                    instance.exports.bjs_10TestModule_getTheme();
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 },
-                roundTripOptionalTheme: function bjs_roundTripOptionalTheme(input) {
+                roundTripOptionalTheme: function bjs_10TestModule_roundTripOptionalTheme(input) {
                     const isSome = input != null;
                     let result, result1;
                     if (isSome) {
@@ -897,23 +897,23 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalTheme(+isSome, result, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalTheme(+isSome, result, result1);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
                 },
-                setTSTheme: function bjs_setTSTheme(theme) {
+                setTSTheme: function bjs_10TestModule_setTSTheme(theme) {
                     const themeBytes = textEncoder.encode(theme);
                     const themeId = swift.memory.retain(themeBytes);
-                    instance.exports.bjs_setTSTheme(themeId, themeBytes.length);
+                    instance.exports.bjs_10TestModule_setTSTheme(themeId, themeBytes.length);
                 },
-                getTSTheme: function bjs_getTSTheme() {
-                    instance.exports.bjs_getTSTheme();
+                getTSTheme: function bjs_10TestModule_getTSTheme() {
+                    instance.exports.bjs_10TestModule_getTSTheme();
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 },
-                roundTripOptionalTSTheme: function bjs_roundTripOptionalTSTheme(input) {
+                roundTripOptionalTSTheme: function bjs_10TestModule_roundTripOptionalTSTheme(input) {
                     const isSome = input != null;
                     let result, result1;
                     if (isSome) {
@@ -925,161 +925,161 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalTSTheme(+isSome, result, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalTSTheme(+isSome, result, result1);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
                 },
-                setFeatureFlag: function bjs_setFeatureFlag(flag) {
-                    instance.exports.bjs_setFeatureFlag(flag);
+                setFeatureFlag: function bjs_10TestModule_setFeatureFlag(flag) {
+                    instance.exports.bjs_10TestModule_setFeatureFlag(flag);
                 },
-                getFeatureFlag: function bjs_getFeatureFlag() {
-                    const ret = instance.exports.bjs_getFeatureFlag();
+                getFeatureFlag: function bjs_10TestModule_getFeatureFlag() {
+                    const ret = instance.exports.bjs_10TestModule_getFeatureFlag();
                     return ret !== 0;
                 },
-                roundTripOptionalFeatureFlag: function bjs_roundTripOptionalFeatureFlag(input) {
+                roundTripOptionalFeatureFlag: function bjs_10TestModule_roundTripOptionalFeatureFlag(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalFeatureFlag(+isSome, isSome ? input ? 1 : 0 : 0);
+                    instance.exports.bjs_10TestModule_roundTripOptionalFeatureFlag(+isSome, isSome ? input ? 1 : 0 : 0);
                     const optResult = tmpRetOptionalBool;
                     tmpRetOptionalBool = undefined;
                     return optResult;
                 },
-                setHttpStatus: function bjs_setHttpStatus(status) {
-                    instance.exports.bjs_setHttpStatus(status);
+                setHttpStatus: function bjs_10TestModule_setHttpStatus(status) {
+                    instance.exports.bjs_10TestModule_setHttpStatus(status);
                 },
-                getHttpStatus: function bjs_getHttpStatus() {
-                    const ret = instance.exports.bjs_getHttpStatus();
+                getHttpStatus: function bjs_10TestModule_getHttpStatus() {
+                    const ret = instance.exports.bjs_10TestModule_getHttpStatus();
                     return ret;
                 },
-                roundTripOptionalHttpStatus: function bjs_roundTripOptionalHttpStatus(input) {
+                roundTripOptionalHttpStatus: function bjs_10TestModule_roundTripOptionalHttpStatus(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalHttpStatus(+isSome, isSome ? input : 0);
+                    instance.exports.bjs_10TestModule_roundTripOptionalHttpStatus(+isSome, isSome ? input : 0);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                setTSHttpStatus: function bjs_setTSHttpStatus(status) {
-                    instance.exports.bjs_setTSHttpStatus(status);
+                setTSHttpStatus: function bjs_10TestModule_setTSHttpStatus(status) {
+                    instance.exports.bjs_10TestModule_setTSHttpStatus(status);
                 },
-                getTSHttpStatus: function bjs_getTSHttpStatus() {
-                    const ret = instance.exports.bjs_getTSHttpStatus();
+                getTSHttpStatus: function bjs_10TestModule_getTSHttpStatus() {
+                    const ret = instance.exports.bjs_10TestModule_getTSHttpStatus();
                     return ret;
                 },
-                roundTripOptionalHttpStatus: function bjs_roundTripOptionalHttpStatus(input) {
+                roundTripOptionalHttpStatus: function bjs_10TestModule_roundTripOptionalHttpStatus(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalHttpStatus(+isSome, isSome ? input : 0);
+                    instance.exports.bjs_10TestModule_roundTripOptionalHttpStatus(+isSome, isSome ? input : 0);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                setPriority: function bjs_setPriority(priority) {
-                    instance.exports.bjs_setPriority(priority);
+                setPriority: function bjs_10TestModule_setPriority(priority) {
+                    instance.exports.bjs_10TestModule_setPriority(priority);
                 },
-                getPriority: function bjs_getPriority() {
-                    const ret = instance.exports.bjs_getPriority();
+                getPriority: function bjs_10TestModule_getPriority() {
+                    const ret = instance.exports.bjs_10TestModule_getPriority();
                     return ret;
                 },
-                roundTripOptionalPriority: function bjs_roundTripOptionalPriority(input) {
+                roundTripOptionalPriority: function bjs_10TestModule_roundTripOptionalPriority(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalPriority(+isSome, isSome ? input : 0);
+                    instance.exports.bjs_10TestModule_roundTripOptionalPriority(+isSome, isSome ? input : 0);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                setFileSize: function bjs_setFileSize(size) {
-                    instance.exports.bjs_setFileSize(size);
+                setFileSize: function bjs_10TestModule_setFileSize(size) {
+                    instance.exports.bjs_10TestModule_setFileSize(size);
                 },
-                getFileSize: function bjs_getFileSize() {
-                    const ret = instance.exports.bjs_getFileSize();
+                getFileSize: function bjs_10TestModule_getFileSize() {
+                    const ret = instance.exports.bjs_10TestModule_getFileSize();
                     return ret;
                 },
-                roundTripOptionalFileSize: function bjs_roundTripOptionalFileSize(input) {
+                roundTripOptionalFileSize: function bjs_10TestModule_roundTripOptionalFileSize(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalFileSize(+isSome, isSome ? input : 0n);
+                    instance.exports.bjs_10TestModule_roundTripOptionalFileSize(+isSome, isSome ? input : 0n);
                     const optValue = __bjs_codec_Optional_M10TestModuleT8FileSize.lift();
                     return optValue;
                 },
-                setUserId: function bjs_setUserId(id) {
-                    instance.exports.bjs_setUserId(id);
+                setUserId: function bjs_10TestModule_setUserId(id) {
+                    instance.exports.bjs_10TestModule_setUserId(id);
                 },
-                getUserId: function bjs_getUserId() {
-                    const ret = instance.exports.bjs_getUserId();
+                getUserId: function bjs_10TestModule_getUserId() {
+                    const ret = instance.exports.bjs_10TestModule_getUserId();
                     return ret >>> 0;
                 },
-                roundTripOptionalUserId: function bjs_roundTripOptionalUserId(input) {
+                roundTripOptionalUserId: function bjs_10TestModule_roundTripOptionalUserId(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalUserId(+isSome, isSome ? input : 0);
+                    instance.exports.bjs_10TestModule_roundTripOptionalUserId(+isSome, isSome ? input : 0);
                     const optResult = tmpRetOptionalInt == null ? tmpRetOptionalInt : tmpRetOptionalInt >>> 0;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                setTokenId: function bjs_setTokenId(token) {
-                    instance.exports.bjs_setTokenId(token);
+                setTokenId: function bjs_10TestModule_setTokenId(token) {
+                    instance.exports.bjs_10TestModule_setTokenId(token);
                 },
-                getTokenId: function bjs_getTokenId() {
-                    const ret = instance.exports.bjs_getTokenId();
+                getTokenId: function bjs_10TestModule_getTokenId() {
+                    const ret = instance.exports.bjs_10TestModule_getTokenId();
                     return ret >>> 0;
                 },
-                roundTripOptionalTokenId: function bjs_roundTripOptionalTokenId(input) {
+                roundTripOptionalTokenId: function bjs_10TestModule_roundTripOptionalTokenId(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalTokenId(+isSome, isSome ? input : 0);
+                    instance.exports.bjs_10TestModule_roundTripOptionalTokenId(+isSome, isSome ? input : 0);
                     const optResult = tmpRetOptionalInt == null ? tmpRetOptionalInt : tmpRetOptionalInt >>> 0;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                setSessionId: function bjs_setSessionId(session) {
-                    instance.exports.bjs_setSessionId(session);
+                setSessionId: function bjs_10TestModule_setSessionId(session) {
+                    instance.exports.bjs_10TestModule_setSessionId(session);
                 },
-                getSessionId: function bjs_getSessionId() {
-                    const ret = instance.exports.bjs_getSessionId();
+                getSessionId: function bjs_10TestModule_getSessionId() {
+                    const ret = instance.exports.bjs_10TestModule_getSessionId();
                     return BigInt.asUintN(64, ret);
                 },
-                roundTripOptionalSessionId: function bjs_roundTripOptionalSessionId(input) {
+                roundTripOptionalSessionId: function bjs_10TestModule_roundTripOptionalSessionId(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalSessionId(+isSome, isSome ? input : 0n);
+                    instance.exports.bjs_10TestModule_roundTripOptionalSessionId(+isSome, isSome ? input : 0n);
                     const optValue = __bjs_codec_Optional_M10TestModuleT9SessionId.lift();
                     return optValue;
                 },
-                setPrecision: function bjs_setPrecision(precision) {
-                    instance.exports.bjs_setPrecision(precision);
+                setPrecision: function bjs_10TestModule_setPrecision(precision) {
+                    instance.exports.bjs_10TestModule_setPrecision(precision);
                 },
-                getPrecision: function bjs_getPrecision() {
-                    const ret = instance.exports.bjs_getPrecision();
+                getPrecision: function bjs_10TestModule_getPrecision() {
+                    const ret = instance.exports.bjs_10TestModule_getPrecision();
                     return ret;
                 },
-                roundTripOptionalPrecision: function bjs_roundTripOptionalPrecision(input) {
+                roundTripOptionalPrecision: function bjs_10TestModule_roundTripOptionalPrecision(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalPrecision(+isSome, isSome ? input : 0.0);
+                    instance.exports.bjs_10TestModule_roundTripOptionalPrecision(+isSome, isSome ? input : 0.0);
                     const optResult = tmpRetOptionalFloat;
                     tmpRetOptionalFloat = undefined;
                     return optResult;
                 },
-                setRatio: function bjs_setRatio(ratio) {
-                    instance.exports.bjs_setRatio(ratio);
+                setRatio: function bjs_10TestModule_setRatio(ratio) {
+                    instance.exports.bjs_10TestModule_setRatio(ratio);
                 },
-                getRatio: function bjs_getRatio() {
-                    const ret = instance.exports.bjs_getRatio();
+                getRatio: function bjs_10TestModule_getRatio() {
+                    const ret = instance.exports.bjs_10TestModule_getRatio();
                     return ret;
                 },
-                roundTripOptionalRatio: function bjs_roundTripOptionalRatio(input) {
+                roundTripOptionalRatio: function bjs_10TestModule_roundTripOptionalRatio(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalRatio(+isSome, isSome ? input : 0.0);
+                    instance.exports.bjs_10TestModule_roundTripOptionalRatio(+isSome, isSome ? input : 0.0);
                     const optResult = tmpRetOptionalDouble;
                     tmpRetOptionalDouble = undefined;
                     return optResult;
                 },
-                processTheme: function bjs_processTheme(theme) {
+                processTheme: function bjs_10TestModule_processTheme(theme) {
                     const themeBytes = textEncoder.encode(theme);
                     const themeId = swift.memory.retain(themeBytes);
-                    const ret = instance.exports.bjs_processTheme(themeId, themeBytes.length);
+                    const ret = instance.exports.bjs_10TestModule_processTheme(themeId, themeBytes.length);
                     return ret;
                 },
-                convertPriority: function bjs_convertPriority(status) {
-                    const ret = instance.exports.bjs_convertPriority(status);
+                convertPriority: function bjs_10TestModule_convertPriority(status) {
+                    const ret = instance.exports.bjs_10TestModule_convertPriority(status);
                     return ret;
                 },
-                validateSession: function bjs_validateSession(session) {
-                    instance.exports.bjs_validateSession(session);
+                validateSession: function bjs_10TestModule_validateSession(session) {
+                    instance.exports.bjs_10TestModule_validateSession(session);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;

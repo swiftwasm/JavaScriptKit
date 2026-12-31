@@ -269,7 +269,8 @@ public final class SwiftToSkeleton {
             moduleName: moduleName,
             exported: exportedSkeleton,
             imported: importedSkeleton,
-            usedExternalModules: context.usedExternalModules.sorted()
+            usedExternalModules: context.usedExternalModules.sorted(),
+            externalTypeModules: context.externalTypeModules
         )
     }
 
@@ -586,6 +587,7 @@ final class LoweringContext {
     let externalModuleIndex: ExternalModuleIndex
     let fileOrder: [String: Int]
     var usedExternalModules = Set<String>()
+    private(set) var externalTypeModules: [String: String] = [:]
 
     init(
         moduleName: String,
@@ -1190,7 +1192,13 @@ final class LoweringContext {
         switch lookupResult {
         case .unique(let externalType):
             usedExternalModules.insert(externalType.moduleName)
-            return externalType
+            return ExternalModuleIndex.ExternalType(
+                moduleName: externalType.moduleName,
+                bridgeType: externalType.bridgeType.mapTypeNames {
+                    self.storedName(ofExternalTypeNamed: $0, in: externalType.moduleName)
+                },
+                isGenericBridgeableProtocol: externalType.isGenericBridgeableProtocol
+            )
         case .ambiguous(let candidates):
             let moduleNames = candidates.map(\.moduleName).sorted().joined(separator: ", ")
             errors.append(
@@ -1204,6 +1212,21 @@ final class LoweringContext {
             )
             return nil
         }
+    }
+
+    /// The ``ExternalTypeName`` for a type that `moduleName` refers to as `name`. It is qualified only when
+    /// the bare name means something else here, because `Module.Name` does not compile if the other module
+    /// also declares a type with the name of the module.
+    private func storedName(ofExternalTypeNamed name: String, in moduleName: String) -> String {
+        let owner = externalModuleIndex.typeResolver.resolve(name, in: moduleName) ?? (moduleName, name)
+        if case .unique(let match) = externalModuleIndex.lookup(dotPath: owner.name),
+            match.moduleName == owner.moduleName,
+            resolveNominal("\(raw: owner.name)")?.moduleName != self.moduleName
+        {
+            externalTypeModules[owner.name] = owner.moduleName
+            return owner.name
+        }
+        return ExternalTypeName.qualified(owner.name, in: owner.moduleName)
     }
 
     func aliasType(
@@ -1347,7 +1370,9 @@ final class LoweringContext {
             if !constraints.contains(protocolName) {
                 constraints.append(protocolName)
             }
-            let swiftConstraint = element.is(MemberTypeSyntax.self) ? element.trimmedDescription : protocolName
+            let swiftConstraint =
+                element.is(MemberTypeSyntax.self)
+                ? element.trimmedDescription : ExternalTypeName.swiftSpelling(protocolName)
             if !swiftConstraints.contains(swiftConstraint) {
                 swiftConstraints.append(swiftConstraint)
             }

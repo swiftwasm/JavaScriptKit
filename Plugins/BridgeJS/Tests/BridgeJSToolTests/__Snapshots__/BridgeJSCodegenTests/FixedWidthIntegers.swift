@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_roundTripInt8")
-@_cdecl("bjs_roundTripInt8")
-public func _bjs_roundTripInt8(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundTripInt8")
+@_cdecl("bjs_10TestModule_roundTripInt8")
+public func _bjs_10TestModule_roundTripInt8(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Int8.bridgeJSLiftParameter(v)
     let ret = roundTripInt8(_: v)
@@ -10,9 +10,9 @@ public func _bjs_roundTripInt8(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUInt8")
-@_cdecl("bjs_roundTripUInt8")
-public func _bjs_roundTripUInt8(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundTripUInt8")
+@_cdecl("bjs_10TestModule_roundTripUInt8")
+public func _bjs_10TestModule_roundTripUInt8(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = UInt8.bridgeJSLiftParameter(v)
     let ret = roundTripUInt8(_: v)
@@ -22,9 +22,9 @@ public func _bjs_roundTripUInt8(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripInt16")
-@_cdecl("bjs_roundTripInt16")
-public func _bjs_roundTripInt16(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundTripInt16")
+@_cdecl("bjs_10TestModule_roundTripInt16")
+public func _bjs_10TestModule_roundTripInt16(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Int16.bridgeJSLiftParameter(v)
     let ret = roundTripInt16(_: v)
@@ -34,9 +34,9 @@ public func _bjs_roundTripInt16(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUInt16")
-@_cdecl("bjs_roundTripUInt16")
-public func _bjs_roundTripUInt16(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundTripUInt16")
+@_cdecl("bjs_10TestModule_roundTripUInt16")
+public func _bjs_10TestModule_roundTripUInt16(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = UInt16.bridgeJSLiftParameter(v)
     let ret = roundTripUInt16(_: v)
@@ -46,9 +46,9 @@ public func _bjs_roundTripUInt16(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripInt32")
-@_cdecl("bjs_roundTripInt32")
-public func _bjs_roundTripInt32(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundTripInt32")
+@_cdecl("bjs_10TestModule_roundTripInt32")
+public func _bjs_10TestModule_roundTripInt32(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Int32.bridgeJSLiftParameter(v)
     let ret = roundTripInt32(_: v)
@@ -58,9 +58,9 @@ public func _bjs_roundTripInt32(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUInt32")
-@_cdecl("bjs_roundTripUInt32")
-public func _bjs_roundTripUInt32(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundTripUInt32")
+@_cdecl("bjs_10TestModule_roundTripUInt32")
+public func _bjs_10TestModule_roundTripUInt32(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = UInt32.bridgeJSLiftParameter(v)
     let ret = roundTripUInt32(_: v)
@@ -70,9 +70,9 @@ public func _bjs_roundTripUInt32(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripInt64")
-@_cdecl("bjs_roundTripInt64")
-public func _bjs_roundTripInt64(_ v: Int64) -> Int64 {
+@_expose(wasm, "bjs_10TestModule_roundTripInt64")
+@_cdecl("bjs_10TestModule_roundTripInt64")
+public func _bjs_10TestModule_roundTripInt64(_ v: Int64) -> Int64 {
     #if arch(wasm32)
     let v = Int64.bridgeJSLiftParameter(v)
     let ret = roundTripInt64(_: v)
@@ -82,9 +82,9 @@ public func _bjs_roundTripInt64(_ v: Int64) -> Int64 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripUInt64")
-@_cdecl("bjs_roundTripUInt64")
-public func _bjs_roundTripUInt64(_ v: Int64) -> Int64 {
+@_expose(wasm, "bjs_10TestModule_roundTripUInt64")
+@_cdecl("bjs_10TestModule_roundTripUInt64")
+public func _bjs_10TestModule_roundTripUInt64(_ v: Int64) -> Int64 {
     #if arch(wasm32)
     let v = UInt64.bridgeJSLiftParameter(v)
     let ret = roundTripUInt64(_: v)

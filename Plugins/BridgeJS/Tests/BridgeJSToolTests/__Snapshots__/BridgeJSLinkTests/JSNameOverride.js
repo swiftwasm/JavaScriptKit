@@ -144,7 +144,7 @@ export async function createInstantiator(options, swift) {
             const instance1 = { dx: f641, dy: f64 };
             instance1.magnitude = function() {
                 structHelpers.M10TestModuleT13RenamedVector.lower(this);
-                const ret = instance.exports.bjs_RenamedVector_magnitude();
+                const ret = instance.exports.bjs_10TestModule_RenamedVector_magnitude();
                 return ret;
             }.bind(instance1);
             return instance1;
@@ -280,10 +280,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_RenamedVector"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_RenamedVector"] = function(objectId) {
                 structHelpers.M10TestModuleT13RenamedVector.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_RenamedVector"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_RenamedVector"] = function() {
                 const value = structHelpers.M10TestModuleT13RenamedVector.lift();
                 return swift.memory.retain(value);
             }
@@ -606,27 +606,27 @@ export async function createInstantiator(options, swift) {
             }
             class RenamedMembers extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_RenamedMembers_deinit, RenamedMembers.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_RenamedMembers_deinit, RenamedMembers.prototype, null);
                 }
 
                 constructor(title, count) {
                     const titleBytes = textEncoder.encode(title);
                     const titleId = swift.memory.retain(titleBytes);
-                    const ret = instance.exports.bjs_RenamedMembers_init(titleId, titleBytes.length, count);
+                    const ret = instance.exports.bjs_10TestModule_RenamedMembers_init(titleId, titleBytes.length, count);
                     return RenamedMembers.__construct(ret);
                 }
                 makeGreeting() {
-                    instance.exports.bjs_RenamedMembers_makeGreeting(this.pointer);
+                    instance.exports.bjs_10TestModule_RenamedMembers_makeGreeting(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 }
                 static makeDefault() {
-                    const ret = instance.exports.bjs_RenamedMembers_static_makeDefault();
+                    const ret = instance.exports.bjs_10TestModule_RenamedMembers_static_makeDefault();
                     return RenamedMembers.__construct(ret);
                 }
                 get label() {
-                    instance.exports.bjs_RenamedMembers_title_get(this.pointer);
+                    instance.exports.bjs_10TestModule_RenamedMembers_title_get(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -634,21 +634,21 @@ export async function createInstantiator(options, swift) {
                 set label(value) {
                     const valueBytes = textEncoder.encode(value);
                     const valueId = swift.memory.retain(valueBytes);
-                    instance.exports.bjs_RenamedMembers_title_set(this.pointer, valueId, valueBytes.length);
+                    instance.exports.bjs_10TestModule_RenamedMembers_title_set(this.pointer, valueId, valueBytes.length);
                 }
                 get total() {
-                    const ret = instance.exports.bjs_RenamedMembers_count_get(this.pointer);
+                    const ret = instance.exports.bjs_10TestModule_RenamedMembers_count_get(this.pointer);
                     return ret;
                 }
                 static get sharedTotal() {
-                    const ret = instance.exports.bjs_RenamedMembers_static_sharedCount_get();
+                    const ret = instance.exports.bjs_10TestModule_RenamedMembers_static_sharedCount_get();
                     return ret;
                 }
                 static set sharedTotal(value) {
-                    instance.exports.bjs_RenamedMembers_static_sharedCount_set(value);
+                    instance.exports.bjs_10TestModule_RenamedMembers_static_sharedCount_set(value);
                 }
                 static get readOnlyLimit() {
-                    const ret = instance.exports.bjs_RenamedMembers_static_limit_get();
+                    const ret = instance.exports.bjs_10TestModule_RenamedMembers_static_limit_get();
                     return ret;
                 }
             }
@@ -656,24 +656,24 @@ export async function createInstantiator(options, swift) {
             structHelpers.M10TestModuleT13RenamedVector = __bjs_helpers_M10TestModuleT13RenamedVector;
 
             const exports = {
-                makeGreeting: function bjs_makeGreeting(name) {
+                makeGreeting: function bjs_10TestModule_makeGreeting(name) {
                     const nameBytes = textEncoder.encode(name);
                     const nameId = swift.memory.retain(nameBytes);
-                    instance.exports.bjs_makeGreeting(nameId, nameBytes.length);
+                    instance.exports.bjs_10TestModule_makeGreeting(nameId, nameBytes.length);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 },
-                greetName: function bjs_greetName(name) {
+                greetName: function bjs_10TestModule_greetName(name) {
                     const nameBytes = textEncoder.encode(name);
                     const nameId = swift.memory.retain(nameBytes);
-                    instance.exports.bjs_greetName(nameId, nameBytes.length);
+                    instance.exports.bjs_10TestModule_greetName(nameId, nameBytes.length);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 },
-                greetCount: function bjs_greetCount(count) {
-                    instance.exports.bjs_greetCount(count);
+                greetCount: function bjs_10TestModule_greetCount(count) {
+                    instance.exports.bjs_10TestModule_greetCount(count);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -681,13 +681,13 @@ export async function createInstantiator(options, swift) {
                 RenamedEnumMembers: {
                     ...RenamedEnumMembersValues,
                     describeCase: function() {
-                        instance.exports.bjs_RenamedEnumMembers_static_describeCase();
+                        instance.exports.bjs_10TestModule_RenamedEnumMembers_static_describeCase();
                         const ret = tmpRetString;
                         tmpRetString = undefined;
                         return ret;
                     },
                     get currentDefault() {
-                        instance.exports.bjs_RenamedEnumMembers_static_defaultValue_get();
+                        instance.exports.bjs_10TestModule_RenamedEnumMembers_static_defaultValue_get();
                         const ret = tmpRetString;
                         tmpRetString = undefined;
                         return ret;
@@ -695,39 +695,39 @@ export async function createInstantiator(options, swift) {
                     set currentDefault(value) {
                         const valueBytes = textEncoder.encode(value);
                         const valueId = swift.memory.retain(valueBytes);
-                        instance.exports.bjs_RenamedEnumMembers_static_defaultValue_set(valueId, valueBytes.length);
+                        instance.exports.bjs_10TestModule_RenamedEnumMembers_static_defaultValue_set(valueId, valueBytes.length);
                     }
                 },
                 RenamedMembers,
                 RenamedNamespaceMembers: {
                     get theAnswer() {
-                        const ret = instance.exports.bjs_RenamedNamespaceMembers_static_answer_get();
+                        const ret = instance.exports.bjs_10TestModule_RenamedNamespaceMembers_static_answer_get();
                         return ret;
                     },
                     set theAnswer(value) {
-                        instance.exports.bjs_RenamedNamespaceMembers_static_answer_set(value);
+                        instance.exports.bjs_10TestModule_RenamedNamespaceMembers_static_answer_set(value);
                     },
-                    plus: function bjs_RenamedNamespaceMembers_static_plus(a, b) {
-                        const ret = instance.exports.bjs_RenamedNamespaceMembers_static_plus(a, b);
+                    plus: function bjs_10TestModule_RenamedNamespaceMembers_static_plus(a, b) {
+                        const ret = instance.exports.bjs_10TestModule_RenamedNamespaceMembers_static_plus(a, b);
                         return ret;
                     },
                 },
                 RenamedVector: {
                     get originVector() {
-                        instance.exports.bjs_RenamedVector_static_origin_get();
+                        instance.exports.bjs_10TestModule_RenamedVector_static_origin_get();
                         const structValue = structHelpers.M10TestModuleT13RenamedVector.lift();
                         return structValue;
                     },
                     fromPolar: function(radius, angle) {
-                        instance.exports.bjs_RenamedVector_static_fromPolar(radius, angle);
+                        instance.exports.bjs_10TestModule_RenamedVector_static_fromPolar(radius, angle);
                         const structValue = structHelpers.M10TestModuleT13RenamedVector.lift();
                         return structValue;
                     },
                 },
                 Utils: {
                     Text: {
-                        namespacedRenamed: function bjs_Utils_Text_namespacedRenamed() {
-                            const ret = instance.exports.bjs_Utils_Text_namespacedRenamed();
+                        namespacedRenamed: function bjs_10TestModule_Utils_Text_namespacedRenamed() {
+                            const ret = instance.exports.bjs_10TestModule_Utils_Text_namespacedRenamed();
                             return ret;
                         },
                     },

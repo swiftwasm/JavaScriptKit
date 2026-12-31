@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_RenamedMembers_init",
+          "abiName" : "bjs_10TestModule_RenamedMembers_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -38,7 +38,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_RenamedMembers_makeGreeting",
+            "abiName" : "bjs_10TestModule_RenamedMembers_makeGreeting",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -56,7 +56,7 @@
             }
           },
           {
-            "abiName" : "bjs_RenamedMembers_static_makeDefault",
+            "abiName" : "bjs_10TestModule_RenamedMembers_static_makeDefault",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -85,6 +85,7 @@
             "isReadonly" : false,
             "isStatic" : false,
             "jsName" : "label",
+            "moduleName" : "TestModule",
             "name" : "title",
             "type" : {
               "string" : {
@@ -96,6 +97,7 @@
             "isReadonly" : true,
             "isStatic" : false,
             "jsName" : "total",
+            "moduleName" : "TestModule",
             "name" : "count",
             "type" : {
               "integer" : {
@@ -110,6 +112,7 @@
             "isReadonly" : false,
             "isStatic" : true,
             "jsName" : "sharedTotal",
+            "moduleName" : "TestModule",
             "name" : "sharedCount",
             "staticContext" : {
               "className" : {
@@ -129,6 +132,7 @@
             "isReadonly" : true,
             "isStatic" : true,
             "jsName" : "readOnlyLimit",
+            "moduleName" : "TestModule",
             "name" : "limit",
             "staticContext" : {
               "className" : {
@@ -168,7 +172,7 @@
         "name" : "RenamedEnumMembers",
         "staticMethods" : [
           {
-            "abiName" : "bjs_RenamedEnumMembers_static_describeCase",
+            "abiName" : "bjs_10TestModule_RenamedEnumMembers_static_describeCase",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -196,6 +200,7 @@
             "isReadonly" : false,
             "isStatic" : true,
             "jsName" : "currentDefault",
+            "moduleName" : "TestModule",
             "name" : "defaultValue",
             "staticContext" : {
               "enumName" : {
@@ -220,7 +225,7 @@
         "name" : "RenamedNamespaceMembers",
         "staticMethods" : [
           {
-            "abiName" : "bjs_RenamedNamespaceMembers_static_plus",
+            "abiName" : "bjs_10TestModule_RenamedNamespaceMembers_static_plus",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -277,6 +282,7 @@
             "isReadonly" : false,
             "isStatic" : true,
             "jsName" : "theAnswer",
+            "moduleName" : "TestModule",
             "name" : "answer",
             "namespace" : [
               "RenamedNamespaceMembers"
@@ -303,7 +309,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_makeGreeting",
+        "abiName" : "bjs_10TestModule_makeGreeting",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -329,7 +335,7 @@
         }
       },
       {
-        "abiName" : "bjs_greetName",
+        "abiName" : "bjs_10TestModule_greetName",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -355,7 +361,7 @@
         }
       },
       {
-        "abiName" : "bjs_greetCount",
+        "abiName" : "bjs_10TestModule_greetCount",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -384,7 +390,7 @@
         }
       },
       {
-        "abiName" : "bjs_Utils_Text_namespacedRenamed",
+        "abiName" : "bjs_10TestModule_Utils_Text_namespacedRenamed",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -416,7 +422,7 @@
       {
         "methods" : [
           {
-            "abiName" : "bjs_RenamedVector_magnitude",
+            "abiName" : "bjs_10TestModule_RenamedVector_magnitude",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -434,7 +440,7 @@
             }
           },
           {
-            "abiName" : "bjs_RenamedVector_static_fromPolar",
+            "abiName" : "bjs_10TestModule_RenamedVector_static_fromPolar",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -479,6 +485,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "dx",
             "type" : {
               "double" : {
@@ -489,6 +496,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "dy",
             "type" : {
               "double" : {
@@ -500,6 +508,7 @@
             "isReadonly" : true,
             "isStatic" : true,
             "jsName" : "originVector",
+            "moduleName" : "TestModule",
             "name" : "origin",
             "staticContext" : {
               "structName" : {

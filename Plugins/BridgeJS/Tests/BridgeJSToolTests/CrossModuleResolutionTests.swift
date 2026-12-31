@@ -186,6 +186,7 @@ import Testing
             ]
         )
         #expect(app.usedExternalModules == ["Core"])
+        #expect(app.exported?.functions.first?.returnType == .swiftStruct("Core::Vector3D"))
     }
 
     @Test

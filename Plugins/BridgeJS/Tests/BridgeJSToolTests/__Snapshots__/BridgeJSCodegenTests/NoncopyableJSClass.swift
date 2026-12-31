@@ -125,9 +125,9 @@ public func _invoke_swift_closure_TestModule_10TestModulesSS_y(_ boxPtr: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_exportNode")
-@_cdecl("bjs_exportNode")
-public func _bjs_exportNode(_ node: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_exportNode")
+@_cdecl("bjs_10TestModule_exportNode")
+public func _bjs_10TestModule_exportNode(_ node: Int32) -> Int32 {
     #if arch(wasm32)
     let node = UniqueNode.bridgeJSLiftParameter(node)
     let ret = exportNode(_: node)
@@ -137,9 +137,9 @@ public func _bjs_exportNode(_ node: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_exportOptionalNode")
-@_cdecl("bjs_exportOptionalNode")
-public func _bjs_exportOptionalNode(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_exportOptionalNode")
+@_cdecl("bjs_10TestModule_exportOptionalNode")
+public func _bjs_10TestModule_exportOptionalNode(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Void {
     #if arch(wasm32)
     let node = Optional<UniqueNode>.bridgeJSLiftParameter(nodeIsSome, nodeValue)
     let ret = exportOptionalNode(_: node)
@@ -149,9 +149,9 @@ public func _bjs_exportOptionalNode(_ nodeIsSome: Int32, _ nodeValue: Int32) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_exportBorrowedNode")
-@_cdecl("bjs_exportBorrowedNode")
-public func _bjs_exportBorrowedNode(_ node: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_exportBorrowedNode")
+@_cdecl("bjs_10TestModule_exportBorrowedNode")
+public func _bjs_10TestModule_exportBorrowedNode(_ node: Int32) -> Void {
     #if arch(wasm32)
     let node = UniqueNode.bridgeJSLiftParameter(node)
     exportBorrowedNode(_: node)

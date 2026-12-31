@@ -64,9 +64,9 @@ extension KeywordPayload: _BridgedSwiftAssociatedValueEnum {
     }
 }
 
-@_expose(wasm, "bjs_roundTripKeywordMode")
-@_cdecl("bjs_roundTripKeywordMode")
-public func _bjs_roundTripKeywordMode(_ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundTripKeywordMode")
+@_cdecl("bjs_10TestModule_roundTripKeywordMode")
+public func _bjs_10TestModule_roundTripKeywordMode(_ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = KeywordMode.bridgeJSLiftParameter(value)
     let ret = roundTripKeywordMode(_: value)
@@ -76,9 +76,9 @@ public func _bjs_roundTripKeywordMode(_ value: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripKeywordTheme")
-@_cdecl("bjs_roundTripKeywordTheme")
-public func _bjs_roundTripKeywordTheme(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripKeywordTheme")
+@_cdecl("bjs_10TestModule_roundTripKeywordTheme")
+public func _bjs_10TestModule_roundTripKeywordTheme(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = KeywordTheme.bridgeJSLiftParameter(valueBytes, valueLength)
     let ret = roundTripKeywordTheme(_: value)
@@ -88,9 +88,9 @@ public func _bjs_roundTripKeywordTheme(_ valueBytes: Int32, _ valueLength: Int32
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripKeywordPayload")
-@_cdecl("bjs_roundTripKeywordPayload")
-public func _bjs_roundTripKeywordPayload(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripKeywordPayload")
+@_cdecl("bjs_10TestModule_roundTripKeywordPayload")
+public func _bjs_10TestModule_roundTripKeywordPayload(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = KeywordPayload.bridgeJSLiftParameter(value)
     let ret = roundTripKeywordPayload(_: value)

@@ -540,21 +540,21 @@ export async function createInstantiator(options, swift) {
                 promise[__bjs_promiseSettlers] = { resolve, reject };
                 return swift.memory.retain(promise);
             }
-            bjs["promise_resolve_TestModule_11JSUniqueRefV"] = function(promise, value) {
+            bjs["promise_resolve_10TestModule_11JSUniqueRefV"] = function(promise, value) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(swift.memory.getObject(value));
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_Sq11ClosureNodeV"] = function(promise, valueIsSome, valueObjectId) {
+            bjs["promise_resolve_10TestModule_Sq11ClosureNodeV"] = function(promise, valueIsSome, valueObjectId) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(valueIsSome ? swift.memory.getObject(valueObjectId) : null);
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["promise_resolve_TestModule_y"] = function(promise) {
+            bjs["promise_resolve_10TestModule_y"] = function(promise) {
                 try {
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve();
                 } catch (error) {
@@ -1120,13 +1120,13 @@ export async function createInstantiator(options, swift) {
         createExports: (instance) => {
             const js = swift.memory.heap;
             const exports = {
-                exportAsync: function bjs_exportAsync(ref, borrowed) {
-                    const ret = instance.exports.bjs_exportAsync(swift.memory.retain(ref), swift.memory.retain(borrowed));
+                exportAsync: function bjs_10TestModule_exportAsync(ref, borrowed) {
+                    const ret = instance.exports.bjs_10TestModule_exportAsync(swift.memory.retain(ref), swift.memory.retain(borrowed));
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                exportOptionalAsync: function bjs_exportOptionalAsync(node) {
+                exportOptionalAsync: function bjs_10TestModule_exportOptionalAsync(node) {
                     const isSome = node != null;
                     let result;
                     if (isSome) {
@@ -1134,7 +1134,7 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    const ret = instance.exports.bjs_exportOptionalAsync(+isSome, result);
+                    const ret = instance.exports.bjs_10TestModule_exportOptionalAsync(+isSome, result);
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
@@ -1145,19 +1145,19 @@ export async function createInstantiator(options, swift) {
                     swift.memory.release(ret);
                     return ret1;
                 },
-                exportVoidAsync: function bjs_exportVoidAsync(ref) {
-                    const ret = instance.exports.bjs_exportVoidAsync(swift.memory.retain(ref));
+                exportVoidAsync: function bjs_10TestModule_exportVoidAsync(ref) {
+                    const ret = instance.exports.bjs_10TestModule_exportVoidAsync(swift.memory.retain(ref));
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 },
-                exportClosure: function bjs_exportClosure(body) {
+                exportClosure: function bjs_10TestModule_exportClosure(body) {
                     const callbackId = swift.memory.retain(body);
-                    instance.exports.bjs_exportClosure(callbackId);
+                    instance.exports.bjs_10TestModule_exportClosure(callbackId);
                 },
-                exportAsyncClosure: function bjs_exportAsyncClosure(body) {
+                exportAsyncClosure: function bjs_10TestModule_exportAsyncClosure(body) {
                     const callbackId = swift.memory.retain(body);
-                    instance.exports.bjs_exportAsyncClosure(callbackId);
+                    instance.exports.bjs_10TestModule_exportAsyncClosure(callbackId);
                 },
             };
             _exports = exports;

@@ -638,10 +638,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_GenericPoint"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_GenericPoint"] = function(objectId) {
                 structHelpers.M10TestModuleT12GenericPoint.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_GenericPoint"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_GenericPoint"] = function() {
                 const value = structHelpers.M10TestModuleT12GenericPoint.lift();
                 return swift.memory.retain(value);
             }
@@ -1217,23 +1217,23 @@ export async function createInstantiator(options, swift) {
             }
             class GenericImportBox extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_GenericImportBox_deinit, GenericImportBox.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_GenericImportBox_deinit, GenericImportBox.prototype, null);
                 }
 
                 constructor(value) {
-                    const ret = instance.exports.bjs_GenericImportBox_init(value);
+                    const ret = instance.exports.bjs_10TestModule_GenericImportBox_init(value);
                     return GenericImportBox.__construct(ret);
                 }
                 get() {
-                    const ret = instance.exports.bjs_GenericImportBox_get(this.pointer);
+                    const ret = instance.exports.bjs_10TestModule_GenericImportBox_get(this.pointer);
                     return ret;
                 }
                 get value() {
-                    const ret = instance.exports.bjs_GenericImportBox_value_get(this.pointer);
+                    const ret = instance.exports.bjs_10TestModule_GenericImportBox_value_get(this.pointer);
                     return ret;
                 }
                 set value(value) {
-                    instance.exports.bjs_GenericImportBox_value_set(this.pointer, value);
+                    instance.exports.bjs_10TestModule_GenericImportBox_value_set(this.pointer, value);
                 }
             }
             const __bjs_helpers_M10TestModuleT12GenericPoint = __bjs_createStructHelpers_M10TestModuleT12GenericPoint();

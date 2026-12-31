@@ -21,7 +21,7 @@ extension Archive.Record: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Archive_Record")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Archive_Record")
 fileprivate func _bjs_struct_lower_Archive_Record_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Archive_Record_extern(_ objectId: Int32) -> Void {
@@ -33,7 +33,7 @@ fileprivate func _bjs_struct_lower_Archive_Record_extern(_ objectId: Int32) -> V
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Archive_Record")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Archive_Record")
 fileprivate func _bjs_struct_lift_Archive_Record_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Archive_Record_extern() -> Int32 {
@@ -44,9 +44,9 @@ fileprivate func _bjs_struct_lift_Archive_Record_extern() -> Int32 {
     return _bjs_struct_lift_Archive_Record_extern()
 }
 
-@_expose(wasm, "bjs_Archive_Record_init")
-@_cdecl("bjs_Archive_Record_init")
-public func _bjs_Archive_Record_init(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Archive_Record_init")
+@_cdecl("bjs_10TestModule_Archive_Record_init")
+public func _bjs_10TestModule_Archive_Record_init(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
     #if arch(wasm32)
     let label = String.bridgeJSLiftParameter(labelBytes, labelLength)
     let ret = Archive.Record(label: label)
@@ -56,9 +56,9 @@ public func _bjs_Archive_Record_init(_ labelBytes: Int32, _ labelLength: Int32) 
     #endif
 }
 
-@_expose(wasm, "bjs_Archive_Record_describeRecord")
-@_cdecl("bjs_Archive_Record_describeRecord")
-public func _bjs_Archive_Record_describeRecord() -> Void {
+@_expose(wasm, "bjs_10TestModule_Archive_Record_describeRecord")
+@_cdecl("bjs_10TestModule_Archive_Record_describeRecord")
+public func _bjs_10TestModule_Archive_Record_describeRecord() -> Void {
     #if arch(wasm32)
     let _self = Archive.Record.bridgeJSLiftParameter()
     let ret = _self.describeRecord()
@@ -68,9 +68,9 @@ public func _bjs_Archive_Record_describeRecord() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Archive_init")
-@_cdecl("bjs_Archive_init")
-public func _bjs_Archive_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Archive_init")
+@_cdecl("bjs_10TestModule_Archive_init")
+public func _bjs_10TestModule_Archive_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Archive()
     return ret.bridgeJSLowerReturn()
@@ -79,9 +79,9 @@ public func _bjs_Archive_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Archive_deinit")
-@_cdecl("bjs_Archive_deinit")
-public func _bjs_Archive_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Archive_deinit")
+@_cdecl("bjs_10TestModule_Archive_deinit")
+public func _bjs_10TestModule_Archive_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Archive>.fromOpaque(pointer).release()
     #else

@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_roundtripColor")
-@_cdecl("bjs_roundtripColor")
-public func _bjs_roundtripColor(_ color: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_roundtripColor")
+@_cdecl("bjs_10TestModule_roundtripColor")
+public func _bjs_10TestModule_roundtripColor(_ color: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let color = Color.bridgeJSLiftParameter(color)
     let ret = roundtripColor(_: color)
@@ -10,9 +10,9 @@ public func _bjs_roundtripColor(_ color: UnsafeMutableRawPointer) -> UnsafeMutab
     #endif
 }
 
-@_expose(wasm, "bjs_ColorBox_init")
-@_cdecl("bjs_ColorBox_init")
-public func _bjs_ColorBox_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_ColorBox_init")
+@_cdecl("bjs_10TestModule_ColorBox_init")
+public func _bjs_10TestModule_ColorBox_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = ColorBox(name: name)
@@ -22,9 +22,9 @@ public func _bjs_ColorBox_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsaf
     #endif
 }
 
-@_expose(wasm, "bjs_ColorBox_deinit")
-@_cdecl("bjs_ColorBox_deinit")
-public func _bjs_ColorBox_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_ColorBox_deinit")
+@_cdecl("bjs_10TestModule_ColorBox_deinit")
+public func _bjs_10TestModule_ColorBox_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<ColorBox>.fromOpaque(pointer).release()
     #else

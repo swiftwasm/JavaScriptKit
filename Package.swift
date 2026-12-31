@@ -206,9 +206,20 @@ let package = Package(
             ],
             exclude: ["TS2Swift/JavaScript", "README.md"]
         ),
+        .target(
+            name: "BridgeJSRuntimeTestSupport",
+            dependencies: ["JavaScriptKit"],
+            path: "Tests/BridgeJSRuntimeTestSupport",
+            exclude: ["Generated/JavaScript"],
+            swiftSettings: [
+                .enableExperimentalFeature("Extern")
+            ]
+        ),
         .testTarget(
             name: "BridgeJSRuntimeTests",
-            dependencies: ["JavaScriptKit", "JavaScriptEventLoop", "JavaScriptEventLoopTestSupport"],
+            dependencies: [
+                "BridgeJSRuntimeTestSupport", "JavaScriptKit", "JavaScriptEventLoop", "JavaScriptEventLoopTestSupport",
+            ],
             exclude: [
                 "bridge-js.config.json",
                 "bridge-js.d.ts",

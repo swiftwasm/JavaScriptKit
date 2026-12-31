@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_CachedModel_init",
+          "abiName" : "bjs_10TestModule_CachedModel_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -33,6 +33,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -45,7 +46,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_UncachedModel_init",
+          "abiName" : "bjs_10TestModule_UncachedModel_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -74,6 +75,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "value",
             "type" : {
               "integer" : {
@@ -89,7 +91,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_ExplicitlyUncachedModel_init",
+          "abiName" : "bjs_10TestModule_ExplicitlyUncachedModel_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -119,6 +121,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "count",
             "type" : {
               "integer" : {

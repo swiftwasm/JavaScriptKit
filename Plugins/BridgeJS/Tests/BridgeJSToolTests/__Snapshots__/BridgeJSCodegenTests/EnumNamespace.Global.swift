@@ -82,9 +82,9 @@ extension Internal.SupportedMethod: _BridgedSwiftCaseEnum {
     }
 }
 
-@_expose(wasm, "bjs_Services_Graph_GraphOperations_static_createGraph")
-@_cdecl("bjs_Services_Graph_GraphOperations_static_createGraph")
-public func _bjs_Services_Graph_GraphOperations_static_createGraph(_ rootId: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Services_Graph_GraphOperations_static_createGraph")
+@_cdecl("bjs_10TestModule_Services_Graph_GraphOperations_static_createGraph")
+public func _bjs_10TestModule_Services_Graph_GraphOperations_static_createGraph(_ rootId: Int32) -> Int32 {
     #if arch(wasm32)
     let rootId = Int.bridgeJSLiftParameter(rootId)
     let ret = GraphOperations.createGraph(rootId: rootId)
@@ -94,9 +94,9 @@ public func _bjs_Services_Graph_GraphOperations_static_createGraph(_ rootId: Int
     #endif
 }
 
-@_expose(wasm, "bjs_Services_Graph_GraphOperations_static_nodeCount")
-@_cdecl("bjs_Services_Graph_GraphOperations_static_nodeCount")
-public func _bjs_Services_Graph_GraphOperations_static_nodeCount(_ graphId: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Services_Graph_GraphOperations_static_nodeCount")
+@_cdecl("bjs_10TestModule_Services_Graph_GraphOperations_static_nodeCount")
+public func _bjs_10TestModule_Services_Graph_GraphOperations_static_nodeCount(_ graphId: Int32) -> Int32 {
     #if arch(wasm32)
     let graphId = Int.bridgeJSLiftParameter(graphId)
     let ret = GraphOperations.nodeCount(graphId: graphId)
@@ -106,9 +106,9 @@ public func _bjs_Services_Graph_GraphOperations_static_nodeCount(_ graphId: Int3
     #endif
 }
 
-@_expose(wasm, "bjs_Services_Graph_GraphOperations_static_validate")
-@_cdecl("bjs_Services_Graph_GraphOperations_static_validate")
-public func _bjs_Services_Graph_GraphOperations_static_validate(_ graphId: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Services_Graph_GraphOperations_static_validate")
+@_cdecl("bjs_10TestModule_Services_Graph_GraphOperations_static_validate")
+public func _bjs_10TestModule_Services_Graph_GraphOperations_static_validate(_ graphId: Int32) -> Int32 {
     #if arch(wasm32)
     let graphId = Int.bridgeJSLiftParameter(graphId)
     do {
@@ -132,9 +132,9 @@ public func _bjs_Services_Graph_GraphOperations_static_validate(_ graphId: Int32
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converter_init")
-@_cdecl("bjs_Utils_Converter_init")
-public func _bjs_Utils_Converter_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Utils_Converter_init")
+@_cdecl("bjs_10TestModule_Utils_Converter_init")
+public func _bjs_10TestModule_Utils_Converter_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Utils.Converter()
     return ret.bridgeJSLowerReturn()
@@ -143,9 +143,9 @@ public func _bjs_Utils_Converter_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converter_toString")
-@_cdecl("bjs_Utils_Converter_toString")
-public func _bjs_Utils_Converter_toString(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Utils_Converter_toString")
+@_cdecl("bjs_10TestModule_Utils_Converter_toString")
+public func _bjs_10TestModule_Utils_Converter_toString(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = Utils.Converter.bridgeJSLiftParameter(_self)
@@ -156,9 +156,9 @@ public func _bjs_Utils_Converter_toString(_ _self: UnsafeMutableRawPointer, _ va
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converter_precision_get")
-@_cdecl("bjs_Utils_Converter_precision_get")
-public func _bjs_Utils_Converter_precision_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Utils_Converter_precision_get")
+@_cdecl("bjs_10TestModule_Utils_Converter_precision_get")
+public func _bjs_10TestModule_Utils_Converter_precision_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = Utils.Converter.bridgeJSLiftParameter(_self)
     let ret = _self.precision
@@ -168,9 +168,9 @@ public func _bjs_Utils_Converter_precision_get(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converter_precision_set")
-@_cdecl("bjs_Utils_Converter_precision_set")
-public func _bjs_Utils_Converter_precision_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Utils_Converter_precision_set")
+@_cdecl("bjs_10TestModule_Utils_Converter_precision_set")
+public func _bjs_10TestModule_Utils_Converter_precision_set(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = Utils.Converter.bridgeJSLiftParameter(_self)
@@ -180,9 +180,9 @@ public func _bjs_Utils_Converter_precision_set(_ _self: UnsafeMutableRawPointer,
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_Converter_deinit")
-@_cdecl("bjs_Utils_Converter_deinit")
-public func _bjs_Utils_Converter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Utils_Converter_deinit")
+@_cdecl("bjs_10TestModule_Utils_Converter_deinit")
+public func _bjs_10TestModule_Utils_Converter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Utils.Converter>.fromOpaque(pointer).release()
     #else
@@ -211,9 +211,9 @@ fileprivate func _bjs_Utils_Converter_wrap_extern(_ pointer: UnsafeMutableRawPoi
     return _bjs_Utils_Converter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Networking_API_HTTPServer_init")
-@_cdecl("bjs_Networking_API_HTTPServer_init")
-public func _bjs_Networking_API_HTTPServer_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Networking_API_HTTPServer_init")
+@_cdecl("bjs_10TestModule_Networking_API_HTTPServer_init")
+public func _bjs_10TestModule_Networking_API_HTTPServer_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Networking.API.HTTPServer()
     return ret.bridgeJSLowerReturn()
@@ -222,9 +222,9 @@ public func _bjs_Networking_API_HTTPServer_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Networking_API_HTTPServer_call")
-@_cdecl("bjs_Networking_API_HTTPServer_call")
-public func _bjs_Networking_API_HTTPServer_call(_ _self: UnsafeMutableRawPointer, _ method: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Networking_API_HTTPServer_call")
+@_cdecl("bjs_10TestModule_Networking_API_HTTPServer_call")
+public func _bjs_10TestModule_Networking_API_HTTPServer_call(_ _self: UnsafeMutableRawPointer, _ method: Int32) -> Void {
     #if arch(wasm32)
     let method = Networking.API.Method.bridgeJSLiftParameter(method)
     let _self = Networking.API.HTTPServer.bridgeJSLiftParameter(_self)
@@ -234,9 +234,9 @@ public func _bjs_Networking_API_HTTPServer_call(_ _self: UnsafeMutableRawPointer
     #endif
 }
 
-@_expose(wasm, "bjs_Networking_API_HTTPServer_deinit")
-@_cdecl("bjs_Networking_API_HTTPServer_deinit")
-public func _bjs_Networking_API_HTTPServer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Networking_API_HTTPServer_deinit")
+@_cdecl("bjs_10TestModule_Networking_API_HTTPServer_deinit")
+public func _bjs_10TestModule_Networking_API_HTTPServer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Networking.API.HTTPServer>.fromOpaque(pointer).release()
     #else
@@ -265,9 +265,9 @@ fileprivate func _bjs_Networking_API_HTTPServer_wrap_extern(_ pointer: UnsafeMut
     return _bjs_Networking_API_HTTPServer_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Networking_APIV2_Internal_TestServer_init")
-@_cdecl("bjs_Networking_APIV2_Internal_TestServer_init")
-public func _bjs_Networking_APIV2_Internal_TestServer_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Networking_APIV2_Internal_TestServer_init")
+@_cdecl("bjs_10TestModule_Networking_APIV2_Internal_TestServer_init")
+public func _bjs_10TestModule_Networking_APIV2_Internal_TestServer_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Internal.TestServer()
     return ret.bridgeJSLowerReturn()
@@ -276,9 +276,9 @@ public func _bjs_Networking_APIV2_Internal_TestServer_init() -> UnsafeMutableRaw
     #endif
 }
 
-@_expose(wasm, "bjs_Networking_APIV2_Internal_TestServer_call")
-@_cdecl("bjs_Networking_APIV2_Internal_TestServer_call")
-public func _bjs_Networking_APIV2_Internal_TestServer_call(_ _self: UnsafeMutableRawPointer, _ method: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Networking_APIV2_Internal_TestServer_call")
+@_cdecl("bjs_10TestModule_Networking_APIV2_Internal_TestServer_call")
+public func _bjs_10TestModule_Networking_APIV2_Internal_TestServer_call(_ _self: UnsafeMutableRawPointer, _ method: Int32) -> Void {
     #if arch(wasm32)
     let method = Internal.SupportedMethod.bridgeJSLiftParameter(method)
     let _self = Internal.TestServer.bridgeJSLiftParameter(_self)
@@ -288,9 +288,9 @@ public func _bjs_Networking_APIV2_Internal_TestServer_call(_ _self: UnsafeMutabl
     #endif
 }
 
-@_expose(wasm, "bjs_Networking_APIV2_Internal_TestServer_deinit")
-@_cdecl("bjs_Networking_APIV2_Internal_TestServer_deinit")
-public func _bjs_Networking_APIV2_Internal_TestServer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Networking_APIV2_Internal_TestServer_deinit")
+@_cdecl("bjs_10TestModule_Networking_APIV2_Internal_TestServer_deinit")
+public func _bjs_10TestModule_Networking_APIV2_Internal_TestServer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Internal.TestServer>.fromOpaque(pointer).release()
     #else
@@ -319,9 +319,9 @@ fileprivate func _bjs_Networking_APIV2_Internal_TestServer_wrap_extern(_ pointer
     return _bjs_Networking_APIV2_Internal_TestServer_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_Formatting_Converter_init")
-@_cdecl("bjs_Formatting_Converter_init")
-public func _bjs_Formatting_Converter_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Formatting_Converter_init")
+@_cdecl("bjs_10TestModule_Formatting_Converter_init")
+public func _bjs_10TestModule_Formatting_Converter_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Formatting.Converter()
     return ret.bridgeJSLowerReturn()
@@ -330,9 +330,9 @@ public func _bjs_Formatting_Converter_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Formatting_Converter_format")
-@_cdecl("bjs_Formatting_Converter_format")
-public func _bjs_Formatting_Converter_format(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Formatting_Converter_format")
+@_cdecl("bjs_10TestModule_Formatting_Converter_format")
+public func _bjs_10TestModule_Formatting_Converter_format(_ _self: UnsafeMutableRawPointer, _ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let _self = Formatting.Converter.bridgeJSLiftParameter(_self)
@@ -343,9 +343,9 @@ public func _bjs_Formatting_Converter_format(_ _self: UnsafeMutableRawPointer, _
     #endif
 }
 
-@_expose(wasm, "bjs_Formatting_Converter_deinit")
-@_cdecl("bjs_Formatting_Converter_deinit")
-public func _bjs_Formatting_Converter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Formatting_Converter_deinit")
+@_cdecl("bjs_10TestModule_Formatting_Converter_deinit")
+public func _bjs_10TestModule_Formatting_Converter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Formatting.Converter>.fromOpaque(pointer).release()
     #else

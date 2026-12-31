@@ -596,21 +596,21 @@ export async function createInstantiator(options, swift) {
             enumHelpers.M10TestModuleT14KeywordPayload = __bjs_helpers_M10TestModuleT14KeywordPayload;
 
             const exports = {
-                roundTripKeywordMode: function bjs_roundTripKeywordMode(value = KeywordModeValues.Default) {
-                    const ret = instance.exports.bjs_roundTripKeywordMode(value);
+                roundTripKeywordMode: function bjs_10TestModule_roundTripKeywordMode(value = KeywordModeValues.Default) {
+                    const ret = instance.exports.bjs_10TestModule_roundTripKeywordMode(value);
                     return ret;
                 },
-                roundTripKeywordTheme: function bjs_roundTripKeywordTheme(value = KeywordThemeValues.Default) {
+                roundTripKeywordTheme: function bjs_10TestModule_roundTripKeywordTheme(value = KeywordThemeValues.Default) {
                     const valueBytes = textEncoder.encode(value);
                     const valueId = swift.memory.retain(valueBytes);
-                    instance.exports.bjs_roundTripKeywordTheme(valueId, valueBytes.length);
+                    instance.exports.bjs_10TestModule_roundTripKeywordTheme(valueId, valueBytes.length);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 },
-                roundTripKeywordPayload: function bjs_roundTripKeywordPayload(value) {
+                roundTripKeywordPayload: function bjs_10TestModule_roundTripKeywordPayload(value) {
                     const valueCaseId = enumHelpers.M10TestModuleT14KeywordPayload.lower(value);
-                    instance.exports.bjs_roundTripKeywordPayload(valueCaseId);
+                    instance.exports.bjs_10TestModule_roundTripKeywordPayload(valueCaseId);
                     const ret = enumHelpers.M10TestModuleT14KeywordPayload.lift(i32Stack.pop());
                     return ret;
                 },

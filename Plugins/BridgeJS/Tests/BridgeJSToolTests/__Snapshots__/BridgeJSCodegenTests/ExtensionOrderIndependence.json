@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Depot_init",
+          "abiName" : "bjs_10TestModule_Depot_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -39,7 +39,7 @@
     "structs" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Depot_Crate_init",
+          "abiName" : "bjs_10TestModule_Depot_Crate_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -59,7 +59,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_Depot_Crate_describeCrate",
+            "abiName" : "bjs_10TestModule_Depot_Crate_describeCrate",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -84,6 +84,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "label",
             "namespace" : [
               "Depot"

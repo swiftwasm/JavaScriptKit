@@ -63,9 +63,9 @@ public func _invoke_swift_closure_TestModule_10TestModule8Workshop5BenchC_8Works
     #endif
 }
 
-@_expose(wasm, "bjs_makeBench")
-@_cdecl("bjs_makeBench")
-public func _bjs_makeBench() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_makeBench")
+@_cdecl("bjs_10TestModule_makeBench")
+public func _bjs_10TestModule_makeBench() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = makeBench()
     return ret.bridgeJSLowerReturn()
@@ -74,9 +74,9 @@ public func _bjs_makeBench() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_refitBench")
-@_cdecl("bjs_refitBench")
-public func _bjs_refitBench(_ bench: UnsafeMutableRawPointer, _ transform: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_refitBench")
+@_cdecl("bjs_10TestModule_refitBench")
+public func _bjs_10TestModule_refitBench(_ bench: UnsafeMutableRawPointer, _ transform: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let transform = _BJS_Closure_10TestModule8Workshop5BenchC_8Workshop5BenchC.bridgeJSLift(transform)
     let bench = Workshop.Bench.bridgeJSLiftParameter(bench)
@@ -87,9 +87,9 @@ public func _bjs_refitBench(_ bench: UnsafeMutableRawPointer, _ transform: Int32
     #endif
 }
 
-@_expose(wasm, "bjs_Workshop_Bench_init")
-@_cdecl("bjs_Workshop_Bench_init")
-public func _bjs_Workshop_Bench_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Workshop_Bench_init")
+@_cdecl("bjs_10TestModule_Workshop_Bench_init")
+public func _bjs_10TestModule_Workshop_Bench_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = Workshop.Bench()
     return ret.bridgeJSLowerReturn()
@@ -98,9 +98,9 @@ public func _bjs_Workshop_Bench_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_Workshop_Bench_deinit")
-@_cdecl("bjs_Workshop_Bench_deinit")
-public func _bjs_Workshop_Bench_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Workshop_Bench_deinit")
+@_cdecl("bjs_10TestModule_Workshop_Bench_deinit")
+public func _bjs_10TestModule_Workshop_Bench_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Workshop.Bench>.fromOpaque(pointer).release()
     #else

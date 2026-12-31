@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_UniqueRefOwner_init",
+          "abiName" : "bjs_10TestModule_UniqueRefOwner_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -26,7 +26,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_UniqueRefOwner_replace",
+            "abiName" : "bjs_10TestModule_UniqueRefOwner_replace",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -74,7 +74,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_exportBorrow",
+        "abiName" : "bjs_10TestModule_exportBorrow",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -99,7 +99,7 @@
         }
       },
       {
-        "abiName" : "bjs_exportRoundTrip",
+        "abiName" : "bjs_10TestModule_exportRoundTrip",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -124,7 +124,7 @@
         }
       },
       {
-        "abiName" : "bjs_exportOptionalRoundTrip",
+        "abiName" : "bjs_10TestModule_exportOptionalRoundTrip",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -159,7 +159,7 @@
         }
       },
       {
-        "abiName" : "bjs_exportThrows",
+        "abiName" : "bjs_10TestModule_exportThrows",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

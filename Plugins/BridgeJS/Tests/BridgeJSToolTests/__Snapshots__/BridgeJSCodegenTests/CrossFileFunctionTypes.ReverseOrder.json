@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_FunctionA_init",
+          "abiName" : "bjs_10TestModule_FunctionA_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -18,7 +18,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_FunctionA_processB",
+            "abiName" : "bjs_10TestModule_FunctionA_processB",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -43,7 +43,7 @@
             }
           },
           {
-            "abiName" : "bjs_FunctionA_createB",
+            "abiName" : "bjs_10TestModule_FunctionA_createB",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -76,7 +76,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_FunctionB_init",
+          "abiName" : "bjs_10TestModule_FunctionB_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -102,6 +102,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "value",
             "type" : {
               "string" : {
@@ -119,7 +120,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_standaloneFunction",
+        "abiName" : "bjs_10TestModule_standaloneFunction",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

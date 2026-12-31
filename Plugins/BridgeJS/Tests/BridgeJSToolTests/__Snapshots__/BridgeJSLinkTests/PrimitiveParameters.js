@@ -528,8 +528,8 @@ export async function createInstantiator(options, swift) {
         createExports: (instance) => {
             const js = swift.memory.heap;
             const exports = {
-                check: function bjs_check(a, b, c, d, e) {
-                    instance.exports.bjs_check(a, b, c, d, e);
+                check: function bjs_10TestModule_check(a, b, c, d, e) {
+                    instance.exports.bjs_10TestModule_check(a, b, c, d, e);
                 },
             };
             _exports = exports;

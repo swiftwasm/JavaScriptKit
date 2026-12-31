@@ -792,7 +792,8 @@ struct PackagingPlanner {
                     make: &make,
                     outputDirTask: outputDirTask,
                     intermediatesDirTask: intermediatesDirTask,
-                    wasmImportsTask: wasmImportsTask
+                    wasmImportsTask: wasmImportsTask,
+                    linksOneBinary: false
                 )
             )
         }
@@ -809,7 +810,8 @@ struct PackagingPlanner {
         make: inout MiniMake,
         outputDirTask: MiniMake.TaskKey,
         intermediatesDirTask: MiniMake.TaskKey,
-        wasmImportsTask: MiniMake.TaskKey
+        wasmImportsTask: MiniMake.TaskKey,
+        linksOneBinary: Bool = true
     ) throws -> [MiniMake.TaskKey] {
         let bridge = try loadBridgeJS()
         let skeletonFiles = skeletons.map { BuildPath(absolute: $0.source.path) }
@@ -824,7 +826,11 @@ struct PackagingPlanner {
         ) { _, scope in
             let features = try Self.loadWasmFeatures(at: scope.resolve(path: wasmImportsPath))
             // The linker drops unreferenced imports, so glue for the remaining ones is enough
-            let output = try bridge.link.link(sharedMemory: features.sharedMemory, usedImports: features.imports)
+            let output = try bridge.link.link(
+                sharedMemory: features.sharedMemory,
+                usedImports: features.imports,
+                allowsRepeatedNames: !linksOneBinary
+            )
             try system.writeFile(
                 atPath: scope.resolve(path: bridgeJs).path,
                 content: Data(output.outputJs.utf8)

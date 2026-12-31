@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_takeGreeter")
-@_cdecl("bjs_takeGreeter")
-public func _bjs_takeGreeter(_ greeter: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_takeGreeter")
+@_cdecl("bjs_10TestModule_takeGreeter")
+public func _bjs_10TestModule_takeGreeter(_ greeter: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let greeter = Greeter.bridgeJSLiftParameter(greeter)
     takeGreeter(greeter: greeter)
@@ -9,9 +9,9 @@ public func _bjs_takeGreeter(_ greeter: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_init")
-@_cdecl("bjs_Greeter_init")
-public func _bjs_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Greeter_init")
+@_cdecl("bjs_10TestModule_Greeter_init")
+public func _bjs_10TestModule_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Greeter(name: name)
@@ -21,9 +21,9 @@ public func _bjs_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsafe
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greet")
-@_cdecl("bjs_Greeter_greet")
-public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_greet")
+@_cdecl("bjs_10TestModule_Greeter_greet")
+public func _bjs_10TestModule_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greet()
@@ -33,9 +33,9 @@ public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_changeName")
-@_cdecl("bjs_Greeter_changeName")
-public func _bjs_Greeter_changeName(_ _self: UnsafeMutableRawPointer, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_changeName")
+@_cdecl("bjs_10TestModule_Greeter_changeName")
+public func _bjs_10TestModule_Greeter_changeName(_ _self: UnsafeMutableRawPointer, _ nameBytes: Int32, _ nameLength: Int32) -> Void {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let _self = Greeter.bridgeJSLiftParameter(_self)
@@ -45,9 +45,9 @@ public func _bjs_Greeter_changeName(_ _self: UnsafeMutableRawPointer, _ nameByte
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greetEnthusiastically")
-@_cdecl("bjs_Greeter_greetEnthusiastically")
-public func _bjs_Greeter_greetEnthusiastically(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_greetEnthusiastically")
+@_cdecl("bjs_10TestModule_Greeter_greetEnthusiastically")
+public func _bjs_10TestModule_Greeter_greetEnthusiastically(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greetEnthusiastically()
@@ -57,9 +57,9 @@ public func _bjs_Greeter_greetEnthusiastically(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_static_greetAnonymously")
-@_cdecl("bjs_Greeter_static_greetAnonymously")
-public func _bjs_Greeter_static_greetAnonymously() -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_static_greetAnonymously")
+@_cdecl("bjs_10TestModule_Greeter_static_greetAnonymously")
+public func _bjs_10TestModule_Greeter_static_greetAnonymously() -> Void {
     #if arch(wasm32)
     let ret = Greeter.greetAnonymously()
     return ret.bridgeJSLowerReturn()
@@ -68,9 +68,9 @@ public func _bjs_Greeter_static_greetAnonymously() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_name_get")
-@_cdecl("bjs_Greeter_name_get")
-public func _bjs_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_name_get")
+@_cdecl("bjs_10TestModule_Greeter_name_get")
+public func _bjs_10TestModule_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -80,9 +80,9 @@ public func _bjs_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_name_set")
-@_cdecl("bjs_Greeter_name_set")
-public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_name_set")
+@_cdecl("bjs_10TestModule_Greeter_name_set")
+public func _bjs_10TestModule_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = Greeter.bridgeJSLiftParameter(_self)
@@ -92,9 +92,9 @@ public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greetingCount_get")
-@_cdecl("bjs_Greeter_greetingCount_get")
-public func _bjs_Greeter_greetingCount_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Greeter_greetingCount_get")
+@_cdecl("bjs_10TestModule_Greeter_greetingCount_get")
+public func _bjs_10TestModule_Greeter_greetingCount_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greetingCount
@@ -104,9 +104,9 @@ public func _bjs_Greeter_greetingCount_get(_ _self: UnsafeMutableRawPointer) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_static_defaultName_get")
-@_cdecl("bjs_Greeter_static_defaultName_get")
-public func _bjs_Greeter_static_defaultName_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_static_defaultName_get")
+@_cdecl("bjs_10TestModule_Greeter_static_defaultName_get")
+public func _bjs_10TestModule_Greeter_static_defaultName_get() -> Void {
     #if arch(wasm32)
     let ret = Greeter.defaultName
     return ret.bridgeJSLowerReturn()
@@ -115,9 +115,9 @@ public func _bjs_Greeter_static_defaultName_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_nameCount_get")
-@_cdecl("bjs_Greeter_nameCount_get")
-public func _bjs_Greeter_nameCount_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Greeter_nameCount_get")
+@_cdecl("bjs_10TestModule_Greeter_nameCount_get")
+public func _bjs_10TestModule_Greeter_nameCount_get(_ _self: UnsafeMutableRawPointer) -> Int32 {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.nameCount
@@ -127,9 +127,9 @@ public func _bjs_Greeter_nameCount_get(_ _self: UnsafeMutableRawPointer) -> Int3
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_static_defaultGreeting_get")
-@_cdecl("bjs_Greeter_static_defaultGreeting_get")
-public func _bjs_Greeter_static_defaultGreeting_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_static_defaultGreeting_get")
+@_cdecl("bjs_10TestModule_Greeter_static_defaultGreeting_get")
+public func _bjs_10TestModule_Greeter_static_defaultGreeting_get() -> Void {
     #if arch(wasm32)
     let ret = Greeter.defaultGreeting
     return ret.bridgeJSLowerReturn()
@@ -138,9 +138,9 @@ public func _bjs_Greeter_static_defaultGreeting_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_deinit")
-@_cdecl("bjs_Greeter_deinit")
-public func _bjs_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_deinit")
+@_cdecl("bjs_10TestModule_Greeter_deinit")
+public func _bjs_10TestModule_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Greeter>.fromOpaque(pointer).release()
     #else
@@ -169,9 +169,9 @@ fileprivate func _bjs_Greeter_wrap_extern(_ pointer: UnsafeMutableRawPointer) ->
     return _bjs_Greeter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_PublicGreeter_deinit")
-@_cdecl("bjs_PublicGreeter_deinit")
-public func _bjs_PublicGreeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_PublicGreeter_deinit")
+@_cdecl("bjs_10TestModule_PublicGreeter_deinit")
+public func _bjs_10TestModule_PublicGreeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PublicGreeter>.fromOpaque(pointer).release()
     #else
@@ -200,9 +200,9 @@ fileprivate func _bjs_PublicGreeter_wrap_extern(_ pointer: UnsafeMutableRawPoint
     return _bjs_PublicGreeter_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_PackageGreeter_deinit")
-@_cdecl("bjs_PackageGreeter_deinit")
-public func _bjs_PackageGreeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_PackageGreeter_deinit")
+@_cdecl("bjs_10TestModule_PackageGreeter_deinit")
+public func _bjs_10TestModule_PackageGreeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PackageGreeter>.fromOpaque(pointer).release()
     #else

@@ -621,31 +621,31 @@ export async function createInstantiator(options, swift) {
             }
             class MathUtils extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_MathUtils_deinit, MathUtils.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_MathUtils_deinit, MathUtils.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_MathUtils_init();
+                    const ret = instance.exports.bjs_10TestModule_MathUtils_init();
                     return MathUtils.__construct(ret);
                 }
                 static subtract(a, b) {
-                    const ret = instance.exports.bjs_MathUtils_static_subtract(a, b);
+                    const ret = instance.exports.bjs_10TestModule_MathUtils_static_subtract(a, b);
                     return ret;
                 }
                 static add(a, b) {
-                    const ret = instance.exports.bjs_MathUtils_static_add(a, b);
+                    const ret = instance.exports.bjs_10TestModule_MathUtils_static_add(a, b);
                     return ret;
                 }
                 multiply(x, y) {
-                    const ret = instance.exports.bjs_MathUtils_multiply(this.pointer, x, y);
+                    const ret = instance.exports.bjs_10TestModule_MathUtils_multiply(this.pointer, x, y);
                     return ret;
                 }
                 static divide(a, b) {
-                    const ret = instance.exports.bjs_MathUtils_static_divide(a, b);
+                    const ret = instance.exports.bjs_10TestModule_MathUtils_static_divide(a, b);
                     return ret;
                 }
                 static get pi() {
-                    const ret = instance.exports.bjs_MathUtils_static_pi_get();
+                    const ret = instance.exports.bjs_10TestModule_MathUtils_static_pi_get();
                     return ret;
                 }
             }
@@ -662,15 +662,15 @@ export async function createInstantiator(options, swift) {
                 Calculator: {
                     ...CalculatorValues,
                     square: function(value) {
-                        const ret = instance.exports.bjs_Calculator_static_square(value);
+                        const ret = instance.exports.bjs_10TestModule_Calculator_static_square(value);
                         return ret;
                     },
                     cube: function(value) {
-                        const ret = instance.exports.bjs_Calculator_static_cube(value);
+                        const ret = instance.exports.bjs_10TestModule_Calculator_static_cube(value);
                         return ret;
                     },
                     get version() {
-                        instance.exports.bjs_Calculator_static_version_get();
+                        instance.exports.bjs_10TestModule_Calculator_static_version_get();
                         const ret = tmpRetString;
                         tmpRetString = undefined;
                         return ret;
@@ -680,7 +680,7 @@ export async function createInstantiator(options, swift) {
                     ...APIResultValues,
                     roundtrip: function(value) {
                         const valueCaseId = enumHelpers.M10TestModuleT9APIResult.lower(value);
-                        instance.exports.bjs_APIResult_static_roundtrip(valueCaseId);
+                        instance.exports.bjs_10TestModule_APIResult_static_roundtrip(valueCaseId);
                         const ret = enumHelpers.M10TestModuleT9APIResult.lift(i32Stack.pop());
                         return ret;
                     }
@@ -688,10 +688,10 @@ export async function createInstantiator(options, swift) {
                 MathUtils,
                 Utils: {
                     String: {
-                        uppercase: function bjs_Utils_String_static_uppercase(text) {
+                        uppercase: function bjs_10TestModule_Utils_String_static_uppercase(text) {
                             const textBytes = textEncoder.encode(text);
                             const textId = swift.memory.retain(textBytes);
-                            instance.exports.bjs_Utils_String_static_uppercase(textId, textBytes.length);
+                            instance.exports.bjs_10TestModule_Utils_String_static_uppercase(textId, textBytes.length);
                             const ret = tmpRetString;
                             tmpRetString = undefined;
                             return ret;

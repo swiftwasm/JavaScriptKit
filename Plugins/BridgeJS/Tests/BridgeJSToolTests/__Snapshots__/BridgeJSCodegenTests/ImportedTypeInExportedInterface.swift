@@ -23,7 +23,7 @@ extension FooContainer: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_FooContainer")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_FooContainer")
 fileprivate func _bjs_struct_lower_FooContainer_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_FooContainer_extern(_ objectId: Int32) -> Void {
@@ -35,7 +35,7 @@ fileprivate func _bjs_struct_lower_FooContainer_extern(_ objectId: Int32) -> Voi
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_FooContainer")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_FooContainer")
 fileprivate func _bjs_struct_lift_FooContainer_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_FooContainer_extern() -> Int32 {
@@ -46,9 +46,9 @@ fileprivate func _bjs_struct_lift_FooContainer_extern() -> Int32 {
     return _bjs_struct_lift_FooContainer_extern()
 }
 
-@_expose(wasm, "bjs_makeFoo")
-@_cdecl("bjs_makeFoo")
-public func _bjs_makeFoo() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_makeFoo")
+@_cdecl("bjs_10TestModule_makeFoo")
+public func _bjs_10TestModule_makeFoo() -> Int32 {
     #if arch(wasm32)
     do {
         let ret = try makeFoo()
@@ -71,9 +71,9 @@ public func _bjs_makeFoo() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_processFooArray")
-@_cdecl("bjs_processFooArray")
-public func _bjs_processFooArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processFooArray")
+@_cdecl("bjs_10TestModule_processFooArray")
+public func _bjs_10TestModule_processFooArray() -> Void {
     #if arch(wasm32)
     let foos = [Foo].bridgeJSStackPop()
     let ret = processFooArray(_: foos)
@@ -83,9 +83,9 @@ public func _bjs_processFooArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processOptionalFooArray")
-@_cdecl("bjs_processOptionalFooArray")
-public func _bjs_processOptionalFooArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processOptionalFooArray")
+@_cdecl("bjs_10TestModule_processOptionalFooArray")
+public func _bjs_10TestModule_processOptionalFooArray() -> Void {
     #if arch(wasm32)
     let foos = [Optional<Foo>].bridgeJSStackPop()
     let ret = processOptionalFooArray(_: foos)
@@ -95,9 +95,9 @@ public func _bjs_processOptionalFooArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripFooContainer")
-@_cdecl("bjs_roundtripFooContainer")
-public func _bjs_roundtripFooContainer() -> Void {
+@_expose(wasm, "bjs_10TestModule_roundtripFooContainer")
+@_cdecl("bjs_10TestModule_roundtripFooContainer")
+public func _bjs_10TestModule_roundtripFooContainer() -> Void {
     #if arch(wasm32)
     let container = FooContainer.bridgeJSLiftParameter()
     let ret = roundtripFooContainer(_: container)

@@ -33,9 +33,9 @@ extension PropertyEnum: _BridgedSwiftCaseEnum {
     }
 }
 
-@_expose(wasm, "bjs_PropertyEnum_static_enumProperty_get")
-@_cdecl("bjs_PropertyEnum_static_enumProperty_get")
-public func _bjs_PropertyEnum_static_enumProperty_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyEnum_static_enumProperty_get")
+@_cdecl("bjs_10TestModule_PropertyEnum_static_enumProperty_get")
+public func _bjs_10TestModule_PropertyEnum_static_enumProperty_get() -> Void {
     #if arch(wasm32)
     let ret = PropertyEnum.enumProperty
     return ret.bridgeJSLowerReturn()
@@ -44,9 +44,9 @@ public func _bjs_PropertyEnum_static_enumProperty_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyEnum_static_enumProperty_set")
-@_cdecl("bjs_PropertyEnum_static_enumProperty_set")
-public func _bjs_PropertyEnum_static_enumProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyEnum_static_enumProperty_set")
+@_cdecl("bjs_10TestModule_PropertyEnum_static_enumProperty_set")
+public func _bjs_10TestModule_PropertyEnum_static_enumProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     PropertyEnum.enumProperty = value
@@ -55,9 +55,9 @@ public func _bjs_PropertyEnum_static_enumProperty_set(_ valueBytes: Int32, _ val
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyEnum_static_enumConstant_get")
-@_cdecl("bjs_PropertyEnum_static_enumConstant_get")
-public func _bjs_PropertyEnum_static_enumConstant_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_PropertyEnum_static_enumConstant_get")
+@_cdecl("bjs_10TestModule_PropertyEnum_static_enumConstant_get")
+public func _bjs_10TestModule_PropertyEnum_static_enumConstant_get() -> Int32 {
     #if arch(wasm32)
     let ret = PropertyEnum.enumConstant
     return ret.bridgeJSLowerReturn()
@@ -66,9 +66,9 @@ public func _bjs_PropertyEnum_static_enumConstant_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyEnum_static_computedEnum_get")
-@_cdecl("bjs_PropertyEnum_static_computedEnum_get")
-public func _bjs_PropertyEnum_static_computedEnum_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyEnum_static_computedEnum_get")
+@_cdecl("bjs_10TestModule_PropertyEnum_static_computedEnum_get")
+public func _bjs_10TestModule_PropertyEnum_static_computedEnum_get() -> Void {
     #if arch(wasm32)
     let ret = PropertyEnum.computedEnum
     return ret.bridgeJSLowerReturn()
@@ -77,9 +77,9 @@ public func _bjs_PropertyEnum_static_computedEnum_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyEnum_static_computedEnum_set")
-@_cdecl("bjs_PropertyEnum_static_computedEnum_set")
-public func _bjs_PropertyEnum_static_computedEnum_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyEnum_static_computedEnum_set")
+@_cdecl("bjs_10TestModule_PropertyEnum_static_computedEnum_set")
+public func _bjs_10TestModule_PropertyEnum_static_computedEnum_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     PropertyEnum.computedEnum = value
@@ -88,9 +88,9 @@ public func _bjs_PropertyEnum_static_computedEnum_set(_ valueBytes: Int32, _ val
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyNamespace_static_namespaceProperty_get")
-@_cdecl("bjs_PropertyNamespace_static_namespaceProperty_get")
-public func _bjs_PropertyNamespace_static_namespaceProperty_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyNamespace_static_namespaceProperty_get")
+@_cdecl("bjs_10TestModule_PropertyNamespace_static_namespaceProperty_get")
+public func _bjs_10TestModule_PropertyNamespace_static_namespaceProperty_get() -> Void {
     #if arch(wasm32)
     let ret = PropertyNamespace.namespaceProperty
     return ret.bridgeJSLowerReturn()
@@ -99,9 +99,9 @@ public func _bjs_PropertyNamespace_static_namespaceProperty_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyNamespace_static_namespaceProperty_set")
-@_cdecl("bjs_PropertyNamespace_static_namespaceProperty_set")
-public func _bjs_PropertyNamespace_static_namespaceProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyNamespace_static_namespaceProperty_set")
+@_cdecl("bjs_10TestModule_PropertyNamespace_static_namespaceProperty_set")
+public func _bjs_10TestModule_PropertyNamespace_static_namespaceProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     PropertyNamespace.namespaceProperty = value
@@ -110,9 +110,9 @@ public func _bjs_PropertyNamespace_static_namespaceProperty_set(_ valueBytes: In
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyNamespace_static_namespaceConstant_get")
-@_cdecl("bjs_PropertyNamespace_static_namespaceConstant_get")
-public func _bjs_PropertyNamespace_static_namespaceConstant_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyNamespace_static_namespaceConstant_get")
+@_cdecl("bjs_10TestModule_PropertyNamespace_static_namespaceConstant_get")
+public func _bjs_10TestModule_PropertyNamespace_static_namespaceConstant_get() -> Void {
     #if arch(wasm32)
     let ret = PropertyNamespace.namespaceConstant
     return ret.bridgeJSLowerReturn()
@@ -121,9 +121,9 @@ public func _bjs_PropertyNamespace_static_namespaceConstant_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyNamespace_Nested_static_nestedProperty_get")
-@_cdecl("bjs_PropertyNamespace_Nested_static_nestedProperty_get")
-public func _bjs_PropertyNamespace_Nested_static_nestedProperty_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_PropertyNamespace_Nested_static_nestedProperty_get")
+@_cdecl("bjs_10TestModule_PropertyNamespace_Nested_static_nestedProperty_get")
+public func _bjs_10TestModule_PropertyNamespace_Nested_static_nestedProperty_get() -> Int32 {
     #if arch(wasm32)
     let ret = PropertyNamespace.Nested.nestedProperty
     return ret.bridgeJSLowerReturn()
@@ -132,9 +132,9 @@ public func _bjs_PropertyNamespace_Nested_static_nestedProperty_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyNamespace_Nested_static_nestedProperty_set")
-@_cdecl("bjs_PropertyNamespace_Nested_static_nestedProperty_set")
-public func _bjs_PropertyNamespace_Nested_static_nestedProperty_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyNamespace_Nested_static_nestedProperty_set")
+@_cdecl("bjs_10TestModule_PropertyNamespace_Nested_static_nestedProperty_set")
+public func _bjs_10TestModule_PropertyNamespace_Nested_static_nestedProperty_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     PropertyNamespace.Nested.nestedProperty = value
@@ -143,9 +143,9 @@ public func _bjs_PropertyNamespace_Nested_static_nestedProperty_set(_ value: Int
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyNamespace_Nested_static_nestedConstant_get")
-@_cdecl("bjs_PropertyNamespace_Nested_static_nestedConstant_get")
-public func _bjs_PropertyNamespace_Nested_static_nestedConstant_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyNamespace_Nested_static_nestedConstant_get")
+@_cdecl("bjs_10TestModule_PropertyNamespace_Nested_static_nestedConstant_get")
+public func _bjs_10TestModule_PropertyNamespace_Nested_static_nestedConstant_get() -> Void {
     #if arch(wasm32)
     let ret = PropertyNamespace.Nested.nestedConstant
     return ret.bridgeJSLowerReturn()
@@ -154,9 +154,9 @@ public func _bjs_PropertyNamespace_Nested_static_nestedConstant_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyNamespace_Nested_static_nestedDouble_get")
-@_cdecl("bjs_PropertyNamespace_Nested_static_nestedDouble_get")
-public func _bjs_PropertyNamespace_Nested_static_nestedDouble_get() -> Float64 {
+@_expose(wasm, "bjs_10TestModule_PropertyNamespace_Nested_static_nestedDouble_get")
+@_cdecl("bjs_10TestModule_PropertyNamespace_Nested_static_nestedDouble_get")
+public func _bjs_10TestModule_PropertyNamespace_Nested_static_nestedDouble_get() -> Float64 {
     #if arch(wasm32)
     let ret = PropertyNamespace.Nested.nestedDouble
     return ret.bridgeJSLowerReturn()
@@ -165,9 +165,9 @@ public func _bjs_PropertyNamespace_Nested_static_nestedDouble_get() -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyNamespace_Nested_static_nestedDouble_set")
-@_cdecl("bjs_PropertyNamespace_Nested_static_nestedDouble_set")
-public func _bjs_PropertyNamespace_Nested_static_nestedDouble_set(_ value: Float64) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyNamespace_Nested_static_nestedDouble_set")
+@_cdecl("bjs_10TestModule_PropertyNamespace_Nested_static_nestedDouble_set")
+public func _bjs_10TestModule_PropertyNamespace_Nested_static_nestedDouble_set(_ value: Float64) -> Void {
     #if arch(wasm32)
     let value = Double.bridgeJSLiftParameter(value)
     PropertyNamespace.Nested.nestedDouble = value
@@ -176,9 +176,9 @@ public func _bjs_PropertyNamespace_Nested_static_nestedDouble_set(_ value: Float
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_init")
-@_cdecl("bjs_PropertyClass_init")
-public func _bjs_PropertyClass_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_init")
+@_cdecl("bjs_10TestModule_PropertyClass_init")
+public func _bjs_10TestModule_PropertyClass_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = PropertyClass()
     return ret.bridgeJSLowerReturn()
@@ -187,9 +187,9 @@ public func _bjs_PropertyClass_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_staticConstant_get")
-@_cdecl("bjs_PropertyClass_static_staticConstant_get")
-public func _bjs_PropertyClass_static_staticConstant_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_staticConstant_get")
+@_cdecl("bjs_10TestModule_PropertyClass_static_staticConstant_get")
+public func _bjs_10TestModule_PropertyClass_static_staticConstant_get() -> Void {
     #if arch(wasm32)
     let ret = PropertyClass.staticConstant
     return ret.bridgeJSLowerReturn()
@@ -198,9 +198,9 @@ public func _bjs_PropertyClass_static_staticConstant_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_staticVariable_get")
-@_cdecl("bjs_PropertyClass_static_staticVariable_get")
-public func _bjs_PropertyClass_static_staticVariable_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_staticVariable_get")
+@_cdecl("bjs_10TestModule_PropertyClass_static_staticVariable_get")
+public func _bjs_10TestModule_PropertyClass_static_staticVariable_get() -> Int32 {
     #if arch(wasm32)
     let ret = PropertyClass.staticVariable
     return ret.bridgeJSLowerReturn()
@@ -209,9 +209,9 @@ public func _bjs_PropertyClass_static_staticVariable_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_staticVariable_set")
-@_cdecl("bjs_PropertyClass_static_staticVariable_set")
-public func _bjs_PropertyClass_static_staticVariable_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_staticVariable_set")
+@_cdecl("bjs_10TestModule_PropertyClass_static_staticVariable_set")
+public func _bjs_10TestModule_PropertyClass_static_staticVariable_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     PropertyClass.staticVariable = value
@@ -220,9 +220,9 @@ public func _bjs_PropertyClass_static_staticVariable_set(_ value: Int32) -> Void
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_jsObjectProperty_get")
-@_cdecl("bjs_PropertyClass_static_jsObjectProperty_get")
-public func _bjs_PropertyClass_static_jsObjectProperty_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_jsObjectProperty_get")
+@_cdecl("bjs_10TestModule_PropertyClass_static_jsObjectProperty_get")
+public func _bjs_10TestModule_PropertyClass_static_jsObjectProperty_get() -> Int32 {
     #if arch(wasm32)
     let ret = PropertyClass.jsObjectProperty
     return ret.bridgeJSLowerReturn()
@@ -231,9 +231,9 @@ public func _bjs_PropertyClass_static_jsObjectProperty_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_jsObjectProperty_set")
-@_cdecl("bjs_PropertyClass_static_jsObjectProperty_set")
-public func _bjs_PropertyClass_static_jsObjectProperty_set(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_jsObjectProperty_set")
+@_cdecl("bjs_10TestModule_PropertyClass_static_jsObjectProperty_set")
+public func _bjs_10TestModule_PropertyClass_static_jsObjectProperty_set(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = JSObject.bridgeJSLiftParameter(value)
     PropertyClass.jsObjectProperty = value
@@ -242,9 +242,9 @@ public func _bjs_PropertyClass_static_jsObjectProperty_set(_ value: Int32) -> Vo
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_classVariable_get")
-@_cdecl("bjs_PropertyClass_static_classVariable_get")
-public func _bjs_PropertyClass_static_classVariable_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_classVariable_get")
+@_cdecl("bjs_10TestModule_PropertyClass_static_classVariable_get")
+public func _bjs_10TestModule_PropertyClass_static_classVariable_get() -> Void {
     #if arch(wasm32)
     let ret = PropertyClass.classVariable
     return ret.bridgeJSLowerReturn()
@@ -253,9 +253,9 @@ public func _bjs_PropertyClass_static_classVariable_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_classVariable_set")
-@_cdecl("bjs_PropertyClass_static_classVariable_set")
-public func _bjs_PropertyClass_static_classVariable_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_classVariable_set")
+@_cdecl("bjs_10TestModule_PropertyClass_static_classVariable_set")
+public func _bjs_10TestModule_PropertyClass_static_classVariable_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     PropertyClass.classVariable = value
@@ -264,9 +264,9 @@ public func _bjs_PropertyClass_static_classVariable_set(_ valueBytes: Int32, _ v
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_computedProperty_get")
-@_cdecl("bjs_PropertyClass_static_computedProperty_get")
-public func _bjs_PropertyClass_static_computedProperty_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_computedProperty_get")
+@_cdecl("bjs_10TestModule_PropertyClass_static_computedProperty_get")
+public func _bjs_10TestModule_PropertyClass_static_computedProperty_get() -> Void {
     #if arch(wasm32)
     let ret = PropertyClass.computedProperty
     return ret.bridgeJSLowerReturn()
@@ -275,9 +275,9 @@ public func _bjs_PropertyClass_static_computedProperty_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_computedProperty_set")
-@_cdecl("bjs_PropertyClass_static_computedProperty_set")
-public func _bjs_PropertyClass_static_computedProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_computedProperty_set")
+@_cdecl("bjs_10TestModule_PropertyClass_static_computedProperty_set")
+public func _bjs_10TestModule_PropertyClass_static_computedProperty_set(_ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     PropertyClass.computedProperty = value
@@ -286,9 +286,9 @@ public func _bjs_PropertyClass_static_computedProperty_set(_ valueBytes: Int32, 
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_readOnlyComputed_get")
-@_cdecl("bjs_PropertyClass_static_readOnlyComputed_get")
-public func _bjs_PropertyClass_static_readOnlyComputed_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_readOnlyComputed_get")
+@_cdecl("bjs_10TestModule_PropertyClass_static_readOnlyComputed_get")
+public func _bjs_10TestModule_PropertyClass_static_readOnlyComputed_get() -> Int32 {
     #if arch(wasm32)
     let ret = PropertyClass.readOnlyComputed
     return ret.bridgeJSLowerReturn()
@@ -297,9 +297,9 @@ public func _bjs_PropertyClass_static_readOnlyComputed_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_optionalProperty_get")
-@_cdecl("bjs_PropertyClass_static_optionalProperty_get")
-public func _bjs_PropertyClass_static_optionalProperty_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_optionalProperty_get")
+@_cdecl("bjs_10TestModule_PropertyClass_static_optionalProperty_get")
+public func _bjs_10TestModule_PropertyClass_static_optionalProperty_get() -> Void {
     #if arch(wasm32)
     let ret = PropertyClass.optionalProperty
     return ret.bridgeJSLowerReturn()
@@ -308,9 +308,9 @@ public func _bjs_PropertyClass_static_optionalProperty_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_static_optionalProperty_set")
-@_cdecl("bjs_PropertyClass_static_optionalProperty_set")
-public func _bjs_PropertyClass_static_optionalProperty_set(_ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_static_optionalProperty_set")
+@_cdecl("bjs_10TestModule_PropertyClass_static_optionalProperty_set")
+public func _bjs_10TestModule_PropertyClass_static_optionalProperty_set(_ valueIsSome: Int32, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = Optional<String>.bridgeJSLiftParameter(valueIsSome, valueBytes, valueLength)
     PropertyClass.optionalProperty = value
@@ -319,9 +319,9 @@ public func _bjs_PropertyClass_static_optionalProperty_set(_ valueIsSome: Int32,
     #endif
 }
 
-@_expose(wasm, "bjs_PropertyClass_deinit")
-@_cdecl("bjs_PropertyClass_deinit")
-public func _bjs_PropertyClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_PropertyClass_deinit")
+@_cdecl("bjs_10TestModule_PropertyClass_deinit")
+public func _bjs_10TestModule_PropertyClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PropertyClass>.fromOpaque(pointer).release()
     #else

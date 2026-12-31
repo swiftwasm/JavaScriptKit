@@ -200,9 +200,14 @@ public struct BridgeJSLink {
         // Process exported skeletons
         for unified in skeletons {
             guard let skeleton = unified.exported else { continue }
+            intrinsicRegistry.currentModule = unified.moduleName
             // Process classes
             for klass in skeleton.classes {
-                let (jsType, dtsType) = try renderExportedClass(klass)
+                let (jsType, dtsType) = try renderExportedClass(
+                    klass,
+                    moduleName: unified.moduleName,
+                    exposeToGlobal: skeleton.exposeToGlobal
+                )
                 data.classLines.append(contentsOf: jsType)
                 data.dtsClassLines.append(contentsOf: dtsType)
             }
@@ -215,7 +220,9 @@ public struct BridgeJSLink {
                 // Add top-level JS const definition
                 if enumDefinition.enumType != .namespace {
                     var exportedJsEnum = jsTopLevel
-                    if !exportedJsEnum.isEmpty && exportedJsEnum[0].hasPrefix("const ") {
+                    if enumDefinition.declarationNameOverride == nil && !exportedJsEnum.isEmpty
+                        && exportedJsEnum[0].hasPrefix("const ")
+                    {
                         exportedJsEnum[0] = "export " + exportedJsEnum[0]
                     }
                     data.topLevelTypeLines.append(contentsOf: exportedJsEnum)
@@ -253,6 +260,7 @@ public struct BridgeJSLink {
         // Process imported skeletons
         for unified in skeletons {
             guard let imported = unified.imported else { continue }
+            intrinsicRegistry.currentModule = unified.moduleName
             let importObjectBuilder = ImportObjectBuilder(
                 moduleName: unified.moduleName,
                 intrinsicRegistry: intrinsicRegistry
@@ -274,6 +282,7 @@ public struct BridgeJSLink {
         for unified in skeletons {
             guard let skeleton = unified.exported else { continue }
             let moduleName = unified.moduleName
+            intrinsicRegistry.currentModule = moduleName
             if !skeleton.protocols.isEmpty {
                 let importObjectBuilder: ImportObjectBuilder
                 if let existingBuilder = data.importObjectBuilders.first(where: { $0.moduleName == moduleName }
@@ -654,6 +663,7 @@ public struct BridgeJSLink {
         try defineCoreTypeRegistrationHook()
         for skeleton in skeletons {
             guard let moduleEntries = skeleton.typeRegistrationEntries else { continue }
+            intrinsicRegistry.currentModule = skeleton.moduleName
             let hookName = ABINameGenerator.typeRegistrationFunctionName(moduleName: skeleton.moduleName)
             guard hasGenerics else {
                 try defineBJSImport(hookName) { $0.write("function() {};") }
@@ -919,7 +929,8 @@ public struct BridgeJSLink {
         if !allStructs.isEmpty {
             for (moduleName, structDef) in allStructs {
                 let key = HelperNaming.type(module: moduleName, swiftName: structDef.swiftCallName)
-                try defineBJSImport("swift_js_struct_lower_\(structDef.abiName)") { printer in
+                try defineBJSImport(ABINameGenerator.structLowerName(moduleName: moduleName, type: structDef)) {
+                    printer in
                     printer.write("function(objectId) {")
                     printer.indent {
                         printer.write(
@@ -929,7 +940,8 @@ public struct BridgeJSLink {
                     printer.write("}")
                 }
 
-                try defineBJSImport("swift_js_struct_lift_\(structDef.abiName)") { printer in
+                try defineBJSImport(ABINameGenerator.structLiftName(moduleName: moduleName, type: structDef)) {
+                    printer in
                     printer.write("function() {")
                     printer.indent {
                         printer.write(
@@ -966,9 +978,10 @@ public struct BridgeJSLink {
             guard let exported = skeleton.exported else { continue }
             let asyncResolveTypes = exported.asyncPromiseResolveReturnTypes
             guard !asyncResolveTypes.isEmpty else { continue }
+            intrinsicRegistry.currentModule = skeleton.moduleName
             for type in asyncResolveTypes {
                 try definePromiseSettleHandler(
-                    externName: "promise_resolve_\(skeleton.moduleName)_\(type.mangleTypeName)",
+                    externName: ABINameGenerator.promiseResolveName(moduleName: skeleton.moduleName, type: type),
                     valueType: type,
                     settle: "resolve"
                 )
@@ -1199,6 +1212,7 @@ public struct BridgeJSLink {
         }
 
         for (moduleName, closureSignatures) in closureSignaturesByModule {
+            intrinsicRegistry.currentModule = moduleName
             for signature in closureSignatures.sorted(by: { $0.mangleName < $1.mangleName }) {
                 try defineBJSImport("invoke_js_callback_\(moduleName)_\(signature.mangleName)") { printer in
                     printer.write(lines: try generateInvokeFunction(signature: signature))
@@ -1367,14 +1381,24 @@ public struct BridgeJSLink {
         let printer = CodeFragmentPrinter(header: header)
         printer.nextLine()
 
-        let exportedSkeletons = skeletons.compactMap(\.exported)
+        let hasInternalNames = skeletons.compactMap(\.exported).contains {
+            $0.classes.contains { $0.declarationNameOverride != nil }
+                || $0.enums.contains { $0.declarationNameOverride != nil }
+        }
+        if hasInternalNames {
+            // Without this, TypeScript exports every declaration of the file
+            printer.write("export {};")
+            printer.nextLine()
+        }
 
-        for skeleton in exportedSkeletons {
-            for proto in skeleton.protocols {
+        for unified in skeletons {
+            intrinsicRegistry.currentModule = unified.moduleName
+            for proto in unified.exported?.protocols ?? [] {
                 printer.write(lines: renderJSDoc(documentation: proto.documentation, parameters: []))
                 let extendsClause =
-                    inheritedProtocolTSNames(of: proto, in: exportedSkeletons)
-                    .map { " extends \($0.joined(separator: ", "))" } ?? ""
+                    proto.inheritedJSProtocols
+                    .map { " extends \($0.map { resolveTypeScriptType(.swiftProtocol($0)) }.joined(separator: ", "))" }
+                    ?? ""
                 printer.write("export interface \(proto.resolvedJSName)\(extendsClause) {")
                 printer.indent {
                     for method in proto.methods {
@@ -1402,11 +1426,13 @@ public struct BridgeJSLink {
         printer.write(lines: data.topLevelDtsTypeLines)
 
         // Generate Object types for const-style enums
-        for skeleton in exportedSkeletons {
-            for enumDefinition in skeleton.enums
+        for unified in skeletons {
+            intrinsicRegistry.currentModule = unified.moduleName
+            for enumDefinition in unified.exported?.enums ?? []
             where enumDefinition.enumType != .namespace && enumDefinition.emitStyle != .tsEnum {
                 let enumValuesName = enumDefinition.valuesName
                 let enumObjectName = enumDefinition.objectTypeName
+                let exportKeyword = enumDefinition.declarationNameOverride == nil ? "export " : ""
 
                 // Use fully-qualified path for namespaced enums
                 let fullEnumValuesPath: String
@@ -1417,7 +1443,7 @@ public struct BridgeJSLink {
                 }
 
                 if !enumDefinition.staticMethods.isEmpty || !enumDefinition.staticProperties.isEmpty {
-                    printer.write("export type \(enumObjectName) = typeof \(fullEnumValuesPath) & {")
+                    printer.write("\(exportKeyword)type \(enumObjectName) = typeof \(fullEnumValuesPath) & {")
                     printer.indent {
                         for function in enumDefinition.staticMethods {
                             printer.write(
@@ -1440,7 +1466,7 @@ public struct BridgeJSLink {
                     }
                     printer.write("};")
                 } else {
-                    printer.write("export type \(enumObjectName) = typeof \(fullEnumValuesPath);")
+                    printer.write("\(exportKeyword)type \(enumObjectName) = typeof \(fullEnumValuesPath);")
                 }
                 printer.nextLine()
             }
@@ -1448,7 +1474,8 @@ public struct BridgeJSLink {
 
         // Type definitions section (namespace declarations, class definitions, imported types)
         let namespaceDeclarationsLines = namespaceBuilder.namespaceDeclarations(
-            exportedSkeletons: exportedSkeletons,
+            skeletons: skeletons,
+            intrinsicRegistry: intrinsicRegistry,
             renderTSSignatureCallback: { parameters, returnType, effects in
                 self.renderTSSignature(parameters: parameters, returnType: returnType, effects: effects)
             },
@@ -1471,7 +1498,8 @@ public struct BridgeJSLink {
 
         // Exports type
         let hierarchicalExportLines = namespaceBuilder.buildHierarchicalExportsType(
-            exportedSkeletons: exportedSkeletons,
+            skeletons: skeletons,
+            intrinsicRegistry: intrinsicRegistry,
             renderClassEntry: { klass in
                 self.renderExportedClassExportEntryBody(klass)
             },
@@ -1530,6 +1558,7 @@ public struct BridgeJSLink {
         let graph = intrinsicRegistry.graph
         let allStructs = skeletons.compactMap(\.exported).flatMap { $0.structs }
         for unified in skeletons {
+            intrinsicRegistry.currentModule = unified.moduleName
             for structDef in unified.exported?.structs ?? [] {
                 let key = HelperNaming.type(module: unified.moduleName, swiftName: structDef.swiftCallName)
                 try graph.define(.structHelper(key)) { decl in
@@ -1559,6 +1588,7 @@ public struct BridgeJSLink {
             }
         }
         for unified in skeletons {
+            intrinsicRegistry.currentModule = unified.moduleName
             for enumDef in unified.exported?.enums ?? [] where enumDef.enumType == .associatedValue {
                 let key = HelperNaming.type(module: unified.moduleName, swiftName: enumDef.swiftCallName)
                 try graph.define(.enumHelper(key)) { decl in
@@ -1569,7 +1599,7 @@ public struct BridgeJSLink {
                             moduleName: unified.moduleName
                         )
                         _ = try fragment.printCode(
-                            [enumDef.valuesName],
+                            [enumDef.valuesDeclarationName],
                             IntrinsicJSFragment.PrintCodeContext(
                                 scope: JSGlueVariableScope(intrinsicRegistry: intrinsicRegistry),
                                 printer: printer,
@@ -1699,24 +1729,30 @@ public struct BridgeJSLink {
     ///   - sharedMemory: Whether the module's memory is shared between threads.
     ///   - usedImports: The imports of the linked `.wasm` module keyed by import module name, if known.
     ///     The JS glue then only implements the imports among them; declarations are unaffected.
+    ///   - allowsRepeatedNames: Whether two modules can export declarations with the same path. Only for
+    ///     glue that JavaScript imports for its declarations and that no `.wasm` module runs with.
     public func link(
         sharedMemory: Bool = false,
-        usedImports: [String: Set<String>]? = nil
+        usedImports: [String: Set<String>]? = nil,
+        allowsRepeatedNames: Bool = false
+    ) throws -> (outputJs: String, outputDts: String) {
+        var linker = self
+        linker.assignDeclarationNames(includingTopLevel: allowsRepeatedNames)
+        if !allowsRepeatedNames {
+            try linker.diagnoseRepeatedPublicNames()
+        }
+        return try linker.linkNamed(sharedMemory: sharedMemory, usedImports: usedImports)
+    }
+
+    private func linkNamed(
+        sharedMemory: Bool,
+        usedImports: [String: Set<String>]?
     ) throws -> (outputJs: String, outputDts: String) {
         intrinsicRegistry.reset()
         intrinsicRegistry.usedImports = usedImports
+        intrinsicRegistry.typeResolver = ExportedTypeResolver(skeletons: skeletons.map { ($0.moduleName, $0) })
+        intrinsicRegistry.exportedTypes = collectExportedTypes()
         importedModuleRegistry.configure(skeletons: skeletons, graph: intrinsicRegistry.graph)
-        intrinsicRegistry.classPaths = skeletons.reduce(into: [:]) { result, unified in
-            for klass in unified.exported?.classes ?? [] {
-                result[klass.swiftCallName] = klass.tsPathComponents
-            }
-        }
-        intrinsicRegistry.renamedEnumNames = skeletons.reduce(into: [:]) { result, unified in
-            for enumDef in unified.exported?.enums ?? [] where enumDef.resolvedJSName != enumDef.name {
-                result[enumDef.swiftCallName] = (value: enumDef.valuesName, type: enumDef.resolvedJSName)
-            }
-        }
-        intrinsicRegistry.typeOwnerModules = collectTypeOwnerModules()
         // Render every declaration, then keep the ones the roots reach
         defineRuntimeDeclarations(sharedMemory: sharedMemory)
         importedModuleRegistry.defineImportDeclarations()
@@ -1736,36 +1772,124 @@ public struct BridgeJSLink {
         return (outputJs, outputDts)
     }
 
-    private func collectTypeOwnerModules() -> [String: String] {
-        var result: [String: String] = [:]
-        func record(_ name: String, _ moduleName: String) {
-            if result[name] == nil {
-                result[name] = moduleName
+    private func collectExportedTypes() -> [String: [String: ExportedType]] {
+        skeletons.reduce(into: [:]) { result, unified in
+            guard let exported = unified.exported else { return }
+            var types = result[unified.moduleName] ?? [:]
+            for klass in exported.classes { types[klass.swiftCallName] = .class(klass) }
+            for structDef in exported.structs { types[structDef.swiftCallName] = .other(tsName: structDef.tsFullPath) }
+            for enumDef in exported.enums { types[enumDef.swiftCallName] = .enum(enumDef) }
+            for proto in exported.protocols { types[proto.name] = .other(tsName: proto.resolvedJSName) }
+            result[unified.moduleName] = types
+        }
+    }
+
+    /// Classes and enums in a JavaScript namespace still get flat declarations in the generated files.
+    /// Gives those that share a name with another declaration an internal name, which is not exported.
+    /// Only enums export their name from the ES module, so an enum gives way only to another enum.
+    private mutating func assignDeclarationNames(includingTopLevel: Bool) {
+        var useCounts: [String: Int] = [:]
+        var enumCounts: [String: Int] = [:]
+        for exported in skeletons.compactMap(\.exported) {
+            let enumNames = exported.enums.filter { $0.enumType != .namespace }.map(\.valuesName)
+            for name in enumNames { enumCounts[name, default: 0] += 1 }
+            let names =
+                enumNames + exported.classes.map(\.resolvedJSName)
+                + exported.structs.filter { $0.resolvedJSNamespace == nil }.map(\.resolvedJSName)
+                + exported.protocols.map(\.resolvedJSName)
+            for name in names { useCounts[name, default: 0] += 1 }
+        }
+        var reserved = Set(useCounts.keys)
+        for type in skeletons.flatMap({ $0.imported?.children ?? [] }).flatMap(\.types) {
+            reserved.insert(type.jsName ?? type.name)
+        }
+        func override(
+            _ type: some NamespacedExportedType,
+            _ swiftName: String,
+            in module: String,
+            uses: Int?
+        ) -> String? {
+            guard includingTopLevel || type.resolvedJSNamespace != nil, let uses, uses > 1 else { return nil }
+            var name = HelperNaming.type(module: module, swiftName: swiftName)
+            while !reserved.isDisjoint(with: ["", "Values", "Object"].map { name + $0 }) { name += "_" }
+            reserved.insert(name)
+            return name
+        }
+        for index in skeletons.indices {
+            guard var exported = skeletons[index].exported else { continue }
+            let module = skeletons[index].moduleName
+            for (i, klass) in exported.classes.enumerated() {
+                exported.classes[i].declarationNameOverride =
+                    override(klass, klass.swiftCallName, in: module, uses: useCounts[klass.resolvedJSName])
+            }
+            for (i, enumDef) in exported.enums.enumerated() {
+                exported.enums[i].declarationNameOverride =
+                    override(enumDef, enumDef.swiftCallName, in: module, uses: enumCounts[enumDef.valuesName])
+            }
+            skeletons[index].exported = exported
+        }
+    }
+
+    /// Throws if two modules export declarations with the same name to JavaScript, where one would
+    /// silently replace the other. Exports of the ES module, members of the exports object and TypeScript
+    /// interfaces cannot replace each other.
+    private func diagnoseRepeatedPublicNames() throws {
+        var owners: [[String: [String]]] = [[:], [:], [:]]
+        for skeleton in skeletons {
+            guard let exported = skeleton.exported else { continue }
+            var moduleExports: Set<String> = []
+            var members: Set<String> = []
+            var interfaces = Set(exported.protocols.map(\.resolvedJSName))
+            func addStatics(_ methods: [ExportedFunction], _ properties: [ExportedProperty], of path: String) {
+                for method in methods where method.effects.isStatic {
+                    members.insert("\(path).\(method.resolvedJSName)")
+                }
+                for property in properties where property.isStatic {
+                    members.insert("\(path).\(property.resolvedJSName)")
+                }
+            }
+            for function in exported.functions {
+                members.insert(((function.namespace ?? []) + [function.resolvedJSName]).joined(separator: "."))
+            }
+            for klass in exported.classes {
+                members.insert(klass.tsFullPath)
+                interfaces.insert(klass.declarationName)
+                addStatics(klass.methods, klass.properties, of: klass.tsFullPath)
+            }
+            for structDef in exported.structs {
+                if structDef.constructor != nil || structDef.methods.contains(where: \.effects.isStatic)
+                    || structDef.properties.contains(where: \.isStatic)
+                {
+                    members.insert(structDef.tsFullPath)
+                }
+                interfaces.insert(structDef.tsFullPath)
+                addStatics(structDef.methods, structDef.properties, of: structDef.tsFullPath)
+            }
+            for enumDef in exported.enums {
+                if enumDef.enumType != .namespace {
+                    moduleExports.insert(enumDef.valuesDeclarationName)
+                    if enumDef.emitStyle != .tsEnum || enumDef.resolvedJSNamespace != nil {
+                        members.insert(enumDef.tsFullPath)
+                    }
+                }
+                addStatics(enumDef.staticMethods, enumDef.staticProperties, of: enumDef.tsFullPath)
+            }
+            for (scope, names) in [moduleExports, members, interfaces].enumerated() {
+                for name in names { owners[scope][name, default: []].append(skeleton.moduleName) }
             }
         }
-        for unified in skeletons {
-            let moduleName = unified.moduleName
-            if let skeleton = unified.exported {
-                for structDef in skeleton.structs {
-                    record(structDef.name, moduleName)
-                    record(structDef.abiName, moduleName)
-                    record(structDef.swiftCallName, moduleName)
-                }
-                for klass in skeleton.classes {
-                    record(klass.name, moduleName)
-                    record(klass.abiName, moduleName)
-                }
-                for enumDef in skeleton.enums {
-                    record(enumDef.name, moduleName)
-                    record(enumDef.abiName, moduleName)
-                    record(enumDef.swiftCallName, moduleName)
-                }
-                for protocolDef in skeleton.protocols {
-                    record(protocolDef.name, moduleName)
-                }
-            }
-        }
-        return result
+        let repeated = owners.map { $0.filter { $0.value.count > 1 } }
+            .reduce(into: [:]) { $0.merge($1) { first, _ in first } }
+            .sorted { $0.key < $1.key }
+        guard !repeated.isEmpty else { return }
+        let lines = repeated.map { "'\($0.key)' in modules \($0.value.map { "'\($0)'" }.joined(separator: ", "))" }
+        throw BridgeJSLinkError(
+            message: """
+                Several modules export a declaration with the same name to JavaScript:
+                \(lines.joined(separator: "\n"))
+                Give each one its own name with '@JS("name")' or '@JS(namespace: "name")'.
+                """
+        )
     }
 
     /// Defines the imports that wrap pointers to Swift class instances.
@@ -1835,7 +1959,7 @@ public struct BridgeJSLink {
             printer.write(lines: data.exportsLines.map { "\($0)" })
 
             let hierarchicalLines = try namespaceBuilder.buildHierarchicalExportsObject(
-                exportedSkeletons: exportedSkeletons,
+                skeletons: skeletons,
                 intrinsicRegistry: intrinsicRegistry,
                 renderFunctionImpl: { function in
                     let (js, _) = try self.renderExportedFunction(function: function)
@@ -1863,6 +1987,7 @@ public struct BridgeJSLink {
 
         for unified in skeletons {
             guard let skeletonSet = unified.imported else { continue }
+            intrinsicRegistry.currentModule = unified.moduleName
             for fileSkeleton in skeletonSet.children {
                 for type in fileSkeleton.types {
                     printer.write("export interface \(type.name) {")
@@ -2044,80 +2169,26 @@ public struct BridgeJSLink {
         }
     }
 
-    private func inheritedProtocolTSNames(of proto: ExportedProtocol, in skeletons: [ExportedSkeleton]) -> [String]? {
-        guard let inherited = proto.inheritedJSProtocols, !inherited.isEmpty else { return nil }
-        return inherited.map { baseName in
-            for skeleton in skeletons {
-                if let base = skeleton.protocols.first(where: { $0.name == baseName }) {
-                    return base.resolvedJSName
-                }
-            }
-            return baseName
-        }
-    }
-
     /// Resolves public TypeScript names without changing the skeleton's Swift type identities.
     private func resolveTypeScriptType(_ type: BridgeType) -> String {
-        return Self.resolveTypeScriptType(type, exportedSkeletons: skeletons.compactMap(\.exported))
+        return Self.resolveTypeScriptType(type, in: intrinsicRegistry)
     }
 
     /// Recursively resolves nominal types in signatures shared by the linker and namespace builder.
-    fileprivate static func resolveTypeScriptType(_ type: BridgeType, exportedSkeletons: [ExportedSkeleton]) -> String {
+    fileprivate static func resolveTypeScriptType(_ type: BridgeType, in registry: JSIntrinsicRegistry) -> String {
         switch type {
-        case .caseEnum(let name), .rawValueEnum(let name, _),
-            .associatedValueEnum(let name), .namespaceEnum(let name):
-            // Look up the enum to get its tsFullPath
-            for skeleton in exportedSkeletons {
-                for enumDef in skeleton.enums {
-                    if enumDef.swiftCallName == name {
-                        // Use the stored tsFullPath which has the full namespace
-                        switch type {
-                        case .namespaceEnum:
-                            return enumDef.tsFullPath
-                        default:
-                            if enumDef.emitStyle == .tsEnum {
-                                return enumDef.tsFullPath
-                            }
-                            return "\(enumDef.tsFullPath)Tag"
-                        }
-                    }
-                }
-            }
-            return type.tsType
-        case .swiftStruct(let name):
-            for skeleton in exportedSkeletons {
-                for structDef in skeleton.structs {
-                    if structDef.swiftCallName == name {
-                        return structDef.tsFullPath
-                    }
-                }
-            }
-            return type.tsType
-        case .swiftHeapObject(let name):
-            for skeleton in exportedSkeletons {
-                for klass in skeleton.classes {
-                    if klass.swiftCallName == name {
-                        return klass.resolvedJSName
-                    }
-                }
-            }
-            return type.tsType
-        case .swiftProtocol(let name):
-            for skeleton in exportedSkeletons {
-                if let proto = skeleton.protocols.first(where: { $0.name == name }) {
-                    return proto.resolvedJSName
-                }
-            }
-            return type.tsType
+        case .caseEnum(let name), .rawValueEnum(let name, _), .associatedValueEnum(let name), .namespaceEnum(let name),
+            .swiftStruct(let name), .swiftHeapObject(let name), .swiftProtocol(let name):
+            return registry.exportedType(named: name)?.tsName ?? type.tsType
         case .closure(let signature, _):
-            return signature.renderTSFunctionType { resolveTypeScriptType($0, exportedSkeletons: exportedSkeletons) }
+            return signature.renderTSFunctionType { resolveTypeScriptType($0, in: registry) }
         case .alias(_, let underlying):
-            return resolveTypeScriptType(underlying, exportedSkeletons: exportedSkeletons)
+            return resolveTypeScriptType(underlying, in: registry)
         case .nullable(let wrapped, let kind):
-            let base = resolveTypeScriptType(wrapped, exportedSkeletons: exportedSkeletons)
+            let base = resolveTypeScriptType(wrapped, in: registry)
             return "\(base) | \(kind.absenceLiteral)"
         case .array(let elementType):
-            let elementTypeStr = resolveTypeScriptType(elementType, exportedSkeletons: exportedSkeletons)
+            let elementTypeStr = resolveTypeScriptType(elementType, in: registry)
             // Parenthesize compound types so `[]` binds correctly in TypeScript
             // e.g. `(string | null)[]` not `string | null[]`, `((x: number) => void)[]` not `(x: number) => void[]`
             if elementTypeStr.contains("|") || elementTypeStr.contains("=>") {
@@ -2125,7 +2196,7 @@ public struct BridgeJSLink {
             }
             return "\(elementTypeStr)[]"
         case .dictionary(let valueType):
-            let valueTypeStr = resolveTypeScriptType(valueType, exportedSkeletons: exportedSkeletons)
+            let valueTypeStr = resolveTypeScriptType(valueType, in: registry)
             return "Record<string, \(valueTypeStr)>"
         default:
             return type.tsType
@@ -2292,7 +2363,7 @@ public struct BridgeJSLink {
             scope: scope,
             printer: printer
         )
-        let enumValuesName = enumDefinition.valuesName
+        let enumValuesName = enumDefinition.valuesDeclarationName
 
         switch enumDefinition.enumType {
         case .simple:
@@ -2677,7 +2748,9 @@ extension BridgeJSLink {
     }
 
     func renderExportedClass(
-        _ klass: ExportedClass
+        _ klass: ExportedClass,
+        moduleName: String,
+        exposeToGlobal: Bool
     ) throws -> (js: [String], dtsType: [String]) {
         let jsPrinter = CodeFragmentPrinter()
         let dtsTypePrinter = CodeFragmentPrinter()
@@ -2685,10 +2758,12 @@ extension BridgeJSLink {
         for line in renderJSDoc(documentation: klass.documentation, parameters: []) {
             dtsTypePrinter.write(line)
         }
-        dtsTypePrinter.write("export interface \(klass.resolvedJSName) extends SwiftHeapObject {")
-        jsPrinter.write("class \(klass.resolvedJSName) extends SwiftHeapObject {")
+        let exportKeyword = klass.declarationNameOverride == nil ? "export " : ""
+        dtsTypePrinter.write("\(exportKeyword)interface \(klass.declarationName) extends SwiftHeapObject {")
+        jsPrinter.write("class \(klass.declarationName) extends SwiftHeapObject {")
 
         // Per-class identity mode: determine at codegen time whether this class uses identity caching
+        let deinitName = ABINameGenerator.exportedTypeABIName(moduleName: moduleName, type: klass, operation: "deinit")
         let useIdentity = shouldUseIdentityCache(for: klass)
         jsPrinter.indent {
             if useIdentity {
@@ -2699,11 +2774,11 @@ extension BridgeJSLink {
             jsPrinter.indent {
                 if useIdentity {
                     jsPrinter.write(
-                        "return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_\(klass.abiName)_deinit, \(klass.resolvedJSName).prototype, \(klass.resolvedJSName).__identityCache);"
+                        "return SwiftHeapObject.__wrap(ptr, instance.exports.\(deinitName), \(klass.declarationName).prototype, \(klass.declarationName).__identityCache);"
                     )
                 } else {
                     jsPrinter.write(
-                        "return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_\(klass.abiName)_deinit, \(klass.resolvedJSName).prototype, null);"
+                        "return SwiftHeapObject.__wrap(ptr, instance.exports.\(deinitName), \(klass.declarationName).prototype, null);"
                     )
                 }
             }
@@ -2723,7 +2798,7 @@ extension BridgeJSLink {
             jsPrinter.indent {
                 jsPrinter.write("constructor(\(thunkBuilder.parameterList)) {")
                 let returnExpr = thunkBuilder.callConstructor(abiName: constructor.abiName)
-                let constructCall = "\(klass.resolvedJSName).__construct(\(returnExpr))"
+                let constructCall = "\(klass.declarationName).__construct(\(returnExpr))"
                 jsPrinter.indent {
                     thunkBuilder.renderFunctionBody(
                         into: jsPrinter,
@@ -2802,6 +2877,15 @@ extension BridgeJSLink {
 
         jsPrinter.write("}")
         dtsTypePrinter.write("}")
+
+        // With `exposeToGlobal`, the global namespace already declares the class
+        if klass.declarationNameOverride != nil, let namespace = klass.resolvedJSNamespace, !exposeToGlobal {
+            dtsTypePrinter.write("export namespace \(namespace.joined(separator: ".")) {")
+            dtsTypePrinter.indent {
+                dtsTypePrinter.write("export type \(klass.resolvedJSName) = \(klass.declarationName);")
+            }
+            dtsTypePrinter.write("}")
+        }
 
         return (jsPrinter.lines, dtsTypePrinter.lines)
     }
@@ -3371,7 +3455,9 @@ extension BridgeJSLink {
                 for enumDef in skeleton.enums where enumDef.resolvedJSNamespace != nil && enumDef.enumType != .namespace
                 {
                     let namespacePath = enumDef.resolvedJSNamespace!.joined(separator: ".")
-                    printer.write("globalThis.\(namespacePath).\(enumDef.valuesName) = \(enumDef.valuesName);")
+                    printer.write(
+                        "globalThis.\(namespacePath).\(enumDef.valuesName) = \(enumDef.valuesDeclarationName);"
+                    )
                 }
             }
 
@@ -3455,10 +3541,11 @@ extension BridgeJSLink {
         private struct NamespaceContent {
             // The declaration this node represents
             var declaration: NodeDeclaration?
+            var declarationModule = ""
 
             // Contents
-            var functions: [ExportedFunction] = []
-            var enums: [ExportedEnum] = []
+            var functions: [(moduleName: String, function: ExportedFunction)] = []
+            var enums: [(moduleName: String, enumDef: ExportedEnum)] = []
             var staticProperties: [ExportedProperty] = []
 
             // Output
@@ -3502,15 +3589,16 @@ extension BridgeJSLink {
 
         private func buildExportsTree(
             rootNode: NamespaceNode,
-            exportedSkeletons: [ExportedSkeleton]
+            skeletons: [BridgeJSSkeleton]
         ) {
-            for skeleton in exportedSkeletons {
+            for unified in skeletons {
+                guard let skeleton = unified.exported else { continue }
                 for function in skeleton.functions where function.namespace != nil {
                     var currentNode = rootNode
                     for part in function.namespace! {
                         currentNode = currentNode.addChild(part)
                     }
-                    currentNode.content.functions.append(function)
+                    currentNode.content.functions.append((unified.moduleName, function))
                 }
 
                 for klass in skeleton.classes {
@@ -3519,6 +3607,7 @@ extension BridgeJSLink {
                         currentNode = currentNode.addChild(part)
                     }
                     currentNode.content.declaration = .classType(klass)
+                    currentNode.content.declarationModule = unified.moduleName
                 }
 
                 for structDef in skeleton.structs {
@@ -3527,6 +3616,7 @@ extension BridgeJSLink {
                         currentNode = currentNode.addChild(part)
                     }
                     currentNode.content.declaration = .structType(structDef)
+                    currentNode.content.declarationModule = unified.moduleName
                 }
 
                 for enumDef in skeleton.enums where enumDef.resolvedJSNamespace != nil && enumDef.enumType != .namespace
@@ -3535,7 +3625,7 @@ extension BridgeJSLink {
                     for part in enumDef.resolvedJSNamespace! {
                         currentNode = currentNode.addChild(part)
                     }
-                    currentNode.content.enums.append(enumDef)
+                    currentNode.content.enums.append((unified.moduleName, enumDef))
                 }
 
                 for enumDef in skeleton.enums where enumDef.enumType == .namespace {
@@ -3551,14 +3641,15 @@ extension BridgeJSLink {
                         for part in enumDef.tsPathComponents {
                             currentNode = currentNode.addChild(part)
                         }
-                        currentNode.content.functions.append(function)
+                        currentNode.content.functions.append((unified.moduleName, function))
                     }
                 }
             }
         }
 
         fileprivate func buildHierarchicalExportsType(
-            exportedSkeletons: [ExportedSkeleton],
+            skeletons: [BridgeJSSkeleton],
+            intrinsicRegistry: JSIntrinsicRegistry,
             renderClassEntry: (ExportedClass) -> [String],
             renderStructEntry: (ExportedStruct) -> [String],
             renderFunctionEntry: (ExportedFunction) -> [String],
@@ -3567,11 +3658,12 @@ extension BridgeJSLink {
             let printer = CodeFragmentPrinter()
             let rootNode = NamespaceNode(name: "")
 
-            buildExportsTree(rootNode: rootNode, exportedSkeletons: exportedSkeletons)
+            buildExportsTree(rootNode: rootNode, skeletons: skeletons)
 
             for (_, node) in rootNode.children {
                 populateTypeScriptExportLines(
                     node: node,
+                    intrinsicRegistry: intrinsicRegistry,
                     renderClassEntry: renderClassEntry,
                     renderStructEntry: renderStructEntry,
                     renderFunctionEntry: renderFunctionEntry,
@@ -3586,15 +3678,18 @@ extension BridgeJSLink {
 
         private func populateTypeScriptExportLines(
             node: NamespaceNode,
+            intrinsicRegistry: JSIntrinsicRegistry,
             renderClassEntry: (ExportedClass) -> [String],
             renderStructEntry: (ExportedStruct) -> [String],
             renderFunctionEntry: (ExportedFunction) -> [String],
             renderPropertyEntry: (ExportedProperty) -> [String]
         ) {
-            for function in node.content.functions {
+            for (moduleName, function) in node.content.functions {
+                intrinsicRegistry.currentModule = moduleName
                 node.content.functionDtsLines.append((function.resolvedJSName, renderFunctionEntry(function)))
             }
 
+            intrinsicRegistry.currentModule = node.content.declarationModule
             switch node.content.declaration {
             case .classType(let klass):
                 node.content.declarationDtsLines = renderClassEntry(klass)
@@ -3605,10 +3700,11 @@ extension BridgeJSLink {
             }
 
             for property in node.content.staticProperties {
+                intrinsicRegistry.currentModule = property.moduleName
                 node.content.staticPropertyDtsLines.append((property.resolvedJSName, renderPropertyEntry(property)))
             }
 
-            for enumDef in node.content.enums {
+            for (_, enumDef) in node.content.enums {
                 node.content.enumDtsLines.append(
                     (enumDef.resolvedJSName, "\(enumDef.resolvedJSName): \(enumDef.objectTypeName)")
                 )
@@ -3617,6 +3713,7 @@ extension BridgeJSLink {
             for (_, childNode) in node.children {
                 populateTypeScriptExportLines(
                     node: childNode,
+                    intrinsicRegistry: intrinsicRegistry,
                     renderClassEntry: renderClassEntry,
                     renderStructEntry: renderStructEntry,
                     renderFunctionEntry: renderFunctionEntry,
@@ -3626,7 +3723,7 @@ extension BridgeJSLink {
         }
 
         fileprivate func buildHierarchicalExportsObject(
-            exportedSkeletons: [ExportedSkeleton],
+            skeletons: [BridgeJSSkeleton],
             intrinsicRegistry: JSIntrinsicRegistry,
             renderFunctionImpl: (ExportedFunction) throws -> [String],
             renderStructImpl: (ExportedStruct) throws -> [String]
@@ -3634,10 +3731,11 @@ extension BridgeJSLink {
             let printer = CodeFragmentPrinter()
             let rootNode = NamespaceNode(name: "")
 
-            buildExportsTree(rootNode: rootNode, exportedSkeletons: exportedSkeletons)
+            buildExportsTree(rootNode: rootNode, skeletons: skeletons)
 
             try populateJavaScriptExportLines(
                 node: rootNode,
+                intrinsicRegistry: intrinsicRegistry,
                 renderFunctionImpl: renderFunctionImpl,
                 renderStructImpl: renderStructImpl
             )
@@ -3654,14 +3752,17 @@ extension BridgeJSLink {
 
         private func populateJavaScriptExportLines(
             node: NamespaceNode,
+            intrinsicRegistry: JSIntrinsicRegistry,
             renderFunctionImpl: (ExportedFunction) throws -> [String],
             renderStructImpl: (ExportedStruct) throws -> [String]
         ) throws {
-            for function in node.content.functions {
+            for (moduleName, function) in node.content.functions {
+                intrinsicRegistry.currentModule = moduleName
                 let impl = try renderFunctionImpl(function)
                 node.content.functionJsLines.append((function.resolvedJSName, impl))
             }
 
+            intrinsicRegistry.currentModule = node.content.declarationModule
             switch node.content.declaration {
             case .structType(let structDef):
                 node.content.structJsLines = try renderStructImpl(structDef)
@@ -3671,6 +3772,7 @@ extension BridgeJSLink {
             for (_, childNode) in node.children {
                 try populateJavaScriptExportLines(
                     node: childNode,
+                    intrinsicRegistry: intrinsicRegistry,
                     renderFunctionImpl: renderFunctionImpl,
                     renderStructImpl: renderStructImpl
                 )
@@ -3682,6 +3784,7 @@ extension BridgeJSLink {
             intrinsicRegistry: JSIntrinsicRegistry
         ) throws {
             for property in node.content.staticProperties {
+                intrinsicRegistry.currentModule = property.moduleName
                 // Generate getter
                 let getterThunkBuilder = ExportedThunkBuilder(
                     effects: Effects(isAsync: false, isThrows: false),
@@ -3794,13 +3897,14 @@ extension BridgeJSLink {
         ) {
             for (childName, childNode) in node.children.sorted(by: { $0.key < $1.key }) {
                 guard hasExportContent(node: childNode) else { continue }
-                if case .classType = childNode.content.declaration {
+                if case .classType(let klass) = childNode.content.declaration {
+                    let className = klass.declarationName
                     let body = CodeFragmentPrinter()
                     writeExportsObjectBody(node: childNode, into: body)
                     if body.lines.isEmpty {
-                        printer.write("\(childName),")
+                        printer.write(className == childName ? "\(childName)," : "\(childName): \(className),")
                     } else {
-                        printer.write("\(childName): Object.assign(\(childName), {")
+                        printer.write("\(childName): Object.assign(\(className), {")
                         printer.indent {
                             printer.write(lines: body.lines)
                         }
@@ -3819,8 +3923,8 @@ extension BridgeJSLink {
         private func writeExportsObjectBody(node: NamespaceNode, into printer: CodeFragmentPrinter) {
             printer.write(lines: node.content.structJsLines)
 
-            for enumDef in node.content.enums.sorted(by: { $0.name < $1.name }) {
-                printer.write("\(enumDef.resolvedJSName): \(enumDef.valuesName),")
+            for (_, enumDef) in node.content.enums.sorted(by: { $0.enumDef.name < $1.enumDef.name }) {
+                printer.write("\(enumDef.resolvedJSName): \(enumDef.valuesDeclarationName),")
             }
 
             // Print function and property implementations
@@ -3849,11 +3953,12 @@ extension BridgeJSLink {
         /// this tree to generate TypeScript namespace declarations that mirror the Swift
         /// namespace structure.
         /// - Parameters:
-        ///   - exportedSkeletons: Exported Swift structures to generate namespaces for
+        ///   - skeletons: Exported Swift structures to generate namespaces for
         ///   - renderTSSignatureCallback: closure to generate TS signature that aligns with rest of codebase
         /// - Returns: Array of TypeScript declaration lines defining the global namespace structure
-        func namespaceDeclarations(
-            exportedSkeletons: [ExportedSkeleton],
+        fileprivate func namespaceDeclarations(
+            skeletons: [BridgeJSSkeleton],
+            intrinsicRegistry: JSIntrinsicRegistry,
             renderTSSignatureCallback: @escaping ([Parameter], BridgeType, Effects) -> String,
             renderDocCallback: @escaping (String?, [Parameter]) -> [String],
             renderStructInterface: @escaping (ExportedStruct) -> [String],
@@ -3861,12 +3966,12 @@ extension BridgeJSLink {
         ) -> [String] {
             let printer = CodeFragmentPrinter()
 
-            let globalSkeletons = exportedSkeletons.filter { $0.exposeToGlobal }
-            let nonGlobalSkeletons = exportedSkeletons.filter { !$0.exposeToGlobal }
+            let globalSkeletons = skeletons.filter { $0.exported?.exposeToGlobal == true }
+            let nonGlobalSkeletons = skeletons.filter { $0.exported?.exposeToGlobal == false }
 
             if !globalSkeletons.isEmpty {
                 let globalRootNode = NamespaceNode(name: "")
-                buildExportsTree(rootNode: globalRootNode, exportedSkeletons: globalSkeletons)
+                buildExportsTree(rootNode: globalRootNode, skeletons: globalSkeletons)
 
                 if !globalRootNode.children.isEmpty {
                     printer.write("export {};")
@@ -3878,7 +3983,7 @@ extension BridgeJSLink {
                         inNamespaceScope: false,
                         printer: printer,
                         exposeToGlobal: true,
-                        exportedSkeletons: exportedSkeletons,
+                        intrinsicRegistry: intrinsicRegistry,
                         renderTSSignatureCallback: renderTSSignatureCallback,
                         renderDocCallback: renderDocCallback,
                         renderStructInterface: renderStructInterface,
@@ -3892,7 +3997,7 @@ extension BridgeJSLink {
 
             if !nonGlobalSkeletons.isEmpty {
                 let localRootNode = NamespaceNode(name: "")
-                buildExportsTree(rootNode: localRootNode, exportedSkeletons: nonGlobalSkeletons)
+                buildExportsTree(rootNode: localRootNode, skeletons: nonGlobalSkeletons)
 
                 if !localRootNode.children.isEmpty {
                     generateNamespaceDeclarationsForNode(
@@ -3900,7 +4005,7 @@ extension BridgeJSLink {
                         inNamespaceScope: false,
                         printer: printer,
                         exposeToGlobal: false,
-                        exportedSkeletons: exportedSkeletons,
+                        intrinsicRegistry: intrinsicRegistry,
                         renderTSSignatureCallback: renderTSSignatureCallback,
                         renderDocCallback: renderDocCallback,
                         renderStructInterface: renderStructInterface,
@@ -3917,7 +4022,7 @@ extension BridgeJSLink {
             inNamespaceScope: Bool,
             printer: CodeFragmentPrinter,
             exposeToGlobal: Bool,
-            exportedSkeletons: [ExportedSkeleton],
+            intrinsicRegistry: JSIntrinsicRegistry,
             renderTSSignatureCallback: @escaping ([Parameter], BridgeType, Effects) -> String,
             renderDocCallback: @escaping (String?, [Parameter]) -> [String],
             renderStructInterface: @escaping (ExportedStruct) -> [String],
@@ -3956,6 +4061,7 @@ extension BridgeJSLink {
 
                 for (childName, childNode) in sortedChildren {
                     if inNamespaceScope {
+                        intrinsicRegistry.currentModule = childNode.content.declarationModule
                         if exposeToGlobal, let klass = childNode.classDeclaration {
                             printer.write(lines: renderClassDeclaration(klass))
                         }
@@ -3974,8 +4080,9 @@ extension BridgeJSLink {
                     printer.indent()
 
                     // Generate enum definitions within declare global namespace
-                    let sortedEnums = childNode.content.enums.sorted { $0.name < $1.name }
-                    for enumDefinition in sortedEnums {
+                    let sortedEnums = childNode.content.enums.sorted { $0.enumDef.name < $1.enumDef.name }
+                    for (moduleName, enumDefinition) in sortedEnums {
+                        intrinsicRegistry.currentModule = moduleName
                         printer.write(lines: renderDocCallback(enumDefinition.documentation, []))
                         let style: EnumEmitStyle = enumDefinition.emitStyle
                         let enumValuesName = enumDefinition.valuesName
@@ -4066,7 +4173,7 @@ extension BridgeJSLink {
                                     {
                                         let prop = associatedValue.label ?? "param\(associatedValueIndex)"
                                         fields.append(
-                                            "\(prop): \(BridgeJSLink.resolveTypeScriptType(associatedValue.type, exportedSkeletons: exportedSkeletons))"
+                                            "\(prop): \(BridgeJSLink.resolveTypeScriptType(associatedValue.type, in: intrinsicRegistry))"
                                         )
                                     }
                                     unionParts.append("{ \(fields.joined(separator: "; ")) }")
@@ -4085,9 +4192,10 @@ extension BridgeJSLink {
                     // Only include functions and properties when exposeToGlobal is true
                     if exposeToGlobal {
                         let sortedFunctions = childNode.content.functions.sorted {
-                            $0.resolvedJSName < $1.resolvedJSName
+                            $0.function.resolvedJSName < $1.function.resolvedJSName
                         }
-                        for function in sortedFunctions {
+                        for (moduleName, function) in sortedFunctions {
+                            intrinsicRegistry.currentModule = moduleName
                             let signature =
                                 "function \(function.resolvedJSName)\(renderTSSignatureCallback(function.parameters, function.returnType, function.effects));"
                             printer.write(lines: renderDocCallback(function.documentation, function.parameters))
@@ -4097,10 +4205,11 @@ extension BridgeJSLink {
                             $0.resolvedJSName < $1.resolvedJSName
                         }
                         for property in sortedProperties {
+                            intrinsicRegistry.currentModule = property.moduleName
                             let readonly = property.isReadonly ? "var " : "let "
                             printer.write(lines: renderDocCallback(property.documentation, []))
                             printer.write(
-                                "\(readonly)\(property.resolvedJSName): \(BridgeJSLink.resolveTypeScriptType(property.type, exportedSkeletons: exportedSkeletons));"
+                                "\(readonly)\(property.resolvedJSName): \(BridgeJSLink.resolveTypeScriptType(property.type, in: intrinsicRegistry));"
                             )
                         }
                     }
@@ -4110,7 +4219,7 @@ extension BridgeJSLink {
                         inNamespaceScope: true,
                         printer: printer,
                         exposeToGlobal: exposeToGlobal,
-                        exportedSkeletons: exportedSkeletons,
+                        intrinsicRegistry: intrinsicRegistry,
                         renderTSSignatureCallback: renderTSSignatureCallback,
                         renderDocCallback: renderDocCallback,
                         renderStructInterface: renderStructInterface,

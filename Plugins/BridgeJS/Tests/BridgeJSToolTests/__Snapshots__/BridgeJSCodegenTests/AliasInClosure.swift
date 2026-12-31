@@ -126,9 +126,9 @@ public func _invoke_swift_closure_TestModule_10TestModuley_Al7Polygon(_ boxPtr: 
     #endif
 }
 
-@_expose(wasm, "bjs_makePolygonFactory")
-@_cdecl("bjs_makePolygonFactory")
-public func _bjs_makePolygonFactory() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_makePolygonFactory")
+@_cdecl("bjs_10TestModule_makePolygonFactory")
+public func _bjs_10TestModule_makePolygonFactory() -> Int32 {
     #if arch(wasm32)
     let ret = makePolygonFactory()
     return JSTypedClosure(ret).bridgeJSLowerReturn()
@@ -137,9 +137,9 @@ public func _bjs_makePolygonFactory() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makePolygonInspector")
-@_cdecl("bjs_makePolygonInspector")
-public func _bjs_makePolygonInspector() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_makePolygonInspector")
+@_cdecl("bjs_10TestModule_makePolygonInspector")
+public func _bjs_10TestModule_makePolygonInspector() -> Int32 {
     #if arch(wasm32)
     let ret = makePolygonInspector()
     return JSTypedClosure(ret).bridgeJSLowerReturn()
@@ -148,9 +148,9 @@ public func _bjs_makePolygonInspector() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_init")
-@_cdecl("bjs_PolygonReference_init")
-public func _bjs_PolygonReference_init(_ sides: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_PolygonReference_init")
+@_cdecl("bjs_10TestModule_PolygonReference_init")
+public func _bjs_10TestModule_PolygonReference_init(_ sides: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let sides = Int.bridgeJSLiftParameter(sides)
     let ret = PolygonReference(sides: sides)
@@ -160,9 +160,9 @@ public func _bjs_PolygonReference_init(_ sides: Int32) -> UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_PolygonReference_deinit")
-@_cdecl("bjs_PolygonReference_deinit")
-public func _bjs_PolygonReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_PolygonReference_deinit")
+@_cdecl("bjs_10TestModule_PolygonReference_deinit")
+public func _bjs_10TestModule_PolygonReference_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PolygonReference>.fromOpaque(pointer).release()
     #else

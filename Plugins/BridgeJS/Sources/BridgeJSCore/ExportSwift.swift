@@ -77,7 +77,7 @@ public class ExportSwift {
         try withSpan("Render Structs") { [self] in
             let structCodegen = StructCodegen()
             for structDef in skeleton.structs {
-                decls.append(contentsOf: structCodegen.renderStructHelpers(structDef))
+                decls.append(contentsOf: structCodegen.renderStructHelpers(structDef, moduleName: moduleName))
                 decls.append(contentsOf: try renderSingleExportedStruct(struct: structDef))
             }
 
@@ -123,7 +123,7 @@ public class ExportSwift {
     private func renderPromiseResolveHelper(_ type: BridgeType) throws -> [String] {
         try renderPromiseSettleHelper(
             functionName: "Promise_resolve_\(type.mangleTypeName)",
-            externName: "promise_resolve_\(moduleName)_\(type.mangleTypeName)",
+            externName: ABINameGenerator.promiseResolveName(moduleName: moduleName, type: type),
             valueType: type
         )
     }
@@ -222,9 +222,9 @@ public class ExportSwift {
             case .closure(let signature, _):
                 typeNameForIntrinsic = param.type.swiftType
                 liftingExpr = "_BJS_Closure_\(signature.mangleName).bridgeJSLift(\(escapedName))"
-            case .swiftStruct(let structName):
-                typeNameForIntrinsic = structName
-                liftingExpr = "\(structName).bridgeJSLiftParameter()"
+            case .swiftStruct:
+                typeNameForIntrinsic = param.type.swiftType
+                liftingExpr = "\(typeNameForIntrinsic).bridgeJSLiftParameter()"
             case .array:
                 typeNameForIntrinsic = param.type.swiftType
                 liftingExpr = StackCodegen().liftExpression(for: param.type)
@@ -727,9 +727,9 @@ public class ExportSwift {
     /// The following Swift glue code will be generated:
     ///
     /// ```swift
-    /// @_expose(wasm, "bjs_Greeter_init")
-    /// @_cdecl("bjs_Greeter_init")
-    /// public func _bjs_Greeter_init(nameBytes: Int32, nameLen: Int32) -> UnsafeMutableRawPointer {
+    /// @_expose(wasm, "bjs_8MyModule_Greeter_init")
+    /// @_cdecl("bjs_8MyModule_Greeter_init")
+    /// public func _bjs_8MyModule_Greeter_init(nameBytes: Int32, nameLen: Int32) -> UnsafeMutableRawPointer {
     ///     let name = String(unsafeUninitializedCapacity: Int(nameLen)) { b in
     ///         _swift_js_init_memory(nameBytes, b.baseAddress.unsafelyUnwrapped)
     ///         return Int(nameLen)
@@ -738,16 +738,16 @@ public class ExportSwift {
     ///     return Unmanaged.passRetained(ret).toOpaque()
     /// }
     ///
-    /// @_expose(wasm, "bjs_Greeter_greet")
-    /// @_cdecl("bjs_Greeter_greet")
-    /// public func _bjs_Greeter_greet(pointer: UnsafeMutableRawPointer) -> Void {
+    /// @_expose(wasm, "bjs_8MyModule_Greeter_greet")
+    /// @_cdecl("bjs_8MyModule_Greeter_greet")
+    /// public func _bjs_8MyModule_Greeter_greet(pointer: UnsafeMutableRawPointer) -> Void {
     ///     let _self = Unmanaged<Greeter>.fromOpaque(pointer).takeUnretainedValue()
     ///     var ret = _self.greet()
     ///     return ret.bridgeJSLowerReturn()
     /// }
-    /// @_expose(wasm, "bjs_Greeter_deinit")
-    /// @_cdecl("bjs_Greeter_deinit")
-    /// public func _bjs_Greeter_deinit(pointer: UnsafeMutableRawPointer) {
+    /// @_expose(wasm, "bjs_8MyModule_Greeter_deinit")
+    /// @_cdecl("bjs_8MyModule_Greeter_deinit")
+    /// public func _bjs_8MyModule_Greeter_deinit(pointer: UnsafeMutableRawPointer) {
     ///     Unmanaged<Greeter>.fromOpaque(pointer).release()
     /// }
     /// ```
@@ -782,7 +782,11 @@ public class ExportSwift {
 
         do {
             let funcDecl = SwiftCodePattern.buildExposedFunctionDecl(
-                abiName: "bjs_\(klass.abiName)_deinit",
+                abiName: ABINameGenerator.exportedTypeABIName(
+                    moduleName: moduleName,
+                    type: klass,
+                    operation: "deinit"
+                ),
                 signature: SwiftSignatureBuilder.buildABIFunctionSignature(
                     abiParameters: [("pointer", .pointer)],
                     returnType: nil
@@ -1296,11 +1300,11 @@ struct EnumCodegen {
 struct StructCodegen {
     private let stackCodegen = StackCodegen()
 
-    func renderStructHelpers(_ structDef: ExportedStruct) -> [String] {
+    func renderStructHelpers(_ structDef: ExportedStruct, moduleName: String) -> [String] {
         let typeName = structDef.swiftCallName
 
-        let lowerExternName = "swift_js_struct_lower_\(structDef.abiName)"
-        let liftExternName = "swift_js_struct_lift_\(structDef.abiName)"
+        let lowerExternName = ABINameGenerator.structLowerName(moduleName: moduleName, type: structDef)
+        let liftExternName = ABINameGenerator.structLiftName(moduleName: moduleName, type: structDef)
         let lowerFunctionName = "_bjs_struct_lower_\(structDef.abiName)"
         let liftFunctionName = "_bjs_struct_lift_\(structDef.abiName)"
 
@@ -1687,35 +1691,34 @@ extension BridgeType {
         case .jsObject(nil): return "JSObject"
         case .jsObject(let name?): return name
         case .jsUniqueRef(let name): return name ?? "JSUniqueRef"
-        case .swiftHeapObject(let name): return name
+        case .swiftHeapObject(let name), .caseEnum(let name), .rawValueEnum(let name, _),
+            .associatedValueEnum(let name),
+            .swiftStruct(let name), .namespaceEnum(let name), .alias(let name, _):
+            return ExternalTypeName.swiftSpelling(name)
         case .unsafePointer(let ptr): return ptr.swiftType
         case .span(let element, let isMutable): return "\(isMutable ? "MutableSpan" : "Span")<\(element.swiftType)>"
-        case .swiftProtocol(let name): return "Any\(name)"
+        case .swiftProtocol(let name):
+            let components = ExternalTypeName.swiftSpelling(name).split(separator: ".")
+            return (components.dropLast() + ["Any\(components.last ?? "")"]).joined(separator: ".")
         case .void: return "Void"
         case .nullable(let wrappedType, let kind):
             return kind == .null ? "Optional<\(wrappedType.swiftType)>" : "JSUndefinedOr<\(wrappedType.swiftType)>"
         case .array(let elementType): return "[\(elementType.swiftType)]"
         case .dictionary(let valueType): return "[String: \(valueType.swiftType)]"
-        case .caseEnum(let name): return name
-        case .rawValueEnum(let name, _): return name
-        case .associatedValueEnum(let name): return name
-        case .swiftStruct(let name): return name
-        case .namespaceEnum(let name): return name
         case .closure(let signature, let useJSTypedClosure):
             let paramTypes = signature.parameters.enumerated().map { index, type in
                 signature.ownershipSpecifier(at: index) + type.swiftType
             }.joined(separator: ", ")
-            let effectsStr = (signature.isAsync ? " async" : "") + (signature.isThrows ? " throws" : "")
+            let effectsStr = (signature.isAsync ? " async" : "") + (signature.isThrows ? " throws(JSException)" : "")
             let closureType = "(\(paramTypes))\(effectsStr) -> \(signature.returnType.swiftType)"
             return useJSTypedClosure ? "JSTypedClosure<\(closureType)>" : closureType
-        case .alias(let name, _): return name
         case .generic(let name): return name
         }
     }
 
     var closureSwiftType: String {
         switch self {
-        case .swiftProtocol(let name): return "any \(name)"
+        case .swiftProtocol(let name): return "any \(ExternalTypeName.swiftSpelling(name))"
         case .nullable(let wrappedType, let kind):
             let wrappedClosureType = wrappedType.closureSwiftType
             return kind == .null ? "Optional<\(wrappedClosureType)>" : "JSUndefinedOr<\(wrappedClosureType)>"

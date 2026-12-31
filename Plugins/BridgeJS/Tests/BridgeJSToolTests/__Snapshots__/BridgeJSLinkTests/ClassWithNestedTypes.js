@@ -275,10 +275,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Account_Credentials"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Account_Credentials"] = function(objectId) {
                 structHelpers.M10TestModuleT7AccountT11Credentials.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Account_Credentials"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Account_Credentials"] = function() {
                 const value = structHelpers.M10TestModuleT7AccountT11Credentials.lift();
                 return swift.memory.retain(value);
             }
@@ -601,23 +601,23 @@ export async function createInstantiator(options, swift) {
             }
             class Account extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Account_deinit, Account.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Account_deinit, Account.prototype, null);
                 }
 
                 constructor(name) {
                     const nameBytes = textEncoder.encode(name);
                     const nameId = swift.memory.retain(nameBytes);
-                    const ret = instance.exports.bjs_Account_init(nameId, nameBytes.length);
+                    const ret = instance.exports.bjs_10TestModule_Account_init(nameId, nameBytes.length);
                     return Account.__construct(ret);
                 }
                 describe() {
-                    instance.exports.bjs_Account_describe(this.pointer);
+                    instance.exports.bjs_10TestModule_Account_describe(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 }
                 get name() {
-                    instance.exports.bjs_Account_name_get(this.pointer);
+                    instance.exports.bjs_10TestModule_Account_name_get(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -625,16 +625,16 @@ export async function createInstantiator(options, swift) {
                 set name(value) {
                     const valueBytes = textEncoder.encode(value);
                     const valueId = swift.memory.retain(valueBytes);
-                    instance.exports.bjs_Account_name_set(this.pointer, valueId, valueBytes.length);
+                    instance.exports.bjs_10TestModule_Account_name_set(this.pointer, valueId, valueBytes.length);
                 }
                 get role() {
-                    instance.exports.bjs_Account_role_get(this.pointer);
+                    instance.exports.bjs_10TestModule_Account_role_get(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 }
                 static get defaultRole() {
-                    instance.exports.bjs_Account_static_defaultRole_get();
+                    instance.exports.bjs_10TestModule_Account_static_defaultRole_get();
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -650,16 +650,16 @@ export async function createInstantiator(options, swift) {
                         init: function(token) {
                             const tokenBytes = textEncoder.encode(token);
                             const tokenId = swift.memory.retain(tokenBytes);
-                            instance.exports.bjs_Account_Credentials_init(tokenId, tokenBytes.length);
+                            instance.exports.bjs_10TestModule_Account_Credentials_init(tokenId, tokenBytes.length);
                             const structValue = structHelpers.M10TestModuleT7AccountT11Credentials.lift();
                             return structValue;
                         },
                         get maxLength() {
-                            const ret = instance.exports.bjs_Account_Credentials_static_maxLength_get();
+                            const ret = instance.exports.bjs_10TestModule_Account_Credentials_static_maxLength_get();
                             return ret;
                         },
                         empty: function() {
-                            instance.exports.bjs_Account_Credentials_static_empty();
+                            instance.exports.bjs_10TestModule_Account_Credentials_static_empty();
                             const structValue = structHelpers.M10TestModuleT7AccountT11Credentials.lift();
                             return structValue;
                         },

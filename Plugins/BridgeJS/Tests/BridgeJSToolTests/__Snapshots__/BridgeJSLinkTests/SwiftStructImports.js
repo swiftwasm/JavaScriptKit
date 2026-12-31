@@ -516,10 +516,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Point"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Point"] = function(objectId) {
                 structHelpers.M10TestModuleT5Point.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Point"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Point"] = function() {
                 const value = structHelpers.M10TestModuleT5Point.lift();
                 return swift.memory.retain(value);
             }

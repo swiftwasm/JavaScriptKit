@@ -292,7 +292,7 @@ export async function createInstantiator(options, swift) {
                 promise[__bjs_promiseSettlers] = { resolve, reject };
                 return swift.memory.retain(promise);
             }
-            bjs["promise_resolve_TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
+            bjs["promise_resolve_10TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
                 try {
                     const string = decodeString(valueWord0, valueWord1, valueWord2);
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(string);
@@ -427,6 +427,32 @@ export async function createInstantiator(options, swift) {
                 };
                 return makeClosure(boxPtr, file, line, lower_closure_TestModule_10TestModuleKSS_Sb);
             }
+            bjs["invoke_js_callback_TestModule_10TestModuleKSS_Si"] = function(callbackId, param0Word0, param0Word1, param0Word2) {
+                try {
+                    const callback = swift.memory.getObject(callbackId);
+                    const string = decodeString(param0Word0, param0Word1, param0Word2);
+                    let ret = callback(string);
+                    return ret;
+                } catch (error) {
+                    setException(error);
+                    return 0
+                }
+            }
+            bjs["make_swift_closure_TestModule_10TestModuleKSS_Si"] = function(boxPtr, file, line) {
+                const lower_closure_TestModule_10TestModuleKSS_Si = function(param0) {
+                    const param0Bytes = textEncoder.encode(param0);
+                    const param0Id = swift.memory.retain(param0Bytes);
+                    const ret = instance.exports.invoke_swift_closure_TestModule_10TestModuleKSS_Si(boxPtr, param0Id, param0Bytes.length);
+                    if (tmpRetException) {
+                        const error = swift.memory.getObject(tmpRetException);
+                        swift.memory.release(tmpRetException);
+                        tmpRetException = undefined;
+                        throw error;
+                    }
+                    return ret;
+                };
+                return makeClosure(boxPtr, file, line, lower_closure_TestModule_10TestModuleKSS_Si);
+            }
             bjs["invoke_js_callback_TestModule_10TestModuleSi_Si"] = function(callbackId, param0) {
                 try {
                     const callback = swift.memory.getObject(callbackId);
@@ -540,6 +566,15 @@ export async function createInstantiator(options, swift) {
                         throw new TypeError("Expected a function")
                     }
                     return swift.memory.retain(ret);
+                } catch (error) {
+                    setException(error);
+                    return 0
+                }
+            }
+            TestModule["bjs_applyParser"] = function bjs_applyParser(parse) {
+                try {
+                    let ret = imports.applyParser(swift.memory.getObject(parse));
+                    return ret;
                 } catch (error) {
                     setException(error);
                     return 0
@@ -708,13 +743,13 @@ export async function createInstantiator(options, swift) {
         createExports: (instance) => {
             const js = swift.memory.heap;
             const exports = {
-                runValidator: function bjs_runValidator(cb) {
+                runValidator: function bjs_10TestModule_runValidator(cb) {
                     const callbackId = swift.memory.retain(cb);
-                    instance.exports.bjs_runValidator(callbackId);
+                    instance.exports.bjs_10TestModule_runValidator(callbackId);
                 },
-                loadEach: function bjs_loadEach(fetch) {
+                loadEach: function bjs_10TestModule_loadEach(fetch) {
                     const callbackId = swift.memory.retain(fetch);
-                    instance.exports.bjs_loadEach(callbackId);
+                    instance.exports.bjs_10TestModule_loadEach(callbackId);
                 },
             };
             _exports = exports;

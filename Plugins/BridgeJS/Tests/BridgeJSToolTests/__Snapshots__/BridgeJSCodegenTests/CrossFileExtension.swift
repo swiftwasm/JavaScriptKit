@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_Greeter_init")
-@_cdecl("bjs_Greeter_init")
-public func _bjs_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Greeter_init")
+@_cdecl("bjs_10TestModule_Greeter_init")
+public func _bjs_10TestModule_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Greeter(name: name)
@@ -10,9 +10,9 @@ public func _bjs_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsafe
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greet")
-@_cdecl("bjs_Greeter_greet")
-public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_greet")
+@_cdecl("bjs_10TestModule_Greeter_greet")
+public func _bjs_10TestModule_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greet()
@@ -22,9 +22,9 @@ public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greetFormally")
-@_cdecl("bjs_Greeter_greetFormally")
-public func _bjs_Greeter_greetFormally(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_greetFormally")
+@_cdecl("bjs_10TestModule_Greeter_greetFormally")
+public func _bjs_10TestModule_Greeter_greetFormally(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greetFormally()
@@ -34,9 +34,9 @@ public func _bjs_Greeter_greetFormally(_ _self: UnsafeMutableRawPointer) -> Void
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_deinit")
-@_cdecl("bjs_Greeter_deinit")
-public func _bjs_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_deinit")
+@_cdecl("bjs_10TestModule_Greeter_deinit")
+public func _bjs_10TestModule_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Greeter>.fromOpaque(pointer).release()
     #else

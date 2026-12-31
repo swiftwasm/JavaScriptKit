@@ -69,7 +69,7 @@ extension Point: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Point")
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
@@ -81,7 +81,7 @@ fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Point")
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
@@ -92,9 +92,9 @@ fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
     return _bjs_struct_lift_Point_extern()
 }
 
-@_expose(wasm, "bjs_processIntArray")
-@_cdecl("bjs_processIntArray")
-public func _bjs_processIntArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processIntArray")
+@_cdecl("bjs_10TestModule_processIntArray")
+public func _bjs_10TestModule_processIntArray() -> Void {
     #if arch(wasm32)
     let values = [Int].bridgeJSStackPop()
     let ret = processIntArray(_: values)
@@ -104,9 +104,9 @@ public func _bjs_processIntArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processUInt64Array")
-@_cdecl("bjs_processUInt64Array")
-public func _bjs_processUInt64Array() -> Void {
+@_expose(wasm, "bjs_10TestModule_processUInt64Array")
+@_cdecl("bjs_10TestModule_processUInt64Array")
+public func _bjs_10TestModule_processUInt64Array() -> Void {
     #if arch(wasm32)
     let values = [UInt64].bridgeJSStackPop()
     let ret = processUInt64Array(_: values)
@@ -116,9 +116,9 @@ public func _bjs_processUInt64Array() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processStringArray")
-@_cdecl("bjs_processStringArray")
-public func _bjs_processStringArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processStringArray")
+@_cdecl("bjs_10TestModule_processStringArray")
+public func _bjs_10TestModule_processStringArray() -> Void {
     #if arch(wasm32)
     let values = [String].bridgeJSStackPop()
     let ret = processStringArray(_: values)
@@ -128,9 +128,9 @@ public func _bjs_processStringArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processDoubleArray")
-@_cdecl("bjs_processDoubleArray")
-public func _bjs_processDoubleArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processDoubleArray")
+@_cdecl("bjs_10TestModule_processDoubleArray")
+public func _bjs_10TestModule_processDoubleArray() -> Void {
     #if arch(wasm32)
     let values = [Double].bridgeJSStackPop()
     let ret = processDoubleArray(_: values)
@@ -140,9 +140,9 @@ public func _bjs_processDoubleArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processBoolArray")
-@_cdecl("bjs_processBoolArray")
-public func _bjs_processBoolArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processBoolArray")
+@_cdecl("bjs_10TestModule_processBoolArray")
+public func _bjs_10TestModule_processBoolArray() -> Void {
     #if arch(wasm32)
     let values = [Bool].bridgeJSStackPop()
     let ret = processBoolArray(_: values)
@@ -152,9 +152,9 @@ public func _bjs_processBoolArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processPointArray")
-@_cdecl("bjs_processPointArray")
-public func _bjs_processPointArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processPointArray")
+@_cdecl("bjs_10TestModule_processPointArray")
+public func _bjs_10TestModule_processPointArray() -> Void {
     #if arch(wasm32)
     let points = [Point].bridgeJSStackPop()
     let ret = processPointArray(_: points)
@@ -164,9 +164,9 @@ public func _bjs_processPointArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processDirectionArray")
-@_cdecl("bjs_processDirectionArray")
-public func _bjs_processDirectionArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processDirectionArray")
+@_cdecl("bjs_10TestModule_processDirectionArray")
+public func _bjs_10TestModule_processDirectionArray() -> Void {
     #if arch(wasm32)
     let directions = [Direction].bridgeJSStackPop()
     let ret = processDirectionArray(_: directions)
@@ -176,9 +176,9 @@ public func _bjs_processDirectionArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processStatusArray")
-@_cdecl("bjs_processStatusArray")
-public func _bjs_processStatusArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processStatusArray")
+@_cdecl("bjs_10TestModule_processStatusArray")
+public func _bjs_10TestModule_processStatusArray() -> Void {
     #if arch(wasm32)
     let statuses = [Status].bridgeJSStackPop()
     let ret = processStatusArray(_: statuses)
@@ -188,9 +188,9 @@ public func _bjs_processStatusArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_sumIntArray")
-@_cdecl("bjs_sumIntArray")
-public func _bjs_sumIntArray() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_sumIntArray")
+@_cdecl("bjs_10TestModule_sumIntArray")
+public func _bjs_10TestModule_sumIntArray() -> Int32 {
     #if arch(wasm32)
     let values = [Int].bridgeJSStackPop()
     let ret = sumIntArray(_: values)
@@ -200,9 +200,9 @@ public func _bjs_sumIntArray() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_findFirstPoint")
-@_cdecl("bjs_findFirstPoint")
-public func _bjs_findFirstPoint(_ matchingBytes: Int32, _ matchingLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_findFirstPoint")
+@_cdecl("bjs_10TestModule_findFirstPoint")
+public func _bjs_10TestModule_findFirstPoint(_ matchingBytes: Int32, _ matchingLength: Int32) -> Void {
     #if arch(wasm32)
     let matching = String.bridgeJSLiftParameter(matchingBytes, matchingLength)
     let points = [Point].bridgeJSStackPop()
@@ -213,9 +213,9 @@ public func _bjs_findFirstPoint(_ matchingBytes: Int32, _ matchingLength: Int32)
     #endif
 }
 
-@_expose(wasm, "bjs_processUnsafeRawPointerArray")
-@_cdecl("bjs_processUnsafeRawPointerArray")
-public func _bjs_processUnsafeRawPointerArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processUnsafeRawPointerArray")
+@_cdecl("bjs_10TestModule_processUnsafeRawPointerArray")
+public func _bjs_10TestModule_processUnsafeRawPointerArray() -> Void {
     #if arch(wasm32)
     let values = [UnsafeRawPointer].bridgeJSStackPop()
     let ret = processUnsafeRawPointerArray(_: values)
@@ -225,9 +225,9 @@ public func _bjs_processUnsafeRawPointerArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processUnsafeMutableRawPointerArray")
-@_cdecl("bjs_processUnsafeMutableRawPointerArray")
-public func _bjs_processUnsafeMutableRawPointerArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processUnsafeMutableRawPointerArray")
+@_cdecl("bjs_10TestModule_processUnsafeMutableRawPointerArray")
+public func _bjs_10TestModule_processUnsafeMutableRawPointerArray() -> Void {
     #if arch(wasm32)
     let values = [UnsafeMutableRawPointer].bridgeJSStackPop()
     let ret = processUnsafeMutableRawPointerArray(_: values)
@@ -237,9 +237,9 @@ public func _bjs_processUnsafeMutableRawPointerArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processOpaquePointerArray")
-@_cdecl("bjs_processOpaquePointerArray")
-public func _bjs_processOpaquePointerArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processOpaquePointerArray")
+@_cdecl("bjs_10TestModule_processOpaquePointerArray")
+public func _bjs_10TestModule_processOpaquePointerArray() -> Void {
     #if arch(wasm32)
     let values = [OpaquePointer].bridgeJSStackPop()
     let ret = processOpaquePointerArray(_: values)
@@ -249,9 +249,9 @@ public func _bjs_processOpaquePointerArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processOptionalIntArray")
-@_cdecl("bjs_processOptionalIntArray")
-public func _bjs_processOptionalIntArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processOptionalIntArray")
+@_cdecl("bjs_10TestModule_processOptionalIntArray")
+public func _bjs_10TestModule_processOptionalIntArray() -> Void {
     #if arch(wasm32)
     let values = [Optional<Int>].bridgeJSStackPop()
     let ret = processOptionalIntArray(_: values)
@@ -261,9 +261,9 @@ public func _bjs_processOptionalIntArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processOptionalStringArray")
-@_cdecl("bjs_processOptionalStringArray")
-public func _bjs_processOptionalStringArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processOptionalStringArray")
+@_cdecl("bjs_10TestModule_processOptionalStringArray")
+public func _bjs_10TestModule_processOptionalStringArray() -> Void {
     #if arch(wasm32)
     let values = [Optional<String>].bridgeJSStackPop()
     let ret = processOptionalStringArray(_: values)
@@ -273,9 +273,9 @@ public func _bjs_processOptionalStringArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processOptionalArray")
-@_cdecl("bjs_processOptionalArray")
-public func _bjs_processOptionalArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processOptionalArray")
+@_cdecl("bjs_10TestModule_processOptionalArray")
+public func _bjs_10TestModule_processOptionalArray() -> Void {
     #if arch(wasm32)
     let values = Optional<[Int]>.bridgeJSLiftParameter()
     let ret = processOptionalArray(_: values)
@@ -285,9 +285,9 @@ public func _bjs_processOptionalArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processOptionalPointArray")
-@_cdecl("bjs_processOptionalPointArray")
-public func _bjs_processOptionalPointArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processOptionalPointArray")
+@_cdecl("bjs_10TestModule_processOptionalPointArray")
+public func _bjs_10TestModule_processOptionalPointArray() -> Void {
     #if arch(wasm32)
     let points = [Optional<Point>].bridgeJSStackPop()
     let ret = processOptionalPointArray(_: points)
@@ -297,9 +297,9 @@ public func _bjs_processOptionalPointArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processOptionalDirectionArray")
-@_cdecl("bjs_processOptionalDirectionArray")
-public func _bjs_processOptionalDirectionArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processOptionalDirectionArray")
+@_cdecl("bjs_10TestModule_processOptionalDirectionArray")
+public func _bjs_10TestModule_processOptionalDirectionArray() -> Void {
     #if arch(wasm32)
     let directions = [Optional<Direction>].bridgeJSStackPop()
     let ret = processOptionalDirectionArray(_: directions)
@@ -309,9 +309,9 @@ public func _bjs_processOptionalDirectionArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processOptionalStatusArray")
-@_cdecl("bjs_processOptionalStatusArray")
-public func _bjs_processOptionalStatusArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processOptionalStatusArray")
+@_cdecl("bjs_10TestModule_processOptionalStatusArray")
+public func _bjs_10TestModule_processOptionalStatusArray() -> Void {
     #if arch(wasm32)
     let statuses = [Optional<Status>].bridgeJSStackPop()
     let ret = processOptionalStatusArray(_: statuses)
@@ -321,9 +321,9 @@ public func _bjs_processOptionalStatusArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processNestedIntArray")
-@_cdecl("bjs_processNestedIntArray")
-public func _bjs_processNestedIntArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processNestedIntArray")
+@_cdecl("bjs_10TestModule_processNestedIntArray")
+public func _bjs_10TestModule_processNestedIntArray() -> Void {
     #if arch(wasm32)
     let values = [[Int]].bridgeJSStackPop()
     let ret = processNestedIntArray(_: values)
@@ -333,9 +333,9 @@ public func _bjs_processNestedIntArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processNestedStringArray")
-@_cdecl("bjs_processNestedStringArray")
-public func _bjs_processNestedStringArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processNestedStringArray")
+@_cdecl("bjs_10TestModule_processNestedStringArray")
+public func _bjs_10TestModule_processNestedStringArray() -> Void {
     #if arch(wasm32)
     let values = [[String]].bridgeJSStackPop()
     let ret = processNestedStringArray(_: values)
@@ -345,9 +345,9 @@ public func _bjs_processNestedStringArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processNestedPointArray")
-@_cdecl("bjs_processNestedPointArray")
-public func _bjs_processNestedPointArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processNestedPointArray")
+@_cdecl("bjs_10TestModule_processNestedPointArray")
+public func _bjs_10TestModule_processNestedPointArray() -> Void {
     #if arch(wasm32)
     let points = [[Point]].bridgeJSStackPop()
     let ret = processNestedPointArray(_: points)
@@ -357,9 +357,9 @@ public func _bjs_processNestedPointArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processItemArray")
-@_cdecl("bjs_processItemArray")
-public func _bjs_processItemArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processItemArray")
+@_cdecl("bjs_10TestModule_processItemArray")
+public func _bjs_10TestModule_processItemArray() -> Void {
     #if arch(wasm32)
     let items = [Item].bridgeJSStackPop()
     let ret = processItemArray(_: items)
@@ -369,9 +369,9 @@ public func _bjs_processItemArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processNestedItemArray")
-@_cdecl("bjs_processNestedItemArray")
-public func _bjs_processNestedItemArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processNestedItemArray")
+@_cdecl("bjs_10TestModule_processNestedItemArray")
+public func _bjs_10TestModule_processNestedItemArray() -> Void {
     #if arch(wasm32)
     let items = [[Item]].bridgeJSStackPop()
     let ret = processNestedItemArray(_: items)
@@ -381,9 +381,9 @@ public func _bjs_processNestedItemArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processJSObjectArray")
-@_cdecl("bjs_processJSObjectArray")
-public func _bjs_processJSObjectArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processJSObjectArray")
+@_cdecl("bjs_10TestModule_processJSObjectArray")
+public func _bjs_10TestModule_processJSObjectArray() -> Void {
     #if arch(wasm32)
     let objects = [JSObject].bridgeJSStackPop()
     let ret = processJSObjectArray(_: objects)
@@ -393,9 +393,9 @@ public func _bjs_processJSObjectArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processOptionalJSObjectArray")
-@_cdecl("bjs_processOptionalJSObjectArray")
-public func _bjs_processOptionalJSObjectArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processOptionalJSObjectArray")
+@_cdecl("bjs_10TestModule_processOptionalJSObjectArray")
+public func _bjs_10TestModule_processOptionalJSObjectArray() -> Void {
     #if arch(wasm32)
     let objects = [Optional<JSObject>].bridgeJSStackPop()
     let ret = processOptionalJSObjectArray(_: objects)
@@ -405,9 +405,9 @@ public func _bjs_processOptionalJSObjectArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_processNestedJSObjectArray")
-@_cdecl("bjs_processNestedJSObjectArray")
-public func _bjs_processNestedJSObjectArray() -> Void {
+@_expose(wasm, "bjs_10TestModule_processNestedJSObjectArray")
+@_cdecl("bjs_10TestModule_processNestedJSObjectArray")
+public func _bjs_10TestModule_processNestedJSObjectArray() -> Void {
     #if arch(wasm32)
     let objects = [[JSObject]].bridgeJSStackPop()
     let ret = processNestedJSObjectArray(_: objects)
@@ -417,9 +417,9 @@ public func _bjs_processNestedJSObjectArray() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_multiArrayParams")
-@_cdecl("bjs_multiArrayParams")
-public func _bjs_multiArrayParams() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_multiArrayParams")
+@_cdecl("bjs_10TestModule_multiArrayParams")
+public func _bjs_10TestModule_multiArrayParams() -> Int32 {
     #if arch(wasm32)
     let strs = [String].bridgeJSStackPop()
     let nums = [Int].bridgeJSStackPop()
@@ -430,9 +430,9 @@ public func _bjs_multiArrayParams() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_multiOptionalArrayParams")
-@_cdecl("bjs_multiOptionalArrayParams")
-public func _bjs_multiOptionalArrayParams() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_multiOptionalArrayParams")
+@_cdecl("bjs_10TestModule_multiOptionalArrayParams")
+public func _bjs_10TestModule_multiOptionalArrayParams() -> Int32 {
     #if arch(wasm32)
     let b = Optional<[String]>.bridgeJSLiftParameter()
     let a = Optional<[Int]>.bridgeJSLiftParameter()
@@ -443,9 +443,9 @@ public func _bjs_multiOptionalArrayParams() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_Item_deinit")
-@_cdecl("bjs_Item_deinit")
-public func _bjs_Item_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Item_deinit")
+@_cdecl("bjs_10TestModule_Item_deinit")
+public func _bjs_10TestModule_Item_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Item>.fromOpaque(pointer).release()
     #else
@@ -474,9 +474,9 @@ fileprivate func _bjs_Item_wrap_extern(_ pointer: UnsafeMutableRawPointer) -> In
     return _bjs_Item_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_MultiArrayContainer_init")
-@_cdecl("bjs_MultiArrayContainer_init")
-public func _bjs_MultiArrayContainer_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_MultiArrayContainer_init")
+@_cdecl("bjs_10TestModule_MultiArrayContainer_init")
+public func _bjs_10TestModule_MultiArrayContainer_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let strs = [String].bridgeJSStackPop()
     let nums = [Int].bridgeJSStackPop()
@@ -487,9 +487,9 @@ public func _bjs_MultiArrayContainer_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_MultiArrayContainer_numbers_get")
-@_cdecl("bjs_MultiArrayContainer_numbers_get")
-public func _bjs_MultiArrayContainer_numbers_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_MultiArrayContainer_numbers_get")
+@_cdecl("bjs_10TestModule_MultiArrayContainer_numbers_get")
+public func _bjs_10TestModule_MultiArrayContainer_numbers_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = MultiArrayContainer.bridgeJSLiftParameter(_self)
     let ret = _self.numbers
@@ -499,9 +499,9 @@ public func _bjs_MultiArrayContainer_numbers_get(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_MultiArrayContainer_strings_get")
-@_cdecl("bjs_MultiArrayContainer_strings_get")
-public func _bjs_MultiArrayContainer_strings_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_MultiArrayContainer_strings_get")
+@_cdecl("bjs_10TestModule_MultiArrayContainer_strings_get")
+public func _bjs_10TestModule_MultiArrayContainer_strings_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = MultiArrayContainer.bridgeJSLiftParameter(_self)
     let ret = _self.strings
@@ -511,9 +511,9 @@ public func _bjs_MultiArrayContainer_strings_get(_ _self: UnsafeMutableRawPointe
     #endif
 }
 
-@_expose(wasm, "bjs_MultiArrayContainer_deinit")
-@_cdecl("bjs_MultiArrayContainer_deinit")
-public func _bjs_MultiArrayContainer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_MultiArrayContainer_deinit")
+@_cdecl("bjs_10TestModule_MultiArrayContainer_deinit")
+public func _bjs_10TestModule_MultiArrayContainer_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<MultiArrayContainer>.fromOpaque(pointer).release()
     #else

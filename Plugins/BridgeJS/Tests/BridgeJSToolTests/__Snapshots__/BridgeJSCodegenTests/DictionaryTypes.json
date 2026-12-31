@@ -21,7 +21,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_mirrorDictionary",
+        "abiName" : "bjs_10TestModule_mirrorDictionary",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -60,7 +60,7 @@
         }
       },
       {
-        "abiName" : "bjs_optionalDictionary",
+        "abiName" : "bjs_10TestModule_optionalDictionary",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -103,7 +103,7 @@
         }
       },
       {
-        "abiName" : "bjs_nestedDictionary",
+        "abiName" : "bjs_10TestModule_nestedDictionary",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -150,7 +150,7 @@
         }
       },
       {
-        "abiName" : "bjs_boxDictionary",
+        "abiName" : "bjs_10TestModule_boxDictionary",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -183,7 +183,7 @@
         }
       },
       {
-        "abiName" : "bjs_optionalBoxDictionary",
+        "abiName" : "bjs_10TestModule_optionalBoxDictionary",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -226,7 +226,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripCounters",
+        "abiName" : "bjs_10TestModule_roundtripCounters",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -264,6 +264,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -274,6 +275,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "counts",
             "type" : {
               "dictionary" : {

@@ -122,9 +122,9 @@ public func _invoke_swift_closure_TestModule_10TestModuley_y(_ boxPtr: UnsafeMut
     #endif
 }
 
-@_expose(wasm, "bjs_exportBorrow")
-@_cdecl("bjs_exportBorrow")
-public func _bjs_exportBorrow(_ ref: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_exportBorrow")
+@_cdecl("bjs_10TestModule_exportBorrow")
+public func _bjs_10TestModule_exportBorrow(_ ref: Int32) -> Void {
     #if arch(wasm32)
     let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
     exportBorrow(_: ref)
@@ -133,9 +133,9 @@ public func _bjs_exportBorrow(_ ref: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_exportRoundTrip")
-@_cdecl("bjs_exportRoundTrip")
-public func _bjs_exportRoundTrip(_ ref: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_exportRoundTrip")
+@_cdecl("bjs_10TestModule_exportRoundTrip")
+public func _bjs_10TestModule_exportRoundTrip(_ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
     let ret = exportRoundTrip(_: ref)
@@ -145,9 +145,9 @@ public func _bjs_exportRoundTrip(_ ref: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_exportOptionalRoundTrip")
-@_cdecl("bjs_exportOptionalRoundTrip")
-public func _bjs_exportOptionalRoundTrip(_ refIsSome: Int32, _ refValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_exportOptionalRoundTrip")
+@_cdecl("bjs_10TestModule_exportOptionalRoundTrip")
+public func _bjs_10TestModule_exportOptionalRoundTrip(_ refIsSome: Int32, _ refValue: Int32) -> Void {
     #if arch(wasm32)
     let ref = Optional<JSUniqueRef>.bridgeJSLiftParameter(refIsSome, refValue)
     let ret = exportOptionalRoundTrip(_: ref)
@@ -157,9 +157,9 @@ public func _bjs_exportOptionalRoundTrip(_ refIsSome: Int32, _ refValue: Int32) 
     #endif
 }
 
-@_expose(wasm, "bjs_exportThrows")
-@_cdecl("bjs_exportThrows")
-public func _bjs_exportThrows(_ ref: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_exportThrows")
+@_cdecl("bjs_10TestModule_exportThrows")
+public func _bjs_10TestModule_exportThrows(_ ref: Int32) -> Int32 {
     #if arch(wasm32)
     let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
     do {
@@ -183,9 +183,9 @@ public func _bjs_exportThrows(_ ref: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_UniqueRefOwner_init")
-@_cdecl("bjs_UniqueRefOwner_init")
-public func _bjs_UniqueRefOwner_init(_ ref: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_UniqueRefOwner_init")
+@_cdecl("bjs_10TestModule_UniqueRefOwner_init")
+public func _bjs_10TestModule_UniqueRefOwner_init(_ ref: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ref = JSUniqueRef.bridgeJSLiftParameter(ref)
     let ret = UniqueRefOwner(_: ref)
@@ -195,9 +195,9 @@ public func _bjs_UniqueRefOwner_init(_ ref: Int32) -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_UniqueRefOwner_replace")
-@_cdecl("bjs_UniqueRefOwner_replace")
-public func _bjs_UniqueRefOwner_replace(_ _self: UnsafeMutableRawPointer, _ refIsSome: Int32, _ refValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_UniqueRefOwner_replace")
+@_cdecl("bjs_10TestModule_UniqueRefOwner_replace")
+public func _bjs_10TestModule_UniqueRefOwner_replace(_ _self: UnsafeMutableRawPointer, _ refIsSome: Int32, _ refValue: Int32) -> Void {
     #if arch(wasm32)
     let ref = Optional<JSUniqueRef>.bridgeJSLiftParameter(refIsSome, refValue)
     let _self = UniqueRefOwner.bridgeJSLiftParameter(_self)
@@ -208,9 +208,9 @@ public func _bjs_UniqueRefOwner_replace(_ _self: UnsafeMutableRawPointer, _ refI
     #endif
 }
 
-@_expose(wasm, "bjs_UniqueRefOwner_deinit")
-@_cdecl("bjs_UniqueRefOwner_deinit")
-public func _bjs_UniqueRefOwner_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_UniqueRefOwner_deinit")
+@_cdecl("bjs_10TestModule_UniqueRefOwner_deinit")
+public func _bjs_10TestModule_UniqueRefOwner_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<UniqueRefOwner>.fromOpaque(pointer).release()
     #else
