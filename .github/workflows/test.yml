@@ -200,24 +200,15 @@ jobs:
             exit 1
           }
 
-  # Pull requests: compile every example in parallel just to catch breakage.
-  # One job per example avoids rebuilding JavaScriptKit 6x in series.
+  # Pull requests: compile every example just to catch breakage.
+  # They share a job because setting it up takes longer than building most of them, and the
+  # organization can run only 20 jobs at the same time.
   #
   # Since Swift 6.4, a release build requested by a SwiftPM plugin also optimizes the host tools.
   # Without the prebuilt libraries, that compiles swift-syntax with -O twice per example.
   build-examples:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        example:
-          - ActorOnWebWorker
-          - Basic
-          - Embedded
-          - Multithreading
-          - OffscrenCanvas
-          - PlayBridgeJS
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/install-swift
@@ -231,12 +222,10 @@ jobs:
         with: { target: wasm32-unknown-wasip1-threads }
       - uses: ./.github/actions/setup-swift-syntax-prebuilts
         id: swift-syntax
-      # build.sh resolves the package relative to the working directory, so run it
-      # from the example directory (mirroring Utilities/build-examples.sh's `cd`).
       # PlayBridgeJS compiles swift-syntax to Wasm, which is slow with optimizations.
-      - run: ./build.sh ${{ matrix.example == 'PlayBridgeJS' && 'debug' || 'release' }}
-        working-directory: Examples/${{ matrix.example }}
+      - run: ./Utilities/build-examples.sh
         env:
+          DEBUG_EXAMPLES: PlayBridgeJS
           SWIFT_SDK_ID_wasm32_unknown_wasip1_threads: ${{ steps.setup-wasm32-unknown-wasip1-threads.outputs.swift-sdk-id }}
           SWIFT_SDK_ID_wasm32_unknown_wasip1: ${{ steps.setup-wasm32-unknown-wasip1.outputs.swift-sdk-id }}
           SWIFT_PACKAGE_FLAGS: --build-system swiftbuild ${{ steps.swift-syntax.outputs.swift-flags }}

@@ -1,28 +1,25 @@
 #!/usr/bin/env bash
+# Builds every example in release, except those in DEBUG_EXAMPLES (separated by spaces).
+# It continues when one fails, and lists those that failed at the end.
 
-set -euo pipefail
+set -uo pipefail
 
-EXCLUDED_EXAMPLES=()
-
-for example in Examples/*; do
-    skip_example=false
-    if ((${#EXCLUDED_EXAMPLES[@]})); then
-        for excluded in "${EXCLUDED_EXAMPLES[@]}"; do
-            if [[ "$example" == *"$excluded"* ]]; then
-                skip_example=true
-                break
-            fi
-        done
+failed=()
+for script in Examples/*/build.sh; do
+    directory="$(dirname "$script")"
+    example="$(basename "$directory")"
+    configuration=release
+    if [[ " ${DEBUG_EXAMPLES:-} " == *" $example "* ]]; then
+        configuration=debug
     fi
-    if [ "$skip_example" = true ]; then
-        echo "Skipping $example"
-        continue
-    fi
-
-    if [ -d "$example" ] && [ -f "$example/build.sh" ]; then
-        echo "Building $example"
-        set -x
-        (cd "$example" && ./build.sh release)
-        { set +x; } 2>/dev/null
-    fi
+    echo "Building $example in $configuration"
+    SECONDS=0
+    # build.sh resolves the package relative to the working directory.
+    (cd "$directory" && ./build.sh "$configuration") || failed+=("$example")
+    echo "Finished $example in ${SECONDS}s"
 done
+
+if ((${#failed[@]})); then
+    echo "Failed to build: ${failed[*]}" >&2
+    exit 1
+fi
