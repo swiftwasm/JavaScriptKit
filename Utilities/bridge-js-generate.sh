@@ -2,7 +2,7 @@
 
 set -euxo pipefail
 
-swift build --package-path ./Plugins/BridgeJS --product BridgeJSTool
+swift build ${SWIFT_PACKAGE_FLAGS:-} --package-path ./Plugins/BridgeJS --product BridgeJSTool
 
 ./Plugins/BridgeJS/.build/debug/BridgeJSTool generate --project ./tsconfig.json --module-name BridgeJSRuntimeTestSupport --target-dir ./Tests/BridgeJSRuntimeTestSupport --output-dir ./Tests/BridgeJSRuntimeTestSupport/Generated
 ./Plugins/BridgeJS/.build/debug/BridgeJSTool generate --project ./tsconfig.json --module-name BridgeJSRuntimeTests --target-dir ./Tests/BridgeJSRuntimeTests --output-dir ./Tests/BridgeJSRuntimeTests/Generated --dependency-skeleton BridgeJSRuntimeTestSupport=./Tests/BridgeJSRuntimeTestSupport/Generated/JavaScript/BridgeJS.json
