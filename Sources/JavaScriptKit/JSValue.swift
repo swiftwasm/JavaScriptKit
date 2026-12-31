@@ -322,9 +322,7 @@ extension JSValue {
 
 extension JSValue: CustomStringConvertible {
     public var description: String {
-        // per https://tc39.es/ecma262/multipage/text-processing.html#sec-string-constructor-string-value
-        // this always returns a string
-        JSObject.global.String.object!(self).string!
+        try! describe(self)
     }
 }
 

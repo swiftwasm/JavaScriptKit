@@ -351,44 +351,47 @@ class JavaScriptKitTests: XCTestCase {
         #endif
     }
 
-    func testDate() {
-        let date1Milliseconds = JSDate.now()
-        let date1 = JSDate(millisecondsSinceEpoch: date1Milliseconds)
-        let date2 = JSDate(millisecondsSinceEpoch: date1.valueOf())
+    func testDate() throws {
+        let now = try JSDate(JSDate.now())
+        XCTAssertEqual(try JSDate(now.valueOf()).toISOString(), try now.toISOString())
 
-        XCTAssertEqual(date1.valueOf(), date2.valueOf())
-        XCTAssertEqual(date1.fullYear, date2.fullYear)
-        XCTAssertEqual(date1.month, date2.month)
-        XCTAssertEqual(date1.date, date2.date)
-        XCTAssertEqual(date1.day, date2.day)
-        XCTAssertEqual(date1.hours, date2.hours)
-        XCTAssertEqual(date1.minutes, date2.minutes)
-        XCTAssertEqual(date1.seconds, date2.seconds)
-        XCTAssertEqual(date1.milliseconds, date2.milliseconds)
-        XCTAssertEqual(date1.utcFullYear, date2.utcFullYear)
-        XCTAssertEqual(date1.utcMonth, date2.utcMonth)
-        XCTAssertEqual(date1.utcDate, date2.utcDate)
-        XCTAssertEqual(date1.utcDay, date2.utcDay)
-        XCTAssertEqual(date1.utcHours, date2.utcHours)
-        XCTAssertEqual(date1.utcMinutes, date2.utcMinutes)
-        XCTAssertEqual(date1.utcSeconds, date2.utcSeconds)
-        XCTAssertEqual(date1.utcMilliseconds, date2.utcMilliseconds)
-        XCTAssertEqual(date1, date2)
+        let date = try JSDate(0)
+        XCTAssertEqual(try date.valueOf(), 0)
+        XCTAssertEqual(try date.getUTCFullYear(), 1970)
+        XCTAssertEqual(try date.getUTCMonth(), 0)
+        XCTAssertEqual(try date.getUTCDate(), 1)
+        // the epoch date was on Thursday
+        XCTAssertEqual(try date.getUTCDay(), 4)
+        XCTAssertEqual(try date.toISOString(), "1970-01-01T00:00:00.000Z")
 
-        let date3 = JSDate(millisecondsSinceEpoch: 0)
-        XCTAssertEqual(date3.valueOf(), 0)
-        XCTAssertEqual(date3.utcFullYear, 1970)
-        XCTAssertEqual(date3.utcMonth, 0)
-        XCTAssertEqual(date3.utcDate, 1)
-        // the epoch date was on Friday
-        XCTAssertEqual(date3.utcDay, 4)
-        XCTAssertEqual(date3.utcHours, 0)
-        XCTAssertEqual(date3.utcMinutes, 0)
-        XCTAssertEqual(date3.utcSeconds, 0)
-        XCTAssertEqual(date3.utcMilliseconds, 0)
-        XCTAssertEqual(date3.toISOString(), "1970-01-01T00:00:00.000Z")
+        try date.setUTCFullYear(2001)
+        XCTAssertEqual(try date.getUTCFullYear(), 2001)
 
-        XCTAssertTrue(date3 < date1)
+        let invalid = try JSDate(.nan)
+        XCTAssertTrue(try invalid.getFullYear().isNaN)
+        XCTAssertThrowsError(try invalid.toISOString()) { XCTAssertTrue($0 is JSException) }
+    }
+
+    func testDateIsBridgedOnlyFromDates() throws {
+        let date = try JSDate(0)
+        XCTAssertEqual(try JSDate(from: date.jsObject)?.valueOf(), 0)
+        XCTAssertEqual(date.jsValue.fromJSValue(), date)
+        XCTAssertNil(JSDate(from: JSObject()))
+    }
+
+    func testDescribesObjectsWithoutToString() {
+        let function = JSObject.global.Function.object!
+        let bare = function.new("return Object.create(null)")()
+        XCTAssertEqual(bare.description, "[object Object]")
+        let failing = function.new(
+            "return { toString() { throw new Error() }, get [Symbol.toStringTag]() { throw 1 } }"
+        )()
+        XCTAssertEqual(failing.description, "[object]")
+
+        let thrower = function.new("throw Object.create(null)")
+        XCTAssertThrowsError(try thrower.throws()) {
+            XCTAssertEqual(($0 as? JSException)?.description, "JSException([object Object])")
+        }
     }
 
     func testError() {

@@ -59,7 +59,7 @@ let package = Package(
         .target(
             name: "JavaScriptKit",
             dependencies: ["_CJavaScriptKit", "BridgeJSMacros"],
-            exclude: useLegacyResourceBundling ? [] : ["Runtime"],
+            exclude: ["Generated/JavaScript", "JavaScript"] + (useLegacyResourceBundling ? [] : ["Runtime"]),
             resources: useLegacyResourceBundling ? [.copy("Runtime")] : [],
             cSettings: shouldBuildForEmbedded
                 ? [

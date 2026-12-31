@@ -319,7 +319,7 @@ button.addEventListener!("async", asyncHandler)
 ## Promises and `async/await`
 
 ```swift
-public final class JSPromise: JSBridgedClass {
+public struct JSPromise: JSBridgedClass {
     public init(unsafelyWrapping object: JSObject)
     public init(resolver: @escaping (@escaping (Result) -> Void) -> Void)
     public static func async(

@@ -289,6 +289,7 @@ import BridgeJSUtilities
             let combinedSwift = [closureSupport, exportResult, importResult, typeRegistration].compactMap { $0 }
             let outputSwift = combineGeneratedSwift(
                 combinedSwift,
+                moduleName: moduleName,
                 importingExternalModules: skeleton.usedExternalModules
             )
             let shouldWrite = doubleDashOptions["always-write"] == "true" || !outputSwift.isEmpty
@@ -404,6 +405,7 @@ private func loadDependencySkeletons(
 
 private func combineGeneratedSwift(
     _ pieces: [String],
+    moduleName: String,
     importingExternalModules externalModules: [String] = []
 ) -> String {
     let trimmedPieces =
@@ -412,8 +414,12 @@ private func combineGeneratedSwift(
         .filter { !$0.isEmpty }
     guard !trimmedPieces.isEmpty else { return "" }
 
-    let imports = BridgeJSGeneratedFile.swiftImports(["JavaScriptKit"] + externalModules)
-    return ([BridgeJSGeneratedFile.swiftHeader, imports] + trimmedPieces).joined(separator: "\n\n")
+    // JavaScriptKit generates its own bindings with this tool, and a module cannot import itself.
+    let imports = BridgeJSGeneratedFile.swiftImports(
+        (["JavaScriptKit"] + externalModules).filter { $0 != moduleName }
+    )
+    return ([BridgeJSGeneratedFile.swiftHeader, imports].filter { !$0.isEmpty } + trimmedPieces)
+        .joined(separator: "\n\n")
 }
 
 private func recursivelyCollectSwiftFiles(from directory: URL) -> [URL] {

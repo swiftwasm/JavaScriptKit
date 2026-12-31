@@ -1,4 +1,4 @@
-import type { InstantiateOptions, ModuleSource/* #if HAS_IMPORTS */, Imports/* #endif */ } from "../instantiate.js"
+import type { InstantiateOptions, ModuleSource/* #if HAS_IMPORTS */, Imports, GetImportsOption/* #endif */ } from "../instantiate.js"
 
 export function defaultBrowserSetup(options: {
     module: ModuleSource,
@@ -7,12 +7,9 @@ export function defaultBrowserSetup(options: {
     onStdoutLine?: (line: string) => void,
     onStderrLine?: (line: string) => void,
 /* #endif */
-/* #if HAS_IMPORTS */
-    getImports: () => Imports,
-/* #endif */
 /* #if USE_SHARED_MEMORY */
     spawnWorker?: (module: WebAssembly.Module, memory: WebAssembly.Memory, startArg: any) => Worker,
 /* #endif */
-}): Promise<InstantiateOptions>
+}/* #if HAS_IMPORTS */ & GetImportsOption<() => Imports>/* #endif */): Promise<InstantiateOptions>
 
 export function createDefaultWorkerFactory(preludeScript?: string): (module: WebAssembly.Module, memory: WebAssembly.Memory, startArg: any) => Worker

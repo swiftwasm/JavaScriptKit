@@ -59,7 +59,7 @@ public final class SwiftToSkeleton {
         "public class JSObject {}",
         "public struct JSValue {}",
         "public struct JSException: Error {}",
-        "public class JSPromise {}",
+        "public struct JSPromise {}",
         "public struct JSUniqueRef: ~Copyable {}",
         "public class JSTypedArray<Traits> {}",
         "public typealias JSInt8Array = JSTypedArray<Int8>",
@@ -798,7 +798,11 @@ final class LoweringContext {
             )
         }
 
-        if decl.moduleName == "JavaScriptKit" {
+        // When JavaScriptKit itself is being processed, it also declares `@JSClass` types of its own.
+        let isLocalBridgedType =
+            decl.moduleName == moduleName
+            && SwiftToSkeleton.jsAttributeNames.contains { decl.syntax.attributes.hasAttribute(name: $0) }
+        if decl.moduleName == "JavaScriptKit", !isLocalBridgedType {
             return bridgeType(
                 forJavaScriptKit: decl.name,
                 genericArguments: nominal.genericArguments,
