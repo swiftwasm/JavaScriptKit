@@ -4,7 +4,10 @@ import {
     observePromise,
 } from "../../Sources/JavaScriptEventLoop/JavaScript/scheduler.js";
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+});
 
 function scheduler(log: string[], name = "microtask") {
     return makeScheduler(
@@ -26,8 +29,8 @@ test("each runtime keeps its own callback and JS microtask order", async () => {
     expect(log).toEqual(["first", "other", "second", "first"]);
 });
 
-test("a resolved Promise is the fallback without queueMicrotask", async () => {
-    vi.stubGlobal("queueMicrotask", undefined);
+test("microtasks run while queueMicrotask is faked", async () => {
+    vi.useFakeTimers({ toFake: ["queueMicrotask"] });
     const log: string[] = [];
     const loop = scheduler(log);
     loop.enqueueMicrotask();

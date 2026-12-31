@@ -6,15 +6,13 @@ export function observePromise(promise, resume) {
 }
 
 export function makeScheduler(microtask, resume) {
+    // Tools that fake timers in tests, such as Jest, also replace `queueMicrotask`. Swift code must
+    // not wait for them to run it.
+    const resolved = Promise.resolve();
     let post;
-    let resolved;
     return {
         enqueueMicrotask() {
-            if (typeof queueMicrotask === "function") {
-                queueMicrotask(microtask);
-            } else {
-                (resolved ??= Promise.resolve()).then(microtask);
-            }
+            resolved.then(microtask);
         },
         continueJobDrain() {
             post ??= hostTaskScheduler(resume);
