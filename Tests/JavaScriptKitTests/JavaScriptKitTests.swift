@@ -533,7 +533,38 @@ func growMemory(_ memory: Int32, _ pages: Int32) -> Int32
 #else
 func growMemory(_ memory: Int32, _ pages: Int32) -> Int32 { return 0 }
 #endif
+
 extension JavaScriptKitTests {
+    /// JavaScript that calls Swift must see the exception that a non-throwing operation runs into.
+    func testExceptionsPassThroughNonThrowingOperations() {
+        let function = JSObject.global.Function.object!
+        let catching = function.new("callback", "try { callback(); return 'nothing thrown' } catch (e) { return e }")
+        func caught(_ body: @escaping () -> Void) -> JSValue {
+            let callback = JSClosure { _ in
+                body()
+                return .undefined
+            }
+            defer { withExtendedLifetime(callback) {} }
+            return catching(callback)
+        }
+        let error = JSObject()
+        let thrower = function.new("throw this.error ?? arguments[0]")
+        XCTAssertEqual(caught { thrower(this: JSObject(), error) }, error.jsValue)
+        XCTAssertEqual(caught { _ = thrower.new(error) }, error.jsValue)
+
+        let object = function.new(
+            "error",
+            "return { error, method() { throw error }, get value() { throw error }, set value(_) { throw error } }"
+        )(error).object!
+        XCTAssertEqual(caught { _ = object.method!() }, error.jsValue)
+        XCTAssertEqual(caught { _ = object.value }, error.jsValue)
+        XCTAssertEqual(caught { object.value = 1 }, error.jsValue)
+        XCTAssertEqual(caught { _ = object[JSString("value")] }, error.jsValue)
+
+        // The exception must not stay pending for a call that checks for one
+        XCTAssertEqual(try JSObject.global.Number.function!.throws("42"), 42)
+    }
+
     func testBorrowedCallArguments() throws {
         let function = JSObject.global.Function.object!
         let identity = function.new("return arguments[arguments.length - 1]")

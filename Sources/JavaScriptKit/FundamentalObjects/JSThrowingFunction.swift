@@ -14,13 +14,13 @@ public class JSThrowingFunction {
     /// - Returns: The result of this call.
     @discardableResult
     public func callAsFunction(this: JSObject? = nil, arguments: [ConvertibleToJSValue]) throws -> JSValue {
-        try base.invoke(arguments.map { $0.jsValue }, this: this, methodName: nil)
+        try base.invokeThrowing(arguments.map { $0.jsValue }, this: this)
     }
 
     /// Calls with already converted values need no existential argument array.
     @discardableResult
     public func callAsFunction(this: JSObject? = nil, arguments: [JSValue]) throws -> JSValue {
-        try base.invoke(arguments, this: this, methodName: nil)
+        try base.invokeThrowing(arguments, this: this)
     }
 
     /// A variadic arguments version of `callAsFunction`.
@@ -40,7 +40,7 @@ public class JSThrowingFunction {
     /// - Parameter arguments: Arguments to be passed to this constructor function.
     /// - Returns: A new instance of this constructor.
     public func new(arguments: [ConvertibleToJSValue]) throws -> JSObject {
-        try base.invokeConstructor(arguments.map { $0.jsValue })
+        try base.invokeThrowingConstructor(arguments.map { $0.jsValue })
     }
 
     /// A variadic arguments version of `new`.

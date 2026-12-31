@@ -12,13 +12,13 @@ public final class JSBigInt: JSObject {
     /// This doesn't require [JS-BigInt-integration](https://github.com/WebAssembly/JS-BigInt-integration) feature.
     public init(_slowBridge value: Int64) {
         let value = UInt64(bitPattern: value)
-        super.init(try! bigIntFromParts(UInt32(truncatingIfNeeded: value), UInt32(value >> 32), true))
+        super.init(bigIntFromParts(UInt32(truncatingIfNeeded: value), UInt32(value >> 32), true))
     }
 
     /// Instantiate a new `JSBigInt` with given UInt64 value in a slow path
     /// This doesn't require [JS-BigInt-integration](https://github.com/WebAssembly/JS-BigInt-integration) feature.
     public init(_slowBridge value: UInt64) {
-        super.init(try! bigIntFromParts(UInt32(truncatingIfNeeded: value), UInt32(value >> 32), false))
+        super.init(bigIntFromParts(UInt32(truncatingIfNeeded: value), UInt32(value >> 32), false))
     }
 
     override public var jsValue: JSValue {

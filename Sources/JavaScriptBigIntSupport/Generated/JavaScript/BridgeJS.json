@@ -8,7 +8,7 @@
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
-              "isThrows" : true
+              "isThrows" : false
             },
             "from" : {
               "kind" : "snippet",
@@ -16,6 +16,7 @@
             },
             "jsName" : "identity",
             "name" : "makeBigInt",
+            "onException" : "unsafeUnwind",
             "parameters" : [
               {
                 "name" : "value",
@@ -40,7 +41,7 @@
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
-              "isThrows" : true
+              "isThrows" : false
             },
             "from" : {
               "kind" : "snippet",
@@ -48,6 +49,7 @@
             },
             "jsName" : "identity",
             "name" : "makeUnsignedBigInt",
+            "onException" : "unsafeUnwind",
             "parameters" : [
               {
                 "name" : "value",
@@ -72,7 +74,7 @@
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
-              "isThrows" : true
+              "isThrows" : false
             },
             "from" : {
               "kind" : "snippet",
@@ -80,6 +82,7 @@
             },
             "jsName" : "identity",
             "name" : "makeInt64",
+            "onException" : "unsafeUnwind",
             "parameters" : [
               {
                 "name" : "value",
@@ -104,7 +107,7 @@
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
-              "isThrows" : true
+              "isThrows" : false
             },
             "from" : {
               "kind" : "snippet",
@@ -112,6 +115,7 @@
             },
             "jsName" : "toUnsigned",
             "name" : "makeUInt64",
+            "onException" : "unsafeUnwind",
             "parameters" : [
               {
                 "name" : "value",
@@ -138,6 +142,7 @@
             "from" : "global",
             "jsName" : "BigInt64Array",
             "name" : "bigInt64ArrayConstructor",
+            "onException" : "unsafeUnwind",
             "type" : {
               "jsObject" : {
 
@@ -149,6 +154,7 @@
             "from" : "global",
             "jsName" : "BigUint64Array",
             "name" : "bigUint64ArrayConstructor",
+            "onException" : "unsafeUnwind",
             "type" : {
               "jsObject" : {
 

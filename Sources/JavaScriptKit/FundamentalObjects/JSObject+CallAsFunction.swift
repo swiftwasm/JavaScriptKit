@@ -15,7 +15,7 @@ extension JSObject {
     /// - Returns: The result of this call.
     @discardableResult
     public func callAsFunction(this: JSObject, arguments: [ConvertibleToJSValue]) -> JSValue {
-        try! invoke(arguments.map { $0.jsValue }, this: this, methodName: nil)
+        invoke(arguments.map { $0.jsValue }, this: this, methodName: nil)
     }
 
     /// Call this function with given `arguments`.
@@ -24,7 +24,7 @@ extension JSObject {
     /// - Returns: The result of this call.
     @discardableResult
     public func callAsFunction(arguments: [ConvertibleToJSValue]) -> JSValue {
-        try! invoke(arguments.map { $0.jsValue }, this: nil, methodName: nil)
+        invoke(arguments.map { $0.jsValue }, this: nil, methodName: nil)
     }
 
     /// A variadic arguments version of `callAsFunction`.
@@ -80,7 +80,7 @@ extension JSObject {
 
     @discardableResult
     public func callAsFunction(arguments: [JSValue]) -> JSValue {
-        try! invoke(arguments, this: nil, methodName: nil)
+        invoke(arguments, this: nil, methodName: nil)
     }
 
     /// Instantiate an object from this function as a constructor.
@@ -94,7 +94,7 @@ extension JSObject {
     /// - Parameter arguments: Arguments to be passed to this constructor function.
     /// - Returns: A new instance of this constructor.
     public func new(arguments: [JSValue]) -> JSObject {
-        try! invokeConstructor(arguments)
+        invokeConstructor(arguments)
     }
 
     @available(*, unavailable, message: "Please use JSClosure instead")
@@ -104,29 +104,58 @@ extension JSObject {
 
     /// Calls this function with `this` bound, or with `undefined` if it is `nil`.
     ///
+    /// An exception passes through Swift to the JavaScript caller.
+    ///
     /// - Parameter methodName: The name `this` was asked for to find this function, for tracing.
     final func invoke(
         _ arguments: [JSValue],
         this: JSObject?,
         methodName: @autoclosure () -> String?
-    ) throws(JSException) -> JSValue {
+    ) -> JSValue {
         #if Tracing
-        let traceEnd = JSTracingHooks.beginJSCall(
-            this.map { .method(receiver: $0, methodName: methodName(), arguments: arguments) }
-                ?? .function(function: self, arguments: arguments)
-        )
+        let traceEnd = beginTracingCall(arguments, this: this, methodName: methodName())
+        defer { traceEnd?() }
+        #endif
+        return _JSReflect.unsafeApply(self, this?.jsValue ?? .undefined, arguments)
+    }
+
+    /// Calls this function like ``invoke(_:this:methodName:)``, but throws an exception.
+    final func invokeThrowing(_ arguments: [JSValue], this: JSObject?) throws(JSException) -> JSValue {
+        #if Tracing
+        let traceEnd = beginTracingCall(arguments, this: this, methodName: nil)
         defer { traceEnd?() }
         #endif
         return try _JSReflect.apply(self, this?.jsValue ?? .undefined, arguments)
     }
 
-    final func invokeConstructor(_ arguments: [JSValue]) throws(JSException) -> JSObject {
+    final func invokeConstructor(_ arguments: [JSValue]) -> JSObject {
         #if Tracing
-        let traceEnd = JSTracingHooks.beginJSCall(.function(function: self, arguments: arguments))
+        let traceEnd = beginTracingCall(arguments, this: nil, methodName: nil)
+        defer { traceEnd?() }
+        #endif
+        return _JSReflect.unsafeConstruct(self, arguments)
+    }
+
+    final func invokeThrowingConstructor(_ arguments: [JSValue]) throws(JSException) -> JSObject {
+        #if Tracing
+        let traceEnd = beginTracingCall(arguments, this: nil, methodName: nil)
         defer { traceEnd?() }
         #endif
         return try _JSReflect.construct(self, arguments)
     }
+
+    #if Tracing
+    private func beginTracingCall(
+        _ arguments: [JSValue],
+        this: JSObject?,
+        methodName: String?
+    ) -> (() -> Void)? {
+        JSTracingHooks.beginJSCall(
+            this.map { .method(receiver: $0, methodName: methodName, arguments: arguments) }
+                ?? .function(function: self, arguments: arguments)
+        )
+    }
+    #endif
 }
 
 #if hasFeature(Embedded)
@@ -142,12 +171,12 @@ extension JSFunction {
 
     @discardableResult
     public func callAsFunction(this: JSObject) -> JSValue {
-        try! invoke([], this: this, methodName: nil)
+        invoke([], this: this, methodName: nil)
     }
 
     @discardableResult
     public func callAsFunction(this: JSObject, _ arg0: some ConvertibleToJSValue) -> JSValue {
-        try! invoke([arg0.jsValue], this: this, methodName: nil)
+        invoke([arg0.jsValue], this: this, methodName: nil)
     }
 
     @discardableResult
@@ -156,7 +185,7 @@ extension JSFunction {
         _ arg0: some ConvertibleToJSValue,
         _ arg1: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke([arg0.jsValue, arg1.jsValue], this: this, methodName: nil)
+        invoke([arg0.jsValue, arg1.jsValue], this: this, methodName: nil)
     }
 
     @discardableResult
@@ -166,7 +195,7 @@ extension JSFunction {
         _ arg1: some ConvertibleToJSValue,
         _ arg2: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke([arg0.jsValue, arg1.jsValue, arg2.jsValue], this: this, methodName: nil)
+        invoke([arg0.jsValue, arg1.jsValue, arg2.jsValue], this: this, methodName: nil)
     }
 
     @discardableResult
@@ -177,7 +206,7 @@ extension JSFunction {
         _ arg2: some ConvertibleToJSValue,
         _ arg3: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke([arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue], this: this, methodName: nil)
+        invoke([arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue], this: this, methodName: nil)
     }
 
     @discardableResult
@@ -189,7 +218,7 @@ extension JSFunction {
         _ arg3: some ConvertibleToJSValue,
         _ arg4: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke(
+        invoke(
             [arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue, arg4.jsValue],
             this: this,
             methodName: nil
@@ -206,7 +235,7 @@ extension JSFunction {
         _ arg4: some ConvertibleToJSValue,
         _ arg5: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke(
+        invoke(
             [arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue, arg4.jsValue, arg5.jsValue],
             this: this,
             methodName: nil
@@ -224,7 +253,7 @@ extension JSFunction {
         _ arg5: some ConvertibleToJSValue,
         _ arg6: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke(
+        invoke(
             [arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue, arg4.jsValue, arg5.jsValue, arg6.jsValue],
             this: this,
             methodName: nil
@@ -233,17 +262,17 @@ extension JSFunction {
 
     @discardableResult
     public func callAsFunction(this: JSObject, arguments: [JSValue]) -> JSValue {
-        try! invoke(arguments.map { $0.jsValue }, this: this, methodName: nil)
+        invoke(arguments, this: this, methodName: nil)
     }
 
     @discardableResult
     public func callAsFunction() -> JSValue {
-        try! invoke([], this: nil, methodName: nil)
+        invoke([], this: nil, methodName: nil)
     }
 
     @discardableResult
     public func callAsFunction(_ arg0: some ConvertibleToJSValue) -> JSValue {
-        try! invoke([arg0.jsValue], this: nil, methodName: nil)
+        invoke([arg0.jsValue], this: nil, methodName: nil)
     }
 
     @discardableResult
@@ -251,7 +280,7 @@ extension JSFunction {
         _ arg0: some ConvertibleToJSValue,
         _ arg1: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke([arg0.jsValue, arg1.jsValue], this: nil, methodName: nil)
+        invoke([arg0.jsValue, arg1.jsValue], this: nil, methodName: nil)
     }
 
     @discardableResult
@@ -260,7 +289,7 @@ extension JSFunction {
         _ arg1: some ConvertibleToJSValue,
         _ arg2: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke([arg0.jsValue, arg1.jsValue, arg2.jsValue], this: nil, methodName: nil)
+        invoke([arg0.jsValue, arg1.jsValue, arg2.jsValue], this: nil, methodName: nil)
     }
 
     @discardableResult
@@ -270,7 +299,7 @@ extension JSFunction {
         _ arg2: some ConvertibleToJSValue,
         _ arg3: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke([arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue], this: nil, methodName: nil)
+        invoke([arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue], this: nil, methodName: nil)
     }
 
     @discardableResult
@@ -281,7 +310,7 @@ extension JSFunction {
         _ arg3: some ConvertibleToJSValue,
         _ arg4: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke([arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue, arg4.jsValue], this: nil, methodName: nil)
+        invoke([arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue, arg4.jsValue], this: nil, methodName: nil)
     }
 
     @discardableResult
@@ -293,7 +322,7 @@ extension JSFunction {
         _ arg4: some ConvertibleToJSValue,
         _ arg5: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke(
+        invoke(
             [arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue, arg4.jsValue, arg5.jsValue],
             this: nil,
             methodName: nil
@@ -310,7 +339,7 @@ extension JSFunction {
         _ arg5: some ConvertibleToJSValue,
         _ arg6: some ConvertibleToJSValue
     ) -> JSValue {
-        try! invoke(
+        invoke(
             [arg0.jsValue, arg1.jsValue, arg2.jsValue, arg3.jsValue, arg4.jsValue, arg5.jsValue, arg6.jsValue],
             this: nil,
             methodName: nil

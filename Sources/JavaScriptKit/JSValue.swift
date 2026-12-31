@@ -236,27 +236,27 @@ extension JSValue: ExpressibleByNilLiteral {
 }
 
 public func getJSValue(this: JSObject, name: JSString) -> JSValue {
-    try! getKeyedProperty(this, name.guts.jsObject)
+    getKeyedProperty(this, name.guts.jsObject)
 }
 
 public func setJSValue(this: JSObject, name: JSString, value: JSValue) {
-    try! setKeyedProperty(this, name.guts.jsObject, value)
+    setKeyedProperty(this, name.guts.jsObject, value)
 }
 
 public func getJSValue(this: JSObject, index: Int32) -> JSValue {
-    try! getElement(this, index)
+    getElement(this, index)
 }
 
 public func setJSValue(this: JSObject, index: Int32, value: JSValue) {
-    try! setElement(this, index, value)
+    setElement(this, index, value)
 }
 
 public func getJSValue(this: JSObject, symbol: JSSymbol) -> JSValue {
-    try! getKeyedProperty(this, symbol)
+    getKeyedProperty(this, symbol)
 }
 
 public func setJSValue(this: JSObject, symbol: JSSymbol, value: JSValue) {
-    try! setKeyedProperty(this, symbol, value)
+    setKeyedProperty(this, symbol, value)
 }
 
 extension JSValue {

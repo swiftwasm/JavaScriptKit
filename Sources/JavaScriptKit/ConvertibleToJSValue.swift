@@ -145,14 +145,14 @@ extension Optional: ConvertibleToJSValue where Wrapped: ConvertibleToJSValue {
 
 extension Array: ConvertibleToJSValue where Element: ConvertibleToJSValue {
     public var jsValue: JSValue {
-        .object(try! makeJSArray(map { $0.jsValue }))
+        .object(makeJSArray(map { $0.jsValue }))
     }
 }
 
 #if !hasFeature(Embedded) || compiler(>=6.4)
 extension Array where Element == ConvertibleToJSValue {
     public var jsValue: JSValue {
-        .object(try! makeJSArray(map { $0.jsValue }))
+        .object(makeJSArray(map { $0.jsValue }))
     }
 }
 #endif
@@ -164,7 +164,7 @@ extension Array: ConstructibleFromJSValue where Element: ConstructibleFromJSValu
             try! JSArray._isArray(objectRef)
         else { return nil }
 
-        let values = try! makeSwiftArray(objectRef)
+        let values = makeSwiftArray(objectRef)
         var array = [Element]()
         array.reserveCapacity(values.count)
         for value in values {

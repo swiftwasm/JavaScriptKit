@@ -22,11 +22,11 @@ public struct JSString: LosslessStringConvertible, Equatable {
         // Owns the JS-side ref via JSObject, whose deinit routes the release to
         // the correct thread via swjs_release_remote when destroyed off-owner-thread.
         lazy var jsObject: JSObject = {
-            try! makeJSString(buffer)  // captures ownerTid = current thread here
+            makeJSString(buffer)  // captures ownerTid = current thread here
         }()
 
         lazy var buffer: String = {
-            try! makeSwiftString(jsObject)
+            makeSwiftString(jsObject)
         }()
 
         init(from stringValue: String) {
@@ -59,7 +59,7 @@ public struct JSString: LosslessStringConvertible, Equatable {
     ///   - lhs: A string to compare.
     ///   - rhs: Another string to compare.
     public static func == (lhs: JSString, rhs: JSString) -> Bool {
-        try! looseEquals(lhs.guts.jsObject, rhs.guts.jsObject)
+        looseEquals(lhs.guts.jsObject, rhs.guts.jsObject)
     }
 }
 

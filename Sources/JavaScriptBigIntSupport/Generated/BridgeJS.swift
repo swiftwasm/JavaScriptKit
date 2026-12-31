@@ -20,11 +20,8 @@ fileprivate func bjs_bigInt64ArrayConstructor_get_extern() -> Int32 {
     return bjs_bigInt64ArrayConstructor_get_extern()
 }
 
-func _$bigInt64ArrayConstructor_get() throws(JSException) -> JSObject {
+func _$bigInt64ArrayConstructor_get() -> JSObject {
     let ret = bjs_bigInt64ArrayConstructor_get()
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
     return JSObject.bridgeJSLiftReturn(ret)
 }
 
@@ -40,11 +37,8 @@ fileprivate func bjs_bigUint64ArrayConstructor_get_extern() -> Int32 {
     return bjs_bigUint64ArrayConstructor_get_extern()
 }
 
-func _$bigUint64ArrayConstructor_get() throws(JSException) -> JSObject {
+func _$bigUint64ArrayConstructor_get() -> JSObject {
     let ret = bjs_bigUint64ArrayConstructor_get()
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
     return JSObject.bridgeJSLiftReturn(ret)
 }
 
@@ -60,12 +54,9 @@ fileprivate func bjs_makeBigInt_extern(_ value: Int64) -> Int32 {
     return bjs_makeBigInt_extern(value)
 }
 
-func _$makeBigInt(_ value: Int64) throws(JSException) -> JSUniqueRef {
+func _$makeBigInt(_ value: Int64) -> JSUniqueRef {
     let valueValue = value.bridgeJSLowerParameter()
     let ret = bjs_makeBigInt(valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
     return JSUniqueRef.bridgeJSLiftReturn(ret)
 }
 
@@ -81,12 +72,9 @@ fileprivate func bjs_makeUnsignedBigInt_extern(_ value: Int64) -> Int32 {
     return bjs_makeUnsignedBigInt_extern(value)
 }
 
-func _$makeUnsignedBigInt(_ value: UInt64) throws(JSException) -> JSUniqueRef {
+func _$makeUnsignedBigInt(_ value: UInt64) -> JSUniqueRef {
     let valueValue = value.bridgeJSLowerParameter()
     let ret = bjs_makeUnsignedBigInt(valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
     return JSUniqueRef.bridgeJSLiftReturn(ret)
 }
 
@@ -102,12 +90,9 @@ fileprivate func bjs_makeInt64_extern(_ value: Int32) -> Int64 {
     return bjs_makeInt64_extern(value)
 }
 
-func _$makeInt64(_ value: JSObject) throws(JSException) -> Int64 {
+func _$makeInt64(_ value: JSObject) -> Int64 {
     let valueValue = value.bridgeJSLowerParameter()
     let ret = bjs_makeInt64(valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
     return Int64.bridgeJSLiftReturn(ret)
 }
 
@@ -123,11 +108,8 @@ fileprivate func bjs_makeUInt64_extern(_ value: Int32) -> Int64 {
     return bjs_makeUInt64_extern(value)
 }
 
-func _$makeUInt64(_ value: JSObject) throws(JSException) -> UInt64 {
+func _$makeUInt64(_ value: JSObject) -> UInt64 {
     let valueValue = value.bridgeJSLowerParameter()
     let ret = bjs_makeUInt64(valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
     return UInt64.bridgeJSLiftReturn(ret)
 }

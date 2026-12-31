@@ -62,7 +62,7 @@ public struct JSException: Error, Equatable, CustomStringConvertible {
     @usableFromInline
     package init(_ thrownValue: JSValue) {
         // `stack` can be a getter that throws, which must not hide the original exception
-        if let errorObject = thrownValue.object, let stack = (try? getProperty(errorObject, "stack"))?.string {
+        if let errorObject = thrownValue.object, let stack = (try? getThrowingProperty(errorObject, "stack"))?.string {
             self.storage = Storage(
                 thrownValue: thrownValue,
                 description: "JSException(\(stack))",
