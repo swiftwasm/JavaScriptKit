@@ -8,8 +8,17 @@
 #endif
 #include <stdbool.h>
 #include <stdint.h>
+// The clang headers of the Android NDK do not have these yet.
+#if __has_include(<ptrcheck.h>)
 #include <ptrcheck.h>
+#else
+#define __sized_by_or_null(N)
+#endif
+#if __has_include(<lifetimebound.h>)
 #include <lifetimebound.h>
+#else
+#define __noescape
+#endif
 
 /// `JavaScriptObjectRef` represents JavaScript object reference that is referenced by Swift side.
 /// This value is an address of `SwiftRuntimeHeap`.
