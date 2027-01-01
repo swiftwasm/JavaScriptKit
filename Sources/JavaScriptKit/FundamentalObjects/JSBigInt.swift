@@ -9,8 +9,9 @@ public struct JSBigInt: JSValueCompatible, Equatable, CustomStringConvertible {
 
     public var description: String { jsObject.description }
 
-    public init(_ ref: consuming JSUniqueRef) {
-        jsObject = JSObject(ref)
+    /// Wraps a reference to a JavaScript BigInt, without checking that it is one.
+    public init(unsafelyWrapping jsObject: JSObject) {
+        self.jsObject = jsObject
     }
 
     public static func construct(from value: JSValue) -> JSBigInt? {

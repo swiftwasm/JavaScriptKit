@@ -87,7 +87,7 @@ final class JSClosureLeakTests: XCTestCase {
         let counter = Counter()
         var closure: JSClosure? = makeClosure(counter)
         try await collectGarbage()
-        XCTAssertEqual(closure!(), .number(1))
+        XCTAssertEqual(closure!.jsObject(), .number(1))
 
         closure = nil
         try await assertAllFreed(counter)
@@ -118,7 +118,7 @@ final class JSClosureLeakTests: XCTestCase {
 
     func testCalledOneshotClosureIsFreedImmediately() {
         let counter = Counter()
-        XCTAssertEqual(makeOneshotClosure(counter)(), .number(1))
+        XCTAssertEqual(makeOneshotClosure(counter).jsObject(), .number(1))
         XCTAssertEqual(counter.alive, 0)
     }
 

@@ -19,8 +19,9 @@ public struct JSSymbol: JSValueCompatible, Equatable, CustomStringConvertible {
         self.init(JSString(description))
     }
 
-    public init(_ ref: consuming JSUniqueRef) {
-        jsObject = JSObject(ref)
+    /// Wraps a reference to a JavaScript symbol, without checking that it is one.
+    public init(unsafelyWrapping jsObject: JSObject) {
+        self.jsObject = jsObject
     }
 
     public static func construct(from value: JSValue) -> JSSymbol? {

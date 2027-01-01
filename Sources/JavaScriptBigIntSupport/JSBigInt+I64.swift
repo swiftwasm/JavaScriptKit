@@ -10,10 +10,10 @@ extension JSBigInt: JavaScriptKit.JSBigIntExtended {
     }
 
     public init(_ value: Int64) {
-        self.init(makeBigInt(value))
+        self.init(unsafelyWrapping: makeBigInt(value))
     }
 
     public init(unsigned value: UInt64) {
-        self.init(makeUnsignedBigInt(value))
+        self.init(unsafelyWrapping: makeUnsignedBigInt(value))
     }
 }

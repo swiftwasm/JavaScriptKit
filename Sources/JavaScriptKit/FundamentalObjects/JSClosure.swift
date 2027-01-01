@@ -18,38 +18,6 @@ public protocol JSClosureProtocol: ConvertibleToJSValue {
 
 extension JSClosureProtocol {
     public var jsValue: JSValue { .object(jsObject) }
-
-    /// Calls the JavaScript function with the given `arguments`.
-    @discardableResult
-    public func callAsFunction(arguments: [JSValue]) -> JSValue {
-        jsObject(arguments: arguments)
-    }
-
-    #if !hasFeature(Embedded) || compiler(>=6.4)
-    /// Calls the JavaScript function with the given `arguments`.
-    @discardableResult
-    public func callAsFunction(arguments: [ConvertibleToJSValue]) -> JSValue {
-        jsObject(arguments: arguments)
-    }
-
-    /// Calls the JavaScript function with the given `arguments`.
-    @discardableResult
-    public func callAsFunction(_ arguments: ConvertibleToJSValue...) -> JSValue {
-        jsObject(arguments: arguments)
-    }
-
-    /// Calls the JavaScript function with the given `arguments`, and with `this` as its context.
-    @discardableResult
-    public func callAsFunction(this: JSObject, arguments: [ConvertibleToJSValue]) -> JSValue {
-        jsObject(this: this, arguments: arguments)
-    }
-
-    /// Calls the JavaScript function with the given `arguments`, and with `this` as its context.
-    @discardableResult
-    public func callAsFunction(this: JSObject, _ arguments: ConvertibleToJSValue...) -> JSValue {
-        jsObject(this: this, arguments: arguments)
-    }
-    #endif
 }
 
 /// The function type that BridgeJS bridges for ``JSClosure`` and ``JSOneshotClosure``. JavaScript passes

@@ -192,9 +192,9 @@ extension RawJSValue: ConvertibleToJSValue {
         case .undefined:
             return .undefined
         case .symbol:
-            return .symbol(JSSymbol(JSUniqueRef(adopting: payload1)))
+            return .symbol(JSSymbol(unsafelyWrapping: JSObject(id: UInt32(payload1))))
         case .bigInt:
-            return .bigInt(JSBigInt(JSUniqueRef(adopting: payload1)))
+            return .bigInt(JSBigInt(unsafelyWrapping: JSObject(id: UInt32(payload1))))
         }
     }
 }
