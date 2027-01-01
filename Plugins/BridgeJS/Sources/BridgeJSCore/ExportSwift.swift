@@ -936,12 +936,10 @@ struct StackCodegen {
     private func liftNullableExpression(wrappedType: BridgeType, kind: JSOptionalKind) -> String {
         let typeName = kind == .null ? "Optional" : "JSUndefinedOr"
         switch wrappedType {
-        case .string, .integer, .bool, .float, .double, .jsObject(nil),
+        case .string, .integer, .bool, .float, .double, .jsObject,
             .swiftStruct, .swiftHeapObject, .caseEnum, .associatedValueEnum, .rawValueEnum,
             .array, .dictionary, .alias:
             return "\(typeName)<\(wrappedType.swiftType)>.bridgeJSStackPop()"
-        case .jsObject(let className?):
-            return "\(typeName)<JSObject>.bridgeJSStackPop().map { \(className)(unsafelyWrapping: $0) }"
         case .nullable, .void, .namespaceEnum, .closure, .unsafePointer, .swiftProtocol, .generic, .jsUniqueRef,
             .span:
             fatalError("Invalid nullable wrapped type: \(wrappedType)")

@@ -8118,6 +8118,30 @@ extension GenericRTOutcome: _BridgedSwiftAssociatedValueEnum {
     }
 }
 
+extension ValuePayload: _BridgedSwiftAssociatedValueEnum {
+    @_spi(BridgeJS) @_transparent public static func bridgeJSStackPopPayload(_ caseId: Int32) -> ValuePayload {
+        switch caseId {
+        case 0:
+            return .value(JSValue(unsafelyWrapping: JSObject.bridgeJSStackPop()))
+        case 1:
+            return .optional(Optional<JSValue>.bridgeJSStackPop())
+        default:
+            fatalError("Unknown ValuePayload case ID: \(caseId)")
+        }
+    }
+
+    @_spi(BridgeJS) @_transparent public consuming func bridgeJSStackPushPayload() -> Int32 {
+        switch self {
+        case .value(let param0):
+            param0.jsObject.bridgeJSStackPush()
+            return Int32(0)
+        case .optional(let param0):
+            param0.bridgeJSStackPush()
+            return Int32(1)
+        }
+    }
+}
+
 @_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt")
 @_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt")
 public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt(_ v: Int32) -> Int32 {
@@ -8711,7 +8735,7 @@ extension OptionalAllTypesResult: _BridgedSwiftAssociatedValueEnum {
         case 4:
             return .optArray(Optional<[Int]>.bridgeJSStackPop())
         case 5:
-            return .optJsClass(Optional<JSObject>.bridgeJSStackPop().map { Foo(unsafelyWrapping: $0) })
+            return .optJsClass(Optional<Foo>.bridgeJSStackPop())
         case 6:
             return .empty
         default:
@@ -9502,14 +9526,16 @@ fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
 
 extension ValueHolder: _BridgedSwiftStruct {
     @_spi(BridgeJS) @_transparent public static func bridgeJSStackPop() -> ValueHolder {
-        let optional = Optional<JSObject>.bridgeJSStackPop().map { JSValue(unsafelyWrapping: $0) }
+        let undefinedOr = JSUndefinedOr<JSValue>.bridgeJSStackPop()
+        let optional = Optional<JSValue>.bridgeJSStackPop()
         let value = JSValue(unsafelyWrapping: JSObject.bridgeJSStackPop())
-        return ValueHolder(value: value, optional: optional)
+        return ValueHolder(value: value, optional: optional, undefinedOr: undefinedOr)
     }
 
     @_spi(BridgeJS) @_transparent public consuming func bridgeJSStackPush() {
         self.value.jsObject.bridgeJSStackPush()
         self.optional.bridgeJSStackPush()
+        self.undefinedOr.bridgeJSStackPush()
     }
 
     init(unsafelyCopying jsObject: JSObject) {
@@ -10828,7 +10854,7 @@ fileprivate func _bjs_struct_lift_JSObjectContainer_extern() -> Int32 {
 
 extension FooContainer: _BridgedSwiftStruct {
     @_spi(BridgeJS) @_transparent public static func bridgeJSStackPop() -> FooContainer {
-        let optionalFoo = Optional<JSObject>.bridgeJSStackPop().map { Foo(unsafelyWrapping: $0) }
+        let optionalFoo = Optional<Foo>.bridgeJSStackPop()
         let foo = Foo(unsafelyWrapping: JSObject.bridgeJSStackPop())
         return FooContainer(foo: foo, optionalFoo: optionalFoo)
     }
@@ -18350,6 +18376,10 @@ extension GenericRTOutcome: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = GenericRTOutcome.bridgeJSMakeTypeHandle()
 }
 
+extension ValuePayload: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = ValuePayload.bridgeJSMakeTypeHandle()
+}
+
 extension OptionalAllTypesResult: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = OptionalAllTypesResult.bridgeJSMakeTypeHandle()
 }
@@ -22384,6 +22414,27 @@ func _$jsRoundTripValueHolder(_ holder: ValueHolder) throws(JSException) -> Valu
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_jsRoundTripValuePayload")
+fileprivate func bjs_jsRoundTripValuePayload_extern(_ payload: Int32) -> Int32
+#else
+fileprivate func bjs_jsRoundTripValuePayload_extern(_ payload: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_jsRoundTripValuePayload(_ payload: Int32) -> Int32 {
+    return bjs_jsRoundTripValuePayload_extern(payload)
+}
+
+func _$jsRoundTripValuePayload(_ payload: ValuePayload) throws(JSException) -> ValuePayload {
+    let payloadCaseId = payload.bridgeJSLowerParameter()
+    let ret = bjs_jsRoundTripValuePayload(payloadCaseId)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return ValuePayload.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_IntegerTypesSupportImports_jsRoundTripInt_static")
 fileprivate func bjs_IntegerTypesSupportImports_jsRoundTripInt_static_extern(_ v: Int32) -> Int32
 #else
@@ -25238,6 +25289,7 @@ public func _bjs_BridgeJSRuntimeTests_register_type_handles() {
         GenericRTMode.bridgeJSTypeID,
         GenericRTLevel.bridgeJSTypeID,
         GenericRTOutcome.bridgeJSTypeID,
+        ValuePayload.bridgeJSTypeID,
         OptionalAllTypesResult.bridgeJSTypeID,
         APIOptionalResult.bridgeJSTypeID,
         Figure.bridgeJSTypeID,

@@ -11499,6 +11499,49 @@
       },
       {
         "cases" : [
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSValue"
+                  }
+                }
+              }
+            ],
+            "name" : "value"
+          },
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSValue"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "name" : "optional"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "ValuePayload",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "ValuePayload",
+        "tsFullPath" : "ValuePayload"
+      },
+      {
+        "cases" : [
 
         ],
         "emitStyle" : "const",
@@ -22067,6 +22110,22 @@
                 "_1" : "null"
               }
             }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
+            "name" : "undefinedOr",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsObject" : {
+                    "_0" : "JSValue"
+                  }
+                },
+                "_1" : "undefined"
+              }
+            }
           }
         ],
         "swiftCallName" : "ValueHolder"
@@ -28927,6 +28986,30 @@
             "returnType" : {
               "swiftStruct" : {
                 "_0" : "ValueHolder"
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "jsRoundTripValuePayload",
+            "parameters" : [
+              {
+                "name" : "payload",
+                "type" : {
+                  "associatedValueEnum" : {
+                    "_0" : "ValuePayload"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "associatedValueEnum" : {
+                "_0" : "ValuePayload"
               }
             }
           }

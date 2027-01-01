@@ -17,11 +17,32 @@ final class SwiftStructTests: XCTestCase {
         XCTAssertEqual(moved.y, 1)
     }
 
+    private var values: [JSValue] {
+        [.null, .undefined, .boolean(true), .number(1.5), "text", JSSymbol("a").jsValue, JSObject().jsValue]
+    }
+
     func testJSValueInStruct() throws {
-        for value: JSValue in [.null, .boolean(true), .number(1.5), "text", JSSymbol("a").jsValue, JSObject().jsValue] {
-            let holder = try jsRoundTripValueHolder(ValueHolder(value: value, optional: value))
+        for value in values {
+            let holder = try jsRoundTripValueHolder(
+                ValueHolder(value: value, optional: value, undefinedOr: .value(value))
+            )
             XCTAssertEqual(holder.value, value)
-            XCTAssertNil(try jsRoundTripValueHolder(ValueHolder(value: value, optional: nil)).optional)
+            // A plain `nil` would become `JSValue.null` here
+            XCTAssertEqual(holder.optional, value.isNull || value.isUndefined ? JSValue?.none : value)
+            XCTAssertEqual(holder.undefinedOr.asOptional, value.isUndefined ? JSValue?.none : value)
         }
+        let empty = try jsRoundTripValueHolder(ValueHolder(value: 1, optional: nil, undefinedOr: .undefined))
+        XCTAssertNil(empty.optional)
+        XCTAssertNil(empty.undefinedOr.asOptional)
+    }
+
+    func testJSValueInEnum() throws {
+        for value in values {
+            guard case .value(let result) = try jsRoundTripValuePayload(.value(value)) else { return XCTFail() }
+            XCTAssertEqual(result, value)
+        }
+        guard case .optional(let some) = try jsRoundTripValuePayload(.optional(1.5)) else { return XCTFail() }
+        XCTAssertEqual(some, 1.5)
+        guard case .optional(nil) = try jsRoundTripValuePayload(.optional(nil)) else { return XCTFail() }
     }
 }

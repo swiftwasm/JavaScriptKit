@@ -169,6 +169,7 @@ export async function setupOptions(options, context) {
                 },
                 jsRoundTripOptionalPoint: (point) => point,
                 jsRoundTripValueHolder: (holder) => holder,
+                jsRoundTripValuePayload: (payload) => payload,
                 jsJoinOptionalArrayThenArray: joinStackParams,
                 jsJoinOptionalStructThenArray: joinStackParams,
                 jsJoinEnumThenArray: joinStackParams,

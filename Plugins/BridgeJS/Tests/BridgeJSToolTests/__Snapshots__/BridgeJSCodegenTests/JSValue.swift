@@ -1,6 +1,6 @@
 extension JSValueFields: _BridgedSwiftStruct {
     @_spi(BridgeJS) @_transparent public static func bridgeJSStackPop() -> JSValueFields {
-        let optionalValue = Optional<JSObject>.bridgeJSStackPop().map { JSValue(unsafelyWrapping: $0) }
+        let optionalValue = Optional<JSValue>.bridgeJSStackPop()
         let value = JSValue(unsafelyWrapping: JSObject.bridgeJSStackPop())
         return JSValueFields(value: value, optionalValue: optionalValue)
     }

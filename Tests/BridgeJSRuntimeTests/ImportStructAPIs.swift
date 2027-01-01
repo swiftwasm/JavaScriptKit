@@ -14,6 +14,14 @@ struct Point {
 struct ValueHolder {
     var value: JSValue
     var optional: JSValue?
+    var undefinedOr: JSUndefinedOr<JSValue>
+}
+
+@JS
+enum ValuePayload {
+    case value(JSValue)
+    case optional(JSValue?)
 }
 
 @JSFunction func jsRoundTripValueHolder(_ holder: ValueHolder) throws(JSException) -> ValueHolder
+@JSFunction func jsRoundTripValuePayload(_ payload: ValuePayload) throws(JSException) -> ValuePayload
