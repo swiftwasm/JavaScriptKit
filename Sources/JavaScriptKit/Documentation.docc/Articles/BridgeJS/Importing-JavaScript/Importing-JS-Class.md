@@ -102,4 +102,4 @@ Declare the struct `~Copyable` to make each value own its reference to the JavaS
 
 ## Macro options
 
-For optional parameters (`jsName`, `from`, etc.), see the API reference: ``JSClass(jsName:from:)``, ``JSFunction(jsName:from:)``, ``JSGetter(jsName:from:)``, and ``JSSetter(jsName:from:)``.
+For optional parameters (`jsName`, `from`, etc.), see the API reference: ``JSClass(jsName:from:)``, ``JSFunction(jsName:from:onException:)``, ``JSGetter(jsName:from:onException:)``, and ``JSSetter(jsName:from:onException:)``.

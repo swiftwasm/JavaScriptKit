@@ -175,6 +175,14 @@ extension JSSetterMacro: BodyMacro {
         let paramName = firstParam.secondName ?? firstParam.firstName
         arguments.append(paramName.text)
 
+        let argsJoined = arguments.joined(separator: ", ")
+        let call = "\(glueName)(\(argsJoined))"
+
+        if JSMacroHelper.isNonThrowing(node) {
+            JSMacroHelper.diagnoseNonThrowingEffects(signature: functionDecl.signature, in: context)
+            return [CodeBlockItemSyntax(stringLiteral: call)]
+        }
+
         // Ensure throws(JSException) is declared to match the generated body.
         let existingThrowsClause = functionDecl.signature.effectSpecifiers?.throwsClause
         let existingThrowsType = existingThrowsClause?.type
@@ -213,10 +221,6 @@ extension JSSetterMacro: BodyMacro {
             )
         }
 
-        let argsJoined = arguments.joined(separator: ", ")
-        let call = "\(glueName)(\(argsJoined))"
-
-        // Setters should throw JSException, so always use try
         return [CodeBlockItemSyntax(stringLiteral: "try \(call)")]
     }
 }

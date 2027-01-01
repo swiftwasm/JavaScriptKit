@@ -487,4 +487,20 @@ import BridgeJSMacros
             indentationWidth: indentationWidth
         )
     }
+
+    @Test func onExceptionTrap() {
+        TestSupport.assertMacroExpansion(
+            """
+            @JSSetter(onException: .trap)
+            func setFoo(_ value: Foo)
+            """,
+            expandedSource: """
+                func setFoo(_ value: Foo) {
+                    _$foo_set(value)
+                }
+                """,
+            macroSpecs: macroSpecs,
+            indentationWidth: indentationWidth
+        )
+    }
 }

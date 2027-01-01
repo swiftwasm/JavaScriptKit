@@ -77,10 +77,10 @@ Check out the [examples](https://github.com/swiftwasm/JavaScriptKit/tree/main/Ex
 - <doc:Unsupported-Features>
 - <doc:BridgeJS-Internals>
 - ``JS(namespace:enumStyle:)``
-- ``JSFunction(jsName:from:)``
+- ``JSFunction(jsName:from:onException:)``
 - ``JSClass(jsName:from:)``
-- ``JSGetter(jsName:from:)``
-- ``JSSetter(jsName:from:)``
+- ``JSGetter(jsName:from:onException:)``
+- ``JSSetter(jsName:from:onException:)``
 
 ### Core APIs
 

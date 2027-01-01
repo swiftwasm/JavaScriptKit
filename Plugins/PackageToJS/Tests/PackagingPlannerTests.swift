@@ -159,7 +159,8 @@ import Testing
                                     name: "value",
                                     from: .snippet("/module.mjs"),
                                     parameters: [],
-                                    returnType: .void
+                                    returnType: .void,
+                                    onException: nil
                                 )
                             ],
                             types: []
@@ -267,13 +268,15 @@ import Testing
                                     name: "value",
                                     from: .snippet("/module.mjs"),
                                     parameters: [],
-                                    returnType: .void
+                                    returnType: .void,
+                                    onException: nil
                                 ),
                                 ImportedFunctionSkeleton(
                                     name: "basename",
                                     from: .module("node:path"),
                                     parameters: [],
-                                    returnType: .void
+                                    returnType: .void,
+                                    onException: nil
                                 ),
                             ],
                             types: []
@@ -347,7 +350,8 @@ import Testing
                                     name: "basename",
                                     from: .module("node:path"),
                                     parameters: [],
-                                    returnType: .void
+                                    returnType: .void,
+                                    onException: nil
                                 )
                             ],
                             types: []

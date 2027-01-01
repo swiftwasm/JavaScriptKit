@@ -390,4 +390,22 @@ import BridgeJSMacros
             indentationWidth: indentationWidth
         )
     }
+
+    @Test func onExceptionUnsafeUnwind() {
+        TestSupport.assertMacroExpansion(
+            """
+            @JSGetter(onException: .unsafeUnwind)
+            var count: Int
+            """,
+            expandedSource: """
+                var count: Int {
+                    get {
+                        return _$count_get()
+                    }
+                }
+                """,
+            macroSpecs: macroSpecs,
+            indentationWidth: indentationWidth
+        )
+    }
 }

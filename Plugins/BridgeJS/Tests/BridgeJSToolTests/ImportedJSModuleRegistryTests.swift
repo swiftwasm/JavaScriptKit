@@ -30,7 +30,8 @@ import Testing
             jsName: jsName,
             from: from,
             parameters: [],
-            returnType: .void
+            returnType: .void,
+            onException: nil
         )
     }
 
@@ -83,7 +84,7 @@ import Testing
                         from: .module("some-pkg"),
                         isNoncopyable: false,
                         methods: [
-                            ImportedFunctionSkeleton(name: "read", parameters: [], returnType: .void)
+                            ImportedFunctionSkeleton(name: "read", parameters: [], returnType: .void, onException: nil)
                         ]
                     )
                 ]
@@ -104,7 +105,7 @@ import Testing
                         name: "Wrapper",
                         from: .module("some-pkg"),
                         isNoncopyable: false,
-                        constructor: ImportedConstructorSkeleton(parameters: [])
+                        constructor: ImportedConstructorSkeleton(parameters: [], onException: nil)
                     )
                 ]
             )
@@ -123,7 +124,12 @@ import Testing
                         from: .module("some-pkg"),
                         isNoncopyable: false,
                         staticMethods: [
-                            ImportedFunctionSkeleton(name: "create", parameters: [], returnType: .void)
+                            ImportedFunctionSkeleton(
+                                name: "create",
+                                parameters: [],
+                                returnType: .void,
+                                onException: nil
+                            )
                         ]
                     )
                 ]
@@ -162,7 +168,7 @@ import Testing
                         name: "Widget",
                         from: .module("pkg"),
                         isNoncopyable: false,
-                        constructor: ImportedConstructorSkeleton(parameters: [])
+                        constructor: ImportedConstructorSkeleton(parameters: [], onException: nil)
                     )
                 ]
             )
