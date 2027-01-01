@@ -1,6 +1,8 @@
 SWIFT_SDK_ID ?=
 BUILD_SYSTEM ?= swiftbuild
 CONFIGURATION ?= debug
+# Extra options of `swift package`, such as the location of prebuilt swift-syntax libraries.
+SWIFT_PACKAGE_FLAGS ?=
 ifeq ($(JAVASCRIPTKIT_DISABLE_TRACING_TRAIT),1)
 	TRACING_ARGS :=
 else
@@ -18,7 +20,7 @@ unittest:
 		echo "SWIFT_SDK_ID is not set. Run 'swift sdk list' and pass a matching SDK, e.g. 'make unittest SWIFT_SDK_ID=<id>'."; \
 		exit 2; \
 	}
-	swift package --build-system "$(BUILD_SYSTEM)" --swift-sdk "$(SWIFT_SDK_ID)" \
+	swift package $(SWIFT_PACKAGE_FLAGS) --build-system "$(BUILD_SYSTEM)" --swift-sdk "$(SWIFT_SDK_ID)" \
 	    $(TRACING_ARGS) \
 	    --disable-sandbox \
 	    $(if $(filter release,$(CONFIGURATION)),-Xswiftc -enable-testing) \

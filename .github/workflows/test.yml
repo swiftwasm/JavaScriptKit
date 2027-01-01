@@ -14,10 +14,11 @@ jobs:
         entry:
           - os: ubuntu-24.04
             toolchain:
-              download-url: https://download.swift.org/development/ubuntu2404/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a-ubuntu24.04.tar.gz
+              download-url: https://download.swift.org/development/ubuntu2404/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a-ubuntu24.04.tar.gz
             wasi-backend: Node
             target: "wasm32-unknown-wasip1"
             build-system: swiftbuild
+            prebuilt-swift-syntax: true
             test-release: true
             env: |
               JAVASCRIPTKIT_DISABLE_TRACING_TRAIT=1
@@ -29,10 +30,11 @@ jobs:
             build-system: native
           - os: ubuntu-22.04
             toolchain:
-              download-url: https://download.swift.org/development/ubuntu2204/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a-ubuntu22.04.tar.gz
+              download-url: https://download.swift.org/development/ubuntu2204/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a-ubuntu22.04.tar.gz
             wasi-backend: Node
             target: "wasm32-unknown-wasip1-threads"
             build-system: swiftbuild
+            prebuilt-swift-syntax: true
 
     runs-on: ${{ matrix.entry.os }}
     env:
@@ -57,21 +59,34 @@ jobs:
         run: |
           echo "SWIFT_SDK_ID=${{ steps.setup-swiftwasm.outputs.swift-sdk-id }}" >> $GITHUB_ENV
           echo "SWIFT_BIN_PATH=$(dirname $(which swiftc))" >> $GITHUB_ENV
+      # Compiling swift-syntax takes most of the time of these jobs, so use prebuilt libraries.
+      - uses: ./.github/actions/setup-swift-syntax-prebuilts
+        if: ${{ matrix.entry.prebuilt-swift-syntax }}
+        id: swift-syntax
       - run: make bootstrap
       - run: npm run test:runtime
       - run: make unittest BUILD_SYSTEM=${{ matrix.entry.build-system }}
+        env:
+          SWIFT_PACKAGE_FLAGS: ${{ steps.swift-syntax.outputs.swift-flags }}
         # Skip unit tests with uwasi because its proc_exit throws
         # unhandled promise rejection.
         if: ${{ matrix.entry.wasi-backend != 'MicroWASI' }}
       - name: Run unit tests in release configuration
         if: ${{ matrix.entry.test-release }}
         run: make unittest BUILD_SYSTEM=${{ matrix.entry.build-system }} CONFIGURATION=release
+        env:
+          SWIFT_PACKAGE_FLAGS: ${{ steps.swift-syntax.outputs.swift-flags }}
       - name: Check if SwiftPM resources are stale
         run: |
           make regenerate_swiftpm_resources
           git diff --exit-code Sources/JavaScriptKit/Runtime
       - run: swift test --package-path ./Plugins/PackageToJS
-      - run: swift test --package-path ./Plugins/BridgeJS
+        env:
+          SWIFT_PACKAGE_FLAGS: --build-system ${{ matrix.entry.build-system }} ${{ steps.swift-syntax.outputs.swift-flags }}
+      - run: swift test ${{ steps.swift-syntax.outputs.swift-flags }} --package-path ./Plugins/BridgeJS
+        env:
+          # Use the version that the prebuilt libraries were built from.
+          BRIDGEJS_OVERRIDE_SWIFT_SYNTAX_VERSION: ${{ steps.swift-syntax.outputs.swift-syntax-version || '603.0.0' }}
       - name: Validate BridgeJS TypeScript declarations
         run: npm run check:bridgejs-dts
 
@@ -168,9 +183,15 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/install-swift
         with:
-          download-url: https://download.swift.org/development/ubuntu2204/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a-ubuntu22.04.tar.gz
+          download-url: https://download.swift.org/development/ubuntu2204/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a-ubuntu22.04.tar.gz
+      - uses: ./.github/actions/setup-swift-syntax-prebuilts
+        id: swift-syntax
       - run: make bootstrap
       - run: ./Utilities/bridge-js-generate.sh
+        env:
+          SWIFT_PACKAGE_FLAGS: ${{ steps.swift-syntax.outputs.swift-flags }}
+          # Use the version that the prebuilt libraries were built from.
+          BRIDGEJS_OVERRIDE_SWIFT_SYNTAX_VERSION: ${{ steps.swift-syntax.outputs.swift-syntax-version }}
       - name: Check if BridgeJS generated files are up-to-date
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -179,60 +200,58 @@ jobs:
             exit 1
           }
 
-  # Pull requests: compile every example in parallel just to catch breakage.
-  # One job per example avoids rebuilding JavaScriptKit + swift-syntax 6x in series,
-  # which collapses the wall-clock time from ~1h to that of the slowest single example.
+  # Pull requests: compile every example just to catch breakage.
+  # They share a job because setting it up takes longer than building most of them, and the
+  # organization can run only 20 jobs at the same time.
+  #
+  # Since Swift 6.4, a release build requested by a SwiftPM plugin also optimizes the host tools.
+  # Without the prebuilt libraries, that compiles swift-syntax with -O twice per example.
   build-examples:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-22.04
-    strategy:
-      fail-fast: false
-      matrix:
-        example:
-          - ActorOnWebWorker
-          - Basic
-          - Embedded
-          - Multithreading
-          - OffscrenCanvas
-          - PlayBridgeJS
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/install-swift
         with:
-          download-url: https://download.swift.org/development/ubuntu2204/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a-ubuntu22.04.tar.gz
+          download-url: https://download.swift.org/development/ubuntu2404/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a-ubuntu24.04.tar.gz
       - uses: swiftwasm/setup-swiftwasm@v2
         id: setup-wasm32-unknown-wasip1
         with: { target: wasm32-unknown-wasip1 }
       - uses: swiftwasm/setup-swiftwasm@v2
         id: setup-wasm32-unknown-wasip1-threads
         with: { target: wasm32-unknown-wasip1-threads }
-      # build.sh resolves the package relative to the working directory, so run it
-      # from the example directory (mirroring Utilities/build-examples.sh's `cd`).
-      - run: ./build.sh release
-        working-directory: Examples/${{ matrix.example }}
+      - uses: ./.github/actions/setup-swift-syntax-prebuilts
+        id: swift-syntax
+      # PlayBridgeJS compiles swift-syntax to Wasm, which is slow with optimizations.
+      - run: ./Utilities/build-examples.sh
         env:
+          DEBUG_EXAMPLES: PlayBridgeJS
           SWIFT_SDK_ID_wasm32_unknown_wasip1_threads: ${{ steps.setup-wasm32-unknown-wasip1-threads.outputs.swift-sdk-id }}
           SWIFT_SDK_ID_wasm32_unknown_wasip1: ${{ steps.setup-wasm32-unknown-wasip1.outputs.swift-sdk-id }}
+          SWIFT_PACKAGE_FLAGS: --build-system swiftbuild ${{ steps.swift-syntax.outputs.swift-flags }}
 
   # main: build all examples in release and publish them to GitHub Pages.
   build-examples-deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/install-swift
         with:
-          download-url: https://download.swift.org/development/ubuntu2204/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a/swift-DEVELOPMENT-SNAPSHOT-2026-08-11-a-ubuntu22.04.tar.gz
+          download-url: https://download.swift.org/development/ubuntu2404/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a/swift-DEVELOPMENT-SNAPSHOT-2026-12-10-a-ubuntu24.04.tar.gz
       - uses: swiftwasm/setup-swiftwasm@v2
         id: setup-wasm32-unknown-wasip1
         with: { target: wasm32-unknown-wasip1 }
       - uses: swiftwasm/setup-swiftwasm@v2
         id: setup-wasm32-unknown-wasip1-threads
         with: { target: wasm32-unknown-wasip1-threads }
+      - uses: ./.github/actions/setup-swift-syntax-prebuilts
+        id: swift-syntax
       - run: ./Utilities/build-examples.sh
         env:
           SWIFT_SDK_ID_wasm32_unknown_wasip1_threads: ${{ steps.setup-wasm32-unknown-wasip1-threads.outputs.swift-sdk-id }}
           SWIFT_SDK_ID_wasm32_unknown_wasip1: ${{ steps.setup-wasm32-unknown-wasip1.outputs.swift-sdk-id }}
+          SWIFT_PACKAGE_FLAGS: --build-system swiftbuild ${{ steps.swift-syntax.outputs.swift-flags }}
       - run: ./Utilities/prepare-gh-pages.sh
       - name: Upload static files as artifact
         id: deployment
