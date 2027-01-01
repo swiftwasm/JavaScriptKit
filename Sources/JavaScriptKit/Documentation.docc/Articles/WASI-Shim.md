@@ -28,7 +28,7 @@ Don't add a `condition:` to this dependency: `swift package js` then won't see i
 
 Keep it out of library targets that your tests depend on. Tests that `swift package js test` runs need a file system and arguments, which `WASIShim` doesn't provide, so they should keep using `uwasi` or `@bjorn3/browser_wasi_shim`.
 
-The shim works with Embedded Swift and with the full standard library. It requires Swift 6.4 or later and a single-threaded `wasm32-unknown-wasip1` target: building it with an older compiler or for `wasm32-unknown-wasip1-threads` fails with an error.
+The shim works with Embedded Swift and with the full standard library. It requires Swift 6.4 or later and a single-threaded `wasm32-unknown-wasip1` target. With an older compiler, the module does nothing except emit a warning, so the app keeps using the JavaScript WASI shim. Building it for `wasm32-unknown-wasip1-threads` fails with an error.
 
 ## Behavior
 
