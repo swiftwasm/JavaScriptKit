@@ -8,22 +8,6 @@
         "types" : [
           {
             "accessLevel" : "public",
-            "constructor" : {
-              "accessLevel" : "public",
-              "parameters" : [
-                {
-                  "name" : "length",
-                  "type" : {
-                    "integer" : {
-                      "_0" : {
-                        "isSigned" : true,
-                        "width" : "word"
-                      }
-                    }
-                  }
-                }
-              ]
-            },
             "from" : "global",
             "getters" : [
               {
@@ -1336,6 +1320,613 @@
                 "_0" : "_JSPromiseResolvers"
               }
             }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "get",
+            "name" : "getThrowingProperty",
+            "parameters" : [
+              {
+                "name" : "object",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "name",
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsValue" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "get",
+            "name" : "getProperty",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "object",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "name",
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsValue" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "get",
+            "name" : "getKeyedProperty",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "object",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "key",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsValue" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "get",
+            "name" : "getElement",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "object",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "index",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "w32"
+                    }
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsValue" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "set",
+            "name" : "setProperty",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "object",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "name",
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "value",
+                "type" : {
+                  "jsValue" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "set",
+            "name" : "setKeyedProperty",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "object",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "key",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "value",
+                "type" : {
+                  "jsValue" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "set",
+            "name" : "setElement",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "object",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "index",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "w32"
+                    }
+                  }
+                }
+              },
+              {
+                "name" : "value",
+                "type" : {
+                  "jsValue" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "void" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "isInstance",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "object",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "constructor",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "bool" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "strictEquals",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "lhs",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "rhs",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "bool" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "looseEquals",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "lhs",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "name" : "rhs",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "bool" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "createObject",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+
+            ],
+            "returnType" : {
+              "jsUniqueRef" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "identity",
+            "name" : "makeJSString",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "string",
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsObject" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "identity",
+            "name" : "makeSwiftString",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "string",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "string" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "identity",
+            "name" : "makeJSArray",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "values",
+                "type" : {
+                  "array" : {
+                    "_0" : {
+                      "jsValue" : {
+
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsObject" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "identity",
+            "name" : "makeSwiftArray",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "array",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "array" : {
+                "_0" : {
+                  "jsValue" : {
+
+                  }
+                }
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "bigIntFromParts",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "lower",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : false,
+                      "width" : "w32"
+                    }
+                  }
+                }
+              },
+              {
+                "name" : "upper",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : false,
+                      "width" : "w32"
+                    }
+                  }
+                }
+              },
+              {
+                "name" : "isSigned",
+                "type" : {
+                  "bool" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsUniqueRef" : {
+
+              }
+            }
           }
         ],
         "globalGetters" : [
@@ -1912,6 +2503,187 @@
             ],
             "staticMethods" : [
 
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "from" : "global",
+            "getters" : [
+
+            ],
+            "jsName" : "Reflect",
+            "methods" : [
+
+            ],
+            "name" : "_JSReflect",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "apply",
+                "parameters" : [
+                  {
+                    "name" : "function",
+                    "type" : {
+                      "jsObject" : {
+
+                      }
+                    }
+                  },
+                  {
+                    "name" : "this",
+                    "type" : {
+                      "jsValue" : {
+
+                      }
+                    }
+                  },
+                  {
+                    "name" : "arguments",
+                    "type" : {
+                      "array" : {
+                        "_0" : {
+                          "jsValue" : {
+
+                          }
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsValue" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "construct",
+                "parameters" : [
+                  {
+                    "name" : "constructor",
+                    "type" : {
+                      "jsObject" : {
+
+                      }
+                    }
+                  },
+                  {
+                    "name" : "arguments",
+                    "type" : {
+                      "array" : {
+                        "_0" : {
+                          "jsValue" : {
+
+                          }
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : false
+                },
+                "jsName" : "apply",
+                "name" : "unsafeApply",
+                "onException" : "unsafeUnwind",
+                "parameters" : [
+                  {
+                    "name" : "function",
+                    "type" : {
+                      "jsObject" : {
+
+                      }
+                    }
+                  },
+                  {
+                    "name" : "this",
+                    "type" : {
+                      "jsValue" : {
+
+                      }
+                    }
+                  },
+                  {
+                    "name" : "arguments",
+                    "type" : {
+                      "array" : {
+                        "_0" : {
+                          "jsValue" : {
+
+                          }
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsValue" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : false
+                },
+                "jsName" : "construct",
+                "name" : "unsafeConstruct",
+                "onException" : "unsafeUnwind",
+                "parameters" : [
+                  {
+                    "name" : "constructor",
+                    "type" : {
+                      "jsObject" : {
+
+                      }
+                    }
+                  },
+                  {
+                    "name" : "arguments",
+                    "type" : {
+                      "array" : {
+                        "_0" : {
+                          "jsValue" : {
+
+                          }
+                        }
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
             ]
           }
         ]

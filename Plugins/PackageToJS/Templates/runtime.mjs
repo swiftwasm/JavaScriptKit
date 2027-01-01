@@ -21,50 +21,6 @@ function assertNever(x, message) {
 }
 const MAIN_THREAD_TID = -1;
 
-const decode = (kind, payload1, payload2, objectSpace) => {
-    switch (kind) {
-        case 0 /* Kind.Boolean */:
-            switch (payload1) {
-                case 0:
-                    return false;
-                case 1:
-                    return true;
-            }
-        // falls through
-        case 2 /* Kind.Number */:
-            return payload2;
-        case 1 /* Kind.String */:
-        case 3 /* Kind.Object */:
-        case 7 /* Kind.Symbol */:
-        case 8 /* Kind.BigInt */:
-            return objectSpace.getObject(payload1);
-        case 4 /* Kind.Null */:
-            return null;
-        case 5 /* Kind.Undefined */:
-            return undefined;
-        default:
-            assertNever(kind, `JSValue Type kind "${kind}" is not supported`);
-    }
-};
-// Note:
-// `decodeValues` assumes that the size of RawJSValue is 16.
-const decodeArray = (ptr, length, memory, objectSpace) => {
-    const basePtr = ptr >>> 0;
-    const count = length >>> 0;
-    // fast path for empty array
-    if (count === 0) {
-        return [];
-    }
-    let result = [];
-    for (let index = 0; index < count; index++) {
-        const base = basePtr + 16 * index;
-        const kind = memory.getUint32(base, true);
-        const payload1 = memory.getUint32(base + 4, true);
-        const payload2 = memory.getFloat64(base + 8, true);
-        result.push(decode(kind, payload1, payload2, objectSpace));
-    }
-    return result;
-};
 // A helper function to encode a RawJSValue into a pointers.
 // Please prefer to use `writeAndReturnKindBits` to avoid unnecessary
 // memory stores.
@@ -74,7 +30,7 @@ const write = (value, kind_ptr, payload1_ptr, payload2_ptr, is_exception, memory
     memory.setUint32(kind_ptr >>> 0, kind, true);
 };
 const writeAndReturnKindBits = (value, payload1_ptr, payload2_ptr, is_exception, memory, objectSpace) => {
-    const exceptionBit = (is_exception ? 1 : 0) << 31;
+    const exceptionBit = (0) << 31;
     const payload1Offset = payload1_ptr >>> 0;
     const payload2Offset = payload2_ptr >>> 0;
     if (value === null) {
@@ -324,9 +280,7 @@ class JSObjectSpace {
 
 class SwiftRuntime {
     constructor(options) {
-        this.version = 708;
-        this.textDecoder = new TextDecoder("utf-8");
-        this.textEncoder = new TextEncoder(); // Only support utf-8
+        this.version = 709;
         this.UnsafeEventLoopYield = UnsafeEventLoopYield;
         /** @deprecated Use `wasmImports` instead */
         this.importObjects = () => this.wasmImports;
@@ -581,140 +535,6 @@ class SwiftRuntime {
             return newBroker;
         };
         return {
-            swjs_set_prop: (ref, name, kind, payload1, payload2) => {
-                const memory = this.memory;
-                const obj = memory.getObject(ref);
-                const key = memory.getObject(name);
-                const value = decode(kind, payload1, payload2, memory);
-                obj[key] = value;
-            },
-            swjs_get_prop: (ref, name, payload1_ptr, payload2_ptr) => {
-                const memory = this.memory;
-                const obj = memory.getObject(ref);
-                const key = memory.getObject(name);
-                const result = obj[key];
-                return writeAndReturnKindBits(result, payload1_ptr, payload2_ptr, false, this.getDataView(), this.memory);
-            },
-            swjs_set_subscript: (ref, index, kind, payload1, payload2) => {
-                const memory = this.memory;
-                const obj = memory.getObject(ref);
-                const value = decode(kind, payload1, payload2, memory);
-                obj[index] = value;
-            },
-            swjs_get_subscript: (ref, index, payload1_ptr, payload2_ptr) => {
-                const obj = this.memory.getObject(ref);
-                const result = obj[index];
-                return writeAndReturnKindBits(result, payload1_ptr, payload2_ptr, false, this.getDataView(), this.memory);
-            },
-            swjs_encode_string: (ref, bytes_ptr_result) => {
-                const memory = this.memory;
-                const bytes = this.textEncoder.encode(memory.getObject(ref));
-                const bytes_ptr = memory.retain(bytes);
-                this.getDataView().setUint32(bytes_ptr_result >>> 0, bytes_ptr, true);
-                return bytes.length;
-            },
-            swjs_decode_string: 
-            // NOTE: TextDecoder can't decode typed arrays backed by SharedArrayBuffer
-            this.options.sharedMemory == true
-                ? (bytes_ptr, length) => {
-                    const bytesOffset = bytes_ptr >>> 0;
-                    const byteLength = length >>> 0;
-                    const bytes = this.getUint8Array().slice(bytesOffset, bytesOffset + byteLength);
-                    const string = this.textDecoder.decode(bytes);
-                    return this.memory.retain(string);
-                }
-                : (bytes_ptr, length) => {
-                    const bytesOffset = bytes_ptr >>> 0;
-                    const byteLength = length >>> 0;
-                    const bytes = this.getUint8Array().subarray(bytesOffset, bytesOffset + byteLength);
-                    const string = this.textDecoder.decode(bytes);
-                    return this.memory.retain(string);
-                },
-            swjs_load_string: (ref, buffer) => {
-                const bytes = this.memory.getObject(ref);
-                this.getUint8Array().set(bytes, buffer >>> 0);
-            },
-            swjs_call_function: (ref, argv, argc, payload1_ptr, payload2_ptr) => {
-                const memory = this.memory;
-                const func = memory.getObject(ref);
-                let result;
-                try {
-                    const args = decodeArray(argv, argc, this.getDataView(), memory);
-                    result = func(...args);
-                }
-                catch (error) {
-                    return writeAndReturnKindBits(error, payload1_ptr, payload2_ptr, true, this.getDataView(), this.memory);
-                }
-                return writeAndReturnKindBits(result, payload1_ptr, payload2_ptr, false, this.getDataView(), this.memory);
-            },
-            swjs_call_function_no_catch: (ref, argv, argc, payload1_ptr, payload2_ptr) => {
-                const memory = this.memory;
-                const func = memory.getObject(ref);
-                const args = decodeArray(argv, argc, this.getDataView(), memory);
-                const result = func(...args);
-                return writeAndReturnKindBits(result, payload1_ptr, payload2_ptr, false, this.getDataView(), this.memory);
-            },
-            swjs_call_function_with_this: (obj_ref, func_ref, argv, argc, payload1_ptr, payload2_ptr) => {
-                const memory = this.memory;
-                const obj = memory.getObject(obj_ref);
-                const func = memory.getObject(func_ref);
-                let result;
-                try {
-                    const args = decodeArray(argv, argc, this.getDataView(), memory);
-                    result = func.apply(obj, args);
-                }
-                catch (error) {
-                    return writeAndReturnKindBits(error, payload1_ptr, payload2_ptr, true, this.getDataView(), this.memory);
-                }
-                return writeAndReturnKindBits(result, payload1_ptr, payload2_ptr, false, this.getDataView(), this.memory);
-            },
-            swjs_call_function_with_this_no_catch: (obj_ref, func_ref, argv, argc, payload1_ptr, payload2_ptr) => {
-                const memory = this.memory;
-                const obj = memory.getObject(obj_ref);
-                const func = memory.getObject(func_ref);
-                const args = decodeArray(argv, argc, this.getDataView(), memory);
-                const result = func.apply(obj, args);
-                return writeAndReturnKindBits(result, payload1_ptr, payload2_ptr, false, this.getDataView(), this.memory);
-            },
-            swjs_call_new: (ref, argv, argc) => {
-                const memory = this.memory;
-                const constructor = memory.getObject(ref);
-                const args = decodeArray(argv, argc, this.getDataView(), memory);
-                const instance = new constructor(...args);
-                return this.memory.retain(instance);
-            },
-            swjs_call_throwing_new: (ref, argv, argc, exception_kind_ptr, exception_payload1_ptr, exception_payload2_ptr) => {
-                let memory = this.memory;
-                const constructor = memory.getObject(ref);
-                let result;
-                try {
-                    const args = decodeArray(argv, argc, this.getDataView(), memory);
-                    result = new constructor(...args);
-                }
-                catch (error) {
-                    write(error, exception_kind_ptr, exception_payload1_ptr, exception_payload2_ptr, true, this.getDataView(), this.memory);
-                    return -1;
-                }
-                memory = this.memory;
-                write(null, exception_kind_ptr, exception_payload1_ptr, exception_payload2_ptr, false, this.getDataView(), memory);
-                return memory.retain(result);
-            },
-            swjs_instanceof: (obj_ref, constructor_ref) => {
-                const memory = this.memory;
-                const obj = memory.getObject(obj_ref);
-                const constructor = memory.getObject(constructor_ref);
-                return obj instanceof constructor;
-            },
-            swjs_value_equals: (lhs_ref, rhs_ref) => {
-                const memory = this.memory;
-                const lhs = memory.getObject(lhs_ref);
-                const rhs = memory.getObject(rhs_ref);
-                return lhs == rhs;
-            },
-            swjs_value_strict_equals: (lhs_ref, rhs_ref) => {
-                const memory = this.memory;
-                return memory.getObject(lhs_ref) === memory.getObject(rhs_ref);
-            },
             swjs_create_function: (host_func_id, line, file) => {
                 var _a;
                 const fileString = this.memory.getObject(file);
@@ -747,9 +567,6 @@ class SwiftRuntime {
                 const array = new ArrayType(this.wasmMemory.buffer, elementsPtr >>> 0, length >>> 0);
                 // Call `.slice()` to copy the memory
                 return this.memory.retain(array.slice());
-            },
-            swjs_create_object: () => {
-                return this.memory.retain({});
             },
             swjs_load_typed_array: (ref, buffer) => {
                 const memory = this.memory;
@@ -786,31 +603,6 @@ class SwiftRuntime {
                         },
                     },
                 });
-            },
-            swjs_i64_to_bigint: (value, signed) => {
-                return this.memory.retain(signed ? value : BigInt.asUintN(64, value));
-            },
-            swjs_bigint_to_i64: (ref, signed) => {
-                const object = this.memory.getObject(ref);
-                if (typeof object !== "bigint") {
-                    throw new Error(`Expected a BigInt, but got ${typeof object}`);
-                }
-                if (signed) {
-                    return object;
-                }
-                else {
-                    if (object < BigInt(0)) {
-                        return BigInt(0);
-                    }
-                    return BigInt.asIntN(64, object);
-                }
-            },
-            swjs_i64_to_bigint_slow: (lower, upper, signed) => {
-                const value = BigInt.asUintN(32, BigInt(lower)) +
-                    (BigInt.asUintN(32, BigInt(upper)) << BigInt(32));
-                return this.memory.retain(signed
-                    ? BigInt.asIntN(64, value)
-                    : BigInt.asUintN(64, value));
             },
             swjs_unsafe_event_loop_yield: () => {
                 throw new UnsafeEventLoopYield();

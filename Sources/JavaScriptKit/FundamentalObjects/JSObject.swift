@@ -43,7 +43,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
 
     /// Creates an empty JavaScript object.
     public convenience init() {
-        self.init(id: swjs_create_object())
+        self.init(createObject())
     }
 
     /// Creates a new object with the key-value pairs in the dictionary literal.
@@ -95,15 +95,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     public subscript(_ name: String) -> ((ConvertibleToJSValue...) -> JSValue)? {
         guard let function = self[name].function else { return nil }
         return { (arguments: ConvertibleToJSValue...) in
-            #if Tracing
-            return function.invokeNonThrowingJSFunction(
-                arguments: arguments,
-                this: self,
-                tracedMethodName: name
-            ).jsValue
-            #else
-            return function.invokeNonThrowingJSFunction(arguments: arguments, this: self).jsValue
-            #endif
+            function.invoke(arguments.map { $0.jsValue }, this: self, methodName: name)
         }
     }
 
@@ -121,15 +113,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     public subscript(_ name: JSString) -> ((ConvertibleToJSValue...) -> JSValue)? {
         guard let function = self[name].function else { return nil }
         return { (arguments: ConvertibleToJSValue...) in
-            #if Tracing
-            return function.invokeNonThrowingJSFunction(
-                arguments: arguments,
-                this: self,
-                tracedMethodName: String(name)
-            ).jsValue
-            #else
-            return function.invokeNonThrowingJSFunction(arguments: arguments, this: self).jsValue
-            #endif
+            function.invoke(arguments.map { $0.jsValue }, this: self, methodName: name.description)
         }
     }
 
@@ -158,7 +142,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
             let traceEnd = JSTracingHooks.beginJSCall(.propertyGet(receiver: self, propertyName: name))
             defer { traceEnd?() }
             #endif
-            return getJSValue(this: self, name: JSString(name))
+            return getProperty(self, name)
         }
         set {
             assertOnOwnerThread(hint: "writing '\(name)' property")
@@ -166,7 +150,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
             let traceEnd = JSTracingHooks.beginJSCall(.propertySet(receiver: self, propertyName: name, value: newValue))
             defer { traceEnd?() }
             #endif
-            setJSValue(this: self, name: JSString(name), value: newValue)
+            setProperty(self, name, newValue)
         }
     }
 
@@ -270,7 +254,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     /// - Returns: The result of `instanceof` in the JavaScript environment.
     public func isInstanceOf(_ constructor: JSObject) -> Bool {
         assertOnOwnerThread(hint: "calling 'isInstanceOf'")
-        return swjs_instanceof(id, constructor.id)
+        return JavaScriptKit.isInstance(self, constructor)
     }
 
     static let _JS_Predef_Value_Global: JavaScriptObjectRef = 1
@@ -290,7 +274,7 @@ public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     public static func == (lhs: JSObject, rhs: JSObject) -> Bool {
         assertSameOwnerThread(lhs: lhs, rhs: rhs, hint: "comparing two JSObjects for equality")
         lhs.assertOnOwnerThread(hint: "comparing two JSObjects for equality")
-        return swjs_value_strict_equals(lhs.id, rhs.id)
+        return strictEquals(lhs, rhs)
     }
 
     public static func construct(from value: JSValue) -> Self? {

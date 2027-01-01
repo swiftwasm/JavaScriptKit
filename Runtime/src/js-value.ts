@@ -17,67 +17,6 @@ export const enum Kind {
     BigInt = 8,
 }
 
-export const decode = (
-    kind: Kind,
-    payload1: number,
-    payload2: number,
-    objectSpace: JSObjectSpace,
-) => {
-    switch (kind) {
-        case Kind.Boolean:
-            switch (payload1) {
-                case 0:
-                    return false;
-                case 1:
-                    return true;
-            }
-        // falls through
-        case Kind.Number:
-            return payload2;
-
-        case Kind.String:
-        case Kind.Object:
-        case Kind.Symbol:
-        case Kind.BigInt:
-            return objectSpace.getObject(payload1);
-
-        case Kind.Null:
-            return null;
-
-        case Kind.Undefined:
-            return undefined;
-
-        default:
-            assertNever(kind, `JSValue Type kind "${kind}" is not supported`);
-    }
-};
-
-// Note:
-// `decodeValues` assumes that the size of RawJSValue is 16.
-export const decodeArray = (
-    ptr: pointer,
-    length: number,
-    memory: DataView,
-    objectSpace: JSObjectSpace,
-) => {
-    const basePtr = ptr >>> 0;
-    const count = length >>> 0;
-    // fast path for empty array
-    if (count === 0) {
-        return [];
-    }
-
-    let result = [];
-    for (let index = 0; index < count; index++) {
-        const base = basePtr + 16 * index;
-        const kind = memory.getUint32(base, true);
-        const payload1 = memory.getUint32(base + 4, true);
-        const payload2 = memory.getFloat64(base + 8, true);
-        result.push(decode(kind, payload1, payload2, objectSpace));
-    }
-    return result;
-};
-
 // A helper function to encode a RawJSValue into a pointers.
 // Please prefer to use `writeAndReturnKindBits` to avoid unnecessary
 // memory stores.
