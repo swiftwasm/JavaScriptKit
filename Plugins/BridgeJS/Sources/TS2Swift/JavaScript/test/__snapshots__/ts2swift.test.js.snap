@@ -294,6 +294,40 @@ exports[`ts2swift > snapshots Swift output for MultipleImportedTypes.d.ts > Mult
 "
 `;
 
+exports[`ts2swift > snapshots Swift output for NumericEnum.d.ts > NumericEnum 1`] = `
+"// swift-format-ignore-file
+// NOTICE: This is auto-generated code by BridgeJS from JavaScriptKit,
+// DO NOT EDIT.
+//
+// To update this file, just rebuild your project or run
+// \`swift package bridge-js\`.
+
+@_spi(BridgeJS) import JavaScriptKit
+
+enum Direction: Int {
+    case Down = -1
+    case None = 0
+    case Up = 1
+}
+extension Direction: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}
+
+enum Permission: Int {
+    case Read = 1
+    case Write = 2
+    case ReadWrite = 3
+}
+extension Permission: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}
+
+enum KeyCode: Int {
+    case Left = 37
+    case Up = 38
+}
+extension KeyCode: _BridgedSwiftEnumNoPayload, _BridgedSwiftRawValueEnum {}
+
+@JSFunction func move(_ direction: Direction) throws(JSException) -> Permission
+"
+`;
+
 exports[`ts2swift > snapshots Swift output for ObjectLikeTypes.d.ts > ObjectLikeTypes 1`] = `
 "// swift-format-ignore-file
 // NOTICE: This is auto-generated code by BridgeJS from JavaScriptKit,
