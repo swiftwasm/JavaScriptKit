@@ -928,6 +928,10 @@ extension UInt64: BridgedSwiftGenericBridgeable {
 }
 
 extension JSObject: _BridgedSwiftStackType {
+    // JSObject is a non-final class, so we must explicitly specify the associated type
+    // rather than relying on the default `Self` (which Swift requires for covariant returns).
+    public typealias StackLiftResult = JSObject
+
     // MARK: ImportTS
 
     @_spi(BridgeJS) @_transparent public consuming func bridgeJSLowerParameter() -> Int32 {

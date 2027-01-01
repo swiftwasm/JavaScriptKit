@@ -15,7 +15,7 @@ import _CJavaScriptKit
 /// The lifetime of this object is managed by the JavaScript and Swift runtime bridge library with
 /// reference counting system.
 @dynamicMemberLookup
-public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
+public class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     /// The reference this object owns. Releasing it is left to `JSUniqueRef`'s `deinit`.
     @usableFromInline
     internal var _ref: JSUniqueRef
@@ -49,7 +49,7 @@ public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
     /// Creates a new object with the key-value pairs in the dictionary literal.
     ///
     /// - Parameter elements: A variadic list of key-value pairs where all keys are strings
-    public convenience init(dictionaryLiteral elements: (String, JSValue)...) {
+    public convenience required init(dictionaryLiteral elements: (String, JSValue)...) {
         self.init()
         for (key, value) in elements { self[key] = value }
     }
@@ -277,8 +277,21 @@ public final class JSObject: Equatable, ExpressibleByDictionaryLiteral {
         return strictEquals(lhs, rhs)
     }
 
-    public static func construct(from value: JSValue) -> JSObject? {
-        value.object
+    public static func construct(from value: JSValue) -> Self? {
+        switch value.storage {
+        case .boolean,
+            .string,
+            .number,
+            .null,
+            .undefined:
+            return nil
+        case .object(let object):
+            return object as? Self
+        case .symbol(let symbol):
+            return symbol as? Self
+        case .bigInt(let bigInt):
+            return bigInt as? Self
+        }
     }
 
     public var jsValue: JSValue {

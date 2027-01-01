@@ -2,18 +2,18 @@ import JavaScriptKit
 
 extension JSBigInt: JavaScriptKit.JSBigIntExtended {
     public var int64Value: Int64 {
-        makeInt64(jsObject)
+        makeInt64(self)
     }
 
     public var uInt64Value: UInt64 {
-        makeUInt64(jsObject)
+        makeUInt64(self)
     }
 
-    public init(_ value: Int64) {
-        self.init(unsafelyWrapping: makeBigInt(value))
+    public convenience init(_ value: Int64) {
+        self.init(makeBigInt(value))
     }
 
-    public init(unsigned value: UInt64) {
-        self.init(unsafelyWrapping: makeUnsignedBigInt(value))
+    public convenience init(unsigned value: UInt64) {
+        self.init(makeUnsignedBigInt(value))
     }
 }

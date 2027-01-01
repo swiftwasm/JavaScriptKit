@@ -1120,7 +1120,7 @@
               }
             ],
             "returnType" : {
-              "jsObject" : {
+              "jsUniqueRef" : {
 
               }
             }
@@ -1923,7 +1923,7 @@
               }
             ],
             "returnType" : {
-              "jsObject" : {
+              "jsUniqueRef" : {
 
               }
             }

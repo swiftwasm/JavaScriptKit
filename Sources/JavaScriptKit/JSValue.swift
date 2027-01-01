@@ -255,11 +255,11 @@ public func setJSValue(this: JSObject, index: Int32, value: JSValue) {
 }
 
 public func getJSValue(this: JSObject, symbol: JSSymbol) -> JSValue {
-    getKeyedProperty(this, symbol.jsObject)
+    getKeyedProperty(this, symbol)
 }
 
 public func setJSValue(this: JSObject, symbol: JSSymbol, value: JSValue) {
-    setKeyedProperty(this, symbol.jsObject, value)
+    setKeyedProperty(this, symbol, value)
 }
 
 extension JSValue {

@@ -3,9 +3,9 @@
 @_spi(BridgeJS) import JavaScriptKit
 
 @JSFunction(jsName: "identity", from: .snippet("/JavaScript/bigint.js"), onException: .unsafeUnwind)
-func makeBigInt(_ value: Int64) -> JSObject
+func makeBigInt(_ value: Int64) -> JSUniqueRef
 @JSFunction(jsName: "identity", from: .snippet("/JavaScript/bigint.js"), onException: .unsafeUnwind)
-func makeUnsignedBigInt(_ value: UInt64) -> JSObject
+func makeUnsignedBigInt(_ value: UInt64) -> JSUniqueRef
 @JSFunction(jsName: "identity", from: .snippet("/JavaScript/bigint.js"), onException: .unsafeUnwind)
 func makeInt64(_ value: JSObject) -> Int64
 @JSFunction(jsName: "toUnsigned", from: .snippet("/JavaScript/bigint.js"), onException: .unsafeUnwind)

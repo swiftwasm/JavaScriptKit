@@ -54,10 +54,10 @@ fileprivate func bjs_makeBigInt_extern(_ value: Int64) -> Int32 {
     return bjs_makeBigInt_extern(value)
 }
 
-func _$makeBigInt(_ value: Int64) -> JSObject {
+func _$makeBigInt(_ value: Int64) -> JSUniqueRef {
     let valueValue = value.bridgeJSLowerParameter()
     let ret = bjs_makeBigInt(valueValue)
-    return JSObject.bridgeJSLiftReturn(ret)
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
@@ -72,10 +72,10 @@ fileprivate func bjs_makeUnsignedBigInt_extern(_ value: Int64) -> Int32 {
     return bjs_makeUnsignedBigInt_extern(value)
 }
 
-func _$makeUnsignedBigInt(_ value: UInt64) -> JSObject {
+func _$makeUnsignedBigInt(_ value: UInt64) -> JSUniqueRef {
     let valueValue = value.bridgeJSLowerParameter()
     let ret = bjs_makeUnsignedBigInt(valueValue)
-    return JSObject.bridgeJSLiftReturn(ret)
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)

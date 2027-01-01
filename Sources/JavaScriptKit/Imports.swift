@@ -25,7 +25,7 @@ struct _JSObject {
 }
 
 @JSFunction(jsName: "Symbol", from: .global)
-func makeSymbol(_ description: JSValue) throws(JSException) -> JSObject
+func makeSymbol(_ description: JSValue) throws(JSException) -> JSUniqueRef
 @JSGetter(jsName: "Symbol", from: .global) var symbolConstructor: _JSSymbolConstructor
 
 @JSClass
@@ -148,7 +148,7 @@ func makeJSArray(_ values: [JSValue]) -> JSObject
 @JSFunction(jsName: "identity", from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
 func makeSwiftArray(_ array: JSObject) -> [JSValue]
 @JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
-func bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSObject
+func bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSUniqueRef
 
 // MARK: - Closures
 

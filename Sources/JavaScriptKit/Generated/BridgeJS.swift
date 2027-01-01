@@ -1442,13 +1442,13 @@ fileprivate func bjs_makeSymbol_extern(_ descriptionKind: Int32, _ descriptionPa
     return bjs_makeSymbol_extern(descriptionKind, descriptionPayload1, descriptionPayload2)
 }
 
-func _$makeSymbol(_ description: JSValue) throws(JSException) -> JSObject {
+func _$makeSymbol(_ description: JSValue) throws(JSException) -> JSUniqueRef {
     let (descriptionKind, descriptionPayload1, descriptionPayload2) = description.bridgeJSLowerParameter()
     let ret = bjs_makeSymbol(descriptionKind, descriptionPayload1, descriptionPayload2)
     if let error = _swift_js_take_exception() {
         throw error
     }
-    return JSObject.bridgeJSLiftReturn(ret)
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
@@ -1897,12 +1897,12 @@ fileprivate func bjs_bigIntFromParts_extern(_ lower: Int32, _ upper: Int32, _ is
     return bjs_bigIntFromParts_extern(lower, upper, isSigned)
 }
 
-func _$bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSObject {
+func _$bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSUniqueRef {
     let isSignedValue = isSigned.bridgeJSLowerParameter()
     let upperValue = upper.bridgeJSLowerParameter()
     let lowerValue = lower.bridgeJSLowerParameter()
     let ret = bjs_bigIntFromParts(lowerValue, upperValue, isSignedValue)
-    return JSObject.bridgeJSLiftReturn(ret)
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
