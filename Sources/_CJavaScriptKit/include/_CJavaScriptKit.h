@@ -8,8 +8,21 @@
 #endif
 #include <stdbool.h>
 #include <stdint.h>
+
+// Bounds-safety and lifetime annotations. They expand to nothing where the clang headers that
+// provide them are missing, such as in the Android NDK.
+#if __has_include(<ptrcheck.h>)
 #include <ptrcheck.h>
+#define JSKIT_SIZED_BY_OR_NULL(size) __sized_by_or_null(size)
+#else
+#define JSKIT_SIZED_BY_OR_NULL(size)
+#endif
+#if __has_include(<lifetimebound.h>)
 #include <lifetimebound.h>
+#define JSKIT_NOESCAPE __noescape
+#else
+#define JSKIT_NOESCAPE
+#endif
 
 /// `JavaScriptObjectRef` represents JavaScript object reference that is referenced by Swift side.
 /// This value is an address of `SwiftRuntimeHeap`.
@@ -91,7 +104,7 @@ __attribute__((__import_module__("javascript_kit"), __import_name__(#name))) ext
 ///                     express the buffer size as `length * element_size`.
 /// @returns A reference to the constructed typed array
 IMPORT_JS_FUNCTION(swjs_create_typed_array, JavaScriptObjectRef, (const JavaScriptObjectRef constructor,
-                                                                  const void * _Nullable __sized_by_or_null(length * element_size) __noescape elements_ptr,
+                                                                  const void * _Nullable JSKIT_SIZED_BY_OR_NULL(length * element_size) JSKIT_NOESCAPE elements_ptr,
                                                                   const int length,
                                                                   const int element_size))
 

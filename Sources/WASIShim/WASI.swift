@@ -1,12 +1,13 @@
 #if os(WASI) && !compiler(>=6.4)
-#error("WASIShim requires Swift 6.4 or later.")
+// Not an error, so that building the whole package with an older compiler succeeds.
+#warning("WASIShim requires Swift 6.4 or later. It does nothing with this compiler.")
 #endif
 #if os(WASI) && _runtime(_multithreaded)
 #error("WASIShim supports only single-threaded wasm32-unknown-wasip1.")
 #endif
 
-// The shim's sources are gated on the same conditions, so a rejected build reports only the
-// errors above.
+// The shim's sources are gated on the same conditions, so an unsupported build reports only the
+// diagnostics above.
 #if os(WASI) && compiler(>=6.4) && !_runtime(_multithreaded)
 
 /// WASI preview1 error codes returned by the shim.
