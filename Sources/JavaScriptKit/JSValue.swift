@@ -32,6 +32,9 @@ public struct JSValue: Equatable {
     public static func object(_ value: JSObject) -> JSValue {
         .init(storage: .object(value))
     }
+    public static func object(_ closure: some JSClosureProtocol) -> JSValue {
+        .object(closure.jsObject)
+    }
     public static var null: JSValue {
         .init(storage: .null)
     }
@@ -187,24 +190,24 @@ extension JSValue {
     ///     return JSValue.undefined
     /// }
     ///
-    /// button.addEventListener!("click", JSValue.function(eventListener))
+    /// button.addEventListener!("click", eventListener)
     /// ...
-    /// button.removeEventListener!("click", JSValue.function(eventListener))
+    /// button.removeEventListener!("click", eventListener)
     /// eventListener.release()
     /// ```
     @available(*, deprecated, message: "Please create JSClosure directly and manage its lifetime manually.")
     public static func function(_ body: @escaping ([JSValue]) -> JSValue) -> JSValue {
-        .init(storage: .object(JSClosure(body)))
+        .object(JSClosure(body))
     }
 
     @available(
         *,
         deprecated,
         renamed: "object",
-        message: "JSClosure is no longer a subclass of JSFunction. Use .object(closure) instead."
+        message: "JSClosure is no longer a subclass of JSObject. Use .object(closure) instead."
     )
-    public static func function(_ closure: JSClosure) -> JSValue {
-        .init(storage: .object(closure))
+    public static func function(_ closure: some JSClosureProtocol) -> JSValue {
+        .object(closure)
     }
 
     @available(*, deprecated, renamed: "object", message: "Use .object(function) instead")
@@ -252,11 +255,11 @@ public func setJSValue(this: JSObject, index: Int32, value: JSValue) {
 }
 
 public func getJSValue(this: JSObject, symbol: JSSymbol) -> JSValue {
-    getKeyedProperty(this, symbol)
+    getKeyedProperty(this, symbol.jsObject)
 }
 
 public func setJSValue(this: JSObject, symbol: JSSymbol, value: JSValue) {
-    setKeyedProperty(this, symbol, value)
+    setKeyedProperty(this, symbol.jsObject, value)
 }
 
 extension JSValue {

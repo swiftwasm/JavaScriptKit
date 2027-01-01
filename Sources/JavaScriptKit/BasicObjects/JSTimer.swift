@@ -16,8 +16,8 @@ public final class JSTimer {
 
         var jsObject: JSObject {
             switch self {
-            case .oneshot(let closure): return closure
-            case .repeating(let closure): return closure
+            case .oneshot(let closure): return closure.jsObject
+            case .repeating(let closure): return closure.jsObject
             }
         }
 

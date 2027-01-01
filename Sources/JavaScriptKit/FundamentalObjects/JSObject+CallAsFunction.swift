@@ -107,7 +107,7 @@ extension JSObject {
     /// An exception passes through Swift to the JavaScript caller.
     ///
     /// - Parameter methodName: The name `this` was asked for to find this function, for tracing.
-    final func invoke(
+    func invoke(
         _ arguments: [JSValue],
         this: JSObject?,
         methodName: @autoclosure () -> String?
@@ -120,7 +120,7 @@ extension JSObject {
     }
 
     /// Calls this function like ``invoke(_:this:methodName:)``, but throws an exception.
-    final func invokeThrowing(_ arguments: [JSValue], this: JSObject?) throws(JSException) -> JSValue {
+    func invokeThrowing(_ arguments: [JSValue], this: JSObject?) throws(JSException) -> JSValue {
         #if Tracing
         let traceEnd = beginTracingCall(arguments, this: this, methodName: nil)
         defer { traceEnd?() }
@@ -128,7 +128,7 @@ extension JSObject {
         return try _JSReflect.apply(self, this?.jsValue ?? .undefined, arguments)
     }
 
-    final func invokeConstructor(_ arguments: [JSValue]) -> JSObject {
+    func invokeConstructor(_ arguments: [JSValue]) -> JSObject {
         #if Tracing
         let traceEnd = beginTracingCall(arguments, this: nil, methodName: nil)
         defer { traceEnd?() }
@@ -136,7 +136,7 @@ extension JSObject {
         return _JSReflect.unsafeConstruct(self, arguments)
     }
 
-    final func invokeThrowingConstructor(_ arguments: [JSValue]) throws(JSException) -> JSObject {
+    func invokeThrowingConstructor(_ arguments: [JSValue]) throws(JSException) -> JSObject {
         #if Tracing
         let traceEnd = beginTracingCall(arguments, this: nil, methodName: nil)
         defer { traceEnd?() }

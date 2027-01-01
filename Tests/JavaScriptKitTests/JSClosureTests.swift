@@ -165,26 +165,43 @@ class JSClosureTests: XCTestCase {
         closure = nil
     }
 
+    func testClosureAsValue() {
+        let closure = JSClosure { _ in 1 }
+        let other = JSClosure { _ in 1 }
+        XCTAssertEqual(JSValue.object(closure), closure.jsValue)
+        XCTAssertEqual(closure.jsValue.object, closure.jsObject)
+        XCTAssertEqual(closure, closure)
+        XCTAssertNotEqual(closure, other)
+        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+        closure.release()
+        other.release()
+        #endif
+    }
+
+    func testCopiesOfOneshotClosureShareTheBody() {
+        let closure = JSOneshotClosure { _ in 1 }
+        let copy = closure
+        XCTAssertEqual(copy, closure)
+        XCTAssertEqual(copy(), 1)
+        XCTAssertThrowsError(try closure.jsObject.throws())
+    }
+
     func testCallingReleasedClosureThrows() {
         func assertThrows(_ function: JSObject, line: Int, file: StaticString = #filePath, testLine: UInt = #line) {
             XCTAssertThrowsError(try function.throws(), file: file, line: testLine) {
                 let description = ($0 as? JSException)?.description ?? ""
-                #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
-                let location = "JSClosure:\(line)"
-                #else
                 let location = "Released.swift:\(line)"
-                #endif
                 XCTAssertTrue(description.contains(location), description, file: file, line: testLine)
             }
         }
         let called = JSOneshotClosure(file: "Released.swift", line: 1) { _ in 1 }
         XCTAssertEqual(called(), 1)
-        assertThrows(called, line: 1)
+        assertThrows(called.jsObject, line: 1)
 
         let released = JSOneshotClosure(file: "Released.swift", line: 2) { _ in 1 }
         released.release()
         released.release()
-        assertThrows(released, line: 2)
+        assertThrows(released.jsObject, line: 2)
 
         // The error must not reach a call that has nothing to do with it
         let other = JSOneshotClosure { _ in 2 }

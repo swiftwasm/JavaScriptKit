@@ -25,7 +25,7 @@ struct _JSObject {
 }
 
 @JSFunction(jsName: "Symbol", from: .global)
-func makeSymbol(_ description: JSValue) throws(JSException) -> JSUniqueRef
+func makeSymbol(_ description: JSValue) throws(JSException) -> JSObject
 @JSGetter(jsName: "Symbol", from: .global) var symbolConstructor: _JSSymbolConstructor
 
 @JSClass
@@ -148,13 +148,13 @@ func makeJSArray(_ values: [JSValue]) -> JSObject
 @JSFunction(jsName: "identity", from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
 func makeSwiftArray(_ array: JSObject) -> [JSValue]
 @JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
-func bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSUniqueRef
+func bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSObject
 
 // MARK: - Closures
 
 /// Makes a function that passes its arguments to `body` as one array.
 @JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
-func variadic(_ body: JSTypedClosure<([JSValue]) -> JSValue>) -> JSUniqueRef
+func variadic(_ body: JSTypedClosure<([JSValue]) -> JSValue>) -> JSObject
 /// Makes the function from `variadic` that is running throw after its body returns.
 @JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
 func reportReleasedClosure(_ file: String, _ line: Double)
