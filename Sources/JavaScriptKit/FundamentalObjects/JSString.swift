@@ -33,15 +33,16 @@ public struct JSString: LosslessStringConvertible, Equatable {
             self.buffer = stringValue
         }
 
-        init(from jsRef: JavaScriptObjectRef) {
-            self.jsObject = JSObject(id: jsRef)
+        init(from jsObject: JSObject) {
+            self.jsObject = jsObject
         }
     }
 
     let guts: Guts
 
-    internal init(jsRef: JavaScriptObjectRef) {
-        self.guts = Guts(from: jsRef)
+    /// `jsObject` must refer to a string.
+    internal init(_ jsObject: JSObject) {
+        self.guts = Guts(from: jsObject)
     }
 
     /// Instantiate a new `JSString` with given Swift.String.
@@ -66,13 +67,5 @@ public struct JSString: LosslessStringConvertible, Equatable {
 extension JSString: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
         self.init(value)
-    }
-}
-
-// MARK: - Internal Helpers
-extension JSString {
-
-    func asInternalJSRef() -> JavaScriptObjectRef {
-        guts.jsObject.id
     }
 }

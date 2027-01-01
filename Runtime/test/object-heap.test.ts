@@ -27,6 +27,19 @@ describe("JSObjectSpace", () => {
         expect(space.getObject(1)).toBe(globalThis);
     });
 
+    test("constants always have the same reference", () => {
+        const space = new JSObjectSpace();
+        [undefined, null, true, false].forEach((value, index) => {
+            const reference = space.retain(value);
+            expect(reference).toBe(index + 2);
+            expect(space.retain(value)).toBe(reference);
+            expect(space.retainByRef(reference)).toBe(reference);
+            for (let i = 0; i < 4; i++) space.release(reference);
+            expect(space.getObject(reference)).toBe(value);
+        });
+        expect(space.retain(0)).toBe(6);
+    });
+
     test("retain returns a new reference for a value it already holds", () => {
         const space = new JSObjectSpace();
         const value = {};

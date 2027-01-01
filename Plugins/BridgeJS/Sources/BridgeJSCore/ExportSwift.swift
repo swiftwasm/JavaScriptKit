@@ -911,7 +911,7 @@ struct StackCodegen {
     func liftExpression(for type: BridgeType) -> String {
         switch type {
         case .string, .integer, .bool, .float, .double,
-            .jsObject(nil), .jsValue, .swiftStruct, .swiftHeapObject, .unsafePointer,
+            .jsObject(nil), .swiftStruct, .swiftHeapObject, .unsafePointer,
             .swiftProtocol, .caseEnum, .associatedValueEnum, .rawValueEnum, .array, .dictionary, .alias:
             return "\(type.swiftType).bridgeJSStackPop()"
         case .jsObject(let className?):
@@ -936,7 +936,7 @@ struct StackCodegen {
     private func liftNullableExpression(wrappedType: BridgeType, kind: JSOptionalKind) -> String {
         let typeName = kind == .null ? "Optional" : "JSUndefinedOr"
         switch wrappedType {
-        case .string, .integer, .bool, .float, .double, .jsObject(nil), .jsValue,
+        case .string, .integer, .bool, .float, .double, .jsObject(nil),
             .swiftStruct, .swiftHeapObject, .caseEnum, .associatedValueEnum, .rawValueEnum,
             .array, .dictionary, .alias:
             return "\(typeName)<\(wrappedType.swiftType)>.bridgeJSStackPop()"
@@ -960,7 +960,7 @@ struct StackCodegen {
         varPrefix: String
     ) -> [String] {
         switch type {
-        case .string, .integer, .bool, .float, .double, .jsValue,
+        case .string, .integer, .bool, .float, .double,
             .jsObject(nil), .swiftHeapObject, .unsafePointer, .closure,
             .caseEnum, .rawValueEnum, .associatedValueEnum, .swiftStruct, .nullable, .alias:
             return ["\(accessor).bridgeJSStackPush()"]
@@ -1646,7 +1646,7 @@ extension UnsafePointerType {
 extension BridgeType {
     var aliasConformanceProtocols: [String]? {
         switch self {
-        case .swiftHeapObject, .jsObject, .integer, .float, .double, .bool, .string, .jsValue:
+        case .swiftHeapObject, .jsObject, .integer, .float, .double, .bool, .string:
             return ["_BridgedSwiftStackType"]
         case .swiftStruct:
             return ["_BridgedSwiftStruct"]
@@ -1691,7 +1691,6 @@ extension BridgeType {
         case .float: return "Float"
         case .double: return "Double"
         case .string: return "String"
-        case .jsValue: return "JSValue"
         case .jsObject(nil): return "JSObject"
         case .jsObject(let name?): return name
         case .jsUniqueRef(let name): return name ?? "JSUniqueRef"
@@ -1762,7 +1761,6 @@ extension BridgeType {
         case .double: return .double
         case .string: return .string
         case .jsObject, .jsUniqueRef: return .jsObject
-        case .jsValue: return .jsValue
         case .swiftHeapObject: return .swiftHeapObject
         case .unsafePointer: return .unsafePointer
         case .span:
@@ -1828,7 +1826,6 @@ extension BridgeType {
         case .double: return .double
         case .string: return .string
         case .jsObject, .jsUniqueRef: return .jsObject
-        case .jsValue: return .jsValue
         case .swiftHeapObject: return .swiftHeapObject
         case .unsafePointer: return .unsafePointer
         case .span:

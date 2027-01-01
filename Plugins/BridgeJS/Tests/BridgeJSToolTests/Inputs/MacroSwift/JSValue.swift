@@ -39,3 +39,8 @@
 
 @JSFunction func jsEchoJSValue(_ value: JSValue) throws(JSException) -> JSValue
 @JSFunction func jsEchoJSValueArray(_ values: [JSValue]) throws(JSException) -> [JSValue]
+
+@JS struct JSValueFields {
+    var value: JSValue
+    var optionalValue: JSValue?
+}

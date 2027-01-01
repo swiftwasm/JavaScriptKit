@@ -15,56 +15,6 @@
 /// This value is an address of `SwiftRuntimeHeap`.
 typedef unsigned int JavaScriptObjectRef;
 
-/// `JavaScriptValueKind` represents the kind of JavaScript primitive value.
-typedef enum __attribute__((enum_extensibility(closed))) {
-  JavaScriptValueKindBoolean = 0,
-  JavaScriptValueKindString = 1,
-  JavaScriptValueKindNumber = 2,
-  JavaScriptValueKindObject = 3,
-  JavaScriptValueKindNull = 4,
-  JavaScriptValueKindUndefined = 5,
-  JavaScriptValueKindSymbol = 7,
-  JavaScriptValueKindBigInt = 8,
-} JavaScriptValueKind;
-
-typedef unsigned JavaScriptPayload1;
-typedef double JavaScriptPayload2;
-
-/// `RawJSValue` is abstract representation of JavaScript primitive value.
-///
-/// For boolean value:
-///    payload1: 1 or 0
-///    payload2: 0
-///
-/// For string value:
-///    payload1: `JavaScriptObjectRef` of string
-///    payload2: 0
-///
-/// For number value:
-///    payload1: 0
-///    payload2: double number
-///
-/// For object value:
-///    payload1: `JavaScriptObjectRef`
-///    payload2: 0
-/// For null value:
-///    payload1: 0
-///    payload2: 0
-///
-/// For undefined value:
-///    payload1: 0
-///    payload2: 0
-///
-/// For symbol and bigint values:
-///    payload1: `JavaScriptObjectRef`
-///    payload2: 0
-///
-typedef struct {
-  JavaScriptValueKind kind;
-  JavaScriptPayload1 payload1;
-  JavaScriptPayload2 payload2;
-} RawJSValue;
-
 #if __wasm32__
 # define IMPORT_JS_FUNCTION(name, returns, args) \
 __attribute__((__import_module__("javascript_kit"), __import_name__(#name))) extern returns name args;
