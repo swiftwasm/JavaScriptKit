@@ -6,9 +6,9 @@
 import SwiftParser
 import SwiftSyntax
 
-// `Process` is unavailable on these platforms. The tool never runs there, but building the whole
-// package for them compiles it.
-#if !(os(iOS) || os(tvOS) || os(watchOS) || os(visionOS) || os(WASI))
+// `Process` is unavailable on WASI. The tool never runs there, but building the whole package for
+// it compiles this file.
+#if !os(WASI)
 @preconcurrency import class Foundation.Process
 @preconcurrency import class Foundation.Pipe
 @preconcurrency import var Foundation.SIGINT
@@ -102,7 +102,7 @@ public func invokeTS2Swift(
     progress: ProgressReporting,
     outputPath: String? = nil
 ) throws -> String {
-    #if !(os(iOS) || os(tvOS) || os(watchOS) || os(visionOS) || os(WASI))
+    #if !os(WASI)
     let ts2swiftPath = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent()
         .appendingPathComponent("JavaScript")
@@ -147,7 +147,7 @@ public func invokeTS2Swift(
     #endif
 }
 
-#if !(os(iOS) || os(tvOS) || os(watchOS) || os(visionOS) || os(WASI))
+#if !os(WASI)
 extension Foundation.Process {
     // Monitor termination/interrruption signals to forward them to child process
     func setSignalForwarding(_ signalNo: Int32) -> DispatchSourceSignal {
