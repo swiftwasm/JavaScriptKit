@@ -1,87 +1,4 @@
-/// Memory lifetime of closures in Swift are managed by Swift side
-class SwiftClosureDeallocator {
-    constructor(exports$1) {
-        if (typeof FinalizationRegistry === "undefined") {
-            throw new Error("The Swift part of JavaScriptKit was configured to require " +
-                "the availability of JavaScript WeakRefs. Please build " +
-                "with `-Xswiftc -DJAVASCRIPTKIT_WITHOUT_WEAKREFS` to " +
-                "disable features that use WeakRefs.");
-        }
-        this.functionRegistry = new FinalizationRegistry((id) => {
-            exports$1.swjs_free_host_function(id);
-        });
-    }
-    track(func, func_ref) {
-        this.functionRegistry.register(func, func_ref);
-    }
-}
-
-function assertNever(x, message) {
-    throw new Error(message);
-}
 const MAIN_THREAD_TID = -1;
-
-// A helper function to encode a RawJSValue into a pointers.
-// Please prefer to use `writeAndReturnKindBits` to avoid unnecessary
-// memory stores.
-// This function should be used only when kind flag is stored in memory.
-const write = (value, kind_ptr, payload1_ptr, payload2_ptr, is_exception, memory, objectSpace) => {
-    const kind = writeAndReturnKindBits(value, payload1_ptr, payload2_ptr, is_exception, memory, objectSpace);
-    memory.setUint32(kind_ptr >>> 0, kind, true);
-};
-const writeAndReturnKindBits = (value, payload1_ptr, payload2_ptr, is_exception, memory, objectSpace) => {
-    const exceptionBit = (0) << 31;
-    const payload1Offset = payload1_ptr >>> 0;
-    const payload2Offset = payload2_ptr >>> 0;
-    if (value === null) {
-        return exceptionBit | 4 /* Kind.Null */;
-    }
-    const writeRef = (kind) => {
-        memory.setUint32(payload1Offset, objectSpace.retain(value), true);
-        return exceptionBit | kind;
-    };
-    const type = typeof value;
-    switch (type) {
-        case "boolean": {
-            memory.setUint32(payload1Offset, value ? 1 : 0, true);
-            return exceptionBit | 0 /* Kind.Boolean */;
-        }
-        case "number": {
-            memory.setFloat64(payload2Offset, value, true);
-            return exceptionBit | 2 /* Kind.Number */;
-        }
-        case "string": {
-            return writeRef(1 /* Kind.String */);
-        }
-        case "undefined": {
-            return exceptionBit | 5 /* Kind.Undefined */;
-        }
-        case "object": {
-            return writeRef(3 /* Kind.Object */);
-        }
-        case "function": {
-            return writeRef(3 /* Kind.Object */);
-        }
-        case "symbol": {
-            return writeRef(7 /* Kind.Symbol */);
-        }
-        case "bigint": {
-            return writeRef(8 /* Kind.BigInt */);
-        }
-        default:
-            assertNever(type, `Type "${type}" is not supported yet`);
-    }
-    throw new Error("Unreachable");
-};
-function decodeObjectRefs(ptr, length, memory) {
-    const basePtr = ptr >>> 0;
-    const count = length >>> 0;
-    const result = new Array(count);
-    for (let i = 0; i < count; i++) {
-        result[i] = memory.getUint32(basePtr + 4 * i, true);
-    }
-    return result;
-}
 
 class ITCInterface {
     constructor(memory) {
@@ -200,6 +117,16 @@ function deserializeError(error) {
     }
     return error.value;
 }
+/** Reads an array of object references that Swift passes for a request to another thread. */
+function decodeObjectRefs(ptr, length, memory) {
+    const basePtr = ptr >>> 0;
+    const count = length >>> 0;
+    const result = new Array(count);
+    for (let i = 0; i < count; i++) {
+        result[i] = memory.getUint32(basePtr + 4 * i, true);
+    }
+    return result;
+}
 
 const globalVariable = globalThis;
 
@@ -280,13 +207,12 @@ class JSObjectSpace {
 
 class SwiftRuntime {
     constructor(options) {
-        this.version = 709;
+        this.version = 710;
         this.UnsafeEventLoopYield = UnsafeEventLoopYield;
         /** @deprecated Use `wasmImports` instead */
         this.importObjects = () => this.wasmImports;
         this._instance = null;
         this.memory = new JSObjectSpace();
-        this._closureDeallocator = null;
         this.tid = null;
         this.options = options || {};
         this.getDataView = () => {
@@ -413,38 +339,6 @@ class SwiftRuntime {
     get exports() {
         return this.instance.exports;
     }
-    get closureDeallocator() {
-        if (this._closureDeallocator)
-            return this._closureDeallocator;
-        const features = this.exports.swjs_library_features();
-        const librarySupportsWeakRef = (features & 1 /* LibraryFeatures.WeakRefs */) != 0;
-        if (librarySupportsWeakRef) {
-            this._closureDeallocator = new SwiftClosureDeallocator(this.exports);
-        }
-        return this._closureDeallocator;
-    }
-    callHostFunction(host_func_id, line, file, args) {
-        const argc = args.length;
-        const argv = this.exports.swjs_prepare_host_function_call(argc);
-        const memory = this.memory;
-        const dataView = this.getDataView();
-        for (let index = 0; index < args.length; index++) {
-            const argument = args[index];
-            const base = argv + 16 * index;
-            write(argument, base, base + 4, base + 8, false, dataView, memory);
-        }
-        let output;
-        // This ref is released by the swjs_call_host_function implementation
-        const callback_func_ref = memory.retain((result) => {
-            output = result;
-        });
-        const alreadyReleased = this.exports.swjs_call_host_function(host_func_id, argv, argc, callback_func_ref);
-        if (alreadyReleased) {
-            throw new Error(`The JSClosure has been already released by Swift side. The closure is created at ${file}:${line} @${host_func_id}`);
-        }
-        this.exports.swjs_cleanup_host_function_call(argv);
-        return output;
-    }
     get wasmImports() {
         let broker = null;
         const getMessageBroker = (threadChannel) => {
@@ -535,24 +429,6 @@ class SwiftRuntime {
             return newBroker;
         };
         return {
-            swjs_create_function: (host_func_id, line, file) => {
-                var _a;
-                const fileString = this.memory.getObject(file);
-                const func = (...args) => this.callHostFunction(host_func_id, line, fileString, args);
-                const func_ref = this.memory.retain(func);
-                (_a = this.closureDeallocator) === null || _a === void 0 ? void 0 : _a.track(func, host_func_id);
-                return func_ref;
-            },
-            swjs_create_oneshot_function: (host_func_id, line, file) => {
-                var _a;
-                const fileString = this.memory.getObject(file);
-                const func = (...args) => this.callHostFunction(host_func_id, line, fileString, args);
-                const func_ref = this.memory.retain(func);
-                // A oneshot closure frees itself when called. This covers the ones
-                // that JavaScript drops without calling.
-                (_a = this.closureDeallocator) === null || _a === void 0 ? void 0 : _a.track(func, host_func_id);
-                return func_ref;
-            },
             swjs_create_typed_array: (constructor_ref, elementsPtr, length) => {
                 const ArrayType = this.memory.getObject(constructor_ref);
                 if (length == 0) {

@@ -149,3 +149,12 @@ func makeJSArray(_ values: [JSValue]) -> JSObject
 func makeSwiftArray(_ array: JSObject) -> [JSValue]
 @JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
 func bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSUniqueRef
+
+// MARK: - Closures
+
+/// Makes a function that passes its arguments to `body` as one array.
+@JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
+func variadic(_ body: JSTypedClosure<([JSValue]) -> JSValue>) -> JSUniqueRef
+/// Makes the function from `variadic` that is running throw after its body returns.
+@JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
+func reportReleasedClosure(_ file: String, _ line: Double)

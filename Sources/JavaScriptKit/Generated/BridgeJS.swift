@@ -7,6 +7,71 @@
 // `swift package bridge-js`.
 
 #if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV")
+fileprivate func invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV_extern(_ callback: Int32) -> Void
+#else
+fileprivate func invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV_extern(_ callback: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV(_ callback: Int32) -> Void {
+    return invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV_extern(callback)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV")
+fileprivate func make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+#else
+fileprivate func make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV_extern(boxPtr, file, line)
+}
+
+private enum _BJS_Closure_13JavaScriptKitSa7JSValueV_7JSValueV {
+    static func bridgeJSLift(_ callbackId: Int32) -> ([JSValue]) -> JSValue {
+        let callback = JSObject.bridgeJSLiftParameter(callbackId)
+        return { [callback] param0 in
+            #if arch(wasm32)
+            let _ = param0.bridgeJSLowerParameter()
+            let callbackValue = callback.bridgeJSLowerParameter()
+            invoke_js_callback_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV(callbackValue)
+            _swift_js_trap_on_exception()
+            return JSValue.bridgeJSLiftReturn()
+            #else
+            fatalError("Only available on WebAssembly")
+            #endif
+        }
+    }
+}
+
+extension JSTypedClosure where Signature == ([JSValue]) -> JSValue {
+    init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping ([JSValue]) -> JSValue) {
+        self.init(
+            makeClosure: make_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV,
+            body: body,
+            fileID: fileID,
+            line: line
+        )
+    }
+}
+
+@_expose(wasm, "invoke_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV")
+@_cdecl("invoke_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV")
+public func _invoke_swift_closure_JavaScriptKit_13JavaScriptKitSa7JSValueV_7JSValueV(_ boxPtr: UnsafeMutableRawPointer) -> Void {
+    #if arch(wasm32)
+    let param0 = [JSValue].bridgeJSStackPop()
+    let closure = Unmanaged<_BridgeJSTypedClosureBox<([JSValue]) -> JSValue>>.fromOpaque(boxPtr).takeUnretainedValue().closure
+    let ret = closure(param0)
+    return ret.bridgeJSLowerReturn()
+    #else
+    fatalError("Only available on WebAssembly")
+    #endif
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "JavaScriptKit", name: "bjs_JSArray__isArray_static")
 fileprivate func bjs_JSArray__isArray_static_extern(_ value: Int32) -> Int32
 #else
@@ -1838,6 +1903,43 @@ func _$bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JS
     let lowerValue = lower.bridgeJSLowerParameter()
     let ret = bjs_bigIntFromParts(lowerValue, upperValue, isSignedValue)
     return JSUniqueRef.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_variadic")
+fileprivate func bjs_variadic_extern(_ body: Int32) -> Int32
+#else
+fileprivate func bjs_variadic_extern(_ body: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_variadic(_ body: Int32) -> Int32 {
+    return bjs_variadic_extern(body)
+}
+
+func _$variadic(_ body: JSTypedClosure<([JSValue]) -> JSValue>) -> JSUniqueRef {
+    let bodyFuncRef = body.bridgeJSLowerParameter()
+    let ret = bjs_variadic(bodyFuncRef)
+    return JSUniqueRef.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_reportReleasedClosure")
+fileprivate func bjs_reportReleasedClosure_extern(_ fileWord0: Int32, _ fileWord1: Int32, _ fileWord2: Int32, _ line: Float64) -> Void
+#else
+fileprivate func bjs_reportReleasedClosure_extern(_ fileWord0: Int32, _ fileWord1: Int32, _ fileWord2: Int32, _ line: Float64) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_reportReleasedClosure(_ fileWord0: Int32, _ fileWord1: Int32, _ fileWord2: Int32, _ line: Float64) -> Void {
+    return bjs_reportReleasedClosure_extern(fileWord0, fileWord1, fileWord2, line)
+}
+
+func _$reportReleasedClosure(_ file: String, _ line: Double) -> Void {
+    file.bridgeJSWithLoweredParameter { (fileWord0, fileWord1, fileWord2) in
+        let lineValue = line.bridgeJSLowerParameter()
+        bjs_reportReleasedClosure(fileWord0, fileWord1, fileWord2, lineValue)
+    }
 }
 
 #if arch(wasm32)

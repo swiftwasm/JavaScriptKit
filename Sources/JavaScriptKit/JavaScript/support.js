@@ -51,3 +51,25 @@ export const bigIntFromParts = (lower, upper, isSigned) =>
         64,
         (BigInt(upper) << BigInt(32)) | BigInt(lower),
     );
+
+let releasedClosureError;
+
+/** Makes a function that passes its arguments to `body` as one array. */
+export const variadic =
+    (body) =>
+    (...args) => {
+        const result = body(args);
+        if (releasedClosureError !== undefined) {
+            const error = releasedClosureError;
+            releasedClosureError = undefined;
+            throw error;
+        }
+        return result;
+    };
+
+/** Makes the function from `variadic` that is running throw after its body returns. */
+export function reportReleasedClosure(file, line) {
+    releasedClosureError = new Error(
+        `The closure has already been released by Swift. It was created at ${file}:${line}`,
+    );
+}

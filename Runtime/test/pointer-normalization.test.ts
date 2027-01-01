@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { SwiftRuntime } from "../src/index.js";
-import { decodeObjectRefs, Kind, write } from "../src/js-value.js";
+import { decodeObjectRefs } from "../src/itc.js";
 
 // A Wasm pointer is an `i32`. Once the linear memory grows past 2 GiB, valid
 // addresses set the high bit and the guest passes them to JavaScript as *negative*
@@ -19,7 +19,7 @@ function makeRuntime(): { runtime: SwiftRuntime; memory: WebAssembly.Memory } {
     runtime.setInstance({
         exports: {
             memory,
-            swjs_library_version: () => 709,
+            swjs_library_version: () => 710,
         },
     } as unknown as WebAssembly.Instance);
     return { runtime, memory };
@@ -49,23 +49,5 @@ describe("pointer normalization at >2 GiB addresses", () => {
         dataView.setUint32(HIGH_OFFSET + 4, 22, true);
 
         expect(decodeObjectRefs(SIGNED_POINTER, 2, dataView)).toEqual([11, 22]);
-    });
-
-    test("write stores a JSValue at high-bit pointers", () => {
-        const { runtime, memory } = makeRuntime();
-        const dataView = new DataView(memory.buffer);
-
-        write(
-            42.5,
-            SIGNED_POINTER,
-            SIGNED_POINTER + 4,
-            SIGNED_POINTER + 8,
-            false,
-            dataView,
-            (runtime as any).memory,
-        );
-
-        expect(dataView.getUint32(HIGH_OFFSET, true)).toBe(Kind.Number);
-        expect(dataView.getFloat64(HIGH_OFFSET + 8, true)).toBe(42.5);
     });
 });

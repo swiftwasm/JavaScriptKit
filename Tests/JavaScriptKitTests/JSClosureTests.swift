@@ -136,4 +136,58 @@ class JSClosureTests: XCTestCase {
             XCTAssertEqual(obj["c\(i)"].function!(), .number(Double(i)))
         }
     }
+
+    func testArgumentsAndResult() {
+        let echo = JSClosure { .object($0.jsValue.object!) }
+        defer { withExtendedLifetime(echo) {} }
+        let symbol = JSSymbol("argument")
+        let object = JSObject()
+        let arguments: [JSValue] = [
+            .undefined, .null, .boolean(true), .number(1.5), "text", symbol.jsValue, object.jsValue,
+        ]
+        XCTAssertEqual([JSValue].construct(from: echo(arguments: arguments)), arguments)
+        XCTAssertEqual([JSValue].construct(from: echo()), [])
+        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+        echo.release()
+        #endif
+    }
+
+    func testClosureCanCallItself() {
+        var closure: JSClosure!
+        closure = JSClosure { arguments in
+            let n = arguments[0].number!
+            return n == 0 ? 0 : .number(n + closure(n - 1).number!)
+        }
+        XCTAssertEqual(closure(10), 55)
+        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+        closure.release()
+        #endif
+        closure = nil
+    }
+
+    func testCallingReleasedClosureThrows() {
+        func assertThrows(_ function: JSObject, line: Int, file: StaticString = #filePath, testLine: UInt = #line) {
+            XCTAssertThrowsError(try function.throws(), file: file, line: testLine) {
+                let description = ($0 as? JSException)?.description ?? ""
+                #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+                let location = "JSClosure:\(line)"
+                #else
+                let location = "Released.swift:\(line)"
+                #endif
+                XCTAssertTrue(description.contains(location), description, file: file, line: testLine)
+            }
+        }
+        let called = JSOneshotClosure(file: "Released.swift", line: 1) { _ in 1 }
+        XCTAssertEqual(called(), 1)
+        assertThrows(called, line: 1)
+
+        let released = JSOneshotClosure(file: "Released.swift", line: 2) { _ in 1 }
+        released.release()
+        released.release()
+        assertThrows(released, line: 2)
+
+        // The error must not reach a call that has nothing to do with it
+        let other = JSOneshotClosure { _ in 2 }
+        XCTAssertEqual(other(), 2)
+    }
 }

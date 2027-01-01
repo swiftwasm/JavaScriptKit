@@ -1,13 +1,6 @@
-import { SwiftClosureDeallocator } from "./closure-heap.js";
+import { ExportedFunctions, ref, pointer, MAIN_THREAD_TID } from "./types.js";
 import {
-    LibraryFeatures,
-    ExportedFunctions,
-    ref,
-    pointer,
-    MAIN_THREAD_TID,
-} from "./types.js";
-import * as JSValue from "./js-value.js";
-import {
+    decodeObjectRefs,
     deserializeError,
     MainToWorkerMessage,
     MessageBroker,
@@ -18,7 +11,6 @@ import {
     SwiftRuntimeThreadChannel,
     WorkerToMainMessage,
 } from "./itc.js";
-import { decodeObjectRefs } from "./js-value.js";
 import { JSObjectSpace } from "./object-heap.js";
 export { SwiftRuntimeThreadChannel };
 
@@ -38,9 +30,8 @@ export type SwiftRuntimeOptions = {
 export class SwiftRuntime {
     private _instance: WebAssembly.Instance | null;
     private readonly memory: JSObjectSpace;
-    private _closureDeallocator: SwiftClosureDeallocator | null;
     private options: SwiftRuntimeOptions;
-    private version: number = 709;
+    private version: number = 710;
 
     /** The thread ID of the current thread. */
     private tid: number | null;
@@ -53,7 +44,6 @@ export class SwiftRuntime {
     constructor(options?: SwiftRuntimeOptions) {
         this._instance = null;
         this.memory = new JSObjectSpace();
-        this._closureDeallocator = null;
         this.tid = null;
         this.options = options || {};
         this.getDataView = () => {
@@ -199,63 +189,6 @@ export class SwiftRuntime {
         return this.instance.exports as any as ExportedFunctions;
     }
 
-    private get closureDeallocator(): SwiftClosureDeallocator | null {
-        if (this._closureDeallocator) return this._closureDeallocator;
-
-        const features = this.exports.swjs_library_features();
-        const librarySupportsWeakRef =
-            (features & LibraryFeatures.WeakRefs) != 0;
-        if (librarySupportsWeakRef) {
-            this._closureDeallocator = new SwiftClosureDeallocator(
-                this.exports,
-            );
-        }
-        return this._closureDeallocator;
-    }
-
-    private callHostFunction(
-        host_func_id: number,
-        line: number,
-        file: string,
-        args: any[],
-    ) {
-        const argc = args.length;
-        const argv = this.exports.swjs_prepare_host_function_call(argc);
-        const memory = this.memory;
-        const dataView = this.getDataView();
-        for (let index = 0; index < args.length; index++) {
-            const argument = args[index];
-            const base = argv + 16 * index;
-            JSValue.write(
-                argument,
-                base,
-                base + 4,
-                base + 8,
-                false,
-                dataView,
-                memory,
-            );
-        }
-        let output: any;
-        // This ref is released by the swjs_call_host_function implementation
-        const callback_func_ref = memory.retain((result: any) => {
-            output = result;
-        });
-        const alreadyReleased = this.exports.swjs_call_host_function(
-            host_func_id,
-            argv,
-            argc,
-            callback_func_ref,
-        );
-        if (alreadyReleased) {
-            throw new Error(
-                `The JSClosure has been already released by Swift side. The closure is created at ${file}:${line} @${host_func_id}`,
-            );
-        }
-        this.exports.swjs_cleanup_host_function_call(argv);
-        return output;
-    }
-
     /** @deprecated Use `wasmImports` instead */
     importObjects = () => this.wasmImports;
 
@@ -381,34 +314,6 @@ export class SwiftRuntime {
             return newBroker;
         };
         return {
-            swjs_create_function: (
-                host_func_id: number,
-                line: number,
-                file: ref,
-            ) => {
-                const fileString = this.memory.getObject(file) as string;
-                const func = (...args: any[]) =>
-                    this.callHostFunction(host_func_id, line, fileString, args);
-                const func_ref = this.memory.retain(func);
-                this.closureDeallocator?.track(func, host_func_id);
-                return func_ref;
-            },
-
-            swjs_create_oneshot_function: (
-                host_func_id: number,
-                line: number,
-                file: ref,
-            ) => {
-                const fileString = this.memory.getObject(file) as string;
-                const func = (...args: any[]) =>
-                    this.callHostFunction(host_func_id, line, fileString, args);
-                const func_ref = this.memory.retain(func);
-                // A oneshot closure frees itself when called. This covers the ones
-                // that JavaScript drops without calling.
-                this.closureDeallocator?.track(func, host_func_id);
-                return func_ref;
-            },
-
             swjs_create_typed_array: <
                 T extends
                     | Int8Array
