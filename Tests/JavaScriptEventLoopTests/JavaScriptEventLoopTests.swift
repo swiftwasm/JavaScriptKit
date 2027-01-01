@@ -402,3 +402,42 @@ final class JavaScriptEventLoopTests: XCTestCase {
     }
     #endif
 }
+
+extension JavaScriptEventLoopTests {
+    func testMicrotasksPreserveHostOrderAndReentry() async {
+        let loop = JavaScriptEventLoop.shared
+        var order: [Int] = []
+        await withUnsafeContinuation { (done: UnsafeContinuation<Void, Never>) in
+            loop.queueMicrotask {
+                order.append(1)
+                loop.queueMicrotask {
+                    order.append(4)
+                    done.resume()
+                }
+            }
+            JSPromise.resolve(0).then(success: { _ in
+                order.append(2)
+                return .undefined
+            })
+            loop.queueMicrotask { order.append(3) }
+            XCTAssertTrue(order.isEmpty)
+        }
+        XCTAssertEqual(order, [1, 2, 3, 4])
+    }
+}
+
+extension JavaScriptEventLoopTests {
+    func testFIFOKeepsEarlierWorkAheadOfNewArrivals() {
+        var queue = EventLoopFIFO<Int>()
+        XCTAssertNil(queue.popFirst())
+        queue.append(-1)
+        XCTAssertEqual(queue.popFirst(), -1)
+        for i in 0..<4_000 { queue.append(i) }
+        for i in 0..<4_000 {
+            XCTAssertEqual(queue.popFirst(), i)
+            queue.append(i + 4_000)
+        }
+        for i in 4_000..<8_000 { XCTAssertEqual(queue.popFirst(), i) }
+        XCTAssertNil(queue.popFirst())
+    }
+}
