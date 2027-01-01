@@ -488,19 +488,17 @@ export class TypeProcessor {
             const unquotedName = rawMemberName.replace(/^["']|["']$/g, "");
             const swiftCaseNameBase = makeValidSwiftIdentifier(unquotedName, { emptyFallback: "_case" });
 
-            if (member.initializer && ts.isStringLiteral(member.initializer)) {
-                stringMembers.push({ name: swiftCaseNameBase, raw: member.initializer.text });
-                canBeIntEnum = false;
-                continue;
-            }
-
-            if (member.initializer && ts.isNumericLiteral(member.initializer)) {
-                const rawValue = Number(member.initializer.text);
-                if (!Number.isInteger(rawValue)) {
+            if (member.initializer) {
+                // The checker also evaluates initializers that aren't plain literals, such as `-1` or `1 << 2`.
+                const value = this.checker.getConstantValue(member);
+                if (typeof value === "string") {
+                    stringMembers.push({ name: swiftCaseNameBase, raw: value });
                     canBeIntEnum = false;
-                } else {
-                    intMembers.push({ name: swiftCaseNameBase, raw: rawValue });
-                    nextAutoValue = rawValue + 1;
+                    continue;
+                }
+                if (typeof value === "number" && Number.isInteger(value)) {
+                    intMembers.push({ name: swiftCaseNameBase, raw: value });
+                    nextAutoValue = value + 1;
                     canBeStringEnum = false;
                     continue;
                 }
