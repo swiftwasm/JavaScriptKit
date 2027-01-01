@@ -1,0 +1,20 @@
+name: 'Set up prebuilt swift-syntax'
+description: 'Provide prebuilt swift-syntax libraries for the version that JavaScriptKit resolves to'
+# SwiftPM uses them for the tools of plugins since the snapshots of 2026-11-12, and only
+# with the swiftbuild build system.
+outputs:
+  swift-flags:
+    description: 'Options of `swift build`, `swift test` and `swift package` to use the libraries'
+    value: ${{ steps.prebuilts.outputs.swift-flags }}
+  swift-syntax-version:
+    description: 'The version of swift-syntax that the libraries were built from'
+    value: ${{ steps.prebuilts.outputs.swift-syntax-version }}
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve the version of swift-syntax
+      shell: bash
+      run: swift package --disable-experimental-prebuilts resolve
+    - uses: swiftwasm/setup-swift-syntax-prebuilts@3593b7657da49c1edab201f250f2a543c1022279
+      id: prebuilts

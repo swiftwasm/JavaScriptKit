@@ -41,3 +41,18 @@ runs:
         sudo mkdir -p /opt/swift
         curl -fL ${{ inputs.download-url }} | sudo tar xfz - --strip-components=1 -C /opt/swift
         echo "/opt/swift/usr/bin" >> "$GITHUB_PATH"
+
+    # swift-build passes the Apple-only `-no_atom_info` to `strip` when it copies a prebuilt
+    # library in release builds. It looks for `strip` in the toolchain first.
+    - name: Make strip accept the flags of swift-build
+      shell: bash
+      run: |
+        sudo tee /opt/swift/usr/bin/strip > /dev/null <<'EOF'
+        #!/bin/bash
+        args=()
+        for arg in "$@"; do
+          [ "$arg" = -no_atom_info ] || args+=("$arg")
+        done
+        exec /usr/bin/strip "${args[@]}"
+        EOF
+        sudo chmod +x /opt/swift/usr/bin/strip
