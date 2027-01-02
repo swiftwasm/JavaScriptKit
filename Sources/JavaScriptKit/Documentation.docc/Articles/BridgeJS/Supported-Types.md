@@ -95,7 +95,14 @@ let closure = JSTypedClosure<(consuming JSUniqueRef) -> Void>(body)
 
 ## Generic type parameters
 
-An imported `@JSFunction` can be generic over a type parameter constrained to `BridgedSwiftGenericBridgeable` (see <doc:Importing-JS-Function>); exported `@JS` functions cannot yet. The constraint is satisfied by all supported primitives, `String`, `JSValue`, and any `@JS` struct, `@JS` enum, or `final @JS class`, including ones from another linked module. Do not write the conformance by hand; marking the type `@JS` is what provides it, together with the JavaScript side of the bridge.
+An imported `@JSFunction` can be generic over a type parameter constrained to `BridgedSwiftGenericBridgeable` (see <doc:Importing-JS-Function>); exported `@JS` functions cannot yet. The constraint is satisfied by:
+
+- all supported primitives and `String`
+- ``JSValue``, ``JSObject``, ``JSTypedArray`` and any copyable `@JSClass` struct
+- any `@JS` struct, `@JS` enum, or `final @JS class`, including ones from another linked module
+- `[T]`, `T?`, ``JSUndefinedOr`` `<T>` and `[String: T]` of any of these, also nested
+
+Do not write the conformance by hand; marking the type `@JS` or `@JSClass` is what provides it, together with the JavaScript side of the bridge.
 
 ## See Also
 

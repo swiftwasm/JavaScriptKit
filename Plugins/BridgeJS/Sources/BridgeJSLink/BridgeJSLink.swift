@@ -560,7 +560,11 @@ public struct BridgeJSLink {
                         printer.write("    \(JSGlueVariableScope.reservedInstance).exports[\"\(name)\"]();")
                     }
                     printer.write("}")
-                    printer.write(lines: GenericJSCodegen.runtimeHelperDeclarations())
+                    printer.write(
+                        lines: GenericJSCodegen.runtimeHelperDeclarations(
+                            scope: makeCodecPrintContext(printer: printer).scope
+                        )
+                    )
                 }
             }
         }

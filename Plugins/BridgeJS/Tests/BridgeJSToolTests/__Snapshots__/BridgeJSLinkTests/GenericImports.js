@@ -58,11 +58,26 @@ export async function createInstantiator(options, swift) {
     }
     function __bjs_codecForTypeId(typeId) {
         __bjs_registerTypeHandles();
-        const codec = __bjs_codecByTypeId.get(typeId);
+        let codec = __bjs_codecByTypeId.get(typeId);
         if (!codec) {
-            throw new Error("BridgeJS: no codec registered for type ID " + typeId);
+            codec = __bjs_containerCodec(typeId);
+            __bjs_codecByTypeId.set(typeId, codec);
         }
         return codec;
+    }
+    function __bjs_containerCodec(typeId) {
+        // The type ID of the element, with the kind of the container in the lowest two bits
+        const descriptor = instance.exports["bjs_container_descriptor"](typeId);
+        if (descriptor === 0) {
+            throw new Error("BridgeJS: no codec registered for type ID " + typeId);
+        }
+        const element = __bjs_codecForTypeId(descriptor & ~3);
+        switch (descriptor & 3) {
+            case 0: return __bjs_arrayCodec(element);
+            case 1: return __bjs_optionalCodec(element);
+            case 2: return __bjs_optionalCodec(element, true);
+            case 3: return __bjs_dictCodec(element);
+        }
     }
     let bjs = null;
 

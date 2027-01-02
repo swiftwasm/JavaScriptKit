@@ -175,16 +175,37 @@ enum GenericJSCodegen {
         genericCodecExpression(type: type, codec: codec, scope: scope).map { "\($0).lift()" }
     }
 
-    static func runtimeHelperDeclarations() -> [String] {
+    static func runtimeHelperDeclarations(scope: JSGlueVariableScope) -> [String] {
+        ContainerCodecJS.registerCombinators(scope: scope)
         let codecByTypeId = JSSymbol.codecByTypeId.spelling
+        let instance = JSGlueVariableScope.reservedInstance
+        // Keep the order in sync with `BridgeJSTypeHandle.Container`.
+        let containerCodecs = [
+            "\(ContainerCodecJS.arrayCodec)(element)",
+            ContainerCodecJS.optionalCodecExpression(elementCodec: "element", kind: .null),
+            ContainerCodecJS.optionalCodecExpression(elementCodec: "element", kind: .undefined),
+            "\(ContainerCodecJS.dictCodec)(element)",
+        ]
         return [
             "function __bjs_codecForTypeId(typeId) {",
             "    __bjs_registerTypeHandles();",
-            "    const codec = \(codecByTypeId).get(typeId);",
+            "    let codec = \(codecByTypeId).get(typeId);",
             "    if (!codec) {",
-            "        throw new Error(\"BridgeJS: no codec registered for type ID \" + typeId);",
+            "        codec = __bjs_containerCodec(typeId);",
+            "        \(codecByTypeId).set(typeId, codec);",
             "    }",
             "    return codec;",
+            "}",
+            "function __bjs_containerCodec(typeId) {",
+            "    // The type ID of the element, with the kind of the container in the lowest two bits",
+            "    const descriptor = \(instance).exports[\"bjs_container_descriptor\"](typeId);",
+            "    if (descriptor === 0) {",
+            "        throw new Error(\"BridgeJS: no codec registered for type ID \" + typeId);",
+            "    }",
+            "    const element = __bjs_codecForTypeId(descriptor & ~3);",
+            "    switch (descriptor & 3) {",
+        ] + containerCodecs.enumerated().map { "        case \($0.offset): return \($0.element);" } + [
+            "    }",
             "}",
         ]
     }

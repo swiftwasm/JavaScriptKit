@@ -124,4 +124,17 @@ IMPORT_JS_FUNCTION(swjs_request_sending_objects, void, (const JavaScriptObjectRe
 IMPORT_JS_FUNCTION(swjs_request_remote_jsobject_body, void, (int object_source_tid,
                                                              void * _Nonnull invocation_context))
 
+/// Atomically loads a pointer that `swjs_atomic_store_pointer_if_null` stored, with what it points to.
+static inline void * _Nullable swjs_atomic_load_pointer(void * _Nullable const * _Nonnull slot) {
+  return __atomic_load_n(slot, __ATOMIC_ACQUIRE);
+}
+
+/// Atomically stores `value` if `slot` is null. Returns the pointer in `slot` otherwise.
+static inline void * _Nullable swjs_atomic_store_pointer_if_null(void * _Nullable * _Nonnull slot,
+                                                                 void * _Nonnull value) {
+  void *existing = NULL;
+  __atomic_compare_exchange_n(slot, &existing, value, false, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE);
+  return existing;
+}
+
 #endif /* _CJavaScriptKit_h */
