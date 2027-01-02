@@ -1,58 +1,60 @@
+import _CJavaScriptKit
+
 /// `JSValue` represents a value in JavaScript.
+///
+/// It only holds a reference. What kind of value it refers to is known to JavaScript, so the
+/// properties that check it, such as ``number``, call JavaScript.
 @dynamicMemberLookup
-public struct JSValue: Equatable {
-    /// The internal storage of the JSValue, which is intentionally not public
-    /// to leave the flexibility to change the storage.
-    internal enum Storage: Equatable {
-        case boolean(Bool)
-        case string(JSString)
-        case number(Double)
-        case object(JSObject)
-        case null
-        case undefined
-        case symbol(JSSymbol)
-        case bigInt(JSBigInt)
+public struct JSValue: _JSBridgedClass {
+    /// The reference to the value, which can be of any kind.
+    public let jsObject: JSObject
+
+    public init(unsafelyWrapping jsObject: JSObject) {
+        self.jsObject = jsObject
     }
 
-    internal var storage: Storage
+    /// The references that `JSObjectSpace` gives to these values. Every reference to one of them has this number.
+    private enum Constant {
+        static let undefined: JavaScriptObjectRef = 2
+        static let null: JavaScriptObjectRef = 3
+        static let `true`: JavaScriptObjectRef = 4
+        static let `false`: JavaScriptObjectRef = 5
+    }
 
-    internal init(storage: Storage) {
-        self.storage = storage
+    private init(constant: JavaScriptObjectRef) {
+        self.init(unsafelyWrapping: JSObject(id: constant))
     }
 
     public static func boolean(_ value: Bool) -> JSValue {
-        .init(storage: .boolean(value))
+        .init(constant: value ? Constant.true : Constant.false)
     }
     public static func string(_ value: JSString) -> JSValue {
-        .init(storage: .string(value))
+        .init(unsafelyWrapping: value.guts.jsObject)
     }
     public static func number(_ value: Double) -> JSValue {
-        .init(storage: .number(value))
+        .init(unsafelyWrapping: makeNumber(value))
     }
     public static func object(_ value: JSObject) -> JSValue {
-        .init(storage: .object(value))
+        .init(unsafelyWrapping: value)
     }
     public static func object(_ closure: some JSClosureProtocol) -> JSValue {
         .object(closure.jsObject)
     }
-    public static var null: JSValue {
-        .init(storage: .null)
-    }
-    public static var undefined: JSValue {
-        .init(storage: .undefined)
-    }
+    public static var null: JSValue { .init(constant: Constant.null) }
+    public static var undefined: JSValue { .init(constant: Constant.undefined) }
     public static func symbol(_ value: JSSymbol) -> JSValue {
-        .init(storage: .symbol(value))
+        .init(unsafelyWrapping: value.jsObject)
     }
     public static func bigInt(_ value: JSBigInt) -> JSValue {
-        .init(storage: .bigInt(value))
+        .init(unsafelyWrapping: value.jsObject)
     }
 
     /// Returns the `Bool` value of this JS value if its type is boolean.
     /// If not, returns `nil`.
     public var boolean: Bool? {
-        switch storage {
-        case .boolean(let boolean): return boolean
+        switch jsObject.id {
+        case Constant.true: return true
+        case Constant.false: return false
         default: return nil
         }
     }
@@ -63,70 +65,41 @@ public struct JSValue: Equatable {
     /// Note that this accessor may copy the JS string value into Swift side memory.
     ///
     /// To avoid the copying, please consider the `jsString` instead.
-    public var string: String? {
-        jsString.map(String.init)
-    }
+    public var string: String? { stringValue(jsObject) }
 
     /// Returns the `JSString` value of this JS value if the type is string.
     /// If not, returns `nil`.
-    ///
-    public var jsString: JSString? {
-        switch storage {
-        case .string(let string): return string
-        default: return nil
-        }
-    }
+    public var jsString: JSString? { isString(jsObject) ? JSString(jsObject) : nil }
 
     /// Returns the `Double` value of this JS value if the type is number.
     /// If not, returns `nil`.
     public var number: Double? {
-        switch storage {
-        case .number(let number): return number
-        default: return nil
-        }
+        let value = numberOrNaN(jsObject)
+        return value.isNaN && !isNumber(jsObject) ? nil : value
     }
 
-    /// Returns the `JSObject` of this JS value if its type is object.
+    /// Returns the `JSObject` of this JS value if its type is object or function.
     /// If not, returns `nil`.
-    public var object: JSObject? {
-        switch storage {
-        case .object(let object): return object
-        default: return nil
-        }
-    }
+    public var object: JSObject? { isObject(jsObject) ? jsObject : nil }
 
     // @available(*, deprecated, renamed: "object", message: "Use the .object property instead")
     public var function: JSObject? { object }
 
-    /// Returns the `JSSymbol` of this JS value if its type is function.
+    /// Returns the `JSSymbol` of this JS value if its type is symbol.
     /// If not, returns `nil`.
-    public var symbol: JSSymbol? {
-        switch storage {
-        case .symbol(let symbol): return symbol
-        default: return nil
-        }
-    }
+    public var symbol: JSSymbol? { isSymbol(jsObject) ? JSSymbol(unsafelyWrapping: jsObject) : nil }
 
-    /// Returns the `JSBigInt` of this JS value if its type is function.
+    /// Returns the `JSBigInt` of this JS value if its type is bigint.
     /// If not, returns `nil`.
-    public var bigInt: JSBigInt? {
-        switch storage {
-        case .bigInt(let bigInt): return bigInt
-        default: return nil
-        }
-    }
+    public var bigInt: JSBigInt? { isBigInt(jsObject) ? JSBigInt(unsafelyWrapping: jsObject) : nil }
 
     /// Returns the `true` if this JS value is null.
     /// If not, returns `false`.
-    public var isNull: Bool {
-        return storage == .null
-    }
+    public var isNull: Bool { jsObject.id == Constant.null }
 
     /// Returns the `true` if this JS value is undefined.
     /// If not, returns `false`.
-    public var isUndefined: Bool {
-        return storage == .undefined
-    }
+    public var isUndefined: Bool { jsObject.id == Constant.undefined }
 }
 
 /// JSValue is intentionally not `Sendable` because accessing a JSValue living in a different
@@ -168,7 +141,7 @@ extension JSValue {
 
 extension JSValue {
     public static func string(_ value: String) -> JSValue {
-        .init(storage: .string(JSString(value)))
+        .string(JSString(value))
     }
 
     /// Deprecated: Please create `JSClosure` directly and manage its lifetime manually.
@@ -211,30 +184,30 @@ extension JSValue {
     }
 
     @available(*, deprecated, renamed: "object", message: "Use .object(function) instead")
-    public static func function(_ function: JSObject) -> JSValue { .init(storage: .object(function)) }
+    public static func function(_ function: JSObject) -> JSValue { .object(function) }
 }
 
 extension JSValue: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
-        self = .init(storage: .string(JSString(value)))
+        self = .string(JSString(value))
     }
 }
 
 extension JSValue: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int32) {
-        self = .init(storage: .number(Double(value)))
+        self = .number(Double(value))
     }
 }
 
 extension JSValue: ExpressibleByFloatLiteral {
     public init(floatLiteral value: Double) {
-        self = .init(storage: .number(value))
+        self = .number(value)
     }
 }
 
 extension JSValue: ExpressibleByNilLiteral {
     public init(nilLiteral _: ()) {
-        self = .init(storage: .null)
+        self = .null
     }
 }
 
@@ -255,11 +228,11 @@ public func setJSValue(this: JSObject, index: Int32, value: JSValue) {
 }
 
 public func getJSValue(this: JSObject, symbol: JSSymbol) -> JSValue {
-    getKeyedProperty(this, symbol)
+    getKeyedProperty(this, symbol.jsObject)
 }
 
 public func setJSValue(this: JSObject, symbol: JSSymbol, value: JSValue) {
-    setKeyedProperty(this, symbol, value)
+    setKeyedProperty(this, symbol.jsObject, value)
 }
 
 extension JSValue {
@@ -268,12 +241,7 @@ extension JSValue {
     /// - Parameter constructor: The constructor function to check.
     /// - Returns: The result of `instanceof` in the JavaScript environment.
     public func isInstanceOf(_ constructor: JSObject) -> Bool {
-        switch storage {
-        case .boolean, .string, .number, .null, .undefined, .symbol, .bigInt:
-            return false
-        case .object(let ref):
-            return ref.isInstanceOf(constructor)
-        }
+        jsObject.isInstanceOf(constructor)
     }
 }
 

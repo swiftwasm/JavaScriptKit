@@ -8,62 +8,25 @@
 #endif
 #include <stdbool.h>
 #include <stdint.h>
+
+// Bounds-safety and lifetime annotations. They expand to nothing where the clang headers that
+// provide them are missing, such as in the Android NDK.
+#if __has_include(<ptrcheck.h>)
 #include <ptrcheck.h>
+#define JSKIT_SIZED_BY_OR_NULL(size) __sized_by_or_null(size)
+#else
+#define JSKIT_SIZED_BY_OR_NULL(size)
+#endif
+#if __has_include(<lifetimebound.h>)
 #include <lifetimebound.h>
+#define JSKIT_NOESCAPE __noescape
+#else
+#define JSKIT_NOESCAPE
+#endif
 
 /// `JavaScriptObjectRef` represents JavaScript object reference that is referenced by Swift side.
 /// This value is an address of `SwiftRuntimeHeap`.
 typedef unsigned int JavaScriptObjectRef;
-
-/// `JavaScriptValueKind` represents the kind of JavaScript primitive value.
-typedef enum __attribute__((enum_extensibility(closed))) {
-  JavaScriptValueKindBoolean = 0,
-  JavaScriptValueKindString = 1,
-  JavaScriptValueKindNumber = 2,
-  JavaScriptValueKindObject = 3,
-  JavaScriptValueKindNull = 4,
-  JavaScriptValueKindUndefined = 5,
-  JavaScriptValueKindSymbol = 7,
-  JavaScriptValueKindBigInt = 8,
-} JavaScriptValueKind;
-
-typedef unsigned JavaScriptPayload1;
-typedef double JavaScriptPayload2;
-
-/// `RawJSValue` is abstract representation of JavaScript primitive value.
-///
-/// For boolean value:
-///    payload1: 1 or 0
-///    payload2: 0
-///
-/// For string value:
-///    payload1: `JavaScriptObjectRef` of string
-///    payload2: 0
-///
-/// For number value:
-///    payload1: 0
-///    payload2: double number
-///
-/// For object value:
-///    payload1: `JavaScriptObjectRef`
-///    payload2: 0
-/// For null value:
-///    payload1: 0
-///    payload2: 0
-///
-/// For undefined value:
-///    payload1: 0
-///    payload2: 0
-///
-/// For symbol and bigint values:
-///    payload1: `JavaScriptObjectRef`
-///    payload2: 0
-///
-typedef struct {
-  JavaScriptValueKind kind;
-  JavaScriptPayload1 payload1;
-  JavaScriptPayload2 payload2;
-} RawJSValue;
 
 #if __wasm32__
 # define IMPORT_JS_FUNCTION(name, returns, args) \
@@ -91,7 +54,7 @@ __attribute__((__import_module__("javascript_kit"), __import_name__(#name))) ext
 ///                     express the buffer size as `length * element_size`.
 /// @returns A reference to the constructed typed array
 IMPORT_JS_FUNCTION(swjs_create_typed_array, JavaScriptObjectRef, (const JavaScriptObjectRef constructor,
-                                                                  const void * _Nullable __sized_by_or_null(length * element_size) __noescape elements_ptr,
+                                                                  const void * _Nullable JSKIT_SIZED_BY_OR_NULL(length * element_size) JSKIT_NOESCAPE elements_ptr,
                                                                   const int length,
                                                                   const int element_size))
 

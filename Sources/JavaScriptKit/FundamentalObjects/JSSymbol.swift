@@ -3,24 +3,29 @@ import _CJavaScriptKit
 /// A wrapper around [the JavaScript `Symbol`
 /// class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
 /// that exposes its properties in a type-safe and Swifty way.
-public class JSSymbol: JSObject {
-    public var name: String? { self["description"].string }
+public struct JSSymbol: JSValueCompatible, Equatable, CustomStringConvertible {
+    /// The reference to the JavaScript symbol.
+    public let jsObject: JSObject
+
+    public var name: String? { jsObject["description"].string }
+
+    public var description: String { jsObject.description }
 
     public init(_ description: JSString) {
-        super.init(try! makeSymbol(description.jsValue))
+        jsObject = try! makeSymbol(description.jsValue)
     }
     @_disfavoredOverload
-    public convenience init(_ description: String) {
+    public init(_ description: String) {
         self.init(JSString(description))
     }
 
-    override public init(_ ref: consuming JSUniqueRef) {
-        super.init(ref)
+    /// Wraps a reference to a JavaScript symbol, without checking that it is one.
+    public init(unsafelyWrapping jsObject: JSObject) {
+        self.jsObject = jsObject
     }
 
-    @available(*, unavailable, message: "JSSymbol does not support dictionary literal initialization")
-    public required init(dictionaryLiteral elements: (String, JSValue)...) {
-        fatalError("JSSymbol does not support dictionary literal initialization")
+    public static func construct(from value: JSValue) -> JSSymbol? {
+        value.symbol
     }
 
     public static func `for`(key: JSString) -> JSSymbol {
@@ -41,7 +46,7 @@ public class JSSymbol: JSObject {
         try! symbolConstructor.keyFor(symbol.jsValue).string
     }
 
-    override public var jsValue: JSValue {
+    public var jsValue: JSValue {
         .symbol(self)
     }
 }

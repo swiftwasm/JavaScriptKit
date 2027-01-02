@@ -243,8 +243,8 @@ class JavaScriptKitTests: XCTestCase {
         let bigInt: JSValue = js.bi
 
         XCTAssertNotNil(JSObject.construct(from: object))
-        XCTAssertEqual(JSObject.construct(from: symbol).map { $0 is JSSymbol }, .some(true))
-        XCTAssertEqual(JSObject.construct(from: bigInt).map { $0 is JSBigInt }, .some(true))
+        XCTAssertNil(JSObject.construct(from: symbol))
+        XCTAssertNil(JSObject.construct(from: bigInt))
 
         XCTAssertNil(JSSymbol.construct(from: object))
         XCTAssertNil(JSSymbol.construct(from: function))
@@ -255,6 +255,44 @@ class JavaScriptKitTests: XCTestCase {
         XCTAssertNil(JSBigInt.construct(from: function))
         XCTAssertNil(JSBigInt.construct(from: symbol))
         XCTAssertNotNil(JSBigInt.construct(from: bigInt))
+    }
+
+    func testValuesKeepTheirKindThroughJSObject() {
+        let symbol = JSSymbol("a")
+        XCTAssertEqual(symbol.jsObject.jsValue, symbol.jsValue)
+        XCTAssertEqual(symbol.jsObject.jsValue.symbol, symbol)
+        XCTAssertNil(symbol.jsObject.jsValue.object)
+
+        let bigInt = JSBigInt(_slowBridge: Int64(5))
+        XCTAssertEqual(bigInt.jsObject.jsValue.bigInt, bigInt)
+        XCTAssertNil(bigInt.jsObject.jsValue.object)
+
+        let values: [JSValue] = [.null, .undefined, .boolean(true), .boolean(false), .number(1.5), "text"]
+        for value in values { XCTAssertNil(value.jsObject.jsValue.object) }
+        XCTAssertTrue(JSValue.null.jsObject.jsValue.isNull)
+        XCTAssertTrue(JSValue.undefined.jsObject.jsValue.isUndefined)
+        XCTAssertEqual(JSValue.boolean(true).jsObject.jsValue.boolean, true)
+        XCTAssertEqual(JSValue.boolean(false).jsObject.jsValue.boolean, false)
+        XCTAssertEqual(JSValue.number(1.5).jsObject.jsValue.number, 1.5)
+        XCTAssertEqual(JSValue.string("text").jsObject.jsValue.string, "text")
+    }
+
+    func testConstantsFromJavaScript() {
+        // `isNull` and similar compare references, so JavaScript has to give these values the same ones
+        let object = JSObject.global.Function.function!.new("return [null, undefined, true, false]")()
+        XCTAssertTrue(object[0].isNull)
+        XCTAssertTrue(object[1].isUndefined)
+        XCTAssertEqual(object[2].boolean, true)
+        XCTAssertEqual(object[3].boolean, false)
+        XCTAssertFalse(object[0].isUndefined)
+        XCTAssertNil(object[1].boolean)
+    }
+
+    func testNumberChecks() {
+        XCTAssertEqual(JSValue.number(.nan).number?.isNaN, true)
+        XCTAssertNil(JSValue.string("NaN").number)
+        XCTAssertNil(JSValue.undefined.number)
+        XCTAssertEqual(JSValue.string("").string, "")
     }
 
     func testCallFunctionWithThis() {

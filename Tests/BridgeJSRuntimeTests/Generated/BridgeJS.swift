@@ -1374,37 +1374,37 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSS_
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV")
-fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV_extern(_ callback: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC_extern(_ callback: Int32) -> Void
 #else
-fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV_extern(_ callback: Int32) -> Void {
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC_extern(_ callback: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV(_ callback: Int32) -> Void {
-    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV_extern(callback)
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC(_ callback: Int32) -> Void {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC_extern(callback)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV")
-fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
 #else
-fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
-    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV_extern(boxPtr, file, line)
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC_extern(boxPtr, file, line)
 }
 
-private enum _BJS_Closure_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV {
+private enum _BJS_Closure_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC {
     static func bridgeJSLift(_ callbackId: Int32) -> ([JSValue]) -> [JSValue] {
         let callback = JSObject.bridgeJSLiftParameter(callbackId)
         return { [callback] param0 in
             #if arch(wasm32)
             let _ = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
-            invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV(callbackValue)
+            invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC(callbackValue)
             _swift_js_trap_on_exception()
             return [JSValue].bridgeJSLiftReturn()
             #else
@@ -1417,7 +1417,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV {
 extension JSTypedClosure where Signature == ([JSValue]) -> [JSValue] {
     init(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping ([JSValue]) -> [JSValue]) {
         self.init(
-            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV,
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC,
             body: body,
             fileID: fileID,
             line: line
@@ -1425,9 +1425,9 @@ extension JSTypedClosure where Signature == ([JSValue]) -> [JSValue] {
     }
 }
 
-@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV")
-@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV")
-public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV(_ boxPtr: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC(_ boxPtr: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let param0 = [JSValue].bridgeJSStackPop()
     let closure = Unmanaged<_BridgeJSTypedClosureBox<([JSValue]) -> [JSValue]>>.fromOpaque(boxPtr).takeUnretainedValue().closure
@@ -3974,37 +3974,37 @@ public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss26
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y")
-fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y_extern(_ callback: Int32, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y")
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y_extern(_ callback: Int32, _ param0: Int32) -> Void
 #else
-fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y_extern(_ callback: Int32, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void {
+fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y_extern(_ callback: Int32, _ param0: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y(_ callback: Int32, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void {
-    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y_extern(callback, param0Kind, param0Payload1, param0Payload2)
+@inline(never) fileprivate func invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y(_ callback: Int32, _ param0: Int32) -> Void {
+    return invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y_extern(callback, param0)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y")
-fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+@_extern(wasm, module: "bjs", name: "make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y")
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
 #else
-fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
-    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y_extern(boxPtr, file, line)
+@inline(never) fileprivate func make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y_extern(boxPtr, file, line)
 }
 
-private enum _BJS_Closure_20BridgeJSRuntimeTestss7JSValueV_y {
+private enum _BJS_Closure_20BridgeJSRuntimeTestss7JSValueC_y {
     static func bridgeJSLift(_ callbackId: Int32) -> (sending JSValue) -> Void {
         let callback = JSObject.bridgeJSLiftParameter(callbackId)
         return { [callback] param0 in
             #if arch(wasm32)
-            let (param0Kind, param0Payload1, param0Payload2) = param0.bridgeJSLowerParameter()
+            let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
-            invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y(callbackValue, param0Kind, param0Payload1, param0Payload2)
+            invoke_js_callback_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y(callbackValue, param0Value)
             _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
@@ -4016,7 +4016,7 @@ private enum _BJS_Closure_20BridgeJSRuntimeTestss7JSValueV_y {
 extension JSTypedClosure where Signature == (sending JSValue) -> Void {
     static func sending(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (sending JSValue) -> Void) -> Self {
         Self(
-            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y,
+            makeClosure: make_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y,
             body: body,
             fileID: fileID,
             line: line
@@ -4024,11 +4024,11 @@ extension JSTypedClosure where Signature == (sending JSValue) -> Void {
     }
 }
 
-@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y")
-@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y")
-public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueV_y(_ boxPtr: UnsafeMutableRawPointer, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void {
+@_expose(wasm, "invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y")
+@_cdecl("invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y")
+public func _invoke_swift_closure_BridgeJSRuntimeTests_20BridgeJSRuntimeTestss7JSValueC_y(_ boxPtr: UnsafeMutableRawPointer, _ param0: Int32) -> Void {
     #if arch(wasm32)
-    let param0 = JSValue.bridgeJSLiftParameter(param0Kind, param0Payload1, param0Payload2)
+    let param0 = JSValue.bridgeJSLiftParameter(param0)
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(sending JSValue) -> Void>>.fromOpaque(boxPtr).takeUnretainedValue().closure
     closure(param0)
     #else
@@ -8118,6 +8118,30 @@ extension GenericRTOutcome: _BridgedSwiftAssociatedValueEnum {
     }
 }
 
+extension ValuePayload: _BridgedSwiftAssociatedValueEnum {
+    @_spi(BridgeJS) @_transparent public static func bridgeJSStackPopPayload(_ caseId: Int32) -> ValuePayload {
+        switch caseId {
+        case 0:
+            return .value(JSValue(unsafelyWrapping: JSObject.bridgeJSStackPop()))
+        case 1:
+            return .optional(Optional<JSValue>.bridgeJSStackPop())
+        default:
+            fatalError("Unknown ValuePayload case ID: \(caseId)")
+        }
+    }
+
+    @_spi(BridgeJS) @_transparent public consuming func bridgeJSStackPushPayload() -> Int32 {
+        switch self {
+        case .value(let param0):
+            param0.jsObject.bridgeJSStackPush()
+            return Int32(0)
+        case .optional(let param0):
+            param0.bridgeJSStackPush()
+            return Int32(1)
+        }
+    }
+}
+
 @_expose(wasm, "bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt")
 @_cdecl("bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt")
 public func _bjs_20BridgeJSRuntimeTests_IntegerTypesSupportExports_static_roundTripInt(_ v: Int32) -> Int32 {
@@ -8711,7 +8735,7 @@ extension OptionalAllTypesResult: _BridgedSwiftAssociatedValueEnum {
         case 4:
             return .optArray(Optional<[Int]>.bridgeJSStackPop())
         case 5:
-            return .optJsClass(Optional<JSObject>.bridgeJSStackPop().map { Foo(unsafelyWrapping: $0) })
+            return .optJsClass(Optional<Foo>.bridgeJSStackPop())
         case 6:
             return .empty
         default:
@@ -9498,6 +9522,56 @@ fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
 #endif
 @inline(never) fileprivate func _bjs_struct_lift_Point() -> Int32 {
     return _bjs_struct_lift_Point_extern()
+}
+
+extension ValueHolder: _BridgedSwiftStruct {
+    @_spi(BridgeJS) @_transparent public static func bridgeJSStackPop() -> ValueHolder {
+        let undefinedOr = JSUndefinedOr<JSValue>.bridgeJSStackPop()
+        let optional = Optional<JSValue>.bridgeJSStackPop()
+        let value = JSValue(unsafelyWrapping: JSObject.bridgeJSStackPop())
+        return ValueHolder(value: value, optional: optional, undefinedOr: undefinedOr)
+    }
+
+    @_spi(BridgeJS) @_transparent public consuming func bridgeJSStackPush() {
+        self.value.jsObject.bridgeJSStackPush()
+        self.optional.bridgeJSStackPush()
+        self.undefinedOr.bridgeJSStackPush()
+    }
+
+    init(unsafelyCopying jsObject: JSObject) {
+        _bjs_struct_lower_ValueHolder(jsObject.bridgeJSLowerParameter())
+        self = Self.bridgeJSStackPop()
+    }
+
+    func toJSObject() -> JSObject {
+        let __bjs_self = self
+        __bjs_self.bridgeJSStackPush()
+        return JSObject(id: UInt32(bitPattern: _bjs_struct_lift_ValueHolder()))
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_20BridgeJSRuntimeTests_ValueHolder")
+fileprivate func _bjs_struct_lower_ValueHolder_extern(_ objectId: Int32) -> Void
+#else
+fileprivate func _bjs_struct_lower_ValueHolder_extern(_ objectId: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func _bjs_struct_lower_ValueHolder(_ objectId: Int32) -> Void {
+    return _bjs_struct_lower_ValueHolder_extern(objectId)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_20BridgeJSRuntimeTests_ValueHolder")
+fileprivate func _bjs_struct_lift_ValueHolder_extern() -> Int32
+#else
+fileprivate func _bjs_struct_lift_ValueHolder_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func _bjs_struct_lift_ValueHolder() -> Int32 {
+    return _bjs_struct_lift_ValueHolder_extern()
 }
 
 extension JSNameSnapshot: _BridgedSwiftStruct {
@@ -10780,7 +10854,7 @@ fileprivate func _bjs_struct_lift_JSObjectContainer_extern() -> Int32 {
 
 extension FooContainer: _BridgedSwiftStruct {
     @_spi(BridgeJS) @_transparent public static func bridgeJSStackPop() -> FooContainer {
-        let optionalFoo = Optional<JSObject>.bridgeJSStackPop().map { Foo(unsafelyWrapping: $0) }
+        let optionalFoo = Optional<Foo>.bridgeJSStackPop()
         let foo = Foo(unsafelyWrapping: JSObject.bridgeJSStackPop())
         return FooContainer(foo: foo, optionalFoo: optionalFoo)
     }
@@ -11234,9 +11308,9 @@ public func _bjs_20BridgeJSRuntimeTests_roundTripUserIdArray() -> Void {
 
 @_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripBoxed")
 @_cdecl("bjs_20BridgeJSRuntimeTests_roundTripBoxed")
-public func _bjs_20BridgeJSRuntimeTests_roundTripBoxed(_ boxedKind: Int32, _ boxedPayload1: Int32, _ boxedPayload2: Float64) -> Void {
+public func _bjs_20BridgeJSRuntimeTests_roundTripBoxed(_ boxed: Int32) -> Int32 {
     #if arch(wasm32)
-    let boxed = Boxed.bridgeJSLiftParameter(boxedKind, boxedPayload1, boxedPayload2)
+    let boxed = Boxed.bridgeJSLiftParameter(boxed)
     let ret = roundTripBoxed(_: boxed)
     return ret.bridgeJSLowerReturn()
     #else
@@ -11246,9 +11320,9 @@ public func _bjs_20BridgeJSRuntimeTests_roundTripBoxed(_ boxedKind: Int32, _ box
 
 @_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalBoxed")
 @_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalBoxed")
-public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalBoxed(_ boxedIsSome: Int32, _ boxedKind: Int32, _ boxedPayload1: Int32, _ boxedPayload2: Float64) -> Void {
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalBoxed(_ boxedIsSome: Int32, _ boxedValue: Int32) -> Void {
     #if arch(wasm32)
-    let boxed = Optional<Boxed>.bridgeJSLiftParameter(boxedIsSome, boxedKind, boxedPayload1, boxedPayload2)
+    let boxed = Optional<Boxed>.bridgeJSLiftParameter(boxedIsSome, boxedValue)
     let ret = roundTripOptionalBoxed(_: boxed)
     return ret.bridgeJSLowerReturn()
     #else
@@ -11631,9 +11705,9 @@ public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalDictionaryExport() -> V
 
 @_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripJSValue")
 @_cdecl("bjs_20BridgeJSRuntimeTests_roundTripJSValue")
-public func _bjs_20BridgeJSRuntimeTests_roundTripJSValue(_ vKind: Int32, _ vPayload1: Int32, _ vPayload2: Float64) -> Void {
+public func _bjs_20BridgeJSRuntimeTests_roundTripJSValue(_ v: Int32) -> Int32 {
     #if arch(wasm32)
-    let v = JSValue.bridgeJSLiftParameter(vKind, vPayload1, vPayload2)
+    let v = JSValue.bridgeJSLiftParameter(v)
     let ret = roundTripJSValue(v: v)
     return ret.bridgeJSLowerReturn()
     #else
@@ -11643,7 +11717,7 @@ public func _bjs_20BridgeJSRuntimeTests_roundTripJSValue(_ vKind: Int32, _ vPayl
 
 @_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeJSValueString")
 @_cdecl("bjs_20BridgeJSRuntimeTests_makeJSValueString")
-public func _bjs_20BridgeJSRuntimeTests_makeJSValueString() -> Void {
+public func _bjs_20BridgeJSRuntimeTests_makeJSValueString() -> Int32 {
     #if arch(wasm32)
     let ret = makeJSValueString()
     return ret.bridgeJSLowerReturn()
@@ -11654,7 +11728,7 @@ public func _bjs_20BridgeJSRuntimeTests_makeJSValueString() -> Void {
 
 @_expose(wasm, "bjs_20BridgeJSRuntimeTests_makeJSValueObject")
 @_cdecl("bjs_20BridgeJSRuntimeTests_makeJSValueObject")
-public func _bjs_20BridgeJSRuntimeTests_makeJSValueObject() -> Void {
+public func _bjs_20BridgeJSRuntimeTests_makeJSValueObject() -> Int32 {
     #if arch(wasm32)
     let ret = makeJSValueObject()
     return ret.bridgeJSLowerReturn()
@@ -11665,9 +11739,9 @@ public func _bjs_20BridgeJSRuntimeTests_makeJSValueObject() -> Void {
 
 @_expose(wasm, "bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValue")
 @_cdecl("bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValue")
-public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValue(_ vIsSome: Int32, _ vKind: Int32, _ vPayload1: Int32, _ vPayload2: Float64) -> Void {
+public func _bjs_20BridgeJSRuntimeTests_roundTripOptionalJSValue(_ vIsSome: Int32, _ vValue: Int32) -> Void {
     #if arch(wasm32)
-    let v = Optional<JSValue>.bridgeJSLiftParameter(vIsSome, vKind, vPayload1, vPayload2)
+    let v = Optional<JSValue>.bridgeJSLiftParameter(vIsSome, vValue)
     let ret = roundTripOptionalJSValue(v: v)
     return ret.bridgeJSLowerReturn()
     #else
@@ -18022,6 +18096,10 @@ extension Point: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = Point.bridgeJSMakeTypeHandle()
 }
 
+extension ValueHolder: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = ValueHolder.bridgeJSMakeTypeHandle()
+}
+
 extension JSNameSnapshot: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = JSNameSnapshot.bridgeJSMakeTypeHandle()
 }
@@ -18298,6 +18376,10 @@ extension GenericRTOutcome: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = GenericRTOutcome.bridgeJSMakeTypeHandle()
 }
 
+extension ValuePayload: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static let bridgeJSTypeHandle = ValuePayload.bridgeJSMakeTypeHandle()
+}
+
 extension OptionalAllTypesResult: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = OptionalAllTypesResult.bridgeJSMakeTypeHandle()
 }
@@ -18322,20 +18404,20 @@ extension AnyGenericRTNode: BridgedSwiftGenericBridgeable {
 
 #if arch(wasm32)
 @_extern(wasm, module: "bjs", name: "promise_reject_BridgeJSRuntimeTests")
-fileprivate func promise_reject_BridgeJSRuntimeTests_extern(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+fileprivate func promise_reject_BridgeJSRuntimeTests_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_reject_BridgeJSRuntimeTests_extern(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+fileprivate func promise_reject_BridgeJSRuntimeTests_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_reject_BridgeJSRuntimeTests(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
-    return promise_reject_BridgeJSRuntimeTests_extern(promise, valueKind, valuePayload1, valuePayload2)
+@inline(never) fileprivate func promise_reject_BridgeJSRuntimeTests(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_reject_BridgeJSRuntimeTests_extern(promise, value)
 }
 
 func _$Promise_reject(_ promise: JSObject, _ value: JSValue) throws(JSException) -> Void {
-    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+    let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_reject_BridgeJSRuntimeTests(promiseValue, valueKind, valuePayload1, valuePayload2)
+    promise_reject_BridgeJSRuntimeTests(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
@@ -20762,22 +20844,22 @@ func _$Foo_value_get(_ self: JSObject) throws(JSException) -> String {
 
 #if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_globalObject1_get")
-fileprivate func bjs_globalObject1_get_extern() -> Void
+fileprivate func bjs_globalObject1_get_extern() -> Int32
 #else
-fileprivate func bjs_globalObject1_get_extern() -> Void {
+fileprivate func bjs_globalObject1_get_extern() -> Int32 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_globalObject1_get() -> Void {
+@inline(never) fileprivate func bjs_globalObject1_get() -> Int32 {
     return bjs_globalObject1_get_extern()
 }
 
 func _$globalObject1_get() throws(JSException) -> JSValue {
-    bjs_globalObject1_get()
+    let ret = bjs_globalObject1_get()
     if let error = _swift_js_take_exception() {
         throw error
     }
-    return JSValue.bridgeJSLiftReturn()
+    return JSValue.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
@@ -20867,23 +20949,23 @@ func _$jsRoundTripString(_ v: String) throws(JSException) -> String {
 
 #if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_jsRoundTripJSValue")
-fileprivate func bjs_jsRoundTripJSValue_extern(_ vKind: Int32, _ vPayload1: Int32, _ vPayload2: Float64) -> Void
+fileprivate func bjs_jsRoundTripJSValue_extern(_ v: Int32) -> Int32
 #else
-fileprivate func bjs_jsRoundTripJSValue_extern(_ vKind: Int32, _ vPayload1: Int32, _ vPayload2: Float64) -> Void {
+fileprivate func bjs_jsRoundTripJSValue_extern(_ v: Int32) -> Int32 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_jsRoundTripJSValue(_ vKind: Int32, _ vPayload1: Int32, _ vPayload2: Float64) -> Void {
-    return bjs_jsRoundTripJSValue_extern(vKind, vPayload1, vPayload2)
+@inline(never) fileprivate func bjs_jsRoundTripJSValue(_ v: Int32) -> Int32 {
+    return bjs_jsRoundTripJSValue_extern(v)
 }
 
 func _$jsRoundTripJSValue(_ v: JSValue) throws(JSException) -> JSValue {
-    let (vKind, vPayload1, vPayload2) = v.bridgeJSLowerParameter()
-    bjs_jsRoundTripJSValue(vKind, vPayload1, vPayload2)
+    let vValue = v.bridgeJSLowerParameter()
+    let ret = bjs_jsRoundTripJSValue(vValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
-    return JSValue.bridgeJSLiftReturn()
+    return JSValue.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
@@ -22311,6 +22393,48 @@ func _$jsRoundTripOptionalPoint(_ point: Optional<Point>) throws(JSException) ->
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_jsRoundTripValueHolder")
+fileprivate func bjs_jsRoundTripValueHolder_extern() -> Void
+#else
+fileprivate func bjs_jsRoundTripValueHolder_extern() -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_jsRoundTripValueHolder() -> Void {
+    return bjs_jsRoundTripValueHolder_extern()
+}
+
+func _$jsRoundTripValueHolder(_ holder: ValueHolder) throws(JSException) -> ValueHolder {
+    let _ = holder.bridgeJSLowerParameter()
+    bjs_jsRoundTripValueHolder()
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return ValueHolder.bridgeJSLiftReturn()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_jsRoundTripValuePayload")
+fileprivate func bjs_jsRoundTripValuePayload_extern(_ payload: Int32) -> Int32
+#else
+fileprivate func bjs_jsRoundTripValuePayload_extern(_ payload: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_jsRoundTripValuePayload(_ payload: Int32) -> Int32 {
+    return bjs_jsRoundTripValuePayload_extern(payload)
+}
+
+func _$jsRoundTripValuePayload(_ payload: ValuePayload) throws(JSException) -> ValuePayload {
+    let payloadCaseId = payload.bridgeJSLowerParameter()
+    let ret = bjs_jsRoundTripValuePayload(payloadCaseId)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return ValuePayload.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_IntegerTypesSupportImports_jsRoundTripInt_static")
 fileprivate func bjs_IntegerTypesSupportImports_jsRoundTripInt_static_extern(_ v: Int32) -> Int32
 #else
@@ -23035,19 +23159,19 @@ func _$moduleThrow() throws(JSException) -> Void {
 
 #if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_moduleThrowValue")
-fileprivate func bjs_moduleThrowValue_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+fileprivate func bjs_moduleThrowValue_extern(_ value: Int32) -> Void
 #else
-fileprivate func bjs_moduleThrowValue_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+fileprivate func bjs_moduleThrowValue_extern(_ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_moduleThrowValue(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
-    return bjs_moduleThrowValue_extern(valueKind, valuePayload1, valuePayload2)
+@inline(never) fileprivate func bjs_moduleThrowValue(_ value: Int32) -> Void {
+    return bjs_moduleThrowValue_extern(value)
 }
 
 func _$moduleThrowValue(_ value: JSValue) throws(JSException) -> Void {
-    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
-    bjs_moduleThrowValue(valueKind, valuePayload1, valuePayload2)
+    let valueValue = value.bridgeJSLowerParameter()
+    bjs_moduleThrowValue(valueValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
@@ -23055,23 +23179,23 @@ func _$moduleThrowValue(_ value: JSValue) throws(JSException) -> Void {
 
 #if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_moduleCatch")
-fileprivate func bjs_moduleCatch_extern(_ callback: Int32) -> Void
+fileprivate func bjs_moduleCatch_extern(_ callback: Int32) -> Int32
 #else
-fileprivate func bjs_moduleCatch_extern(_ callback: Int32) -> Void {
+fileprivate func bjs_moduleCatch_extern(_ callback: Int32) -> Int32 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_moduleCatch(_ callback: Int32) -> Void {
+@inline(never) fileprivate func bjs_moduleCatch(_ callback: Int32) -> Int32 {
     return bjs_moduleCatch_extern(callback)
 }
 
 func _$moduleCatch(_ callback: JSTypedClosure<() -> Void>) throws(JSException) -> JSValue {
     let callbackFuncRef = callback.bridgeJSLowerParameter()
-    bjs_moduleCatch(callbackFuncRef)
+    let ret = bjs_moduleCatch(callbackFuncRef)
     if let error = _swift_js_take_exception() {
         throw error
     }
-    return JSValue.bridgeJSLiftReturn()
+    return JSValue.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
@@ -23115,19 +23239,19 @@ func _$unwindingAdd(_ lhs: Int, _ rhs: Int) -> Int {
 
 #if arch(wasm32)
 @_extern(wasm, module: "BridgeJSRuntimeTests", name: "bjs_unwindingThrowValue")
-fileprivate func bjs_unwindingThrowValue_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+fileprivate func bjs_unwindingThrowValue_extern(_ value: Int32) -> Void
 #else
-fileprivate func bjs_unwindingThrowValue_extern(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+fileprivate func bjs_unwindingThrowValue_extern(_ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func bjs_unwindingThrowValue(_ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
-    return bjs_unwindingThrowValue_extern(valueKind, valuePayload1, valuePayload2)
+@inline(never) fileprivate func bjs_unwindingThrowValue(_ value: Int32) -> Void {
+    return bjs_unwindingThrowValue_extern(value)
 }
 
 func _$unwindingThrowValue(_ value: JSValue) -> Void {
-    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
-    bjs_unwindingThrowValue(valueKind, valuePayload1, valuePayload2)
+    let valueValue = value.bridgeJSLowerParameter()
+    bjs_unwindingThrowValue(valueValue)
 }
 
 #if arch(wasm32)
@@ -25095,6 +25219,7 @@ public func _bjs_BridgeJSRuntimeTests_register_type_handles() {
         GenericRTPoint.bridgeJSTypeID,
         GenericRTNamespace.Metadata.bridgeJSTypeID,
         Point.bridgeJSTypeID,
+        ValueHolder.bridgeJSTypeID,
         JSNameSnapshot.bridgeJSTypeID,
         Marker.bridgeJSTypeID,
         PointerFields.bridgeJSTypeID,
@@ -25164,6 +25289,7 @@ public func _bjs_BridgeJSRuntimeTests_register_type_handles() {
         GenericRTMode.bridgeJSTypeID,
         GenericRTLevel.bridgeJSTypeID,
         GenericRTOutcome.bridgeJSTypeID,
+        ValuePayload.bridgeJSTypeID,
         OptionalAllTypesResult.bridgeJSTypeID,
         APIOptionalResult.bridgeJSTypeID,
         Figure.bridgeJSTypeID,

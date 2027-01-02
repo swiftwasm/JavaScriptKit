@@ -1,6 +1,6 @@
 extension FooContainer: _BridgedSwiftStruct {
     @_spi(BridgeJS) @_transparent public static func bridgeJSStackPop() -> FooContainer {
-        let optionalFoo = Optional<JSObject>.bridgeJSStackPop().map { Foo(unsafelyWrapping: $0) }
+        let optionalFoo = Optional<Foo>.bridgeJSStackPop()
         let foo = Foo(unsafelyWrapping: JSObject.bridgeJSStackPop())
         return FooContainer(foo: foo, optionalFoo: optionalFoo)
     }

@@ -361,20 +361,20 @@ extension AsyncTheme: BridgedSwiftGenericBridgeable {
 
 #if arch(wasm32)
 @_extern(wasm, module: "bjs", name: "promise_reject_TestModule")
-fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_reject_TestModule(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
-    return promise_reject_TestModule_extern(promise, valueKind, valuePayload1, valuePayload2)
+@inline(never) fileprivate func promise_reject_TestModule(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_reject_TestModule_extern(promise, value)
 }
 
 func _$Promise_reject(_ promise: JSObject, _ value: JSValue) throws(JSException) -> Void {
-    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+    let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_reject_TestModule(promiseValue, valueKind, valuePayload1, valuePayload2)
+    promise_reject_TestModule(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 

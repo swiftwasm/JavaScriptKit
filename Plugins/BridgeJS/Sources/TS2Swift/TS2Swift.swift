@@ -1,21 +1,25 @@
-@preconcurrency import class Foundation.Process
-@preconcurrency import class Foundation.Pipe
 @preconcurrency import class Foundation.ProcessInfo
 @preconcurrency import class Foundation.FileManager
 @preconcurrency import struct Foundation.URL
 @preconcurrency import struct Foundation.Data
 @preconcurrency import struct Foundation.ObjCBool
+import SwiftParser
+import SwiftSyntax
+
+// `Process` is unavailable on WASI. The tool never runs there, but building the whole package for
+// it compiles this file.
+#if !os(WASI)
+@preconcurrency import class Foundation.Process
+@preconcurrency import class Foundation.Pipe
 @preconcurrency import var Foundation.SIGINT
 @preconcurrency import var Foundation.SIGTERM
 import protocol Dispatch.DispatchSourceSignal
 import class Dispatch.DispatchSource
-import SwiftParser
-import SwiftSyntax
-
 #if os(Windows)
 import WinSDK
 #else
 @preconcurrency import func Foundation.kill
+#endif
 #endif
 #if canImport(BridgeJSCore)
 import BridgeJSCore
@@ -98,6 +102,7 @@ public func invokeTS2Swift(
     progress: ProgressReporting,
     outputPath: String? = nil
 ) throws -> String {
+    #if !os(WASI)
     let ts2swiftPath = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent()
         .appendingPathComponent("JavaScript")
@@ -137,8 +142,12 @@ public func invokeTS2Swift(
         throw BridgeJSCoreError("ts2swift returned \(process.terminationStatus)")
     }
     return String(decoding: stdoutData, as: UTF8.self)
+    #else
+    throw BridgeJSCoreError("ts2swift cannot run on this platform")
+    #endif
 }
 
+#if !os(WASI)
 extension Foundation.Process {
     // Monitor termination/interrruption signals to forward them to child process
     func setSignalForwarding(_ signalNo: Int32) -> DispatchSourceSignal {
@@ -168,3 +177,4 @@ extension Foundation.Process {
         try body()
     }
 }
+#endif

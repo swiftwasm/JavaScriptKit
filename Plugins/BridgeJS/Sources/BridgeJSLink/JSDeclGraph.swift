@@ -311,7 +311,6 @@ extension JSSymbol {
     static let textEncoder = runtime("textEncoder")
     static let tmpRetString = runtime("tmpRetString")
     static let tmpRetBytes = runtime("tmpRetBytes")
-    static let tmpRetJSValue = runtime("tmpRetJSValue")
     static let tmpRetException = runtime("tmpRetException")
     static let tmpRetOptionalBool = runtime("tmpRetOptionalBool")
     static let tmpRetOptionalInt = runtime("tmpRetOptionalInt")
@@ -350,7 +349,7 @@ extension JSSymbol {
     static let reservedRuntimeNames: [String] =
         [
             setException, decodeString, decodeUTF8, immortalStrings, textDecoder, textEncoder,
-            tmpRetString, tmpRetBytes, tmpRetJSValue, tmpRetException, tmpRetOptionalBool, tmpRetOptionalInt,
+            tmpRetString, tmpRetBytes, tmpRetException, tmpRetOptionalBool, tmpRetOptionalInt,
             tmpRetOptionalFloat, tmpRetOptionalDouble, tmpRetOptionalHeapObject,
             strStack, i32Stack, i64Stack, f32Stack, f64Stack, ptrStack, taStack,
             enumHelpers, structHelpers, importsObject, makeSwiftClosure, typedArrayConstructors, promiseSettlers,

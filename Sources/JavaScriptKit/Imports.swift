@@ -25,7 +25,7 @@ struct _JSObject {
 }
 
 @JSFunction(jsName: "Symbol", from: .global)
-func makeSymbol(_ description: JSValue) throws(JSException) -> JSUniqueRef
+func makeSymbol(_ description: JSValue) throws(JSException) -> JSObject
 @JSGetter(jsName: "Symbol", from: .global) var symbolConstructor: _JSSymbolConstructor
 
 @JSClass
@@ -137,7 +137,27 @@ func looseEquals(_ lhs: JSObject, _ rhs: JSObject) -> Bool
 @JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
 func createObject() -> JSUniqueRef
 
+// MARK: - Checks
+
+@JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
+func isObject(_ value: JSObject) -> Bool
+@JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
+func isString(_ value: JSObject) -> Bool
+@JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
+func isNumber(_ value: JSObject) -> Bool
+@JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
+func isSymbol(_ value: JSObject) -> Bool
+@JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
+func isBigInt(_ value: JSObject) -> Bool
+@JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
+func numberOrNaN(_ value: JSObject) -> Double
+@JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
+func stringValue(_ value: JSObject) -> String?
+
 // MARK: - Conversions
+
+@JSFunction(jsName: "identity", from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
+func makeNumber(_ value: Double) -> JSObject
 
 @JSFunction(jsName: "identity", from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
 func makeJSString(_ string: String) -> JSObject
@@ -148,7 +168,7 @@ func makeJSArray(_ values: [JSValue]) -> JSObject
 @JSFunction(jsName: "identity", from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
 func makeSwiftArray(_ array: JSObject) -> [JSValue]
 @JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
-func bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSUniqueRef
+func bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSObject
 
 // MARK: - Closures
 

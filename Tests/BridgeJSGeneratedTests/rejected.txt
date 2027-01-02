@@ -54,9 +54,6 @@ export.result.async* *protocol*
 # Enum payloads of these types aren't supported yet.
 export.enumPayload void
 export.enumPayload dictionary(*)
-export.enumPayload jsValue
-export.enumPayload optional(jsValue)
-export.enumPayload undefinedOr(jsValue)
 export.enumPayload *Pointer
 export.enumPayload optional(*Pointer)
 export.enumPayload undefinedOr(*Pointer)
