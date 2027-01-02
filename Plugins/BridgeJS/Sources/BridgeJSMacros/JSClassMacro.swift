@@ -131,28 +131,26 @@ extension JSClassMacro: ExtensionMacro {
             return []
         }
 
-        let bridgedProtocol = JSMacroHelper.isNoncopyable(structDecl) ? "_JSUniqueBridgedClass" : "_JSBridgedClass"
-
-        // Do not add extension if the struct already conforms to the protocol
-        if let clause = structDecl.inheritanceClause,
-            clause.inheritedTypes.contains(where: { $0.type.trimmed.description == bridgedProtocol })
-        {
-            return []
+        // Generic imports only take copyable types.
+        let bridgedProtocols =
+            JSMacroHelper.isNoncopyable(structDecl)
+            ? ["_JSUniqueBridgedClass"] : ["_JSBridgedClass", "BridgedSwiftGenericBridgeable"]
+        let declaredProtocols = structDecl.inheritanceClause?.inheritedTypes.map { $0.type.trimmedDescription } ?? []
+        let missingProtocols = bridgedProtocols.filter { bridgedProtocol in
+            // `protocols` lists the protocols `@JSClass` can add that the struct does not conform to yet,
+            // including the ones that do not apply to it.
+            !declaredProtocols.contains(bridgedProtocol)
+                && protocols.contains { type in
+                    let name = type.trimmedDescription
+                    return name == bridgedProtocol || name.hasSuffix(".\(bridgedProtocol)")
+                }
         }
-
-        // `protocols` lists the protocols `@JSClass` can add that the struct does not conform to yet,
-        // including the one that does not apply to it.
-        guard
-            protocols.contains(where: { type in
-                let name = type.trimmedDescription
-                return name == bridgedProtocol || name.hasSuffix(".\(bridgedProtocol)")
-            })
-        else {
-            return []
-        }
+        guard !missingProtocols.isEmpty else { return [] }
 
         return [
-            try ExtensionDeclSyntax("extension \(type.trimmed): \(raw: bridgedProtocol) {}")
+            try ExtensionDeclSyntax(
+                "extension \(type.trimmed): \(raw: missingProtocols.joined(separator: ", ")) {}"
+            )
         ]
     }
 

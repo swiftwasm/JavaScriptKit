@@ -201,6 +201,7 @@ export async function createInstantiator(options, swift) {
                 return swift.memory.retain(value);
             }
             bjs["bjs_core_register_type_handles"] = function() {};
+            bjs["swift_js_container_type_id"] = function() {};
             bjs["bjs_TestModule_register_type_handles"] = function() {};
             const __bjs_promiseSettlers = Symbol("JavaScriptKit.promiseSettlers");
             bjs["swift_js_make_promise"] = function() {

@@ -101,7 +101,7 @@ A `@JSFunction` can be generic over a type parameter constrained to `BridgedSwif
 let user: User = try parse(jsonString)   // T inferred from the call site
 ```
 
-`T` can be any supported primitive, `String`, `JSValue`, or a `@JS` struct, `@JS` enum, or `final @JS class` (see <doc:Supported-Types>), used bare or wrapped as `[T]`, `T?`, or `[String: T]`. A function may declare multiple type parameters, and a return-only generic (`func make<T>() -> T`) works too. Generic initializers, methods, and static methods on `@JSClass` types are supported the same way. `async` generic functions and `where` clauses are not supported.
+`T` can be any supported primitive, `String`, `JSValue`, `JSObject`, a `@JSClass` struct, or a `@JS` struct, `@JS` enum, or `final @JS class` (see <doc:Supported-Types>). It can also be an array, optional or string-keyed dictionary of these, such as `[String: [User?]]`. In the declaration, use `T` bare or wrapped as `[T]`, `T?`, or `[String: T]`. A function may declare multiple type parameters, and a return-only generic (`func make<T>() -> T`) works too. Generic initializers, methods, and static methods on `@JSClass` types are supported the same way. `async` generic functions and `where` clauses are not supported.
 
 Generic imports can also constrain `T` to `@JS` protocols, as in `T: BridgedSwiftGenericBridgeable & P & Q`. If `P` inherits `BridgedSwiftGenericBridgeable`, use `T: P`:
 

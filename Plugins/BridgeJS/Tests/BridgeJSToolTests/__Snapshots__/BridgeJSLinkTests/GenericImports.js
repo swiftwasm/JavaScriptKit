@@ -529,6 +529,21 @@ export async function createInstantiator(options, swift) {
                     __bjs_codecByTypeId.set(typeIds[i], codecs[i]);
                 }
             }
+            bjs["swift_js_container_type_id"] = function(container, elementTypeId) {
+                const element = __bjs_codecForTypeId(elementTypeId);
+                let codec;
+                switch (container) {
+                case 0: codec = __bjs_arrayCodec(element); break;
+                case 1: codec = __bjs_optionalCodec(element); break;
+                case 2: codec = __bjs_optionalCodec(element, true); break;
+                case 3: codec = __bjs_dictCodec(element); break;
+                }
+                if (codec.typeId === undefined) {
+                    codec.typeId = -1 - __bjs_codecByTypeId.size;
+                    __bjs_codecByTypeId.set(codec.typeId, codec);
+                }
+                return codec.typeId;
+            }
             bjs["bjs_TestModule_register_type_handles"] = function(base, count) {
                 const codecs = [
                     __bjs_codec_M10TestModuleT12GenericPoint,

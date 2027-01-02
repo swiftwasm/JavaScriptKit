@@ -245,22 +245,97 @@ extension BridgedSwiftGenericBridgeable {
 
 /// A per-type identity token for generic bridging.
 public final class BridgeJSTypeHandle: Sendable {
+    /// The kinds of containers, which JavaScript converts with the codec of their element.
+    /// Keep the raw values in sync with `ContainerCodecJS.containerTypeIDFunction`.
+    enum Container: Int32 {
+        case array = 0
+        case optional = 1
+        case undefinedOr = 2
+        case dictionary = 3
+    }
+
+    /// The container and its element, or `nil` for a type that registers its own codec.
+    private let container: (kind: Container, element: BridgeJSTypeHandle)?
+
     #if hasFeature(Embedded)
-    public init() {}
+    public init() {
+        self.container = nil
+    }
+
+    init(_ kind: Container, of element: BridgeJSTypeHandle) {
+        self.container = (kind, element)
+    }
     #else
     public nonisolated(unsafe) let type: any BridgedSwiftGenericBridgeable.Type
 
     public init(_ type: any BridgedSwiftGenericBridgeable.Type) {
         self.type = type
+        self.container = nil
+    }
+
+    init(_ type: any BridgedSwiftGenericBridgeable.Type, _ kind: Container, of element: BridgeJSTypeHandle) {
+        self.type = type
+        self.container = (kind, element)
     }
     #endif
 
     @_spi(BridgeJS) public var typeID: Int32 {
         #if arch(wasm32)
+        if let container {
+            // Every instance of the JavaScript runtime numbers the containers it sees, so this also works
+            // with threads, where each has its own.
+            return _swift_js_container_type_id(container.kind.rawValue, container.element.typeID)
+        }
         return Int32(bitPattern: UInt32(UInt(bitPattern: Unmanaged.passUnretained(self).toOpaque())))
         #else
         _onlyAvailableOnWasm()
         #endif
+    }
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "bjs", name: "swift_js_container_type_id")
+private func _swift_js_container_type_id_extern(_ kind: Int32, _ elementTypeID: Int32) -> Int32
+
+@inline(never) private func _swift_js_container_type_id(_ kind: Int32, _ elementTypeID: Int32) -> Int32 {
+    _swift_js_container_type_id_extern(kind, elementTypeID)
+}
+#endif
+
+extension BridgedSwiftGenericBridgeable {
+    fileprivate static func makeContainerTypeHandle(
+        _ kind: BridgeJSTypeHandle.Container,
+        of element: BridgeJSTypeHandle
+    ) -> BridgeJSTypeHandle {
+        #if hasFeature(Embedded)
+        return BridgeJSTypeHandle(kind, of: element)
+        #else
+        return BridgeJSTypeHandle(Self.self, kind, of: element)
+        #endif
+    }
+}
+
+extension Array: BridgedSwiftGenericBridgeable where Element: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static var bridgeJSTypeHandle: BridgeJSTypeHandle {
+        makeContainerTypeHandle(.array, of: Element.bridgeJSTypeHandle)
+    }
+}
+
+extension Optional: BridgedSwiftGenericBridgeable where Wrapped: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static var bridgeJSTypeHandle: BridgeJSTypeHandle {
+        makeContainerTypeHandle(.optional, of: Wrapped.bridgeJSTypeHandle)
+    }
+}
+
+extension JSUndefinedOr: BridgedSwiftGenericBridgeable where Wrapped: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static var bridgeJSTypeHandle: BridgeJSTypeHandle {
+        makeContainerTypeHandle(.undefinedOr, of: Wrapped.bridgeJSTypeHandle)
+    }
+}
+
+extension Dictionary: BridgedSwiftGenericBridgeable where Key == String, Value: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static var bridgeJSTypeHandle: BridgeJSTypeHandle {
+        makeContainerTypeHandle(.dictionary, of: Value.bridgeJSTypeHandle)
     }
 }
 
@@ -1088,6 +1163,20 @@ extension Optional where Wrapped: _JSUniqueBridgedClass & ~Copyable {
 extension JSValue: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static let bridgeJSTypeHandle = JSValue.bridgeJSMakeTypeHandle()
 }
+
+// JavaScript converts every reference in the same way, so the types that only hold one share a handle.
+
+extension JSObject: BridgedSwiftGenericBridgeable {
+    @_spi(BridgeJS) public static var bridgeJSTypeHandle: BridgeJSTypeHandle { JSValue.bridgeJSTypeHandle }
+}
+
+extension _JSBridgedClass {
+    // `@JSClass` adds the conformance that needs this, in modules that do not import the BridgeJS SPI.
+    // It is not a requirement for every `_JSBridgedClass`, because a class that is not final cannot conform.
+    public static var bridgeJSTypeHandle: BridgeJSTypeHandle { JSValue.bridgeJSTypeHandle }
+}
+
+extension JSTypedArray: BridgedSwiftGenericBridgeable {}
 
 // Keep this order in sync with BridgeType.genericBridgeablePrimitives.
 #if arch(wasm32)
@@ -2219,6 +2308,9 @@ where Wrapped: _BridgedSwiftStackType, Wrapped.StackLiftResult == Wrapped {
         Wrapped.bridgeJSStackPushAsOptional(self)
     }
 }
+
+extension JSUndefinedOr: _BridgedSwiftStackType
+where Wrapped: _BridgedSwiftStackType, Wrapped.StackLiftResult == Wrapped {}
 
 extension _BridgedAsOptional where Wrapped: _BridgedSwiftOptionalScalarBridge {
     @_spi(BridgeJS) @_transparent public consuming func bridgeJSLowerParameter() -> (

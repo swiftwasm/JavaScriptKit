@@ -114,12 +114,25 @@ final class ImportLowering {
         let modifiers = node.asProtocol((any WithModifiersSyntax).self)?.modifiers ?? DeclModifierListSyntax([])
         let accessLevel = Self.bridgeAccessLevel(from: modifiers)
 
+        let typeGenericNames = Set(
+            node.asProtocol((any WithGenericParametersSyntax).self)?.genericParameterClause?.parameters.map(\.name.text)
+                ?? []
+        )
+
         var constructor: ImportedConstructorSkeleton?
         for initializer in context.sourceOrdered(type.initializers) {
             guard let initNode = initializer.swiftDecl.as(InitializerDeclSyntax.self),
                 let jsFunction = initNode.attributes.firstAttribute(named: "JSFunction")
             else { continue }
             diagnoseMemberImportFrom(in: jsFunction, file: initializer.sourceFilePath ?? file)
+            if diagnoseTypeGenericUse(
+                in: initNode.signature,
+                typeGenericNames: typeGenericNames,
+                memberGenerics: initNode.genericParameterClause,
+                file: file
+            ) {
+                continue
+            }
             if constructor != nil {
                 diagnose(
                     node: initNode,
@@ -144,6 +157,19 @@ final class ImportLowering {
         for method in context.sourceOrdered(type.methods) {
             guard let methodNode = method.swiftDecl.as(FunctionDeclSyntax.self) else { continue }
             let isStaticMember = methodNode.modifiers.containsStaticOrClass
+            let isImported =
+                methodNode.attributes.hasAttribute(name: "JSFunction")
+                || methodNode.attributes.hasAttribute(name: "JSSetter")
+            if isImported,
+                diagnoseTypeGenericUse(
+                    in: methodNode.signature,
+                    typeGenericNames: typeGenericNames,
+                    memberGenerics: methodNode.genericParameterClause,
+                    file: file
+                )
+            {
+                continue
+            }
             if let jsFunction = methodNode.attributes.firstAttribute(named: "JSFunction") {
                 diagnoseMemberImportFrom(in: jsFunction, file: method.sourceFilePath ?? file)
                 if let imported = parseFunction(
@@ -178,6 +204,14 @@ final class ImportLowering {
                 let jsGetter = varNode.attributes.firstAttribute(named: "JSGetter")
             else { continue }
             diagnoseMemberImportFrom(in: jsGetter, file: variable.sourceFilePath ?? file)
+            if diagnoseTypeGenericUse(
+                in: varNode.bindings,
+                typeGenericNames: typeGenericNames,
+                memberGenerics: nil,
+                file: file
+            ) {
+                continue
+            }
             if let getter = parseGetter(
                 variable,
                 node: varNode,
@@ -867,6 +901,27 @@ final class ImportLowering {
         attribute.arguments?.as(LabeledExprListSyntax.self)?.first(where: { $0.label?.text == "from" })
     }
 
+    /// Diagnoses a member of a generic `@JSClass` type that uses a generic parameter of the type.
+    private func diagnoseTypeGenericUse(
+        in signature: some SyntaxProtocol,
+        typeGenericNames: Set<String>,
+        memberGenerics: GenericParameterClauseSyntax?,
+        file: String
+    ) -> Bool {
+        let names = typeGenericNames.subtracting(memberGenerics?.parameters.map(\.name.text) ?? [])
+        guard !names.isEmpty else { return false }
+        let finder = TypeNameFinder(names: names)
+        finder.walk(signature)
+        guard let use = finder.found else { return false }
+        diagnose(
+            node: use,
+            file: file,
+            message: "Members of @JSClass types cannot use the generic parameter '\(use.name.text)' of the type yet.",
+            hint: "Declare a generic parameter on the member, or use 'JSValue'"
+        )
+        return true
+    }
+
     private func diagnoseMemberImportFrom(in attribute: AttributeSyntax, file: String) {
         guard let argument = importFromArgument(of: attribute),
             !argument.expression.is(NilLiteralExprSyntax.self)
@@ -981,5 +1036,23 @@ final class ImportLowering {
             }
         }
         return fallback
+    }
+}
+
+/// Finds the first type that has one of the given names.
+private final class TypeNameFinder: SyntaxVisitor {
+    private let names: Set<String>
+    private(set) var found: IdentifierTypeSyntax?
+
+    init(names: Set<String>) {
+        self.names = names
+        super.init(viewMode: .sourceAccurate)
+    }
+
+    override func visit(_ node: IdentifierTypeSyntax) -> SyntaxVisitorContinueKind {
+        if found == nil, names.contains(node.name.text) {
+            found = node
+        }
+        return .visitChildren
     }
 }

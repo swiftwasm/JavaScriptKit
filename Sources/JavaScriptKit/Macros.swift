@@ -307,6 +307,6 @@ public macro JSFunction(
 ///
 /// On a `~Copyable` struct, the wrapper owns a ``JSUniqueRef`` named `jsRef` instead of a ``JSObject`` named `jsObject`.
 @attached(member, names: named(jsObject), named(jsRef), named(init(unsafelyWrapping:)), named(takeJSRef))
-@attached(extension, conformances: _JSBridgedClass, _JSUniqueBridgedClass)
+@attached(extension, conformances: _JSBridgedClass, _JSUniqueBridgedClass, BridgedSwiftGenericBridgeable)
 public macro JSClass(jsName: JSName? = nil, from: JSImportFrom? = nil) =
     #externalMacro(module: "BridgeJSMacros", type: "JSClassMacro")

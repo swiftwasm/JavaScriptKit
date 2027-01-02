@@ -1,6 +1,13 @@
 import JavaScriptKit
 import XCTest
 
+private class BridgedBase: JSBridgedClass {
+    class var constructor: JSObject? { JSObject.global.Object.function }
+    let jsObject: JSObject
+    required init(unsafelyWrapping jsObject: JSObject) { self.jsObject = jsObject }
+}
+private class BridgedDerived: BridgedBase {}
+
 class JavaScriptKitTests: XCTestCase {
     func testLiteralConversion() {
         let global = JSObject.global
@@ -488,6 +495,14 @@ class JavaScriptKitTests: XCTestCase {
         )
         XCTAssertEqual(hasInstanceClass[JSSymbol.hasInstance].function!().boolean, true)
         XCTAssertEqual(JSObject.global.Object.isInstanceOf(hasInstanceClass), true)
+    }
+
+    /// Packages such as WebAPIKit model inheritance with classes that are not final.
+    func testNonFinalBridgedClass() {
+        let object = JSObject.global.Object.function!.new()
+        let base: BridgedBase = BridgedDerived(unsafelyWrapping: object)
+        XCTAssertEqual(base.jsObject, object)
+        XCTAssertNotNil(BridgedBase(from: object))
     }
 
     func testSymbolRegistry() {

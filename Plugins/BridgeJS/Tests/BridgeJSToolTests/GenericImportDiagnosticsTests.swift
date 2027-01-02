@@ -314,4 +314,48 @@ import Testing
         let function = try #require(functions.first { $0.name == "make" })
         #expect(function.genericParameters == [GenericParameter(name: "T")])
     }
+
+    @Test(arguments: [
+        "@JSFunction init(_ value: T) throws(JSException)",
+        "@JSFunction func get() throws(JSException) -> [T]",
+        "@JSFunction static func make(_ value: T?) throws(JSException)",
+        "@JSGetter var value: T",
+        "@JSSetter func setValue(_ value: T) throws(JSException)",
+    ])
+    func memberUsingGenericParameterOfItsTypeIsRejected(_ member: String) {
+        expectDiagnostic(
+            source: """
+                @JSClass struct Box<T: BridgedSwiftGenericBridgeable> {
+                    \(member)
+                }
+                """,
+            contains: "Members of @JSClass types cannot use the generic parameter 'T' of the type yet."
+        )
+    }
+
+    @Test
+    func genericTypeCanHaveMembersWithoutItsParameter() throws {
+        let skeleton = try makeSkeleton(
+            """
+            @JSClass struct Box<T> {
+                @JSFunction func size() throws(JSException) -> Int
+                @JSFunction func member<T: BridgedSwiftGenericBridgeable>(_ value: T) throws(JSException) -> T
+            }
+            """,
+            moduleName: "App"
+        )
+        let box = try #require(skeleton.imported?.children.first?.types.first)
+        #expect(box.methods.map(\.name) == ["size", "member"])
+    }
+
+    @Test
+    func genericTypeInSignatureIsRejected() {
+        expectDiagnostic(
+            source: """
+                @JSClass struct Box<T> {}
+                @JSFunction func take(_ box: Box<Int>) throws(JSException)
+                """,
+            contains: "Generic @JSClass type 'Box<T>' is not supported here."
+        )
+    }
 }

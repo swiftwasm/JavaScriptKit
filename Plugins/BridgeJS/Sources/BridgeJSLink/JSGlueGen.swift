@@ -299,6 +299,40 @@ enum ContainerCodecJS {
         }
     }
 
+    /// Returns the type ID of a container, from the type ID of its element.
+    ///
+    /// The codec of each container is cached, so a container always gets the same ID. The IDs are negative to
+    /// not clash with those of other types, which are addresses.
+    static func containerTypeIDFunction(scope: JSGlueVariableScope) -> [String] {
+        registerCombinators(scope: scope)
+        let codecByTypeId = scope.ref(.codecByTypeId)
+        // Keep the order in sync with `BridgeJSTypeHandle.Container`.
+        let codecs = [
+            "\(arrayCodec)(element)",
+            optionalCodecExpression(elementCodec: "element", kind: .null),
+            optionalCodecExpression(elementCodec: "element", kind: .undefined),
+            "\(dictCodec)(element)",
+        ]
+        var lines = [
+            "function(container, elementTypeId) {",
+            "    const element = \(scope.ref(.codecForTypeId))(elementTypeId);",
+            "    let codec;",
+            "    switch (container) {",
+        ]
+        for (index, codec) in codecs.enumerated() {
+            lines.append("    case \(index): codec = \(codec); break;")
+        }
+        return lines + [
+            "    }",
+            "    if (codec.typeId === undefined) {",
+            "        codec.typeId = -1 - \(codecByTypeId).size;",
+            "        \(codecByTypeId).set(codec.typeId, codec);",
+            "    }",
+            "    return codec.typeId;",
+            "}",
+        ]
+    }
+
     static func registerCombinators(scope: JSGlueVariableScope) {
         scope.registerIntrinsic(combinatorIntrinsicName) { printer in
             printer.write(lines: combinatorDeclarations(scope: scope))

@@ -8,7 +8,10 @@ import BridgeJSMacros
 @Suite struct JSClassMacroTests {
     private let indentationWidth: Trivia = .spaces(4)
     private let macroSpecs: [String: MacroSpec] = [
-        "JSClass": MacroSpec(type: JSClassMacro.self, conformances: ["_JSBridgedClass"])
+        "JSClass": MacroSpec(
+            type: JSClassMacro.self,
+            conformances: ["_JSBridgedClass", "BridgedSwiftGenericBridgeable"]
+        )
     ]
 
     @Test func emptyStruct() {
@@ -28,7 +31,7 @@ import BridgeJSMacros
                     }
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -53,7 +56,7 @@ import BridgeJSMacros
                     }
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -80,7 +83,7 @@ import BridgeJSMacros
                     let jsObject: JSObject
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -109,7 +112,7 @@ import BridgeJSMacros
                     }
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -136,7 +139,7 @@ import BridgeJSMacros
                     }
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -256,7 +259,7 @@ import BridgeJSMacros
                     }
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -285,7 +288,7 @@ import BridgeJSMacros
                     }
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -314,7 +317,7 @@ import BridgeJSMacros
                     }
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -341,7 +344,7 @@ import BridgeJSMacros
                     }
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -353,11 +356,11 @@ import BridgeJSMacros
         TestSupport.assertMacroExpansion(
             """
             @JSClass
-            struct MyClass: _JSBridgedClass {
+            struct MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
             }
             """,
             expandedSource: """
-                struct MyClass: _JSBridgedClass {
+                struct MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
 
                     let jsObject: JSObject
 
@@ -388,7 +391,7 @@ import BridgeJSMacros
                     }
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -413,7 +416,7 @@ import BridgeJSMacros
                     }
                 }
 
-                extension MyClass: _JSBridgedClass {
+                extension MyClass: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: macroSpecs,
@@ -447,7 +450,10 @@ import BridgeJSMacros
 
     @Test func nestedJSClassStruct() {
         let combinedSpecs: [String: MacroSpec] = [
-            "JSClass": MacroSpec(type: JSClassMacro.self, conformances: ["_JSBridgedClass"]),
+            "JSClass": MacroSpec(
+                type: JSClassMacro.self,
+                conformances: ["_JSBridgedClass", "BridgedSwiftGenericBridgeable"]
+            ),
             "JSGetter": MacroSpec(type: JSGetterMacro.self),
         ]
         TestSupport.assertMacroExpansion(
@@ -492,10 +498,10 @@ import BridgeJSMacros
                     }
                 }
 
-                extension User.Stats: _JSBridgedClass {
+                extension User.Stats: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
 
-                extension User: _JSBridgedClass {
+                extension User: _JSBridgedClass, BridgedSwiftGenericBridgeable {
                 }
                 """,
             macroSpecs: combinedSpecs,
@@ -554,7 +560,7 @@ import BridgeJSMacros
             macroSpecs: [
                 "JSClass": MacroSpec(
                     type: JSClassMacro.self,
-                    conformances: ["_JSBridgedClass", "_JSUniqueBridgedClass"]
+                    conformances: ["_JSBridgedClass", "_JSUniqueBridgedClass", "BridgedSwiftGenericBridgeable"]
                 )
             ],
             indentationWidth: indentationWidth

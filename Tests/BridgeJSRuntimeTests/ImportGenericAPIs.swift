@@ -171,6 +171,52 @@ extension GenericRTPoint: GenericRTNode {
         #expect(try jsGenericDictRoundTrip([String: String]()) == [:])
     }
 
+    @Test func genericRoundTripReferences() throws {
+        let object = JSObject()
+        object.tag = 7
+        #expect(try jsGenericRoundTrip(object) == object)
+        #expect(try jsGenericRoundTrip(object).tag.number == 7)
+        let consumer = try ImportGenericConsumer()
+        #expect(try jsGenericRoundTrip(consumer) == consumer)
+        #expect(try jsGenericRoundTrip(consumer).identity(1) == 1)
+        #expect(try jsGenericRoundTrip(JSSymbol.iterator) == JSSymbol.iterator)
+        #expect(try jsGenericRoundTrip(JSTypedArray<UInt8>([1, 2])).lengthInBytes == 2)
+        #expect(try jsGenericArrayRoundTrip([object, JSObject()]).first == object)
+        #expect(try jsGenericOptionalRoundTrip(consumer) == consumer)
+    }
+
+    @Test func genericRoundTripContainers() throws {
+        #expect(try jsGenericRoundTrip([1, 2, 3]) == [1, 2, 3])
+        #expect(try jsGenericRoundTrip([[1.5], [], [2, 3]]) == [[1.5], [], [2, 3]])
+        #expect(try jsGenericRoundTrip(["a": ["b", nil]]) == ["a": ["b", nil]])
+        #expect(try jsGenericRoundTrip([GenericRTColor.red, .blue]) == [.red, .blue])
+        #expect(try jsGenericRoundTrip(Int?.none) == nil)
+        #expect(try jsGenericRoundTrip(Int?.some(1)) == 1)
+        #expect(try jsGenericArrayRoundTrip([[1], [2, 3]]) == [[1], [2, 3]])
+        #expect(try jsGenericDictRoundTrip(["k": [GenericRTPoint(x: 1, y: 2)]])["k"]?.first?.y == 2)
+        let values: [JSValue] = [1, "a", .null, .undefined, .boolean(true)]
+        #expect(try jsGenericRoundTrip(values) == values)
+        #expect(try jsGenericRoundTrip([values, []]) == [values, []])
+        let objects = [JSObject(), JSObject()]
+        #expect(try jsGenericRoundTrip(["objects": objects]) == ["objects": objects])
+        guard case .undefined = try jsGenericRoundTrip(JSUndefinedOr<Int>.undefined),
+            case .value(5) = try jsGenericRoundTrip(JSUndefinedOr<Int>.value(5))
+        else {
+            Issue.record("expected undefined and 5")
+            return
+        }
+    }
+
+    @Test func genericContainersHaveJavaScriptShape() throws {
+        #expect(try jsGenericAfterOptionalArray(nil, [[1, nil], nil]) == "null|[[1,null],null]")
+        #expect(
+            try jsGenericAfterOptionalArray([1], ["p": [GenericRTPoint(x: 3, y: 4)]]) == #"[1]|{"p":[{"x":3,"y":4}]}"#
+        )
+        let parsed: [String: [Int]?] = try jsGenericParsePoint(#"{"a": [1, 2], "b": null}"#)
+        #expect(parsed == ["a": [1, 2], "b": nil])
+        #expect(try jsImportCombineSecond([1], ["a": true]) == ["a": true])
+    }
+
     @Test func genericRoundTripEnums() throws {
         #expect(try jsGenericRoundTrip(GenericRTColor.red) == .red)
         #expect(try jsGenericRoundTrip(GenericRTColor.blue) == .blue)

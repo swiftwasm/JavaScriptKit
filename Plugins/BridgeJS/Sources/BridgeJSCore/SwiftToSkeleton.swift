@@ -1088,6 +1088,17 @@ final class LoweringContext {
         let attributes = decl.syntax.attributes
 
         if attributes.hasAttribute(name: "JSClass") {
+            if let generics = decl.syntax.asProtocol((any WithGenericParametersSyntax).self)?.genericParameterClause {
+                errors.append(
+                    DiagnosticError(
+                        node: anchor,
+                        message:
+                            "Generic @JSClass type '\(decl.name)\(generics.trimmedDescription)' is not supported here.",
+                        hint: "Use 'JSObject' and wrap it with 'init(unsafelyWrapping:)'"
+                    )
+                )
+                return nil
+            }
             if let structDecl = decl.syntax.as(StructDeclSyntax.self), structDecl.isNoncopyable {
                 return noncopyableType(
                     .jsUniqueRef(callName),
