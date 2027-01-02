@@ -696,7 +696,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -787,6 +793,9 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
               {
                 "accessLevel" : "internal",
@@ -817,6 +826,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           },
           {
@@ -883,6 +895,9 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
               {
                 "accessLevel" : "internal",
@@ -916,6 +931,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]

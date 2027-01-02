@@ -15,6 +15,20 @@ import JavaScriptKit
     @JSFunction func isPeer(_ other: JSClassWithArrayMembers?) throws(JSException) -> Bool
 }
 
+@JSClass struct JSClassWithStaticProperties {
+    @JSGetter static var version: String
+    @JSSetter static func setVersion(_ value: String) throws(JSException)
+    @JSGetter static var shared: JSClassWithStaticProperties?
+    @JSGetter static var failing: Int
+    @JSSetter static func setFailing(_ value: Int) throws(JSException)
+    @JSGetter var version: Int
+    @JSSetter func setVersion(_ value: Int) throws(JSException)
+}
+
+@JSClass(jsName: "Number", from: .global) struct GlobalNumber {
+    @JSGetter(jsName: "MAX_SAFE_INTEGER") static var maxSafeInteger: Double
+}
+
 @JSClass struct JSClassSupportImports {
     @JSFunction static func makeJSClassWithArrayMembers(
         _ numbers: [Int],
@@ -72,5 +86,21 @@ final class JSClassSupportTests: XCTestCase {
         try host.setPeer(nil)
         XCTAssertNil(try host.peer)
         XCTAssertTrue(try host.isPeer(nil))
+    }
+
+    func testStaticProperties() throws {
+        XCTAssertEqual(try JSClassWithStaticProperties.version, "1.0")
+        try JSClassWithStaticProperties.setVersion("2.0")
+        XCTAssertEqual(try JSClassWithStaticProperties.version, "2.0")
+
+        let shared = try XCTUnwrap(try JSClassWithStaticProperties.shared)
+        XCTAssertEqual(try shared.version, 1)
+        try shared.setVersion(3)
+        XCTAssertEqual(try JSClassWithStaticProperties.shared?.version, 3)
+        XCTAssertEqual(try JSClassWithStaticProperties.version, "2.0")
+
+        XCTAssertThrowsError(try JSClassWithStaticProperties.failing)
+        XCTAssertThrowsError(try JSClassWithStaticProperties.setFailing(1))
+        XCTAssertEqual(try GlobalNumber.maxSafeInteger, 9_007_199_254_740_991)
     }
 }

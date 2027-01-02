@@ -124,7 +124,7 @@ final class ImportedJSModuleRegistry {
     /// module does not happen to export that name.
     ///
     /// A class contributes a single binding that serves both its constructor and its
-    /// static methods, and only when it has one of those. Instance methods, getters,
+    /// static members, and only when it has one of those. Instance methods, getters,
     /// and setters contribute nothing because they go through an already-constructed
     /// instance, so a wrapper-only `@JSClass` needs no export from the module at all.
     private static func forEachMemberLookup(
@@ -143,7 +143,7 @@ final class ImportedJSModuleRegistry {
                 visit(from: getter.from, memberName: getter.resolvedJSName)
             }
             for type in file.types {
-                guard type.constructor != nil || !type.staticMethods.isEmpty else { continue }
+                guard type.usesJSConstructor else { continue }
                 visit(from: type.from, memberName: type.resolvedJSName)
             }
         }
