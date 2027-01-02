@@ -4,10 +4,6 @@
 # The test fails if one of these works or is rejected, so remove lines when you fix a bug.
 # What BridgeJS rejects on purpose is in rejected.txt.
 
-# Async closures need helpers that are only generated for exports.
-# https://github.com/swiftwasm/JavaScriptKit/issues/871
-swiftClosure.result.async *
-
 # There is no conversion for an optional pointer.
 * optional(*Pointer)
 * undefinedOr(*Pointer)

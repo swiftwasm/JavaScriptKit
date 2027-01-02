@@ -154,6 +154,9 @@ import Testing
                 swiftParts.append(s)
             }
         }
+        if let promiseHelpers = try PromiseHelperCodegen().render(for: skeleton) {
+            swiftParts.append(promiseHelpers)
+        }
         if let imported = skeleton.imported {
             let importTS = ImportTS(progress: .silent, moduleName: skeleton.moduleName, skeleton: imported)
             if let s = try importTS.finalize() {

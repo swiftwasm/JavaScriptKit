@@ -96,16 +96,6 @@ public class ExportSwift {
             }
         }
 
-        try withSpan("Render Async Promise Helpers") { [self] in
-            let asyncResolveTypes = skeleton.asyncPromiseResolveReturnTypes
-            if !asyncResolveTypes.isEmpty {
-                decls.append(contentsOf: try renderPromiseRejectHelper())
-                for type in asyncResolveTypes {
-                    decls.append(contentsOf: try renderPromiseResolveHelper(type))
-                }
-            }
-        }
-
         withSpan("Render Aliases") { [self] in
             let aliasCodegen = AliasCodegen()
             for alias in skeleton.aliases {
@@ -117,63 +107,6 @@ public class ExportSwift {
         return withSpan("Format Export Glue") {
             return decls.joined(separator: "\n\n")
         }
-    }
-
-    /// Generates the per-type `Promise_resolve_<mangled>` settlement helper.
-    private func renderPromiseResolveHelper(_ type: BridgeType) throws -> [String] {
-        try renderPromiseSettleHelper(
-            functionName: "Promise_resolve_\(type.mangleTypeName)",
-            externName: ABINameGenerator.promiseResolveName(moduleName: moduleName, type: type),
-            valueType: type
-        )
-    }
-
-    /// Generates the shared `Promise_reject` settlement helper.
-    private func renderPromiseRejectHelper() throws -> [String] {
-        try renderPromiseSettleHelper(
-            functionName: "Promise_reject",
-            externName: "promise_reject_\(moduleName)",
-            valueType: .jsValue
-        )
-    }
-
-    /// Generates a `@JSFunction func <functionName>(_ promise: JSObject, _ value: T)` and its
-    /// glue, lowering `value` through the standard imported-parameter ABI.
-    private func renderPromiseSettleHelper(
-        functionName: String,
-        externName: String,
-        valueType: BridgeType
-    ) throws -> [String] {
-        let effects = Effects(isAsync: false, isThrows: true)
-        // `Void` can't cross the bridge as a parameter, so the void helper takes only the promise.
-        var parameters = [Parameter(label: nil, name: "promise", type: .jsObject(nil))]
-        if valueType != .void {
-            parameters.append(Parameter(label: nil, name: "value", type: valueType))
-        }
-        let builder = try ImportTS.CallJSEmission(
-            moduleName: "bjs",
-            abiName: externName,
-            effects: effects,
-            returnType: .void,
-            onException: nil,
-            context: .importTS
-        )
-        for parameter in parameters {
-            try builder.lowerParameter(param: parameter)
-        }
-        try builder.call()
-        try builder.liftReturnValue()
-
-        let ownership = valueType.isNoncopyable ? "borrowing " : ""
-        let valueParam = valueType == .void ? "" : ", _ value: \(ownership)\(valueType.swiftType)"
-        let macroDecl = "@JSFunction func \(functionName)(_ promise: JSObject\(valueParam)) throws(JSException)"
-        let glueDecl = builder.renderThunkDecl(
-            name: "_$\(functionName)",
-            parameters: parameters,
-            returnType: .void,
-            effects: effects
-        )
-        return [macroDecl, builder.renderImportDecl().description, glueDecl.description]
     }
 
     /// Builds the Swift thunk for one exported declaration from statement fragments
@@ -863,6 +796,82 @@ struct GenericConformanceCodegen {
         }
         printer.write("}")
         return [printer.lines.joined(separator: "\n")]
+    }
+}
+
+// MARK: - PromiseHelperCodegen
+
+/// Generates the helpers that settle the promises of `async` exports and closures.
+///
+/// They are rendered once per module, because exports and imports can need the same ones.
+public struct PromiseHelperCodegen {
+    public init() {}
+
+    public func render(for skeleton: BridgeJSSkeleton) throws -> String? {
+        let resolveTypes = skeleton.asyncPromiseResolveReturnTypes
+        guard !resolveTypes.isEmpty else { return nil }
+        var decls = try renderPromiseRejectHelper(moduleName: skeleton.moduleName)
+        for type in resolveTypes {
+            decls.append(contentsOf: try renderPromiseResolveHelper(type, moduleName: skeleton.moduleName))
+        }
+        return decls.joined(separator: "\n\n")
+    }
+
+    /// Generates the per-type `Promise_resolve_<mangled>` settlement helper.
+    private func renderPromiseResolveHelper(_ type: BridgeType, moduleName: String) throws -> [String] {
+        try renderPromiseSettleHelper(
+            functionName: "Promise_resolve_\(type.mangleTypeName)",
+            externName: ABINameGenerator.promiseResolveName(moduleName: moduleName, type: type),
+            valueType: type
+        )
+    }
+
+    /// Generates the shared `Promise_reject` settlement helper.
+    private func renderPromiseRejectHelper(moduleName: String) throws -> [String] {
+        try renderPromiseSettleHelper(
+            functionName: "Promise_reject",
+            externName: "promise_reject_\(moduleName)",
+            valueType: .jsValue
+        )
+    }
+
+    /// Generates a `@JSFunction func <functionName>(_ promise: JSObject, _ value: T)` and its
+    /// glue, lowering `value` through the standard imported-parameter ABI.
+    private func renderPromiseSettleHelper(
+        functionName: String,
+        externName: String,
+        valueType: BridgeType
+    ) throws -> [String] {
+        let effects = Effects(isAsync: false, isThrows: true)
+        // `Void` can't cross the bridge as a parameter, so the void helper takes only the promise.
+        var parameters = [Parameter(label: nil, name: "promise", type: .jsObject(nil))]
+        if valueType != .void {
+            parameters.append(Parameter(label: nil, name: "value", type: valueType))
+        }
+        let builder = try ImportTS.CallJSEmission(
+            moduleName: "bjs",
+            abiName: externName,
+            effects: effects,
+            returnType: .void,
+            onException: nil,
+            context: .importTS
+        )
+        for parameter in parameters {
+            try builder.lowerParameter(param: parameter)
+        }
+        try builder.call()
+        try builder.liftReturnValue()
+
+        let ownership = valueType.isNoncopyable ? "borrowing " : ""
+        let valueParam = valueType == .void ? "" : ", _ value: \(ownership)\(valueType.swiftType)"
+        let macroDecl = "@JSFunction func \(functionName)(_ promise: JSObject\(valueParam)) throws(JSException)"
+        let glueDecl = builder.renderThunkDecl(
+            name: "_$\(functionName)",
+            parameters: parameters,
+            returnType: .void,
+            effects: effects
+        )
+        return [macroDecl, builder.renderImportDecl().description, glueDecl.description]
     }
 }
 
