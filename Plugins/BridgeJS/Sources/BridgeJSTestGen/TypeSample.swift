@@ -23,7 +23,7 @@ struct TypeSample {
 /// `init(_:)` and `samples` are exhaustive: a new `BridgeType` case doesn't compile
 /// until it has samples.
 enum TypeKind: CaseIterable {
-    case integer, float, double, string, bool, jsObject, jsValue, swiftHeapObject, void
+    case integer, float, double, string, bool, jsObject, swiftHeapObject, void
     case jsUniqueRef, unsafePointer, span, nullable, array, dictionary
     case caseEnum, rawValueEnum, associatedValueEnum, namespaceEnum
     case swiftProtocol, swiftStruct, generic, closure, alias
@@ -36,7 +36,6 @@ enum TypeKind: CaseIterable {
         case .string: self = .string
         case .bool: self = .bool
         case .jsObject: self = .jsObject
-        case .jsValue: self = .jsValue
         case .swiftHeapObject: self = .swiftHeapObject
         case .void: self = .void
         case .jsUniqueRef: self = .jsUniqueRef
@@ -74,10 +73,10 @@ enum TypeKind: CaseIterable {
         case .jsObject:
             return [
                 TypeSample(name: "jsObject", spelling: "JSObject"),
+                TypeSample(name: "jsValue", spelling: "JSValue"),
                 TypeSample(name: "jsClass", spelling: "ImportedClass", support: ["ImportedClass"]),
                 TypeSample(name: "typedArray", spelling: "JSTypedArray<UInt8>"),
             ]
-        case .jsValue: return [TypeSample(name: "jsValue", spelling: "JSValue")]
         case .swiftHeapObject:
             return [TypeSample(name: "swiftClass", spelling: "ExportedClass", support: ["ExportedClass"])]
         case .void: return [TypeSample(name: "void", spelling: "Void", isWrapped: false)]

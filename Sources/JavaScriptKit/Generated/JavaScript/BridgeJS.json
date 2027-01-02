@@ -896,8 +896,8 @@
                 "jsName" : "stack",
                 "name" : "_stack",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -1056,8 +1056,8 @@
                   {
                     "name" : "value",
                     "type" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -1081,8 +1081,8 @@
                   {
                     "name" : "reason",
                     "type" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -1113,14 +1113,14 @@
               {
                 "name" : "description",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
             ],
             "returnType" : {
-              "jsUniqueRef" : {
+              "jsObject" : {
 
               }
             }
@@ -1153,8 +1153,8 @@
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -1186,8 +1186,8 @@
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -1204,8 +1204,8 @@
               {
                 "name" : "timer",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -1229,8 +1229,8 @@
               {
                 "name" : "timer",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -1257,8 +1257,8 @@
               {
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -1353,8 +1353,8 @@
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -1391,8 +1391,8 @@
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -1429,8 +1429,8 @@
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -1470,8 +1470,8 @@
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -1509,8 +1509,8 @@
               {
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -1555,8 +1555,8 @@
               {
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -1604,8 +1604,8 @@
               {
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -1760,6 +1760,244 @@
               "kind" : "snippet",
               "path" : "\/JavaScript\/support.js"
             },
+            "name" : "isObject",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "bool" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "isString",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "bool" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "isNumber",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "bool" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "isSymbol",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "bool" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "isBigInt",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "bool" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "numberOrNaN",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "double" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "name" : "stringValue",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "nullable" : {
+                "_0" : {
+                  "string" : {
+
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
+            "jsName" : "identity",
+            "name" : "makeNumber",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "double" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsObject" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/support.js"
+            },
             "jsName" : "identity",
             "name" : "makeJSString",
             "onException" : "unsafeUnwind",
@@ -1829,8 +2067,8 @@
                 "type" : {
                   "array" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -1870,8 +2108,8 @@
             "returnType" : {
               "array" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -1923,7 +2161,7 @@
               }
             ],
             "returnType" : {
-              "jsUniqueRef" : {
+              "jsObject" : {
 
               }
             }
@@ -1949,22 +2187,22 @@
                     "_0" : {
                       "isAsync" : false,
                       "isThrows" : false,
-                      "mangleName" : "13JavaScriptKitSa7JSValueV_7JSValueV",
+                      "mangleName" : "13JavaScriptKitSa7JSValueC_7JSValueC",
                       "moduleName" : "JavaScriptKit",
                       "parameters" : [
                         {
                           "array" : {
                             "_0" : {
-                              "jsValue" : {
-
+                              "jsObject" : {
+                                "_0" : "JSValue"
                               }
                             }
                           }
                         }
                       ],
                       "returnType" : {
-                        "jsValue" : {
-
+                        "jsObject" : {
+                          "_0" : "JSValue"
                         }
                       },
                       "sendingParameters" : false
@@ -2227,8 +2465,8 @@
                 "accessLevel" : "internal",
                 "name" : "asyncIterator",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2236,8 +2474,8 @@
                 "accessLevel" : "internal",
                 "name" : "hasInstance",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2245,8 +2483,8 @@
                 "accessLevel" : "internal",
                 "name" : "isConcatSpreadable",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2254,8 +2492,8 @@
                 "accessLevel" : "internal",
                 "name" : "iterator",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2263,8 +2501,8 @@
                 "accessLevel" : "internal",
                 "name" : "match",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2272,8 +2510,8 @@
                 "accessLevel" : "internal",
                 "name" : "matchAll",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2281,8 +2519,8 @@
                 "accessLevel" : "internal",
                 "name" : "replace",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2290,8 +2528,8 @@
                 "accessLevel" : "internal",
                 "name" : "search",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2299,8 +2537,8 @@
                 "accessLevel" : "internal",
                 "name" : "species",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2308,8 +2546,8 @@
                 "accessLevel" : "internal",
                 "name" : "split",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2317,8 +2555,8 @@
                 "accessLevel" : "internal",
                 "name" : "toPrimitive",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2326,8 +2564,8 @@
                 "accessLevel" : "internal",
                 "name" : "toStringTag",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2335,8 +2573,8 @@
                 "accessLevel" : "internal",
                 "name" : "unscopables",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -2356,15 +2594,15 @@
                     "label" : "for",
                     "name" : "key",
                     "type" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
                 ],
                 "returnType" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2380,15 +2618,15 @@
                   {
                     "name" : "symbol",
                     "type" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
                 ],
                 "returnType" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -2439,15 +2677,15 @@
                   {
                     "name" : "value",
                     "type" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
                 ],
                 "returnType" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2474,15 +2712,15 @@
                   {
                     "name" : "value",
                     "type" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
                 ],
                 "returnType" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -2549,8 +2787,8 @@
                   {
                     "name" : "value",
                     "type" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -2573,8 +2811,8 @@
                   {
                     "name" : "reason",
                     "type" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -2629,8 +2867,8 @@
                   {
                     "name" : "this",
                     "type" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   },
@@ -2639,8 +2877,8 @@
                     "type" : {
                       "array" : {
                         "_0" : {
-                          "jsValue" : {
-
+                          "jsObject" : {
+                            "_0" : "JSValue"
                           }
                         }
                       }
@@ -2648,8 +2886,8 @@
                   }
                 ],
                 "returnType" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2675,8 +2913,8 @@
                     "type" : {
                       "array" : {
                         "_0" : {
-                          "jsValue" : {
-
+                          "jsObject" : {
+                            "_0" : "JSValue"
                           }
                         }
                       }
@@ -2711,8 +2949,8 @@
                   {
                     "name" : "this",
                     "type" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   },
@@ -2721,8 +2959,8 @@
                     "type" : {
                       "array" : {
                         "_0" : {
-                          "jsValue" : {
-
+                          "jsObject" : {
+                            "_0" : "JSValue"
                           }
                         }
                       }
@@ -2730,8 +2968,8 @@
                   }
                 ],
                 "returnType" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -2759,8 +2997,8 @@
                     "type" : {
                       "array" : {
                         "_0" : {
-                          "jsValue" : {
-
+                          "jsObject" : {
+                            "_0" : "JSValue"
                           }
                         }
                       }

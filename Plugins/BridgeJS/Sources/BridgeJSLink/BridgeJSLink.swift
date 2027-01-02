@@ -491,13 +491,13 @@ public struct BridgeJSLink {
         }
         graph.define(.setException) { decl in
             decl.part(.prelude) { $0.write("let \(decl.name);") }
-            let tmpRetJSValue = intrinsicRegistry.ref(.tmpRetJSValue)
             decl.part(.setInstance) { printer in
                 printer.write("\(decl.name) = (error) => {")
                 printer.indent {
-                    // Swift takes the value with `swift_js_take_jsvalue` when it sees the flag
-                    printer.write("\(tmpRetJSValue) = error;")
-                    printer.write("\(JSGlueVariableScope.reservedInstance).exports._swift_js_exception.value = 1;")
+                    // Swift takes over the reference
+                    printer.write(
+                        "\(JSGlueVariableScope.reservedInstance).exports._swift_js_exception.value = \(JSGlueVariableScope.reservedSwift).memory.retain(error);"
+                    )
                 }
                 printer.write("}")
             }
@@ -531,7 +531,7 @@ public struct BridgeJSLink {
         defineVariable(.textDecoder, "const $ = new TextDecoder(\"utf-8\", { ignoreBOM: true });")
         defineVariable(.textEncoder, "const $ = new TextEncoder(\"utf-8\");")
         for symbol: JSSymbol in [
-            .tmpRetString, .tmpRetBytes, .tmpRetJSValue, .tmpRetException, .tmpRetOptionalBool, .tmpRetOptionalInt,
+            .tmpRetString, .tmpRetBytes, .tmpRetException, .tmpRetOptionalBool, .tmpRetOptionalInt,
             .tmpRetOptionalFloat, .tmpRetOptionalDouble, .tmpRetOptionalHeapObject,
         ] {
             defineVariable(symbol, "let $;")
@@ -845,41 +845,16 @@ public struct BridgeJSLink {
             }
             printer.write("}")
         }
-        try defineBJSImport("swift_js_push_jsvalue") { printer in
-            printer.write("function(kind, payload1, payload2) {")
-            printer.indent {
-                printer.write(
-                    "if (\(IntrinsicJSFragment.jsValueHoldsReference(kind: "kind"))) { \(JSGlueVariableScope.reservedSwift).memory.retainByRef(payload1); }"
-                )
-                printer.write("\(intrinsicRegistry.ref(.i32Stack)).push(kind, payload1);")
-                printer.write("\(intrinsicRegistry.ref(.f64Stack)).push(payload2);")
-            }
-            printer.write("}")
-        }
-        // Returns the kind and writes the payload, which is 8 bytes. Swift owns the reference in it.
-        try defineBJSImport("swift_js_take_jsvalue") { printer in
-            let value = intrinsicRegistry.ref(.tmpRetJSValue)
-            printer.write("function(payloadPtr) {")
-            printer.indent {
-                printer.write("const value = \(value);")
-                printer.write("\(value) = undefined;")
-                printer.write(
-                    lines: IntrinsicJSFragment.writeJSValuePayloadStatements(value: "value", pointer: "payloadPtr")
-                )
-            }
-            printer.write("}")
-        }
-        // Both read or write `RawJSValue`, which is { kind: u32, payload1: u32, payload2: f64 }.
-        try defineBJSImport("swift_js_push_jsvalues") { printer in
-            IntrinsicJSFragment.registerJSValueHelpers(registry: intrinsicRegistry)
+        // Both transfer references as an array of i32 in memory. Swift lends the ones it pushes.
+        try defineBJSImport("swift_js_push_objects") { printer in
             printer.write("function(ptr, count) {")
             printer.indent {
                 printer.write("const view = \(JSGlueVariableScope.reservedSwift).getDataView();")
                 printer.write("const values = new Array(count);")
-                printer.write("for (let i = 0, base = ptr >>> 0; i < count; i++, base += 16) {")
+                printer.write("for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {")
                 printer.indent {
                     printer.write(
-                        "values[i] = \(IntrinsicJSFragment.jsValueLiftHelperName)(view.getUint32(base, true), view.getInt32(base + 4, true), view.getFloat64(base + 8, true));"
+                        "values[i] = \(JSGlueVariableScope.reservedSwift).memory.getObject(view.getInt32(base, true));"
                     )
                 }
                 printer.write("}")
@@ -889,17 +864,13 @@ public struct BridgeJSLink {
             }
             printer.write("}")
         }
-        try defineBJSImport("swift_js_pop_jsvalues") { printer in
-            let i32Stack = intrinsicRegistry.ref(.i32Stack)
-            let f64Stack = intrinsicRegistry.ref(.f64Stack)
+        try defineBJSImport("swift_js_pop_objects") { printer in
             printer.write("function(ptr, count) {")
             printer.indent {
                 printer.write("const view = \(JSGlueVariableScope.reservedSwift).getDataView();")
-                printer.write("for (let i = count - 1, base = (ptr >>> 0) + 16 * i; i >= 0; i--, base -= 16) {")
+                printer.write("for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {")
                 printer.indent {
-                    printer.write("view.setFloat64(base + 8, \(f64Stack).pop(), true);")
-                    printer.write("view.setInt32(base + 4, \(i32Stack).pop(), true);")
-                    printer.write("view.setUint32(base, \(i32Stack).pop(), true);")
+                    printer.write("view.setInt32(base, \(intrinsicRegistry.ref(.i32Stack)).pop(), true);")
                 }
                 printer.write("}")
             }
@@ -4877,11 +4848,9 @@ extension BridgeType {
             if let name, let tsName = Self.jsTypedArrayTSNames[name] {
                 return tsName
             }
-            return name ?? "any"
+            return name == "JSValue" ? "any" : name ?? "any"
         case .jsUniqueRef(let name):
             return name ?? "any"
-        case .jsValue:
-            return "any"
         case .swiftHeapObject(let name):
             return name
         case .unsafePointer:

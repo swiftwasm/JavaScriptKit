@@ -381,7 +381,7 @@ public struct BridgeIntegerType: Codable, Equatable, Hashable, Sendable {
 }
 
 public enum BridgeType: Codable, Equatable, Hashable, Sendable {
-    case integer(BridgeIntegerType), float, double, string, bool, jsObject(String?), jsValue, swiftHeapObject(String),
+    case integer(BridgeIntegerType), float, double, string, bool, jsObject(String?), swiftHeapObject(String),
         void
     /// A `~Copyable` `@JSClass` struct, or `JSUniqueRef` when the name is `nil`.
     /// JavaScript sees the same thing as for `jsObject`.
@@ -413,6 +413,9 @@ extension BridgeType {
         default: return nil
         }
     }
+
+    /// `JSValue` is bridged like any `@JSClass` type.
+    public static var jsValue: BridgeType { .jsObject("JSValue") }
 
     public static let genericBridgeablePrimitives: [(token: String, type: BridgeType)] = [
         ("Bool", .bool),
@@ -2206,7 +2209,7 @@ extension BridgeType {
         case .nullable(let wrapped, let kind): return .nullable(wrapped.unaliased, kind)
         case .array(let element): return .array(element.unaliased)
         case .dictionary(let value): return .dictionary(value.unaliased)
-        case .bool, .integer, .float, .double, .string, .jsValue, .jsObject, .jsUniqueRef,
+        case .bool, .integer, .float, .double, .string, .jsObject, .jsUniqueRef,
             .swiftHeapObject, .unsafePointer, .span, .swiftProtocol, .void,
             .caseEnum, .rawValueEnum, .associatedValueEnum, .swiftStruct,
             .namespaceEnum, .closure, .generic:
@@ -2235,7 +2238,7 @@ extension BridgeType {
             renamed.parameters = signature.parameters.map { $0.mapTypeNames(rename) }
             renamed.returnType = signature.returnType.mapTypeNames(rename)
             return .closure(renamed, useJSTypedClosure: useJSTypedClosure)
-        case .integer, .float, .double, .string, .bool, .void, .jsObject, .jsUniqueRef, .jsValue, .unsafePointer,
+        case .integer, .float, .double, .string, .bool, .void, .jsObject, .jsUniqueRef, .unsafePointer,
             .span, .generic:
             return self
         }
@@ -2250,7 +2253,6 @@ extension BridgeType {
         case .double: return .f64
         case .string: return nil
         case .jsObject, .jsUniqueRef: return .i32
-        case .jsValue: return nil
         case .swiftHeapObject:
             // UnsafeMutableRawPointer is returned as an i32 pointer
             return .pointer
@@ -2340,8 +2342,6 @@ extension BridgeType {
             return "\(Self.mangleQualifiedName(typeName))C"
         case .jsUniqueRef(let name):
             return "\(Self.mangleQualifiedName(name ?? "JSUniqueRef"))V"
-        case .jsValue:
-            return "7JSValueV"
         case .swiftHeapObject(let name):
             return "\(Self.mangleQualifiedName(name))C"
         case .unsafePointer(let ptr):

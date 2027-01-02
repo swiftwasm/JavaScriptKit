@@ -42,6 +42,17 @@ export const strictEquals = (lhs, rhs) => lhs === rhs;
 export const looseEquals = (lhs, rhs) => lhs == rhs;
 export const createObject = () => ({});
 
+export const isObject = (value) =>
+    (typeof value === "object" && value !== null) ||
+    typeof value === "function";
+export const isString = (value) => typeof value === "string";
+export const isNumber = (value) => typeof value === "number";
+export const isSymbol = (value) => typeof value === "symbol";
+export const isBigInt = (value) => typeof value === "bigint";
+export const numberOrNaN = (value) => (typeof value === "number" ? value : NaN);
+export const stringValue = (value) =>
+    typeof value === "string" ? value : null;
+
 /** Bridges a value as another Swift type. The declaration picks the types. */
 export const identity = (value) => value;
 

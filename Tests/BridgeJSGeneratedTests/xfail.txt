@@ -70,15 +70,6 @@ returnedClosure.result optional(protocol)
 # `JSUndefinedOr` of a protocol is treated like `Optional`.
 * undefinedOr(protocol)
 
-# There is no stack conversion for these.
-export.structField undefinedOr(jsClass)
-export.structField undefinedOr(typedArray)
-export.enumPayload undefinedOr(jsClass)
-export.enumPayload undefinedOr(typedArray)
-
-# The generator crashes.
-export.structField jsValue
-
 # `Void` and namespace enums have no values, so these should be rejected.
 export.parameter* void
 export.property void

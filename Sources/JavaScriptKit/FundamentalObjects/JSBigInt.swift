@@ -1,27 +1,37 @@
 import _CJavaScriptKit
 
 /// A wrapper around [the JavaScript `BigInt`
-/// class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
+/// class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
 /// that exposes its properties in a type-safe and Swifty way.
-public final class JSBigInt: JSObject {
-    override public init(_ ref: consuming JSUniqueRef) {
-        super.init(ref)
+public struct JSBigInt: JSValueCompatible, Equatable, CustomStringConvertible {
+    /// The reference to the JavaScript BigInt.
+    public let jsObject: JSObject
+
+    public var description: String { jsObject.description }
+
+    /// Wraps a reference to a JavaScript BigInt, without checking that it is one.
+    public init(unsafelyWrapping jsObject: JSObject) {
+        self.jsObject = jsObject
+    }
+
+    public static func construct(from value: JSValue) -> JSBigInt? {
+        value.bigInt
     }
 
     /// Instantiate a new `JSBigInt` with given Int64 value in a slow path
     /// This doesn't require [JS-BigInt-integration](https://github.com/WebAssembly/JS-BigInt-integration) feature.
     public init(_slowBridge value: Int64) {
         let value = UInt64(bitPattern: value)
-        super.init(bigIntFromParts(UInt32(truncatingIfNeeded: value), UInt32(value >> 32), true))
+        jsObject = bigIntFromParts(UInt32(truncatingIfNeeded: value), UInt32(value >> 32), true)
     }
 
     /// Instantiate a new `JSBigInt` with given UInt64 value in a slow path
     /// This doesn't require [JS-BigInt-integration](https://github.com/WebAssembly/JS-BigInt-integration) feature.
     public init(_slowBridge value: UInt64) {
-        super.init(bigIntFromParts(UInt32(truncatingIfNeeded: value), UInt32(value >> 32), false))
+        jsObject = bigIntFromParts(UInt32(truncatingIfNeeded: value), UInt32(value >> 32), false)
     }
 
-    override public var jsValue: JSValue {
+    public var jsValue: JSValue {
         .bigInt(self)
     }
 
@@ -34,7 +44,7 @@ public final class JSBigInt: JSObject {
     }
 }
 
-public protocol JSBigIntExtended: JSBigInt {
+public protocol JSBigIntExtended: JSValueCompatible {
     var int64Value: Int64 { get }
     var uInt64Value: UInt64 { get }
 

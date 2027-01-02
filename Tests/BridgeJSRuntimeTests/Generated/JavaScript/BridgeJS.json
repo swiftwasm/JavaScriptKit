@@ -87,8 +87,8 @@
       {
         "swiftCallName" : "Boxed",
         "underlying" : {
-          "jsValue" : {
-
+          "jsObject" : {
+            "_0" : "JSValue"
           }
         }
       }
@@ -6364,8 +6364,8 @@
                 "type" : {
                   "array" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -6375,8 +6375,8 @@
             "returnType" : {
               "array" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -11499,6 +11499,49 @@
       },
       {
         "cases" : [
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSValue"
+                  }
+                }
+              }
+            ],
+            "name" : "value"
+          },
+          {
+            "associatedValues" : [
+              {
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSValue"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "name" : "optional"
+          }
+        ],
+        "emitStyle" : "const",
+        "name" : "ValuePayload",
+        "staticMethods" : [
+
+        ],
+        "staticProperties" : [
+
+        ],
+        "swiftCallName" : "ValuePayload",
+        "tsFullPath" : "ValuePayload"
+      },
+      {
+        "cases" : [
 
         ],
         "emitStyle" : "const",
@@ -15220,8 +15263,8 @@
               "alias" : {
                 "name" : "Boxed",
                 "underlying" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -15232,8 +15275,8 @@
           "alias" : {
             "name" : "Boxed",
             "underlying" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           }
@@ -15257,8 +15300,8 @@
                   "alias" : {
                     "name" : "Boxed",
                     "underlying" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -15274,8 +15317,8 @@
               "alias" : {
                 "name" : "Boxed",
                 "underlying" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -16332,15 +16375,15 @@
             "label" : "v",
             "name" : "v",
             "type" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           }
         ],
         "returnType" : {
-          "jsValue" : {
-
+          "jsObject" : {
+            "_0" : "JSValue"
           }
         }
       },
@@ -16356,8 +16399,8 @@
 
         ],
         "returnType" : {
-          "jsValue" : {
-
+          "jsObject" : {
+            "_0" : "JSValue"
           }
         }
       },
@@ -16373,8 +16416,8 @@
 
         ],
         "returnType" : {
-          "jsValue" : {
-
+          "jsObject" : {
+            "_0" : "JSValue"
           }
         }
       },
@@ -16393,8 +16436,8 @@
             "type" : {
               "nullable" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 },
                 "_1" : "null"
@@ -16405,8 +16448,8 @@
         "returnType" : {
           "nullable" : {
             "_0" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             },
             "_1" : "null"
@@ -16430,8 +16473,8 @@
                 "_0" : {
                   "array" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -16446,8 +16489,8 @@
             "_0" : {
               "array" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -22036,6 +22079,58 @@
         "swiftCallName" : "Point"
       },
       {
+        "methods" : [
+
+        ],
+        "name" : "ValueHolder",
+        "properties" : [
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
+            "name" : "value",
+            "type" : {
+              "jsObject" : {
+                "_0" : "JSValue"
+              }
+            }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
+            "name" : "optional",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsObject" : {
+                    "_0" : "JSValue"
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "BridgeJSRuntimeTests",
+            "name" : "undefinedOr",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsObject" : {
+                    "_0" : "JSValue"
+                  }
+                },
+                "_1" : "undefined"
+              }
+            }
+          }
+        ],
+        "swiftCallName" : "ValueHolder"
+      },
+      {
         "constructor" : {
           "abiName" : "bjs_20BridgeJSRuntimeTests_JSNameSnapshot_init",
           "effects" : {
@@ -24524,8 +24619,8 @@
                     "type" : {
                       "array" : {
                         "_0" : {
-                          "jsValue" : {
-
+                          "jsObject" : {
+                            "_0" : "JSValue"
                           }
                         }
                       }
@@ -24535,8 +24630,8 @@
                 "returnType" : {
                   "array" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -24754,8 +24849,8 @@
                         "_0" : {
                           "nullable" : {
                             "_0" : {
-                              "jsValue" : {
-
+                              "jsObject" : {
+                                "_0" : "JSValue"
                               }
                             },
                             "_1" : "null"
@@ -24770,8 +24865,8 @@
                     "_0" : {
                       "nullable" : {
                         "_0" : {
-                          "jsValue" : {
-
+                          "jsObject" : {
+                            "_0" : "JSValue"
                           }
                         },
                         "_1" : "null"
@@ -25940,8 +26035,8 @@
                     "type" : {
                       "array" : {
                         "_0" : {
-                          "jsValue" : {
-
+                          "jsObject" : {
+                            "_0" : "JSValue"
                           }
                         }
                       }
@@ -25954,14 +26049,14 @@
                         "_0" : {
                           "isAsync" : false,
                           "isThrows" : false,
-                          "mangleName" : "20BridgeJSRuntimeTestsSa7JSValueV_Sa7JSValueV",
+                          "mangleName" : "20BridgeJSRuntimeTestsSa7JSValueC_Sa7JSValueC",
                           "moduleName" : "BridgeJSRuntimeTests",
                           "parameters" : [
                             {
                               "array" : {
                                 "_0" : {
-                                  "jsValue" : {
-
+                                  "jsObject" : {
+                                    "_0" : "JSValue"
                                   }
                                 }
                               }
@@ -25970,8 +26065,8 @@
                           "returnType" : {
                             "array" : {
                               "_0" : {
-                                "jsValue" : {
-
+                                "jsObject" : {
+                                  "_0" : "JSValue"
                                 }
                               }
                             }
@@ -25986,8 +26081,8 @@
                 "returnType" : {
                   "array" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -26856,8 +26951,8 @@
                     "type" : {
                       "dictionary" : {
                         "_0" : {
-                          "jsValue" : {
-
+                          "jsObject" : {
+                            "_0" : "JSValue"
                           }
                         }
                       }
@@ -26867,8 +26962,8 @@
                 "returnType" : {
                   "dictionary" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -27179,15 +27274,15 @@
               {
                 "name" : "v",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -27404,8 +27499,8 @@
             "from" : "global",
             "name" : "globalObject1",
             "type" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           }
@@ -28869,6 +28964,54 @@
                 "_1" : "null"
               }
             }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "jsRoundTripValueHolder",
+            "parameters" : [
+              {
+                "name" : "holder",
+                "type" : {
+                  "swiftStruct" : {
+                    "_0" : "ValueHolder"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "swiftStruct" : {
+                "_0" : "ValueHolder"
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : true
+            },
+            "name" : "jsRoundTripValuePayload",
+            "parameters" : [
+              {
+                "name" : "payload",
+                "type" : {
+                  "associatedValueEnum" : {
+                    "_0" : "ValuePayload"
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "associatedValueEnum" : {
+                "_0" : "ValuePayload"
+              }
+            }
           }
         ],
         "types" : [
@@ -29847,8 +29990,8 @@
               {
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -29897,8 +30040,8 @@
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -30014,8 +30157,8 @@
               {
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -32047,8 +32190,8 @@
                         "_0" : {
                           "array" : {
                             "_0" : {
-                              "jsValue" : {
-
+                              "jsObject" : {
+                                "_0" : "JSValue"
                               }
                             }
                           }
@@ -32063,8 +32206,8 @@
                     "_0" : {
                       "array" : {
                         "_0" : {
-                          "jsValue" : {
-
+                          "jsObject" : {
+                            "_0" : "JSValue"
                           }
                         }
                       }
@@ -32089,8 +32232,8 @@
                         "_0" : {
                           "array" : {
                             "_0" : {
-                              "jsValue" : {
-
+                              "jsObject" : {
+                                "_0" : "JSValue"
                               }
                             }
                           }
@@ -32105,8 +32248,8 @@
                     "_0" : {
                       "array" : {
                         "_0" : {
-                          "jsValue" : {
-
+                          "jsObject" : {
+                            "_0" : "JSValue"
                           }
                         }
                       }

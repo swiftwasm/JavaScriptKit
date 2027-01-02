@@ -5,6 +5,13 @@ const SLOT_BITS = 24;
 const SLOT_MASK = (1 << SLOT_BITS) - 1;
 const GEN_MASK = (1 << (32 - SLOT_BITS)) - 1;
 
+const UNDEFINED = 2;
+const NULL = 3;
+const TRUE = 4;
+const FALSE = 5;
+const isConstant = (reference: ref) =>
+    reference >= UNDEFINED && reference <= FALSE;
+
 export class JSObjectSpace {
     private _values: (any | undefined)[];
     private _stateBySlot: number[];
@@ -19,10 +26,21 @@ export class JSObjectSpace {
         this._values[0] = undefined;
         this._values[1] = globalVariable;
         this._stateBySlot[1] = 1; // gen=0, rc=1
+
+        // Each of these values always has the same reference. `JSValue` in Swift relies on it.
+        for (const value of [undefined, null, true, false]) {
+            this._stateBySlot[this._values.length] = 1;
+            this._values.push(value);
+        }
     }
 
     // Returns a reference to a new slot, even when another slot holds `value`.
     retain(value: any) {
+        if (value === undefined) return UNDEFINED;
+        if (value === null) return NULL;
+        if (value === true) return TRUE;
+        if (value === false) return FALSE;
+
         let newSlot: number;
         let state: number;
         if (this._freeSlotStack.length > 0) {
@@ -45,6 +63,7 @@ export class JSObjectSpace {
     }
 
     retainByRef(reference: ref) {
+        if (isConstant(reference)) return reference;
         const state = this._getValidatedSlotState(reference);
         const slot = reference & SLOT_MASK;
         const nextState = (state + 1) >>> 0;
@@ -56,6 +75,7 @@ export class JSObjectSpace {
     }
 
     release(reference: ref) {
+        if (isConstant(reference)) return;
         const state = this._getValidatedSlotState(reference);
         const slot = reference & SLOT_MASK;
         if ((state & SLOT_MASK) > 1) {

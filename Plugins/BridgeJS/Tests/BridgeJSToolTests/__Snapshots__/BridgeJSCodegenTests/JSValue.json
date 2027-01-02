@@ -17,8 +17,8 @@
               "label" : "value",
               "name" : "value",
               "type" : {
-                "jsValue" : {
-
+                "jsObject" : {
+                  "_0" : "JSValue"
                 }
               }
             },
@@ -28,8 +28,8 @@
               "type" : {
                 "nullable" : {
                   "_0" : {
-                    "jsValue" : {
-
+                    "jsObject" : {
+                      "_0" : "JSValue"
                     }
                   },
                   "_1" : "null"
@@ -52,8 +52,8 @@
                 "label" : "value",
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -63,8 +63,8 @@
                 "type" : {
                   "nullable" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     },
                     "_1" : "null"
@@ -91,15 +91,15 @@
                 "label" : "value",
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -118,8 +118,8 @@
                 "type" : {
                   "nullable" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     },
                     "_1" : "null"
@@ -130,8 +130,8 @@
             "returnType" : {
               "nullable" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 },
                 "_1" : "null"
@@ -147,8 +147,8 @@
             "moduleName" : "TestModule",
             "name" : "value",
             "type" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -160,8 +160,8 @@
             "type" : {
               "nullable" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 },
                 "_1" : "null"
@@ -190,15 +190,15 @@
             "label" : "_",
             "name" : "value",
             "type" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           }
         ],
         "returnType" : {
-          "jsValue" : {
-
+          "jsObject" : {
+            "_0" : "JSValue"
           }
         }
       },
@@ -217,8 +217,8 @@
             "type" : {
               "nullable" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 },
                 "_1" : "null"
@@ -229,8 +229,8 @@
         "returnType" : {
           "nullable" : {
             "_0" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             },
             "_1" : "null"
@@ -252,8 +252,8 @@
             "type" : {
               "array" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -263,8 +263,8 @@
         "returnType" : {
           "array" : {
             "_0" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           }
@@ -287,8 +287,8 @@
                 "_0" : {
                   "array" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -303,8 +303,8 @@
             "_0" : {
               "array" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -318,7 +318,42 @@
 
     ],
     "structs" : [
+      {
+        "methods" : [
 
+        ],
+        "name" : "JSValueFields",
+        "properties" : [
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "TestModule",
+            "name" : "value",
+            "type" : {
+              "jsObject" : {
+                "_0" : "JSValue"
+              }
+            }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "TestModule",
+            "name" : "optionalValue",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsObject" : {
+                    "_0" : "JSValue"
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          }
+        ],
+        "swiftCallName" : "JSValueFields"
+      }
     ]
   },
   "imported" : {
@@ -337,15 +372,15 @@
               {
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -363,8 +398,8 @@
                 "type" : {
                   "array" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -374,8 +409,8 @@
             "returnType" : {
               "array" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }

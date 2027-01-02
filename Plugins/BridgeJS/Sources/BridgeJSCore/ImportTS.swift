@@ -972,7 +972,6 @@ extension BridgeType {
         case .double: return .double
         case .string: return .string
         case .jsObject, .jsUniqueRef: return .jsObject
-        case .jsValue: return .jsValue
         case .void: return .void
         case .closure:
             // Swift closure is passed to JS as a JS function reference.
@@ -1046,7 +1045,6 @@ extension BridgeType {
         case .double: return .double
         case .string: return .string
         case .jsObject, .jsUniqueRef: return .jsObject
-        case .jsValue: return .jsValue
         case .void: return .void
         case .closure:
             // JS returns a callback ID for closures, which Swift lifts to a typed closure.
