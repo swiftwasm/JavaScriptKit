@@ -1099,6 +1099,188 @@
       },
       {
         "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "public",
+            "from" : "global",
+            "getters" : [
+
+            ],
+            "jsName" : "BigInt",
+            "methods" : [
+
+            ],
+            "name" : "JSBigInt",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "asIntN",
+                "parameters" : [
+                  {
+                    "name" : "bits",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "jsObject" : {
+                        "_0" : "JSBigInt"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+                    "_0" : "JSBigInt"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "asUintN",
+                "parameters" : [
+                  {
+                    "name" : "bits",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "jsObject" : {
+                        "_0" : "JSBigInt"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+                    "_0" : "JSBigInt"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "public",
+            "from" : "global",
+            "getters" : [
+              {
+                "accessLevel" : "internal",
+                "jsName" : "description",
+                "name" : "_description",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "string" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "jsName" : "Symbol",
+            "methods" : [
+
+            ],
+            "name" : "JSSymbol",
+            "setters" : [
+
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "jsName" : "for",
+                "name" : "_for",
+                "parameters" : [
+                  {
+                    "name" : "key",
+                    "type" : {
+                      "jsObject" : {
+                        "_0" : "JSValue"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "jsName" : "keyFor",
+                "name" : "_keyFor",
+                "parameters" : [
+                  {
+                    "name" : "symbol",
+                    "type" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+                    "_0" : "JSValue"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "functions" : [
           {
             "accessLevel" : "internal",
             "effects" : {
@@ -1121,7 +1303,7 @@
             ],
             "returnType" : {
               "jsObject" : {
-
+                "_0" : "JSSymbol"
               }
             }
           },
@@ -2162,7 +2344,7 @@
             ],
             "returnType" : {
               "jsObject" : {
-
+                "_0" : "JSBigInt"
               }
             }
           },
@@ -2465,8 +2647,13 @@
                 "accessLevel" : "internal",
                 "name" : "asyncIterator",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2474,8 +2661,13 @@
                 "accessLevel" : "internal",
                 "name" : "hasInstance",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2483,8 +2675,13 @@
                 "accessLevel" : "internal",
                 "name" : "isConcatSpreadable",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2492,8 +2689,13 @@
                 "accessLevel" : "internal",
                 "name" : "iterator",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2501,8 +2703,13 @@
                 "accessLevel" : "internal",
                 "name" : "match",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2510,8 +2717,13 @@
                 "accessLevel" : "internal",
                 "name" : "matchAll",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2519,8 +2731,13 @@
                 "accessLevel" : "internal",
                 "name" : "replace",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2528,8 +2745,13 @@
                 "accessLevel" : "internal",
                 "name" : "search",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2537,8 +2759,13 @@
                 "accessLevel" : "internal",
                 "name" : "species",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2546,8 +2773,13 @@
                 "accessLevel" : "internal",
                 "name" : "split",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2555,8 +2787,13 @@
                 "accessLevel" : "internal",
                 "name" : "toPrimitive",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2564,8 +2801,13 @@
                 "accessLevel" : "internal",
                 "name" : "toStringTag",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               },
@@ -2573,63 +2815,19 @@
                 "accessLevel" : "internal",
                 "name" : "unscopables",
                 "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    },
+                    "_1" : "null"
                   }
                 }
               }
             ],
             "methods" : [
-              {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "jsName" : "for",
-                "name" : "symbol",
-                "parameters" : [
-                  {
-                    "label" : "for",
-                    "name" : "key",
-                    "type" : {
-                      "jsObject" : {
-                        "_0" : "JSValue"
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "name" : "keyFor",
-                "parameters" : [
-                  {
-                    "name" : "symbol",
-                    "type" : {
-                      "jsObject" : {
-                        "_0" : "JSValue"
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              }
+
             ],
             "name" : "_JSSymbolConstructor",
             "setters" : [
@@ -2637,93 +2835,6 @@
             ],
             "staticMethods" : [
 
-            ]
-          },
-          {
-            "accessLevel" : "internal",
-            "from" : "global",
-            "getters" : [
-
-            ],
-            "jsName" : "BigInt",
-            "methods" : [
-
-            ],
-            "name" : "_JSBigInt",
-            "setters" : [
-
-            ],
-            "staticMethods" : [
-              {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "name" : "asIntN",
-                "parameters" : [
-                  {
-                    "name" : "bits",
-                    "type" : {
-                      "integer" : {
-                        "_0" : {
-                          "isSigned" : true,
-                          "width" : "word"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "name" : "value",
-                    "type" : {
-                      "jsObject" : {
-                        "_0" : "JSValue"
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "name" : "asUintN",
-                "parameters" : [
-                  {
-                    "name" : "bits",
-                    "type" : {
-                      "integer" : {
-                        "_0" : {
-                          "isSigned" : true,
-                          "width" : "word"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "name" : "value",
-                    "type" : {
-                      "jsObject" : {
-                        "_0" : "JSValue"
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              }
             ]
           },
           {
