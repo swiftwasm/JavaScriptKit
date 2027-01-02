@@ -560,7 +560,11 @@ public struct BridgeJSLink {
                         printer.write("    \(JSGlueVariableScope.reservedInstance).exports[\"\(name)\"]();")
                     }
                     printer.write("}")
-                    printer.write(lines: GenericJSCodegen.runtimeHelperDeclarations())
+                    printer.write(
+                        lines: GenericJSCodegen.runtimeHelperDeclarations(
+                            scope: makeCodecPrintContext(printer: printer).scope
+                        )
+                    )
                 }
             }
         }
@@ -637,16 +641,10 @@ public struct BridgeJSLink {
         let hookName = ABINameGenerator.coreTypeRegistrationFunctionName
         guard hasGenerics else {
             try defineBJSImport(hookName) { $0.write("function() {};") }
-            try defineBJSImport("swift_js_container_type_id") { $0.write("function() {};") }
             return
         }
         try defineBJSImport(hookName) { printer in
             try renderCoreTypeRegistrationHook(into: printer)
-        }
-        try defineBJSImport("swift_js_container_type_id") { printer in
-            printer.write(
-                lines: ContainerCodecJS.containerTypeIDFunction(scope: makeCodecPrintContext(printer: printer).scope)
-            )
         }
     }
 

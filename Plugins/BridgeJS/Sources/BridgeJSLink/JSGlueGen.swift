@@ -175,16 +175,37 @@ enum GenericJSCodegen {
         genericCodecExpression(type: type, codec: codec, scope: scope).map { "\($0).lift()" }
     }
 
-    static func runtimeHelperDeclarations() -> [String] {
+    static func runtimeHelperDeclarations(scope: JSGlueVariableScope) -> [String] {
+        ContainerCodecJS.registerCombinators(scope: scope)
         let codecByTypeId = JSSymbol.codecByTypeId.spelling
+        let instance = JSGlueVariableScope.reservedInstance
+        // Keep the order in sync with `BridgeJSTypeHandle.Container`.
+        let containerCodecs = [
+            "\(ContainerCodecJS.arrayCodec)(element)",
+            ContainerCodecJS.optionalCodecExpression(elementCodec: "element", kind: .null),
+            ContainerCodecJS.optionalCodecExpression(elementCodec: "element", kind: .undefined),
+            "\(ContainerCodecJS.dictCodec)(element)",
+        ]
         return [
             "function __bjs_codecForTypeId(typeId) {",
             "    __bjs_registerTypeHandles();",
-            "    const codec = \(codecByTypeId).get(typeId);",
+            "    let codec = \(codecByTypeId).get(typeId);",
             "    if (!codec) {",
-            "        throw new Error(\"BridgeJS: no codec registered for type ID \" + typeId);",
+            "        codec = __bjs_containerCodec(typeId);",
+            "        \(codecByTypeId).set(typeId, codec);",
             "    }",
             "    return codec;",
+            "}",
+            "function __bjs_containerCodec(typeId) {",
+            "    // The type ID of the element, with the kind of the container in the lowest two bits",
+            "    const descriptor = \(instance).exports[\"bjs_container_descriptor\"](typeId);",
+            "    if (descriptor === 0) {",
+            "        throw new Error(\"BridgeJS: no codec registered for type ID \" + typeId);",
+            "    }",
+            "    const element = __bjs_codecForTypeId(descriptor & ~3);",
+            "    switch (descriptor & 3) {",
+        ] + containerCodecs.enumerated().map { "        case \($0.offset): return \($0.element);" } + [
+            "    }",
             "}",
         ]
     }
@@ -297,40 +318,6 @@ enum ContainerCodecJS {
         case .null: return "\(optionalCodec)(\(elementCodec))"
         case .undefined: return "\(optionalCodec)(\(elementCodec), true)"
         }
-    }
-
-    /// Returns the type ID of a container, from the type ID of its element.
-    ///
-    /// The codec of each container is cached, so a container always gets the same ID. The IDs are negative to
-    /// not clash with those of other types, which are addresses.
-    static func containerTypeIDFunction(scope: JSGlueVariableScope) -> [String] {
-        registerCombinators(scope: scope)
-        let codecByTypeId = scope.ref(.codecByTypeId)
-        // Keep the order in sync with `BridgeJSTypeHandle.Container`.
-        let codecs = [
-            "\(arrayCodec)(element)",
-            optionalCodecExpression(elementCodec: "element", kind: .null),
-            optionalCodecExpression(elementCodec: "element", kind: .undefined),
-            "\(dictCodec)(element)",
-        ]
-        var lines = [
-            "function(container, elementTypeId) {",
-            "    const element = \(scope.ref(.codecForTypeId))(elementTypeId);",
-            "    let codec;",
-            "    switch (container) {",
-        ]
-        for (index, codec) in codecs.enumerated() {
-            lines.append("    case \(index): codec = \(codec); break;")
-        }
-        return lines + [
-            "    }",
-            "    if (codec.typeId === undefined) {",
-            "        codec.typeId = -1 - \(codecByTypeId).size;",
-            "        \(codecByTypeId).set(codec.typeId, codec);",
-            "    }",
-            "    return codec.typeId;",
-            "}",
-        ]
     }
 
     static func registerCombinators(scope: JSGlueVariableScope) {

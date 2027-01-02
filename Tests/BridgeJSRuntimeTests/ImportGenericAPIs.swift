@@ -1,5 +1,8 @@
 import Testing
-import JavaScriptKit
+@_spi(BridgeJS) import JavaScriptKit
+#if _runtime(_multithreaded)
+import JavaScriptEventLoop
+#endif
 
 @JS struct GenericRTPoint {
     var x: Int
@@ -206,6 +209,36 @@ extension GenericRTPoint: GenericRTNode {
             return
         }
     }
+
+    @Test func containerTypeHandles() {
+        #expect([Int].bridgeJSTypeHandle === [Int].bridgeJSTypeHandle)
+        #expect([[Int]].bridgeJSTypeHandle === [[Int]].bridgeJSTypeHandle)
+        let type = ObjectIdentifier([String: [Int]?].bridgeJSTypeHandle.type)
+        #expect(type == ObjectIdentifier([String: [Int]?].self))
+        let typeIDs = [
+            Int.bridgeJSTypeID, [Int].bridgeJSTypeID, Int?.bridgeJSTypeID, JSUndefinedOr<Int>.bridgeJSTypeID,
+            [String: Int].bridgeJSTypeID, [[Int]].bridgeJSTypeID, [Int?].bridgeJSTypeID, [Int]?.bridgeJSTypeID,
+            [Int8].bridgeJSTypeID, [GenericRTPoint].bridgeJSTypeID,
+        ]
+        #expect(Set(typeIDs).count == typeIDs.count)
+    }
+
+    #if _runtime(_multithreaded)
+    @Test func containerTypeHandlesAreSharedByThreads() async throws {
+        let executor = try await WebWorkerTaskExecutor(numberOfThreads: 4)
+        defer { executor.terminate() }
+        // No other test uses these types, so the threads race to make their handles.
+        let typeIDs = await withTaskGroup(of: [Int32].self) { group in
+            for _ in 0..<32 {
+                group.addTask(executorPreference: executor) {
+                    [[[[Int16]]].bridgeJSTypeID, [[String: Int16?]].bridgeJSTypeID, [[GenericRTLevel?]].bridgeJSTypeID]
+                }
+            }
+            return await group.reduce(into: Set()) { $0.insert($1) }
+        }
+        #expect(typeIDs.count == 1)
+    }
+    #endif
 
     @Test func genericContainersHaveJavaScriptShape() throws {
         #expect(try jsGenericAfterOptionalArray(nil, [[1, nil], nil]) == "null|[[1,null],null]")

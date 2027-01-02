@@ -243,11 +243,11 @@ extension BridgedSwiftGenericBridgeable {
     }
 }
 
-/// A per-type identity token for generic bridging.
+/// A per-type identity token for generic bridging. Its address is the type ID, so it must live forever.
 public final class BridgeJSTypeHandle: Sendable {
     /// The kinds of containers, which JavaScript converts with the codec of their element.
-    /// Keep the raw values in sync with `ContainerCodecJS.containerTypeIDFunction`.
-    enum Container: Int32 {
+    /// Keep the raw values in sync with `GenericJSCodegen.runtimeHelperDeclarations(scope:)`.
+    enum Container: Int32, CaseIterable {
         case array = 0
         case optional = 1
         case undefinedOr = 2
@@ -257,13 +257,25 @@ public final class BridgeJSTypeHandle: Sendable {
     /// The container and its element, or `nil` for a type that registers its own codec.
     private let container: (kind: Container, element: BridgeJSTypeHandle)?
 
+    /// The handles of the containers of this type, by the raw value of `Container`.
+    /// Swift has no static stored properties in generic types, so `[T]` cannot store its own handle.
+    private nonisolated(unsafe) let containerHandles: UnsafeMutablePointer<UnsafeMutableRawPointer?>
+
+    private static func allocateContainerHandles() -> UnsafeMutablePointer<UnsafeMutableRawPointer?> {
+        let handles = UnsafeMutablePointer<UnsafeMutableRawPointer?>.allocate(capacity: Container.allCases.count)
+        handles.initialize(repeating: nil, count: Container.allCases.count)
+        return handles
+    }
+
     #if hasFeature(Embedded)
     public init() {
         self.container = nil
+        self.containerHandles = Self.allocateContainerHandles()
     }
 
     init(_ kind: Container, of element: BridgeJSTypeHandle) {
         self.container = (kind, element)
+        self.containerHandles = Self.allocateContainerHandles()
     }
     #else
     public nonisolated(unsafe) let type: any BridgedSwiftGenericBridgeable.Type
@@ -271,71 +283,101 @@ public final class BridgeJSTypeHandle: Sendable {
     public init(_ type: any BridgedSwiftGenericBridgeable.Type) {
         self.type = type
         self.container = nil
+        self.containerHandles = Self.allocateContainerHandles()
     }
 
     init(_ type: any BridgedSwiftGenericBridgeable.Type, _ kind: Container, of element: BridgeJSTypeHandle) {
         self.type = type
         self.container = (kind, element)
+        self.containerHandles = Self.allocateContainerHandles()
     }
     #endif
 
+    deinit {
+        containerHandles.deallocate()
+    }
+
+    /// Returns the only handle of the given container of this type, which `makeHandle` makes on first use.
+    fileprivate func containerHandle(
+        _ kind: Container,
+        makeHandle: () -> BridgeJSTypeHandle
+    ) -> BridgeJSTypeHandle {
+        let slot = containerHandles + Int(kind.rawValue)
+        if let existing = swjs_atomic_load_pointer(slot) {
+            return Unmanaged.fromOpaque(existing).takeUnretainedValue()
+        }
+        let new = Unmanaged.passRetained(makeHandle())
+        // Another thread can have stored a handle in the meantime.
+        guard let existing = swjs_atomic_store_pointer_if_null(slot, new.toOpaque()) else {
+            return new.takeUnretainedValue()
+        }
+        new.release()
+        return Unmanaged.fromOpaque(existing).takeUnretainedValue()
+    }
+
     @_spi(BridgeJS) public var typeID: Int32 {
         #if arch(wasm32)
-        if let container {
-            // Every instance of the JavaScript runtime numbers the containers it sees, so this also works
-            // with threads, where each has its own.
-            return _swift_js_container_type_id(container.kind.rawValue, container.element.typeID)
-        }
         return Int32(bitPattern: UInt32(UInt(bitPattern: Unmanaged.passUnretained(self).toOpaque())))
         #else
         _onlyAvailableOnWasm()
         #endif
     }
+
+    #if arch(wasm32)
+    /// The type ID of the element with the kind of the container in the lowest two bits, which are zero in an
+    /// address, or 0 if this is not a container.
+    fileprivate var containerDescriptor: Int32 {
+        guard let container else { return 0 }
+        return container.element.typeID | container.kind.rawValue
+    }
+    #endif
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_container_type_id")
-private func _swift_js_container_type_id_extern(_ kind: Int32, _ elementTypeID: Int32) -> Int32
-
-@inline(never) private func _swift_js_container_type_id(_ kind: Int32, _ elementTypeID: Int32) -> Int32 {
-    _swift_js_container_type_id_extern(kind, elementTypeID)
+/// Describes the container with the given type ID to JavaScript, which builds its codec on first use.
+@_expose(wasm, "bjs_container_descriptor")
+public func _bjs_container_descriptor(_ typeID: Int32) -> Int32 {
+    let handle = UnsafeRawPointer(bitPattern: UInt(UInt32(bitPattern: typeID))).unsafelyUnwrapped
+    return Unmanaged<BridgeJSTypeHandle>.fromOpaque(handle).takeUnretainedValue().containerDescriptor
 }
 #endif
 
 extension BridgedSwiftGenericBridgeable {
-    fileprivate static func makeContainerTypeHandle(
+    fileprivate static func containerTypeHandle(
         _ kind: BridgeJSTypeHandle.Container,
         of element: BridgeJSTypeHandle
     ) -> BridgeJSTypeHandle {
-        #if hasFeature(Embedded)
-        return BridgeJSTypeHandle(kind, of: element)
-        #else
-        return BridgeJSTypeHandle(Self.self, kind, of: element)
-        #endif
+        element.containerHandle(kind) {
+            #if hasFeature(Embedded)
+            return BridgeJSTypeHandle(kind, of: element)
+            #else
+            return BridgeJSTypeHandle(Self.self, kind, of: element)
+            #endif
+        }
     }
 }
 
 extension Array: BridgedSwiftGenericBridgeable where Element: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static var bridgeJSTypeHandle: BridgeJSTypeHandle {
-        makeContainerTypeHandle(.array, of: Element.bridgeJSTypeHandle)
+        containerTypeHandle(.array, of: Element.bridgeJSTypeHandle)
     }
 }
 
 extension Optional: BridgedSwiftGenericBridgeable where Wrapped: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static var bridgeJSTypeHandle: BridgeJSTypeHandle {
-        makeContainerTypeHandle(.optional, of: Wrapped.bridgeJSTypeHandle)
+        containerTypeHandle(.optional, of: Wrapped.bridgeJSTypeHandle)
     }
 }
 
 extension JSUndefinedOr: BridgedSwiftGenericBridgeable where Wrapped: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static var bridgeJSTypeHandle: BridgeJSTypeHandle {
-        makeContainerTypeHandle(.undefinedOr, of: Wrapped.bridgeJSTypeHandle)
+        containerTypeHandle(.undefinedOr, of: Wrapped.bridgeJSTypeHandle)
     }
 }
 
 extension Dictionary: BridgedSwiftGenericBridgeable where Key == String, Value: BridgedSwiftGenericBridgeable {
     @_spi(BridgeJS) public static var bridgeJSTypeHandle: BridgeJSTypeHandle {
-        makeContainerTypeHandle(.dictionary, of: Value.bridgeJSTypeHandle)
+        containerTypeHandle(.dictionary, of: Value.bridgeJSTypeHandle)
     }
 }
 

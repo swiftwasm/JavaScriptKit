@@ -334,7 +334,7 @@ extension JSSymbol {
     static let typedArrayConstructors = runtime("taCtors")
     static let promiseSettlers = runtime("__bjs_promiseSettlers")
     /// The type handle registry of generic imports: `__bjs_codecByTypeId`, `__bjs_registerTypeHandles` and
-    /// `__bjs_codecForTypeId`.
+    /// `__bjs_codecForTypeId`, with its helper `__bjs_containerCodec`.
     static let codecByTypeId = runtime("__bjs_codecByTypeId")
     static let codecForTypeId = JSSymbol(kind: .runtime, name: "__bjs_codecByTypeId", spelling: "__bjs_codecForTypeId")
     static let registerTypeHandles = JSSymbol(
@@ -356,6 +356,7 @@ extension JSSymbol {
             codecByTypeId, codecForTypeId, registerTypeHandles,
         ].map(\.spelling) + [
             "swiftClosureRegistry", "__bjs_primitiveCodecs", "__bjs_stringCodec", "__bjs_typeHandlesRegistered",
+            "__bjs_containerCodec",
         ]
 }
 
