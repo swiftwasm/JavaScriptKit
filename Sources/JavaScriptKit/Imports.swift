@@ -27,25 +27,6 @@ struct _JSObject {
 /// `Symbol` cannot be called with `new`, so this is not an initializer of `JSSymbol`.
 @JSFunction(jsName: "Symbol", from: .global)
 func makeSymbol(_ description: JSValue) throws(JSException) -> JSSymbol
-@JSGetter(jsName: "Symbol", from: .global) var symbolConstructor: _JSSymbolConstructor
-
-/// The symbols that are static properties of `Symbol`. `@JSGetter` does not support static members.
-@JSClass
-struct _JSSymbolConstructor {
-    @JSGetter var asyncIterator: JSSymbol?
-    @JSGetter var hasInstance: JSSymbol?
-    @JSGetter var isConcatSpreadable: JSSymbol?
-    @JSGetter var iterator: JSSymbol?
-    @JSGetter var match: JSSymbol?
-    @JSGetter var matchAll: JSSymbol?
-    @JSGetter var replace: JSSymbol?
-    @JSGetter var search: JSSymbol?
-    @JSGetter var species: JSSymbol?
-    @JSGetter var split: JSSymbol?
-    @JSGetter var toPrimitive: JSSymbol?
-    @JSGetter var toStringTag: JSSymbol?
-    @JSGetter var unscopables: JSSymbol?
-}
 
 @JSFunction(from: .global)
 func setTimeout(_ callback: JSObject, _ milliseconds: Double) throws(JSException) -> JSValue
