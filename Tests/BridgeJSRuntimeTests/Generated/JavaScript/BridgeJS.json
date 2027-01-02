@@ -24034,7 +24034,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -24048,6 +24054,9 @@
             ],
             "name" : "AliasImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -24378,6 +24387,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -24420,7 +24432,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -24434,6 +24452,9 @@
             ],
             "name" : "ArraySupportImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -25025,6 +25046,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -25044,6 +25068,9 @@
             ],
             "name" : "AsyncImportImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -25453,6 +25480,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -25474,6 +25504,9 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
               {
                 "accessLevel" : "internal",
@@ -25492,6 +25525,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -25511,6 +25547,9 @@
             ],
             "name" : "ClosureSupportImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -26703,6 +26742,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -26724,6 +26766,9 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
               {
                 "accessLevel" : "internal",
@@ -26742,6 +26787,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -26763,6 +26811,9 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
               {
                 "accessLevel" : "internal",
@@ -26781,6 +26832,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -26800,6 +26854,9 @@
             ],
             "name" : "DictionarySupportImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -27009,6 +27066,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -27028,6 +27088,9 @@
             ],
             "name" : "EnumBacktickedCaseImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -27123,6 +27186,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -27165,7 +27231,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }
@@ -27605,7 +27677,13 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -27676,7 +27754,13 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -27716,7 +27800,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -27759,6 +27849,9 @@
             ],
             "name" : "StaticBox",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -27838,6 +27931,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           },
           {
@@ -27970,7 +28066,13 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }
@@ -28794,6 +28896,9 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
               {
                 "accessLevel" : "internal",
@@ -28824,6 +28929,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           },
           {
@@ -28877,7 +28985,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }
@@ -29033,6 +29147,9 @@
             ],
             "name" : "IntegerTypesSupportImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -29353,6 +29470,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -29619,7 +29739,147 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
+
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+              {
+                "accessLevel" : "internal",
+                "name" : "version",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ],
+            "methods" : [
+
+            ],
+            "name" : "JSClassWithStaticProperties",
+            "setters" : [
+              {
+                "accessLevel" : "internal",
+                "functionName" : "version_set",
+                "name" : "version",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ],
+            "staticGetters" : [
+              {
+                "accessLevel" : "internal",
+                "name" : "version",
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "name" : "shared",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "JSClassWithStaticProperties"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "name" : "failing",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ],
+            "staticMethods" : [
+
+            ],
+            "staticSetters" : [
+              {
+                "accessLevel" : "internal",
+                "functionName" : "version_set",
+                "name" : "version",
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "functionName" : "failing_set",
+                "name" : "failing",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "from" : "global",
+            "getters" : [
+
+            ],
+            "jsName" : "Number",
+            "methods" : [
+
+            ],
+            "name" : "GlobalNumber",
+            "setters" : [
+
+            ],
+            "staticGetters" : [
+              {
+                "accessLevel" : "internal",
+                "jsName" : "MAX_SAFE_INTEGER",
+                "name" : "maxSafeInteger",
+                "type" : {
+                  "double" : {
+
+                  }
+                }
+              }
+            ],
+            "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -29633,6 +29893,9 @@
             ],
             "name" : "JSClassSupportImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -29747,6 +30010,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -29878,7 +30144,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }
@@ -30246,7 +30518,13 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -30324,6 +30602,9 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
               {
                 "accessLevel" : "internal",
@@ -30352,6 +30633,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -30371,6 +30655,9 @@
             ],
             "name" : "JSTypedArrayImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -30504,6 +30791,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -30578,7 +30868,13 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -30743,6 +31039,9 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
               {
                 "accessLevel" : "internal",
@@ -30771,6 +31070,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           },
           {
@@ -30783,6 +31085,9 @@
             ],
             "name" : "JSUniqueRefSupportImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -31002,6 +31307,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -31030,7 +31338,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -31053,7 +31367,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -31076,7 +31396,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }
@@ -31189,6 +31515,9 @@
             ],
             "name" : "NoncopyableClosureAsyncImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -31562,6 +31891,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -31610,7 +31942,13 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           },
@@ -31624,6 +31962,9 @@
             ],
             "name" : "OptionalSupportImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -32393,6 +32734,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -32412,6 +32756,9 @@
             ],
             "name" : "SpanParameterImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -32567,6 +32914,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           },
           {
@@ -32620,7 +32970,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }
@@ -32641,6 +32997,9 @@
             ],
             "name" : "StringABIImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -32751,6 +33110,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]
@@ -32787,6 +33149,9 @@
             ],
             "name" : "SwiftClassSupportImports",
             "setters" : [
+
+            ],
+            "staticGetters" : [
 
             ],
             "staticMethods" : [
@@ -32925,6 +33290,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]

@@ -69,7 +69,7 @@ public struct ImportTS {
         let effects = Effects(isAsync: false, isThrows: getter.onException == nil)
         let builder = try CallJSEmission(
             moduleName: moduleName,
-            abiName: getter.abiName(context: nil),
+            abiName: getter.abiName(context: nil, isStatic: false),
             effects: effects,
             returnType: getter.type,
             onException: getter.onException
@@ -577,41 +577,46 @@ public struct ImportTS {
             ]
         }
 
-        func renderGetterDecl(getter: ImportedGetterSkeleton) throws -> DeclSyntax {
+        func renderGetterDecl(getter: ImportedGetterSkeleton, isStatic: Bool) throws -> DeclSyntax {
             let effects = Effects(isAsync: false, isThrows: getter.onException == nil)
             let builder = try CallJSEmission(
                 moduleName: moduleName,
-                abiName: getter.abiName(context: type),
+                abiName: getter.abiName(context: type, isStatic: isStatic),
                 effects: effects,
                 returnType: getter.type,
                 onException: getter.onException
             )
-            try builder.lowerParameter(param: selfParameter)
+            let parameters = isStatic ? [] : [selfParameter]
+            for param in parameters {
+                try builder.lowerParameter(param: param)
+            }
             try builder.call()
             try builder.liftReturnValue()
             topLevelDecls.append(builder.renderImportDecl())
             return DeclSyntax(
                 builder.renderThunkDecl(
                     name: Self.thunkName(type: type, propertyName: getter.name, operation: "get"),
-                    parameters: [selfParameter],
+                    parameters: parameters,
                     returnType: getter.type,
                     effects: effects
                 )
             )
         }
 
-        func renderSetterDecl(setter: ImportedSetterSkeleton) throws -> DeclSyntax {
+        func renderSetterDecl(setter: ImportedSetterSkeleton, isStatic: Bool) throws -> DeclSyntax {
             let effects = Effects(isAsync: false, isThrows: setter.onException == nil)
             let builder = try CallJSEmission(
                 moduleName: moduleName,
-                abiName: setter.abiName(context: type),
+                abiName: setter.abiName(context: type, isStatic: isStatic),
                 effects: effects,
                 returnType: .void,
                 onException: setter.onException
             )
             let newValue = Parameter(label: nil, name: "newValue", type: setter.type)
-            try builder.lowerParameter(param: selfParameter)
-            try builder.lowerParameter(param: newValue)
+            let parameters = isStatic ? [newValue] : [selfParameter, newValue]
+            for param in parameters {
+                try builder.lowerParameter(param: param)
+            }
             try builder.call()
             topLevelDecls.append(builder.renderImportDecl())
             // Use functionName if available (has lowercase first char), otherwise derive from name
@@ -625,7 +630,7 @@ public struct ImportTS {
             }
             return builder.renderThunkDecl(
                 name: Self.thunkName(type: type, propertyName: propertyNameForThunk, operation: "set"),
-                parameters: [selfParameter, newValue],
+                parameters: parameters,
                 returnType: .void,
                 effects: effects
             )
@@ -638,12 +643,20 @@ public struct ImportTS {
             decls.append(contentsOf: try renderStaticMethod(method: method))
         }
 
+        for getter in type.staticGetters {
+            decls.append(try renderGetterDecl(getter: getter, isStatic: true))
+        }
+
+        for setter in type.staticSetters {
+            decls.append(try renderSetterDecl(setter: setter, isStatic: true))
+        }
+
         for getter in type.getters {
-            decls.append(try renderGetterDecl(getter: getter))
+            decls.append(try renderGetterDecl(getter: getter, isStatic: false))
         }
 
         for setter in type.setters {
-            decls.append(try renderSetterDecl(setter: setter))
+            decls.append(try renderSetterDecl(setter: setter, isStatic: false))
         }
 
         for method in type.methods {

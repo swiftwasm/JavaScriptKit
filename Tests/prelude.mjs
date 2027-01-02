@@ -16,7 +16,7 @@ import { getImports as getStringABIImports } from './BridgeJSRuntimeTests/JavaSc
 import { getImports as getArraySupportImports, ArrayElementObject } from './BridgeJSRuntimeTests/JavaScript/ArraySupportTests.mjs';
 import { getImports as getDictionarySupportImports } from './BridgeJSRuntimeTests/JavaScript/DictionarySupportTests.mjs';
 import { getImports as getDefaultArgumentImports } from './BridgeJSRuntimeTests/JavaScript/DefaultArgumentTests.mjs';
-import { getImports as getJSClassSupportImports, JSClassWithArrayMembers } from './BridgeJSRuntimeTests/JavaScript/JSClassSupportTests.mjs';
+import { getImports as getJSClassSupportImports, JSClassWithArrayMembers, JSClassWithStaticProperties } from './BridgeJSRuntimeTests/JavaScript/JSClassSupportTests.mjs';
 import { getImports as getJSUniqueRefSupportImports, JSUniqueRefHolder, NoncopyableNode } from './BridgeJSRuntimeTests/JavaScript/JSUniqueRefSupportTests.mjs';
 import { getImports as getNoncopyableClosureAsyncImports } from './BridgeJSRuntimeTests/JavaScript/NoncopyableClosureAsyncTests.mjs';
 import { getImports as getIntegerTypesSupportImports } from './BridgeJSRuntimeTests/JavaScript/IntegerTypesSupportTests.mjs';
@@ -117,6 +117,7 @@ export async function setupOptions(options, context) {
                 },
                 ArrayElementObject,
                 JSClassWithArrayMembers,
+                JSClassWithStaticProperties,
                 JSUniqueRefHolder,
                 NoncopyableNode,
                 SpanHeaderStore,

@@ -847,10 +847,10 @@ public struct BridgeSkeletonWalker<Visitor: BridgeSkeletonVisitor> {
                     if let constructor = type.constructor {
                         $0.withAccessLevel(constructor.accessLevel) { $0.walk(constructor.parameters) }
                     }
-                    for getter in type.getters {
+                    for getter in type.getters + type.staticGetters {
                         $0.withAccessLevel(getter.accessLevel) { $0.walk(getter.type) }
                     }
-                    for setter in type.setters {
+                    for setter in type.setters + type.staticSetters {
                         $0.withAccessLevel(setter.accessLevel) { $0.walk(setter.type) }
                     }
                     for method in type.methods + type.staticMethods {
@@ -1746,18 +1746,13 @@ public struct ImportedGetterSkeleton: Codable {
         self.onException = try container.decodeIfPresent(ImportedExceptionBehavior.self, forKey: .onException)
     }
 
-    public func abiName(context: ImportedTypeSkeleton?) -> String {
-        if let functionName = functionName {
-            return ABINameGenerator.generateImportedABIName(
-                baseName: functionName,
-                context: context,
-                operation: nil
-            )
-        }
-        return ABINameGenerator.generateImportedABIName(
-            baseName: name,
+    /// - Parameter isStatic: Whether this is a property of the JavaScript class itself, which can have the
+    ///   same name as a property of its instances.
+    public func abiName(context: ImportedTypeSkeleton?, isStatic: Bool) -> String {
+        ABINameGenerator.generateImportedABIName(
+            baseName: functionName ?? "\(name)_get",
             context: context,
-            operation: "get"
+            operation: isStatic ? "static" : nil
         )
     }
 }
@@ -1810,18 +1805,13 @@ public struct ImportedSetterSkeleton: Codable {
         self.onException = try container.decodeIfPresent(ImportedExceptionBehavior.self, forKey: .onException)
     }
 
-    public func abiName(context: ImportedTypeSkeleton?) -> String {
-        if let functionName = functionName {
-            return ABINameGenerator.generateImportedABIName(
-                baseName: functionName,
-                context: context,
-                operation: nil
-            )
-        }
-        return ABINameGenerator.generateImportedABIName(
-            baseName: name,
+    /// - Parameter isStatic: Whether this is a property of the JavaScript class itself, which can have the
+    ///   same name as a property of its instances.
+    public func abiName(context: ImportedTypeSkeleton?, isStatic: Bool) -> String {
+        ABINameGenerator.generateImportedABIName(
+            baseName: functionName ?? "\(name)_set",
             context: context,
-            operation: "set"
+            operation: isStatic ? "static" : nil
         )
     }
 }
@@ -1838,6 +1828,10 @@ public struct ImportedTypeSkeleton: Codable {
     public var staticMethods: [ImportedFunctionSkeleton]
     public let getters: [ImportedGetterSkeleton]
     public let setters: [ImportedSetterSkeleton]
+    /// Reads of properties of the JavaScript constructor.
+    public let staticGetters: [ImportedGetterSkeleton]
+    /// Writes to properties of the JavaScript constructor.
+    public let staticSetters: [ImportedSetterSkeleton]
     public let documentation: String?
     /// Source access level of the originating Swift `@JSClass` declaration.
     public let accessLevel: BridgeJSAccessLevel
@@ -1845,6 +1839,11 @@ public struct ImportedTypeSkeleton: Codable {
     public let isNoncopyable: Bool?
 
     public var resolvedJSName: String { jsName ?? name }
+
+    /// Whether any member looks up the JavaScript constructor.
+    public var usesJSConstructor: Bool {
+        constructor != nil || !staticMethods.isEmpty || !staticGetters.isEmpty || !staticSetters.isEmpty
+    }
 
     public init(
         name: String,
@@ -1856,6 +1855,8 @@ public struct ImportedTypeSkeleton: Codable {
         staticMethods: [ImportedFunctionSkeleton] = [],
         getters: [ImportedGetterSkeleton] = [],
         setters: [ImportedSetterSkeleton] = [],
+        staticGetters: [ImportedGetterSkeleton],
+        staticSetters: [ImportedSetterSkeleton],
         documentation: String? = nil,
         accessLevel: BridgeJSAccessLevel = .internal
     ) {
@@ -1867,14 +1868,16 @@ public struct ImportedTypeSkeleton: Codable {
         self.staticMethods = staticMethods
         self.getters = getters
         self.setters = setters
+        self.staticGetters = staticGetters
+        self.staticSetters = staticSetters
         self.documentation = documentation
         self.accessLevel = accessLevel
         self.isNoncopyable = isNoncopyable ? true : nil
     }
 
     private enum CodingKeys: String, CodingKey {
-        case name, jsName, from, constructor, methods, staticMethods, getters, setters, documentation, accessLevel,
-            isNoncopyable
+        case name, jsName, from, constructor, methods, staticMethods, getters, setters, staticGetters, staticSetters,
+            documentation, accessLevel, isNoncopyable
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1887,6 +1890,10 @@ public struct ImportedTypeSkeleton: Codable {
         self.staticMethods = try container.decode([ImportedFunctionSkeleton].self, forKey: .staticMethods)
         self.getters = try container.decode([ImportedGetterSkeleton].self, forKey: .getters)
         self.setters = try container.decode([ImportedSetterSkeleton].self, forKey: .setters)
+        self.staticGetters =
+            try container.decodeIfPresent([ImportedGetterSkeleton].self, forKey: .staticGetters) ?? []
+        self.staticSetters =
+            try container.decodeIfPresent([ImportedSetterSkeleton].self, forKey: .staticSetters) ?? []
         self.documentation = try container.decodeIfPresent(String.self, forKey: .documentation)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
         self.isNoncopyable = try container.decodeIfPresent(Bool.self, forKey: .isNoncopyable)
