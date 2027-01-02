@@ -37,6 +37,9 @@ public struct JSValue: _JSBridgedClass {
     public static func object(_ value: JSObject) -> JSValue {
         .init(unsafelyWrapping: value)
     }
+    public static func object(_ closure: some JSClosureProtocol) -> JSValue {
+        .object(closure.jsObject)
+    }
     public static var null: JSValue { .init(constant: Constant.null) }
     public static var undefined: JSValue { .init(constant: Constant.undefined) }
     public static func symbol(_ value: JSSymbol) -> JSValue {
@@ -174,9 +177,9 @@ extension JSValue {
         *,
         deprecated,
         renamed: "object",
-        message: "JSClosure is no longer a subclass of JSFunction. Use .object(closure) instead."
+        message: "JSClosure is no longer a subclass of JSObject. Use .object(closure) instead."
     )
-    public static func function(_ closure: JSClosure) -> JSValue {
+    public static func function(_ closure: some JSClosureProtocol) -> JSValue {
         .object(closure)
     }
 

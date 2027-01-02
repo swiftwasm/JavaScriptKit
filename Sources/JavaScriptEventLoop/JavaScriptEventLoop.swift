@@ -111,7 +111,7 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
                     job()
                     return .undefined
                 }
-                try! scheduleTimeout(callback, delay)
+                try! scheduleTimeout(callback.jsObject, delay)
             }
         )
     }
@@ -225,7 +225,7 @@ extension JSPromise {
             }
             return .undefined
         }
-        try! observePromise(jsObject, callback)
+        try! observePromise(jsObject, callback.jsObject)
     }
 
     private func resumeOnSettlement(_ continuation: UnsafeContinuation<Swift.Result<JSValue, JSException>, Never>) {

@@ -126,7 +126,7 @@ extension JSPromise {
         let closure = JSOneshotClosure {
             success($0[0]).jsValue
         }
-        return try! _then(closure)
+        return try! _then(closure.jsObject)
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
@@ -139,7 +139,7 @@ extension JSPromise {
         let closure = JSOneshotClosure.async { arguments throws(JSException) -> JSValue in
             return try await success(arguments[0])
         }
-        return try! _then(closure)
+        return try! _then(closure.jsObject)
     }
     #endif
 
@@ -155,7 +155,7 @@ extension JSPromise {
         let failureClosure = JSOneshotClosure {
             failure($0[0]).jsValue
         }
-        return try! _thenEither(successClosure, failureClosure)
+        return try! _thenEither(successClosure.jsObject, failureClosure.jsObject)
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
@@ -172,7 +172,7 @@ extension JSPromise {
         let failureClosure = JSOneshotClosure.async { arguments throws(JSException) -> JSValue in
             try await failure(arguments[0]).jsValue
         }
-        return try! _thenEither(successClosure, failureClosure)
+        return try! _thenEither(successClosure.jsObject, failureClosure.jsObject)
     }
     #endif
 
@@ -186,7 +186,7 @@ extension JSPromise {
         let closure = JSOneshotClosure {
             failure($0[0]).jsValue
         }
-        return try! _catch(closure)
+        return try! _catch(closure.jsObject)
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
@@ -199,7 +199,7 @@ extension JSPromise {
         let closure = JSOneshotClosure.async { arguments throws(JSException) -> JSValue in
             try await failure(arguments[0]).jsValue
         }
-        return try! _catch(closure)
+        return try! _catch(closure.jsObject)
     }
     #endif
 
@@ -211,6 +211,6 @@ extension JSPromise {
             successOrFailure()
             return .undefined
         }
-        return try! _finally(closure)
+        return try! _finally(closure.jsObject)
     }
 }

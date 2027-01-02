@@ -14,7 +14,7 @@ class Benchmark {
             body()
             return .undefined
         }
-        try! benchmarkRunner("\(title)/\(name)", jsBody)
+        try! benchmarkRunner("\(title)/\(name)", jsBody.jsObject)
     }
 }
 

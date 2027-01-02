@@ -2065,10 +2065,10 @@ fileprivate func bjs_variadic_extern(_ body: Int32) -> Int32 {
     return bjs_variadic_extern(body)
 }
 
-func _$variadic(_ body: JSTypedClosure<([JSValue]) -> JSValue>) -> JSUniqueRef {
+func _$variadic(_ body: JSTypedClosure<([JSValue]) -> JSValue>) -> JSObject {
     let bodyFuncRef = body.bridgeJSLowerParameter()
     let ret = bjs_variadic(bodyFuncRef)
-    return JSUniqueRef.bridgeJSLiftReturn(ret)
+    return JSObject.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)

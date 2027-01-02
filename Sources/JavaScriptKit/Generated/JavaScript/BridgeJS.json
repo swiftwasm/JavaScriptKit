@@ -2213,7 +2213,7 @@
               }
             ],
             "returnType" : {
-              "jsUniqueRef" : {
+              "jsObject" : {
 
               }
             }

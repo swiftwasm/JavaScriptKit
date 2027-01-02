@@ -70,11 +70,6 @@ class JSClosureAsyncTests: XCTestCase {
         XCTAssertEqual(priority.value, .high)
     }
 
-    // TODO: Enable the following tests once:
-    // - Make JSObject a final-class
-    // - Unify JSFunction and JSObject into JSValue
-    // - Make JS(Oneshot)Closure as a wrapper of JSObject, not a subclass
-    /*
     func testAsyncOneshotClosure() async throws {
         let closure = JSOneshotClosure.async { _ in
             return (42.0).jsValue
@@ -118,5 +113,4 @@ class JSClosureAsyncTests: XCTestCase {
         XCTAssertEqual(result, 42.0)
         XCTAssertEqual(priority.value, .high)
     }
-    */
 }
