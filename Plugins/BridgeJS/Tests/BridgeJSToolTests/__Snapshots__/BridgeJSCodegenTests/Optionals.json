@@ -1715,7 +1715,13 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }

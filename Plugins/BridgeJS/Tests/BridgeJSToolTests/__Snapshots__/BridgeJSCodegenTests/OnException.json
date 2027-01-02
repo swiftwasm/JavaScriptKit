@@ -210,6 +210,9 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
               {
                 "accessLevel" : "internal",
@@ -229,6 +232,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           },
           {
@@ -314,6 +320,9 @@
                 }
               }
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
               {
                 "accessLevel" : "internal",
@@ -333,6 +342,9 @@
                   }
                 }
               }
+            ],
+            "staticSetters" : [
+
             ]
           }
         ]

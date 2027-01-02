@@ -72,7 +72,7 @@ import Testing
 
     /// A named import is a hard link-time requirement, so a class whose module export is
     /// never looked up must not produce one. A wrapper-only `@JSClass` has no constructor
-    /// and no static methods, so nothing references the module's export of that name and
+    /// and no static members, so nothing references the module's export of that name and
     /// the module need not export it at all; requiring it would fail the whole module load.
     @Test func wrapperOnlyClassDoesNotRequireANamedExport() throws {
         let lines = try importLines([
@@ -85,7 +85,9 @@ import Testing
                         isNoncopyable: false,
                         methods: [
                             ImportedFunctionSkeleton(name: "read", parameters: [], returnType: .void, onException: nil)
-                        ]
+                        ],
+                        staticGetters: [],
+                        staticSetters: []
                     )
                 ]
             )
@@ -105,7 +107,9 @@ import Testing
                         name: "Wrapper",
                         from: .module("some-pkg"),
                         isNoncopyable: false,
-                        constructor: ImportedConstructorSkeleton(parameters: [], onException: nil)
+                        constructor: ImportedConstructorSkeleton(parameters: [], onException: nil),
+                        staticGetters: [],
+                        staticSetters: []
                     )
                 ]
             )
@@ -130,12 +134,37 @@ import Testing
                                 returnType: .void,
                                 onException: nil
                             )
-                        ]
+                        ],
+                        staticGetters: [],
+                        staticSetters: []
                     )
                 ]
             )
         ])
         #expect(lines == [#"import { Wrapper as __bjs_import_0_Wrapper } from "some-pkg";"#])
+    }
+
+    /// A class with only static properties also looks its export up.
+    @Test func classWithOnlyStaticPropertiesUsesANamedImport() throws {
+        let getter = ImportedGetterSkeleton(name: "version", type: .string, onException: nil)
+        let setter = ImportedSetterSkeleton(name: "version", type: .string, onException: nil)
+        for (getters, setters) in [([getter], []), ([], [setter])] {
+            let lines = try importLines([
+                skeleton(
+                    moduleName: "Alpha",
+                    types: [
+                        ImportedTypeSkeleton(
+                            name: "Wrapper",
+                            from: .module("some-pkg"),
+                            isNoncopyable: false,
+                            staticGetters: getters,
+                            staticSetters: setters
+                        )
+                    ]
+                )
+            ])
+            #expect(lines == [#"import { Wrapper as __bjs_import_0_Wrapper } from "some-pkg";"#])
+        }
     }
 
     /// Local references are emitted before bare ones, each group sorted, so that the numbered
@@ -168,7 +197,9 @@ import Testing
                         name: "Widget",
                         from: .module("pkg"),
                         isNoncopyable: false,
-                        constructor: ImportedConstructorSkeleton(parameters: [], onException: nil)
+                        constructor: ImportedConstructorSkeleton(parameters: [], onException: nil),
+                        staticGetters: [],
+                        staticSetters: []
                     )
                 ]
             )
