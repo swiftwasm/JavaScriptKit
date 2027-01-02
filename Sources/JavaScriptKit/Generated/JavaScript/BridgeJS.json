@@ -1123,6 +1123,332 @@
       },
       {
         "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "public",
+            "from" : "global",
+            "getters" : [
+
+            ],
+            "jsName" : "BigInt",
+            "methods" : [
+
+            ],
+            "name" : "JSBigInt",
+            "setters" : [
+
+            ],
+            "staticGetters" : [
+
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "asIntN",
+                "parameters" : [
+                  {
+                    "name" : "bits",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "jsObject" : {
+                        "_0" : "JSBigInt"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+                    "_0" : "JSBigInt"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : true
+                },
+                "name" : "asUintN",
+                "parameters" : [
+                  {
+                    "name" : "bits",
+                    "type" : {
+                      "integer" : {
+                        "_0" : {
+                          "isSigned" : true,
+                          "width" : "word"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "name" : "value",
+                    "type" : {
+                      "jsObject" : {
+                        "_0" : "JSBigInt"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+                    "_0" : "JSBigInt"
+                  }
+                }
+              }
+            ],
+            "staticSetters" : [
+
+            ]
+          }
+        ]
+      },
+      {
+        "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "public",
+            "from" : "global",
+            "getters" : [
+              {
+                "accessLevel" : "public",
+                "jsName" : "description",
+                "name" : "name",
+                "onException" : "trap",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "string" : {
+
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              }
+            ],
+            "jsName" : "Symbol",
+            "methods" : [
+
+            ],
+            "name" : "JSSymbol",
+            "setters" : [
+
+            ],
+            "staticGetters" : [
+              {
+                "accessLevel" : "public",
+                "name" : "asyncIterator",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "hasInstance",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "isConcatSpreadable",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "iterator",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "match",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "matchAll",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "replace",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "search",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "species",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "split",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "toPrimitive",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "toStringTag",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "public",
+                "name" : "unscopables",
+                "onException" : "trap",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              }
+            ],
+            "staticMethods" : [
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : false
+                },
+                "jsName" : "for",
+                "name" : "_for",
+                "onException" : "trap",
+                "parameters" : [
+                  {
+                    "name" : "key",
+                    "type" : {
+                      "jsObject" : {
+                        "_0" : "JSValue"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+                    "_0" : "JSSymbol"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "effects" : {
+                  "isAsync" : false,
+                  "isStatic" : false,
+                  "isThrows" : false
+                },
+                "jsName" : "keyFor",
+                "name" : "_keyFor",
+                "onException" : "trap",
+                "parameters" : [
+                  {
+                    "name" : "symbol",
+                    "type" : {
+                      "jsObject" : {
+                        "_0" : "JSSymbol"
+                      }
+                    }
+                  }
+                ],
+                "returnType" : {
+                  "jsObject" : {
+                    "_0" : "JSValue"
+                  }
+                }
+              }
+            ],
+            "staticSetters" : [
+
+            ]
+          }
+        ]
+      },
+      {
+        "functions" : [
           {
             "accessLevel" : "internal",
             "effects" : {
@@ -1145,7 +1471,7 @@
             ],
             "returnType" : {
               "jsObject" : {
-
+                "_0" : "JSSymbol"
               }
             }
           },
@@ -2186,7 +2512,7 @@
             ],
             "returnType" : {
               "jsObject" : {
-
+                "_0" : "JSBigInt"
               }
             }
           },
@@ -2423,17 +2749,6 @@
 
               }
             }
-          },
-          {
-            "accessLevel" : "internal",
-            "from" : "global",
-            "jsName" : "Symbol",
-            "name" : "symbolConstructor",
-            "type" : {
-              "jsObject" : {
-                "_0" : "_JSSymbolConstructor"
-              }
-            }
           }
         ],
         "types" : [
@@ -2480,286 +2795,6 @@
 
                       }
                     }
-                  }
-                }
-              }
-            ],
-            "staticSetters" : [
-
-            ]
-          },
-          {
-            "accessLevel" : "internal",
-            "getters" : [
-              {
-                "accessLevel" : "internal",
-                "name" : "asyncIterator",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "hasInstance",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "isConcatSpreadable",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "iterator",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "match",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "matchAll",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "replace",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "search",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "species",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "split",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "toPrimitive",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "toStringTag",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "name" : "unscopables",
-                "type" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              }
-            ],
-            "methods" : [
-              {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "jsName" : "for",
-                "name" : "symbol",
-                "parameters" : [
-                  {
-                    "label" : "for",
-                    "name" : "key",
-                    "type" : {
-                      "jsObject" : {
-                        "_0" : "JSValue"
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "name" : "keyFor",
-                "parameters" : [
-                  {
-                    "name" : "symbol",
-                    "type" : {
-                      "jsObject" : {
-                        "_0" : "JSValue"
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              }
-            ],
-            "name" : "_JSSymbolConstructor",
-            "setters" : [
-
-            ],
-            "staticGetters" : [
-
-            ],
-            "staticMethods" : [
-
-            ],
-            "staticSetters" : [
-
-            ]
-          },
-          {
-            "accessLevel" : "internal",
-            "from" : "global",
-            "getters" : [
-
-            ],
-            "jsName" : "BigInt",
-            "methods" : [
-
-            ],
-            "name" : "_JSBigInt",
-            "setters" : [
-
-            ],
-            "staticGetters" : [
-
-            ],
-            "staticMethods" : [
-              {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "name" : "asIntN",
-                "parameters" : [
-                  {
-                    "name" : "bits",
-                    "type" : {
-                      "integer" : {
-                        "_0" : {
-                          "isSigned" : true,
-                          "width" : "word"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "name" : "value",
-                    "type" : {
-                      "jsObject" : {
-                        "_0" : "JSValue"
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
-                  }
-                }
-              },
-              {
-                "accessLevel" : "internal",
-                "effects" : {
-                  "isAsync" : false,
-                  "isStatic" : false,
-                  "isThrows" : true
-                },
-                "name" : "asUintN",
-                "parameters" : [
-                  {
-                    "name" : "bits",
-                    "type" : {
-                      "integer" : {
-                        "_0" : {
-                          "isSigned" : true,
-                          "width" : "word"
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "name" : "value",
-                    "type" : {
-                      "jsObject" : {
-                        "_0" : "JSValue"
-                      }
-                    }
-                  }
-                ],
-                "returnType" : {
-                  "jsObject" : {
-                    "_0" : "JSValue"
                   }
                 }
               }

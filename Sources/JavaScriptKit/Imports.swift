@@ -24,34 +24,9 @@ struct _JSObject {
     @JSFunction static func keys(_ object: JSObject) throws(JSException) -> [String]
 }
 
+/// `Symbol` cannot be called with `new`, so this is not an initializer of `JSSymbol`.
 @JSFunction(jsName: "Symbol", from: .global)
-func makeSymbol(_ description: JSValue) throws(JSException) -> JSObject
-@JSGetter(jsName: "Symbol", from: .global) var symbolConstructor: _JSSymbolConstructor
-
-@JSClass
-struct _JSSymbolConstructor {
-    @JSFunction(jsName: "for") func symbol(for key: JSValue) throws(JSException) -> JSValue
-    @JSFunction func keyFor(_ symbol: JSValue) throws(JSException) -> JSValue
-    @JSGetter var asyncIterator: JSValue
-    @JSGetter var hasInstance: JSValue
-    @JSGetter var isConcatSpreadable: JSValue
-    @JSGetter var iterator: JSValue
-    @JSGetter var match: JSValue
-    @JSGetter var matchAll: JSValue
-    @JSGetter var replace: JSValue
-    @JSGetter var search: JSValue
-    @JSGetter var species: JSValue
-    @JSGetter var split: JSValue
-    @JSGetter var toPrimitive: JSValue
-    @JSGetter var toStringTag: JSValue
-    @JSGetter var unscopables: JSValue
-}
-
-@JSClass(jsName: "BigInt", from: .global)
-struct _JSBigInt {
-    @JSFunction static func asIntN(_ bits: Int, _ value: JSValue) throws(JSException) -> JSValue
-    @JSFunction static func asUintN(_ bits: Int, _ value: JSValue) throws(JSException) -> JSValue
-}
+func makeSymbol(_ description: JSValue) throws(JSException) -> JSSymbol
 
 @JSFunction(from: .global)
 func setTimeout(_ callback: JSObject, _ milliseconds: Double) throws(JSException) -> JSValue
@@ -168,7 +143,7 @@ func makeJSArray(_ values: [JSValue]) -> JSObject
 @JSFunction(jsName: "identity", from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
 func makeSwiftArray(_ array: JSObject) -> [JSValue]
 @JSFunction(from: .snippet("/JavaScript/support.js"), onException: .unsafeUnwind)
-func bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSObject
+func bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSBigInt
 
 // MARK: - Closures
 

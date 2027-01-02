@@ -1151,6 +1151,341 @@ func _$JSPromise__finally(_ self: JSObject, _ body: JSObject) throws(JSException
 }
 
 #if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSBigInt_asIntN_static")
+fileprivate func bjs_JSBigInt_asIntN_static_extern(_ bits: Int32, _ value: Int32) -> Int32
+#else
+fileprivate func bjs_JSBigInt_asIntN_static_extern(_ bits: Int32, _ value: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSBigInt_asIntN_static(_ bits: Int32, _ value: Int32) -> Int32 {
+    return bjs_JSBigInt_asIntN_static_extern(bits, value)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSBigInt_asUintN_static")
+fileprivate func bjs_JSBigInt_asUintN_static_extern(_ bits: Int32, _ value: Int32) -> Int32
+#else
+fileprivate func bjs_JSBigInt_asUintN_static_extern(_ bits: Int32, _ value: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSBigInt_asUintN_static(_ bits: Int32, _ value: Int32) -> Int32 {
+    return bjs_JSBigInt_asUintN_static_extern(bits, value)
+}
+
+func _$JSBigInt_asIntN(_ bits: Int, _ value: JSBigInt) throws(JSException) -> JSBigInt {
+    let valueValue = value.bridgeJSLowerParameter()
+    let bitsValue = bits.bridgeJSLowerParameter()
+    let ret = bjs_JSBigInt_asIntN_static(bitsValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSBigInt.bridgeJSLiftReturn(ret)
+}
+
+func _$JSBigInt_asUintN(_ bits: Int, _ value: JSBigInt) throws(JSException) -> JSBigInt {
+    let valueValue = value.bridgeJSLowerParameter()
+    let bitsValue = bits.bridgeJSLowerParameter()
+    let ret = bjs_JSBigInt_asUintN_static(bitsValue, valueValue)
+    if let error = _swift_js_take_exception() {
+        throw error
+    }
+    return JSBigInt.bridgeJSLiftReturn(ret)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol__for_static")
+fileprivate func bjs_JSSymbol__for_static_extern(_ key: Int32) -> Int32
+#else
+fileprivate func bjs_JSSymbol__for_static_extern(_ key: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol__for_static(_ key: Int32) -> Int32 {
+    return bjs_JSSymbol__for_static_extern(key)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol__keyFor_static")
+fileprivate func bjs_JSSymbol__keyFor_static_extern(_ symbol: Int32) -> Int32
+#else
+fileprivate func bjs_JSSymbol__keyFor_static_extern(_ symbol: Int32) -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol__keyFor_static(_ symbol: Int32) -> Int32 {
+    return bjs_JSSymbol__keyFor_static_extern(symbol)
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_asyncIterator_get_static")
+fileprivate func bjs_JSSymbol_asyncIterator_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_asyncIterator_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_asyncIterator_get_static() -> Int32 {
+    return bjs_JSSymbol_asyncIterator_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_hasInstance_get_static")
+fileprivate func bjs_JSSymbol_hasInstance_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_hasInstance_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_hasInstance_get_static() -> Int32 {
+    return bjs_JSSymbol_hasInstance_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_isConcatSpreadable_get_static")
+fileprivate func bjs_JSSymbol_isConcatSpreadable_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_isConcatSpreadable_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_isConcatSpreadable_get_static() -> Int32 {
+    return bjs_JSSymbol_isConcatSpreadable_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_iterator_get_static")
+fileprivate func bjs_JSSymbol_iterator_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_iterator_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_iterator_get_static() -> Int32 {
+    return bjs_JSSymbol_iterator_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_match_get_static")
+fileprivate func bjs_JSSymbol_match_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_match_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_match_get_static() -> Int32 {
+    return bjs_JSSymbol_match_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_matchAll_get_static")
+fileprivate func bjs_JSSymbol_matchAll_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_matchAll_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_matchAll_get_static() -> Int32 {
+    return bjs_JSSymbol_matchAll_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_replace_get_static")
+fileprivate func bjs_JSSymbol_replace_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_replace_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_replace_get_static() -> Int32 {
+    return bjs_JSSymbol_replace_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_search_get_static")
+fileprivate func bjs_JSSymbol_search_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_search_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_search_get_static() -> Int32 {
+    return bjs_JSSymbol_search_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_species_get_static")
+fileprivate func bjs_JSSymbol_species_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_species_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_species_get_static() -> Int32 {
+    return bjs_JSSymbol_species_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_split_get_static")
+fileprivate func bjs_JSSymbol_split_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_split_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_split_get_static() -> Int32 {
+    return bjs_JSSymbol_split_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_toPrimitive_get_static")
+fileprivate func bjs_JSSymbol_toPrimitive_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_toPrimitive_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_toPrimitive_get_static() -> Int32 {
+    return bjs_JSSymbol_toPrimitive_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_toStringTag_get_static")
+fileprivate func bjs_JSSymbol_toStringTag_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_toStringTag_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_toStringTag_get_static() -> Int32 {
+    return bjs_JSSymbol_toStringTag_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_unscopables_get_static")
+fileprivate func bjs_JSSymbol_unscopables_get_static_extern() -> Int32
+#else
+fileprivate func bjs_JSSymbol_unscopables_get_static_extern() -> Int32 {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_unscopables_get_static() -> Int32 {
+    return bjs_JSSymbol_unscopables_get_static_extern()
+}
+
+#if arch(wasm32)
+@_extern(wasm, module: "JavaScriptKit", name: "bjs_JSSymbol_name_get")
+fileprivate func bjs_JSSymbol_name_get_extern(_ self: Int32) -> Void
+#else
+fileprivate func bjs_JSSymbol_name_get_extern(_ self: Int32) -> Void {
+    fatalError("Only available on WebAssembly")
+}
+#endif
+@inline(never) fileprivate func bjs_JSSymbol_name_get(_ self: Int32) -> Void {
+    return bjs_JSSymbol_name_get_extern(self)
+}
+
+func _$JSSymbol__for(_ key: JSValue) -> JSSymbol {
+    let keyValue = key.bridgeJSLowerParameter()
+    let ret = bjs_JSSymbol__for_static(keyValue)
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol__keyFor(_ symbol: JSSymbol) -> JSValue {
+    let symbolValue = symbol.bridgeJSLowerParameter()
+    let ret = bjs_JSSymbol__keyFor_static(symbolValue)
+    _swift_js_trap_on_exception()
+    return JSValue.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_asyncIterator_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_asyncIterator_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_hasInstance_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_hasInstance_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_isConcatSpreadable_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_isConcatSpreadable_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_iterator_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_iterator_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_match_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_match_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_matchAll_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_matchAll_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_replace_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_replace_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_search_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_search_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_species_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_species_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_split_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_split_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_toPrimitive_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_toPrimitive_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_toStringTag_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_toStringTag_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_unscopables_get() -> JSSymbol {
+    let ret = bjs_JSSymbol_unscopables_get_static()
+    _swift_js_trap_on_exception()
+    return JSSymbol.bridgeJSLiftReturn(ret)
+}
+
+func _$JSSymbol_name_get(_ self: JSObject) -> Optional<String> {
+    let selfValue = self.bridgeJSLowerParameter()
+    bjs_JSSymbol_name_get(selfValue)
+    _swift_js_trap_on_exception()
+    return Optional<String>.bridgeJSLiftReturnFromSideChannel()
+}
+
+#if arch(wasm32)
 @_extern(wasm, module: "JavaScriptKit", name: "bjs_arrayConstructor_get")
 fileprivate func bjs_arrayConstructor_get_extern() -> Int32
 #else
@@ -1411,26 +1746,6 @@ func _$float64ArrayConstructor_get() throws(JSException) -> JSObject {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs_symbolConstructor_get")
-fileprivate func bjs_symbolConstructor_get_extern() -> Int32
-#else
-fileprivate func bjs_symbolConstructor_get_extern() -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs_symbolConstructor_get() -> Int32 {
-    return bjs_symbolConstructor_get_extern()
-}
-
-func _$symbolConstructor_get() throws(JSException) -> _JSSymbolConstructor {
-    let ret = bjs_symbolConstructor_get()
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return _JSSymbolConstructor.bridgeJSLiftReturn(ret)
-}
-
-#if arch(wasm32)
 @_extern(wasm, module: "JavaScriptKit", name: "bjs_makeSymbol")
 fileprivate func bjs_makeSymbol_extern(_ description: Int32) -> Int32
 #else
@@ -1442,13 +1757,13 @@ fileprivate func bjs_makeSymbol_extern(_ description: Int32) -> Int32 {
     return bjs_makeSymbol_extern(description)
 }
 
-func _$makeSymbol(_ description: JSValue) throws(JSException) -> JSObject {
+func _$makeSymbol(_ description: JSValue) throws(JSException) -> JSSymbol {
     let descriptionValue = description.bridgeJSLowerParameter()
     let ret = bjs_makeSymbol(descriptionValue)
     if let error = _swift_js_take_exception() {
         throw error
     }
-    return JSObject.bridgeJSLiftReturn(ret)
+    return JSSymbol.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
@@ -2045,12 +2360,12 @@ fileprivate func bjs_bigIntFromParts_extern(_ lower: Int32, _ upper: Int32, _ is
     return bjs_bigIntFromParts_extern(lower, upper, isSigned)
 }
 
-func _$bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSObject {
+func _$bigIntFromParts(_ lower: UInt32, _ upper: UInt32, _ isSigned: Bool) -> JSBigInt {
     let isSignedValue = isSigned.bridgeJSLowerParameter()
     let upperValue = upper.bridgeJSLowerParameter()
     let lowerValue = lower.bridgeJSLowerParameter()
     let ret = bjs_bigIntFromParts(lowerValue, upperValue, isSignedValue)
-    return JSObject.bridgeJSLiftReturn(ret)
+    return JSBigInt.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)
@@ -2109,367 +2424,6 @@ func _$_JSObject_keys(_ object: JSObject) throws(JSException) -> [String] {
         throw error
     }
     return [String].bridgeJSLiftReturn()
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_asyncIterator_get")
-fileprivate func bjs__JSSymbolConstructor_asyncIterator_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_asyncIterator_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_asyncIterator_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_asyncIterator_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_hasInstance_get")
-fileprivate func bjs__JSSymbolConstructor_hasInstance_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_hasInstance_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_hasInstance_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_hasInstance_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_isConcatSpreadable_get")
-fileprivate func bjs__JSSymbolConstructor_isConcatSpreadable_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_isConcatSpreadable_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_isConcatSpreadable_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_isConcatSpreadable_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_iterator_get")
-fileprivate func bjs__JSSymbolConstructor_iterator_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_iterator_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_iterator_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_iterator_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_match_get")
-fileprivate func bjs__JSSymbolConstructor_match_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_match_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_match_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_match_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_matchAll_get")
-fileprivate func bjs__JSSymbolConstructor_matchAll_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_matchAll_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_matchAll_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_matchAll_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_replace_get")
-fileprivate func bjs__JSSymbolConstructor_replace_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_replace_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_replace_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_replace_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_search_get")
-fileprivate func bjs__JSSymbolConstructor_search_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_search_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_search_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_search_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_species_get")
-fileprivate func bjs__JSSymbolConstructor_species_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_species_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_species_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_species_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_split_get")
-fileprivate func bjs__JSSymbolConstructor_split_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_split_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_split_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_split_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_toPrimitive_get")
-fileprivate func bjs__JSSymbolConstructor_toPrimitive_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_toPrimitive_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_toPrimitive_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_toPrimitive_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_toStringTag_get")
-fileprivate func bjs__JSSymbolConstructor_toStringTag_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_toStringTag_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_toStringTag_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_toStringTag_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_unscopables_get")
-fileprivate func bjs__JSSymbolConstructor_unscopables_get_extern(_ self: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_unscopables_get_extern(_ self: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_unscopables_get(_ self: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_unscopables_get_extern(self)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_symbol")
-fileprivate func bjs__JSSymbolConstructor_symbol_extern(_ self: Int32, _ key: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_symbol_extern(_ self: Int32, _ key: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_symbol(_ self: Int32, _ key: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_symbol_extern(self, key)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSSymbolConstructor_keyFor")
-fileprivate func bjs__JSSymbolConstructor_keyFor_extern(_ self: Int32, _ symbol: Int32) -> Int32
-#else
-fileprivate func bjs__JSSymbolConstructor_keyFor_extern(_ self: Int32, _ symbol: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSSymbolConstructor_keyFor(_ self: Int32, _ symbol: Int32) -> Int32 {
-    return bjs__JSSymbolConstructor_keyFor_extern(self, symbol)
-}
-
-func _$_JSSymbolConstructor_asyncIterator_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_asyncIterator_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_hasInstance_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_hasInstance_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_isConcatSpreadable_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_isConcatSpreadable_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_iterator_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_iterator_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_match_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_match_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_matchAll_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_matchAll_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_replace_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_replace_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_search_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_search_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_species_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_species_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_split_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_split_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_toPrimitive_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_toPrimitive_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_toStringTag_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_toStringTag_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_unscopables_get(_ self: JSObject) throws(JSException) -> JSValue {
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_unscopables_get(selfValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_symbol(_ self: JSObject, _ key: JSValue) throws(JSException) -> JSValue {
-    let keyValue = key.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_symbol(selfValue, keyValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSSymbolConstructor_keyFor(_ self: JSObject, _ symbol: JSValue) throws(JSException) -> JSValue {
-    let symbolValue = symbol.bridgeJSLowerParameter()
-    let selfValue = self.bridgeJSLowerParameter()
-    let ret = bjs__JSSymbolConstructor_keyFor(selfValue, symbolValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSBigInt_asIntN_static")
-fileprivate func bjs__JSBigInt_asIntN_static_extern(_ bits: Int32, _ value: Int32) -> Int32
-#else
-fileprivate func bjs__JSBigInt_asIntN_static_extern(_ bits: Int32, _ value: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSBigInt_asIntN_static(_ bits: Int32, _ value: Int32) -> Int32 {
-    return bjs__JSBigInt_asIntN_static_extern(bits, value)
-}
-
-#if arch(wasm32)
-@_extern(wasm, module: "JavaScriptKit", name: "bjs__JSBigInt_asUintN_static")
-fileprivate func bjs__JSBigInt_asUintN_static_extern(_ bits: Int32, _ value: Int32) -> Int32
-#else
-fileprivate func bjs__JSBigInt_asUintN_static_extern(_ bits: Int32, _ value: Int32) -> Int32 {
-    fatalError("Only available on WebAssembly")
-}
-#endif
-@inline(never) fileprivate func bjs__JSBigInt_asUintN_static(_ bits: Int32, _ value: Int32) -> Int32 {
-    return bjs__JSBigInt_asUintN_static_extern(bits, value)
-}
-
-func _$_JSBigInt_asIntN(_ bits: Int, _ value: JSValue) throws(JSException) -> JSValue {
-    let valueValue = value.bridgeJSLowerParameter()
-    let bitsValue = bits.bridgeJSLowerParameter()
-    let ret = bjs__JSBigInt_asIntN_static(bitsValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
-}
-
-func _$_JSBigInt_asUintN(_ bits: Int, _ value: JSValue) throws(JSException) -> JSValue {
-    let valueValue = value.bridgeJSLowerParameter()
-    let bitsValue = bits.bridgeJSLowerParameter()
-    let ret = bjs__JSBigInt_asUintN_static(bitsValue, valueValue)
-    if let error = _swift_js_take_exception() {
-        throw error
-    }
-    return JSValue.bridgeJSLiftReturn(ret)
 }
 
 #if arch(wasm32)

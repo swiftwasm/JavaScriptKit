@@ -490,6 +490,39 @@ class JavaScriptKitTests: XCTestCase {
         XCTAssertEqual(JSObject.global.Object.isInstanceOf(hasInstanceClass), true)
     }
 
+    func testSymbolRegistry() {
+        let registered = JSSymbol.for(key: "JavaScriptKit.test")
+        XCTAssertEqual(registered, JSSymbol.for(key: "JavaScriptKit.test"))
+        XCTAssertEqual(JSSymbol.key(for: registered), "JavaScriptKit.test")
+        XCTAssertNil(JSSymbol.key(for: JSSymbol("JavaScriptKit.test")) as String?)
+    }
+
+    func testSymbolWithoutDescription() {
+        XCTAssertNil(JSObject.global.Symbol.function!().symbol!.name)
+        XCTAssertEqual(JSSymbol("").name, "")
+    }
+
+    func testWellKnownSymbols() {
+        let symbols: [(String, JSSymbol?)] = [
+            ("asyncIterator", JSSymbol.asyncIterator), ("hasInstance", JSSymbol.hasInstance),
+            ("isConcatSpreadable", JSSymbol.isConcatSpreadable), ("iterator", JSSymbol.iterator),
+            ("match", JSSymbol.match), ("matchAll", JSSymbol.matchAll), ("replace", JSSymbol.replace),
+            ("search", JSSymbol.search), ("species", JSSymbol.species), ("split", JSSymbol.split),
+            ("toPrimitive", JSSymbol.toPrimitive), ("toStringTag", JSSymbol.toStringTag),
+            ("unscopables", JSSymbol.unscopables),
+        ]
+        for (name, symbol) in symbols {
+            XCTAssertEqual(symbol?.name, "Symbol.\(name)")
+            XCTAssertEqual(symbol?.jsValue.symbol, symbol)
+        }
+    }
+
+    func testBigIntClamped() {
+        let bigInt = JSBigInt(_slowBridge: Int64(200))
+        XCTAssertEqual(bigInt.clamped(bitSize: 8, signed: true), JSBigInt(_slowBridge: Int64(-56)))
+        XCTAssertEqual(bigInt.clamped(bitSize: 4, signed: false), JSBigInt(_slowBridge: Int64(8)))
+    }
+
     func testJSValueDecoder() {
         struct AnimalStruct: Decodable {
             let name: String
