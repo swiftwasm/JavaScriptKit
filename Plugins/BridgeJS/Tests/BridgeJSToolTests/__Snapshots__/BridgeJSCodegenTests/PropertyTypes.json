@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_PropertyHolder_init",
+          "abiName" : "bjs_10TestModule_PropertyHolder_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -74,7 +74,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_PropertyHolder_getAllValues",
+            "abiName" : "bjs_10TestModule_PropertyHolder_getAllValues",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -96,6 +96,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "intValue",
             "type" : {
               "integer" : {
@@ -109,6 +110,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "floatValue",
             "type" : {
               "float" : {
@@ -119,6 +121,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "doubleValue",
             "type" : {
               "double" : {
@@ -129,6 +132,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "boolValue",
             "type" : {
               "bool" : {
@@ -139,6 +143,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "stringValue",
             "type" : {
               "string" : {
@@ -149,6 +154,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "readonlyInt",
             "type" : {
               "integer" : {
@@ -162,6 +168,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "readonlyFloat",
             "type" : {
               "float" : {
@@ -172,6 +179,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "readonlyDouble",
             "type" : {
               "double" : {
@@ -182,6 +190,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "readonlyBool",
             "type" : {
               "bool" : {
@@ -192,6 +201,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "readonlyString",
             "type" : {
               "string" : {
@@ -202,6 +212,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "jsObject",
             "type" : {
               "jsObject" : {
@@ -212,6 +223,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "sibling",
             "type" : {
               "swiftHeapObject" : {
@@ -222,6 +234,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "lazyValue",
             "type" : {
               "string" : {
@@ -232,6 +245,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "computedReadonly",
             "type" : {
               "integer" : {
@@ -245,6 +259,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "computedReadWrite",
             "type" : {
               "string" : {
@@ -255,6 +270,7 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "observedProperty",
             "type" : {
               "integer" : {
@@ -275,7 +291,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_createPropertyHolder",
+        "abiName" : "bjs_10TestModule_createPropertyHolder",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -348,7 +364,7 @@
         }
       },
       {
-        "abiName" : "bjs_testPropertyHolder",
+        "abiName" : "bjs_10TestModule_testPropertyHolder",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

@@ -45,6 +45,25 @@ import Testing
         #expect(!encoded.contains(#""modules""#))
     }
 
+    /// JavaScriptKit declares imports of its own, next to the types BridgeJS has built-in support for.
+    @Test
+    func javaScriptKitCanUseItsOwnJSClassTypes() throws {
+        let generator = SwiftToSkeleton(
+            progress: .silent,
+            moduleName: "JavaScriptKit",
+            exposeToGlobal: false,
+            externalModuleIndex: .empty
+        )
+        let source = """
+            @JSClass struct HostConsole {}
+            @JSGetter(from: .global) var console: HostConsole
+            @JSGetter(from: .global) var document: JSObject
+            """
+        generator.addSourceFile(Parser.parse(source: source), inputFilePath: "Host.swift")
+        let getters = try #require(generator.finalize().imported).children.flatMap(\.globalGetters)
+        #expect(getters.map(\.name) == ["console", "document"])
+    }
+
     @Test
     func invalidJSImportFromValueFailsToDecode() {
         #expect(throws: DecodingError.self) {

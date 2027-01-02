@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_MathUtils_init",
+          "abiName" : "bjs_10TestModule_MathUtils_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -18,7 +18,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_MathUtils_static_subtract",
+            "abiName" : "bjs_10TestModule_MathUtils_static_subtract",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -66,7 +66,7 @@
             }
           },
           {
-            "abiName" : "bjs_MathUtils_static_add",
+            "abiName" : "bjs_10TestModule_MathUtils_static_add",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -114,7 +114,7 @@
             }
           },
           {
-            "abiName" : "bjs_MathUtils_multiply",
+            "abiName" : "bjs_10TestModule_MathUtils_multiply",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -157,7 +157,7 @@
             }
           },
           {
-            "abiName" : "bjs_MathUtils_static_divide",
+            "abiName" : "bjs_10TestModule_MathUtils_static_divide",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -210,6 +210,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "pi",
             "staticContext" : {
               "className" : {
@@ -246,7 +247,7 @@
         "name" : "Calculator",
         "staticMethods" : [
           {
-            "abiName" : "bjs_Calculator_static_square",
+            "abiName" : "bjs_10TestModule_Calculator_static_square",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -282,7 +283,7 @@
             }
           },
           {
-            "abiName" : "bjs_Calculator_static_cube",
+            "abiName" : "bjs_10TestModule_Calculator_static_cube",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -322,6 +323,7 @@
           {
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "version",
             "staticContext" : {
               "enumName" : {
@@ -372,7 +374,7 @@
         "name" : "APIResult",
         "staticMethods" : [
           {
-            "abiName" : "bjs_APIResult_static_roundtrip",
+            "abiName" : "bjs_10TestModule_APIResult_static_roundtrip",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -434,7 +436,7 @@
         ],
         "staticMethods" : [
           {
-            "abiName" : "bjs_Utils_String_static_uppercase",
+            "abiName" : "bjs_10TestModule_Utils_String_static_uppercase",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,

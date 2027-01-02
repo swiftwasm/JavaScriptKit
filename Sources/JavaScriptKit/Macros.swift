@@ -32,6 +32,25 @@ public enum JSImportFrom {
     case module(String)
 }
 
+/// Controls what an imported declaration does if JavaScript throws.
+public enum JSExceptionBehavior {
+    /// Throw a ``JSException``. The declaration must be `throws(JSException)`.
+    case `throws`
+    /// Stop the program with the description of the exception, like `try!`.
+    ///
+    /// The declaration must not be `throws`.
+    case trap
+    /// Let the exception pass through Swift to the JavaScript code that called it.
+    ///
+    /// The declaration must not be `throws`, and the call does not check for an exception.
+    ///
+    /// - Warning: If JavaScript throws, the Swift functions between the call and its JavaScript
+    ///   caller stop without any cleanup. `defer` blocks do not run, objects and stack memory
+    ///   leak, and a value that was being modified stays half-updated. Only use this if
+    ///   JavaScript never throws, or if the program does not go on after it does.
+    case unsafeUnwind
+}
+
 /// Names the JavaScript member that an imported declaration refers to.
 ///
 /// A string literal is accepted directly, so `jsName: "basename"` means
@@ -200,8 +219,13 @@ public macro JS(
 ///   Use `.snippet("/path/to/module.js")` to read a named export from a file rooted at the Swift target,
 ///   or `.module("node:os")` to read a named export from an external module.
 ///   Pass `jsName: .default` to read the module's default export.
+/// - Parameter onException: What happens if JavaScript throws. By default, Swift throws a ``JSException``.
 @attached(accessor)
-public macro JSGetter(jsName: JSName? = nil, from: JSImportFrom? = nil) =
+public macro JSGetter(
+    jsName: JSName? = nil,
+    from: JSImportFrom? = nil,
+    onException: JSExceptionBehavior = .throws
+) =
     #externalMacro(module: "BridgeJSMacros", type: "JSGetterMacro")
 
 /// A macro that generates a Swift function body that writes a value to JavaScript.
@@ -218,8 +242,14 @@ public macro JSGetter(jsName: JSName? = nil, from: JSImportFrom? = nil) =
 ///
 /// @JSSetter func setName(_ value: String) throws (JSException)
 /// ```
+///
+/// - Parameter onException: What happens if JavaScript throws. By default, Swift throws a ``JSException``.
 @attached(body)
-public macro JSSetter(jsName: JSName? = nil, from: JSImportFrom? = nil) =
+public macro JSSetter(
+    jsName: JSName? = nil,
+    from: JSImportFrom? = nil,
+    onException: JSExceptionBehavior = .throws
+) =
     #externalMacro(module: "BridgeJSMacros", type: "JSSetterMacro")
 
 /// A macro that generates a Swift function body that calls a JavaScript function.
@@ -242,8 +272,13 @@ public macro JSSetter(jsName: JSName? = nil, from: JSImportFrom? = nil) =
 ///   Use `.snippet("/path/to/module.js")` to call a named export from a file rooted at the Swift target,
 ///   or `.module("node:path")` to call a named export from an external module.
 ///   Pass `jsName: .default` to call the module's default export.
+/// - Parameter onException: What happens if JavaScript throws. By default, Swift throws a ``JSException``.
 @attached(body)
-public macro JSFunction(jsName: JSName? = nil, from: JSImportFrom? = nil) =
+public macro JSFunction(
+    jsName: JSName? = nil,
+    from: JSImportFrom? = nil,
+    onException: JSExceptionBehavior = .throws
+) =
     #externalMacro(module: "BridgeJSMacros", type: "JSFunctionMacro")
 
 /// A macro that adds bridging members for a Swift type that represents a JavaScript class.

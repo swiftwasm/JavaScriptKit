@@ -24,7 +24,7 @@ extension Account.Credentials: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Account_Credentials")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Account_Credentials")
 fileprivate func _bjs_struct_lower_Account_Credentials_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Account_Credentials_extern(_ objectId: Int32) -> Void {
@@ -36,7 +36,7 @@ fileprivate func _bjs_struct_lower_Account_Credentials_extern(_ objectId: Int32)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Account_Credentials")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Account_Credentials")
 fileprivate func _bjs_struct_lift_Account_Credentials_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Account_Credentials_extern() -> Int32 {
@@ -47,9 +47,9 @@ fileprivate func _bjs_struct_lift_Account_Credentials_extern() -> Int32 {
     return _bjs_struct_lift_Account_Credentials_extern()
 }
 
-@_expose(wasm, "bjs_Account_Credentials_init")
-@_cdecl("bjs_Account_Credentials_init")
-public func _bjs_Account_Credentials_init(_ tokenBytes: Int32, _ tokenLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Account_Credentials_init")
+@_cdecl("bjs_10TestModule_Account_Credentials_init")
+public func _bjs_10TestModule_Account_Credentials_init(_ tokenBytes: Int32, _ tokenLength: Int32) -> Void {
     #if arch(wasm32)
     let token = String.bridgeJSLiftParameter(tokenBytes, tokenLength)
     let ret = Account.Credentials(token: token)
@@ -59,9 +59,9 @@ public func _bjs_Account_Credentials_init(_ tokenBytes: Int32, _ tokenLength: In
     #endif
 }
 
-@_expose(wasm, "bjs_Account_Credentials_static_maxLength_get")
-@_cdecl("bjs_Account_Credentials_static_maxLength_get")
-public func _bjs_Account_Credentials_static_maxLength_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Account_Credentials_static_maxLength_get")
+@_cdecl("bjs_10TestModule_Account_Credentials_static_maxLength_get")
+public func _bjs_10TestModule_Account_Credentials_static_maxLength_get() -> Int32 {
     #if arch(wasm32)
     let ret = Account.Credentials.maxLength
     return ret.bridgeJSLowerReturn()
@@ -70,9 +70,9 @@ public func _bjs_Account_Credentials_static_maxLength_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_Account_Credentials_static_empty")
-@_cdecl("bjs_Account_Credentials_static_empty")
-public func _bjs_Account_Credentials_static_empty() -> Void {
+@_expose(wasm, "bjs_10TestModule_Account_Credentials_static_empty")
+@_cdecl("bjs_10TestModule_Account_Credentials_static_empty")
+public func _bjs_10TestModule_Account_Credentials_static_empty() -> Void {
     #if arch(wasm32)
     let ret = Account.Credentials.empty()
     return ret.bridgeJSLowerReturn()
@@ -81,9 +81,9 @@ public func _bjs_Account_Credentials_static_empty() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Account_init")
-@_cdecl("bjs_Account_init")
-public func _bjs_Account_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Account_init")
+@_cdecl("bjs_10TestModule_Account_init")
+public func _bjs_10TestModule_Account_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Account(name: name)
@@ -93,9 +93,9 @@ public func _bjs_Account_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsafe
     #endif
 }
 
-@_expose(wasm, "bjs_Account_describe")
-@_cdecl("bjs_Account_describe")
-public func _bjs_Account_describe(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Account_describe")
+@_cdecl("bjs_10TestModule_Account_describe")
+public func _bjs_10TestModule_Account_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Account.bridgeJSLiftParameter(_self)
     let ret = _self.describe()
@@ -105,9 +105,9 @@ public func _bjs_Account_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Account_name_get")
-@_cdecl("bjs_Account_name_get")
-public func _bjs_Account_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Account_name_get")
+@_cdecl("bjs_10TestModule_Account_name_get")
+public func _bjs_10TestModule_Account_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Account.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -117,9 +117,9 @@ public func _bjs_Account_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Account_name_set")
-@_cdecl("bjs_Account_name_set")
-public func _bjs_Account_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Account_name_set")
+@_cdecl("bjs_10TestModule_Account_name_set")
+public func _bjs_10TestModule_Account_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = Account.bridgeJSLiftParameter(_self)
@@ -129,9 +129,9 @@ public func _bjs_Account_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes
     #endif
 }
 
-@_expose(wasm, "bjs_Account_role_get")
-@_cdecl("bjs_Account_role_get")
-public func _bjs_Account_role_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Account_role_get")
+@_cdecl("bjs_10TestModule_Account_role_get")
+public func _bjs_10TestModule_Account_role_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Account.bridgeJSLiftParameter(_self)
     let ret = _self.role
@@ -141,9 +141,9 @@ public func _bjs_Account_role_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Account_static_defaultRole_get")
-@_cdecl("bjs_Account_static_defaultRole_get")
-public func _bjs_Account_static_defaultRole_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_Account_static_defaultRole_get")
+@_cdecl("bjs_10TestModule_Account_static_defaultRole_get")
+public func _bjs_10TestModule_Account_static_defaultRole_get() -> Void {
     #if arch(wasm32)
     let ret = Account.defaultRole
     return ret.bridgeJSLowerReturn()
@@ -152,9 +152,9 @@ public func _bjs_Account_static_defaultRole_get() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Account_deinit")
-@_cdecl("bjs_Account_deinit")
-public func _bjs_Account_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Account_deinit")
+@_cdecl("bjs_10TestModule_Account_deinit")
+public func _bjs_10TestModule_Account_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Account>.fromOpaque(pointer).release()
     #else

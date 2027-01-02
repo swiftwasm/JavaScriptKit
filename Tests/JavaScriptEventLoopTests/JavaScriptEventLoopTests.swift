@@ -1,4 +1,4 @@
-import JavaScriptEventLoop
+@testable import JavaScriptEventLoop
 import JavaScriptKit
 import XCTest
 
@@ -77,6 +77,41 @@ final class JavaScriptEventLoopTests: XCTestCase {
             try await Task.sleep(nanoseconds: 100_000_000)
         }
         XCTAssertGreaterThanOrEqual(shortSleepDiff, 50)
+    }
+
+    func testLongTimeouts() throws {
+        let loop = JavaScriptEventLoop.shared
+        let original = loop.setTimeout
+        defer { loop.setTimeout = original }
+
+        let maximum = Double(Int32.max)
+        let cases: [(Double, [Double])] = [
+            (100, [100]),
+            (maximum, [maximum]),
+            (maximum + 1, [maximum, 1]),
+            (2 * maximum + 42, [maximum, maximum, 42]),
+        ]
+        for (delay, expected) in cases {
+            var pending: (() -> Void)?
+            var delays: [Double] = []
+            loop.setTimeout = { delay, callback in
+                XCTAssertNil(pending)
+                delays.append(delay)
+                pending = callback
+            }
+
+            var runs = 0
+            loop.schedule(afterMilliseconds: delay) { runs += 1 }
+            for _ in expected {
+                XCTAssertEqual(runs, 0)
+                let callback = try XCTUnwrap(pending)
+                pending = nil
+                callback()
+            }
+            XCTAssertEqual(delays, expected)
+            XCTAssertNil(pending)
+            XCTAssertEqual(runs, 1)
+        }
     }
 
     func testTaskPriority() async throws {
@@ -366,4 +401,43 @@ final class JavaScriptEventLoopTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(suspendingClockDiff, 50)
     }
     #endif
+}
+
+extension JavaScriptEventLoopTests {
+    func testMicrotasksPreserveHostOrderAndReentry() async {
+        let loop = JavaScriptEventLoop.shared
+        var order: [Int] = []
+        await withUnsafeContinuation { (done: UnsafeContinuation<Void, Never>) in
+            loop.queueMicrotask {
+                order.append(1)
+                loop.queueMicrotask {
+                    order.append(4)
+                    done.resume()
+                }
+            }
+            JSPromise.resolve(0).then(success: { _ in
+                order.append(2)
+                return .undefined
+            })
+            loop.queueMicrotask { order.append(3) }
+            XCTAssertTrue(order.isEmpty)
+        }
+        XCTAssertEqual(order, [1, 2, 3, 4])
+    }
+}
+
+extension JavaScriptEventLoopTests {
+    func testFIFOKeepsEarlierWorkAheadOfNewArrivals() {
+        var queue = EventLoopFIFO<Int>()
+        XCTAssertNil(queue.popFirst())
+        queue.append(-1)
+        XCTAssertEqual(queue.popFirst(), -1)
+        for i in 0..<4_000 { queue.append(i) }
+        for i in 0..<4_000 {
+            XCTAssertEqual(queue.popFirst(), i)
+            queue.append(i + 4_000)
+        }
+        for i in 4_000..<8_000 { XCTAssertEqual(queue.popFirst(), i) }
+        XCTAssertNil(queue.popFirst())
+    }
 }

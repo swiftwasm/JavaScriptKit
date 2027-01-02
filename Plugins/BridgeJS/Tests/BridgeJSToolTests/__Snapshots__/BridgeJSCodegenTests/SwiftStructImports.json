@@ -26,6 +26,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "x",
             "type" : {
               "integer" : {
@@ -39,6 +40,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "y",
             "type" : {
               "integer" : {

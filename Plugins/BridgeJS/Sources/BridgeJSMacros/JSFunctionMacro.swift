@@ -20,11 +20,16 @@ extension JSFunctionMacro: BodyMacro {
                 JSMacroHelper.diagnoseMissingJSClass(node: node, for: "JSFunction", in: context)
             }
 
-            JSMacroHelper.diagnoseThrowsRequiresJSException(
-                signature: functionDecl.signature,
-                on: Syntax(functionDecl),
-                in: context
-            )
+            let isThrows = !JSMacroHelper.isNonThrowing(node)
+            if isThrows {
+                JSMacroHelper.diagnoseThrowsRequiresJSException(
+                    signature: functionDecl.signature,
+                    on: Syntax(functionDecl),
+                    in: context
+                )
+            } else {
+                JSMacroHelper.diagnoseNonThrowingEffects(signature: functionDecl.signature, in: context)
+            }
 
             // Strip backticks from function name (e.g., "`prefix`" -> "prefix")
             // Backticks are only needed for Swift identifiers, not function names
@@ -44,7 +49,7 @@ extension JSFunctionMacro: BodyMacro {
 
             let effects = functionDecl.signature.effectSpecifiers
             let isAsync = effects?.asyncSpecifier != nil
-            let prefix = JSMacroHelper.tryAwaitPrefix(isAsync: isAsync, isThrows: true)
+            let prefix = JSMacroHelper.tryAwaitPrefix(isAsync: isAsync, isThrows: isThrows)
 
             let isVoid = JSMacroHelper.isVoidReturn(functionDecl.signature.returnClause?.type)
             let line = isVoid ? "\(prefix)\(call)" : "return \(prefix)\(call)"
@@ -71,11 +76,16 @@ extension JSFunctionMacro: BodyMacro {
             }
 
             JSMacroHelper.diagnoseMissingJSClass(node: node, for: "JSFunction", in: context)
-            JSMacroHelper.diagnoseThrowsRequiresJSException(
-                signature: initializerDecl.signature,
-                on: Syntax(initializerDecl),
-                in: context
-            )
+            let isThrows = !JSMacroHelper.isNonThrowing(node)
+            if isThrows {
+                JSMacroHelper.diagnoseThrowsRequiresJSException(
+                    signature: initializerDecl.signature,
+                    on: Syntax(initializerDecl),
+                    in: context
+                )
+            } else {
+                JSMacroHelper.diagnoseNonThrowingEffects(signature: initializerDecl.signature, in: context)
+            }
 
             let glueName = JSMacroHelper.glueName(baseName: "init", enclosingTypeName: enclosingTypeName)
             let parameters = initializerDecl.signature.parameterClause.parameters
@@ -84,7 +94,7 @@ extension JSFunctionMacro: BodyMacro {
 
             let effects = initializerDecl.signature.effectSpecifiers
             let isAsync = effects?.asyncSpecifier != nil
-            let prefix = JSMacroHelper.tryAwaitPrefix(isAsync: isAsync, isThrows: true)
+            let prefix = JSMacroHelper.tryAwaitPrefix(isAsync: isAsync, isThrows: isThrows)
 
             let reference = JSMacroHelper.referencePropertyName(in: context)
             return [

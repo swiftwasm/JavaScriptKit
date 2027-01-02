@@ -1,17 +1,21 @@
 /// A wrapper around [the JavaScript `Array`
 /// class](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
 /// that exposes its properties in a type-safe and Swifty way.
-public class JSArray: JSBridgedClass {
-    public static var constructor: JSObject? { _constructor.wrappedValue }
-    private static let _constructor = LazyThreadLocal(initialize: { JSObject.global.Array.object })
+@JSClass(jsName: "Array", from: .global)
+public struct JSArray: JSBridgedClass {
+    @JSFunction(jsName: "isArray") static func _isArray(_ value: JSObject) throws(JSException) -> Bool
+    @JSFunction(jsName: "hasOwnProperty") func _hasOwnProperty(_ index: Int) throws(JSException) -> Bool
+    @JSGetter(jsName: "length") var _length: Double
+}
+
+extension JSArray {
+    public static var constructor: JSObject? { try! arrayConstructor }
 
     static func isArray(_ object: JSObject) -> Bool {
-        constructor!.isArray!(object).boolean!
+        try! _isArray(object)
     }
 
-    public let jsObject: JSObject
-
-    public required convenience init?(from value: JSValue) {
+    public init?(from value: JSValue) {
         guard let object = value.object else { return nil }
         self.init(object)
     }
@@ -20,13 +24,9 @@ public class JSArray: JSBridgedClass {
     /// Return `nil` if the object is not an Array.
     ///
     /// - Parameter jsObject: A `JSObject` expected to be a JavaScript Array
-    public convenience init?(_ jsObject: JSObject) {
+    public init?(_ jsObject: JSObject) {
         guard Self.isArray(jsObject) else { return nil }
         self.init(unsafelyWrapping: jsObject)
-    }
-
-    public required init(unsafelyWrapping jsObject: JSObject) {
-        self.jsObject = jsObject
     }
 }
 
@@ -34,28 +34,28 @@ extension JSArray: RandomAccessCollection {
     public typealias Element = JSValue
 
     public func makeIterator() -> Iterator {
-        Iterator(jsObject: jsObject)
+        Iterator(self)
     }
 
     /// Iterator type for `JSArray`, conforming to `IteratorProtocol` from the standard library, which allows
     /// easy iteration over elements of `JSArray` instances.
     public class Iterator: IteratorProtocol {
-        private let jsObject: JSObject
+        private let array: JSArray
         private var index = 0
-        init(jsObject: JSObject) {
-            self.jsObject = jsObject
+        init(_ array: JSArray) {
+            self.array = array
         }
 
         public func next() -> Element? {
             let currentIndex = index
-            guard currentIndex < Int(jsObject.length.number!) else {
+            guard currentIndex < array.length else {
                 return nil
             }
             index += 1
-            guard jsObject.hasOwnProperty!(currentIndex).boolean! else {
+            guard try! array._hasOwnProperty(currentIndex) else {
                 return next()
             }
-            let value = jsObject[currentIndex]
+            let value = array[currentIndex]
             return value
         }
     }
@@ -81,21 +81,15 @@ extension JSArray: RandomAccessCollection {
     /// array.count  // 2
     /// ```
     public var length: Int {
-        Int(jsObject.length.number!)
+        Int(try! _length)
     }
 
     /// The number of elements in that array **not** including empty hole.
     /// Note that `count` syncs with the number that `Iterator` can iterate.
     /// See also: `JSArray.length`
     public var count: Int {
-        getObjectValuesLength(jsObject)
+        try! countElements(self)
     }
-}
-
-private let alwaysTrue = LazyThreadLocal(initialize: { JSClosure { _ in .boolean(true) } })
-private func getObjectValuesLength(_ object: JSObject) -> Int {
-    let values = object.filter!(alwaysTrue.wrappedValue).object!
-    return Int(values.length.number!)
 }
 
 extension JSValue {

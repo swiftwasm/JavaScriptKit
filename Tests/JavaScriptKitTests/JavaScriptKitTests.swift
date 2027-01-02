@@ -243,8 +243,8 @@ class JavaScriptKitTests: XCTestCase {
         let bigInt: JSValue = js.bi
 
         XCTAssertNotNil(JSObject.construct(from: object))
-        XCTAssertEqual(JSObject.construct(from: symbol).map { $0 is JSSymbol }, .some(true))
-        XCTAssertEqual(JSObject.construct(from: bigInt).map { $0 is JSBigInt }, .some(true))
+        XCTAssertNil(JSObject.construct(from: symbol))
+        XCTAssertNil(JSObject.construct(from: bigInt))
 
         XCTAssertNil(JSSymbol.construct(from: object))
         XCTAssertNil(JSSymbol.construct(from: function))
@@ -255,6 +255,44 @@ class JavaScriptKitTests: XCTestCase {
         XCTAssertNil(JSBigInt.construct(from: function))
         XCTAssertNil(JSBigInt.construct(from: symbol))
         XCTAssertNotNil(JSBigInt.construct(from: bigInt))
+    }
+
+    func testValuesKeepTheirKindThroughJSObject() {
+        let symbol = JSSymbol("a")
+        XCTAssertEqual(symbol.jsObject.jsValue, symbol.jsValue)
+        XCTAssertEqual(symbol.jsObject.jsValue.symbol, symbol)
+        XCTAssertNil(symbol.jsObject.jsValue.object)
+
+        let bigInt = JSBigInt(_slowBridge: Int64(5))
+        XCTAssertEqual(bigInt.jsObject.jsValue.bigInt, bigInt)
+        XCTAssertNil(bigInt.jsObject.jsValue.object)
+
+        let values: [JSValue] = [.null, .undefined, .boolean(true), .boolean(false), .number(1.5), "text"]
+        for value in values { XCTAssertNil(value.jsObject.jsValue.object) }
+        XCTAssertTrue(JSValue.null.jsObject.jsValue.isNull)
+        XCTAssertTrue(JSValue.undefined.jsObject.jsValue.isUndefined)
+        XCTAssertEqual(JSValue.boolean(true).jsObject.jsValue.boolean, true)
+        XCTAssertEqual(JSValue.boolean(false).jsObject.jsValue.boolean, false)
+        XCTAssertEqual(JSValue.number(1.5).jsObject.jsValue.number, 1.5)
+        XCTAssertEqual(JSValue.string("text").jsObject.jsValue.string, "text")
+    }
+
+    func testConstantsFromJavaScript() {
+        // `isNull` and similar compare references, so JavaScript has to give these values the same ones
+        let object = JSObject.global.Function.function!.new("return [null, undefined, true, false]")()
+        XCTAssertTrue(object[0].isNull)
+        XCTAssertTrue(object[1].isUndefined)
+        XCTAssertEqual(object[2].boolean, true)
+        XCTAssertEqual(object[3].boolean, false)
+        XCTAssertFalse(object[0].isUndefined)
+        XCTAssertNil(object[1].boolean)
+    }
+
+    func testNumberChecks() {
+        XCTAssertEqual(JSValue.number(.nan).number?.isNaN, true)
+        XCTAssertNil(JSValue.string("NaN").number)
+        XCTAssertNil(JSValue.undefined.number)
+        XCTAssertEqual(JSValue.string("").string, "")
     }
 
     func testCallFunctionWithThis() {
@@ -351,44 +389,52 @@ class JavaScriptKitTests: XCTestCase {
         #endif
     }
 
-    func testDate() {
-        let date1Milliseconds = JSDate.now()
-        let date1 = JSDate(millisecondsSinceEpoch: date1Milliseconds)
-        let date2 = JSDate(millisecondsSinceEpoch: date1.valueOf())
+    func testDate() throws {
+        let now = try JSDate(JSDate.now())
+        XCTAssertEqual(try JSDate(now.valueOf()).toISOString(), try now.toISOString())
 
-        XCTAssertEqual(date1.valueOf(), date2.valueOf())
-        XCTAssertEqual(date1.fullYear, date2.fullYear)
-        XCTAssertEqual(date1.month, date2.month)
-        XCTAssertEqual(date1.date, date2.date)
-        XCTAssertEqual(date1.day, date2.day)
-        XCTAssertEqual(date1.hours, date2.hours)
-        XCTAssertEqual(date1.minutes, date2.minutes)
-        XCTAssertEqual(date1.seconds, date2.seconds)
-        XCTAssertEqual(date1.milliseconds, date2.milliseconds)
-        XCTAssertEqual(date1.utcFullYear, date2.utcFullYear)
-        XCTAssertEqual(date1.utcMonth, date2.utcMonth)
-        XCTAssertEqual(date1.utcDate, date2.utcDate)
-        XCTAssertEqual(date1.utcDay, date2.utcDay)
-        XCTAssertEqual(date1.utcHours, date2.utcHours)
-        XCTAssertEqual(date1.utcMinutes, date2.utcMinutes)
-        XCTAssertEqual(date1.utcSeconds, date2.utcSeconds)
-        XCTAssertEqual(date1.utcMilliseconds, date2.utcMilliseconds)
-        XCTAssertEqual(date1, date2)
+        let date = try JSDate(0)
+        XCTAssertEqual(try date.valueOf(), 0)
+        XCTAssertEqual(try date.getUTCFullYear(), 1970)
+        XCTAssertEqual(try date.getUTCMonth(), 0)
+        XCTAssertEqual(try date.getUTCDate(), 1)
+        // the epoch date was on Thursday
+        XCTAssertEqual(try date.getUTCDay(), 4)
+        XCTAssertEqual(try date.toISOString(), "1970-01-01T00:00:00.000Z")
 
-        let date3 = JSDate(millisecondsSinceEpoch: 0)
-        XCTAssertEqual(date3.valueOf(), 0)
-        XCTAssertEqual(date3.utcFullYear, 1970)
-        XCTAssertEqual(date3.utcMonth, 0)
-        XCTAssertEqual(date3.utcDate, 1)
-        // the epoch date was on Friday
-        XCTAssertEqual(date3.utcDay, 4)
-        XCTAssertEqual(date3.utcHours, 0)
-        XCTAssertEqual(date3.utcMinutes, 0)
-        XCTAssertEqual(date3.utcSeconds, 0)
-        XCTAssertEqual(date3.utcMilliseconds, 0)
-        XCTAssertEqual(date3.toISOString(), "1970-01-01T00:00:00.000Z")
+        try date.setUTCFullYear(2001)
+        XCTAssertEqual(try date.getUTCFullYear(), 2001)
 
-        XCTAssertTrue(date3 < date1)
+        let invalid = try JSDate(.nan)
+        XCTAssertTrue(try invalid.getFullYear().isNaN)
+        XCTAssertThrowsError(try invalid.toISOString()) { XCTAssertTrue($0 is JSException) }
+    }
+
+    func testDateIsBridgedOnlyFromDates() throws {
+        let date = try JSDate(0)
+        XCTAssertEqual(try JSDate(from: date.jsObject)?.valueOf(), 0)
+        XCTAssertEqual(date.jsValue.fromJSValue(), date)
+        XCTAssertNil(JSDate(from: JSObject()))
+    }
+
+    func testDescribesObjectsWithoutToString() {
+        let function = JSObject.global.Function.object!
+        let bare = function.new("return Object.create(null)")()
+        XCTAssertEqual(bare.description, "[object Object]")
+        let failing = function.new(
+            "return { toString() { throw new Error() }, get [Symbol.toStringTag]() { throw 1 } }"
+        )()
+        XCTAssertEqual(failing.description, "[object]")
+
+        let thrower = function.new("throw Object.create(null)")
+        XCTAssertThrowsError(try thrower.throws()) {
+            XCTAssertEqual(($0 as? JSException)?.description, "JSException([object Object])")
+        }
+
+        let stackThrower = function.new("throw { get stack() { throw 1 } }")
+        XCTAssertThrowsError(try stackThrower.throws()) {
+            XCTAssertNil(($0 as? JSException)?.stack)
+        }
     }
 
     func testError() {
@@ -442,6 +488,39 @@ class JavaScriptKitTests: XCTestCase {
         )
         XCTAssertEqual(hasInstanceClass[JSSymbol.hasInstance].function!().boolean, true)
         XCTAssertEqual(JSObject.global.Object.isInstanceOf(hasInstanceClass), true)
+    }
+
+    func testSymbolRegistry() {
+        let registered = JSSymbol.for(key: "JavaScriptKit.test")
+        XCTAssertEqual(registered, JSSymbol.for(key: "JavaScriptKit.test"))
+        XCTAssertEqual(JSSymbol.key(for: registered), "JavaScriptKit.test")
+        XCTAssertNil(JSSymbol.key(for: JSSymbol("JavaScriptKit.test")) as String?)
+    }
+
+    func testSymbolWithoutDescription() {
+        XCTAssertNil(JSObject.global.Symbol.function!().symbol!.name)
+        XCTAssertEqual(JSSymbol("").name, "")
+    }
+
+    func testWellKnownSymbols() {
+        let symbols: [(String, JSSymbol?)] = [
+            ("asyncIterator", JSSymbol.asyncIterator), ("hasInstance", JSSymbol.hasInstance),
+            ("isConcatSpreadable", JSSymbol.isConcatSpreadable), ("iterator", JSSymbol.iterator),
+            ("match", JSSymbol.match), ("matchAll", JSSymbol.matchAll), ("replace", JSSymbol.replace),
+            ("search", JSSymbol.search), ("species", JSSymbol.species), ("split", JSSymbol.split),
+            ("toPrimitive", JSSymbol.toPrimitive), ("toStringTag", JSSymbol.toStringTag),
+            ("unscopables", JSSymbol.unscopables),
+        ]
+        for (name, symbol) in symbols {
+            XCTAssertEqual(symbol?.name, "Symbol.\(name)")
+            XCTAssertEqual(symbol?.jsValue.symbol, symbol)
+        }
+    }
+
+    func testBigIntClamped() {
+        let bigInt = JSBigInt(_slowBridge: Int64(200))
+        XCTAssertEqual(bigInt.clamped(bitSize: 8, signed: true), JSBigInt(_slowBridge: Int64(-56)))
+        XCTAssertEqual(bigInt.clamped(bitSize: 4, signed: false), JSBigInt(_slowBridge: Int64(8)))
     }
 
     func testJSValueDecoder() {
@@ -525,3 +604,55 @@ func growMemory(_ memory: Int32, _ pages: Int32) -> Int32
 #else
 func growMemory(_ memory: Int32, _ pages: Int32) -> Int32 { return 0 }
 #endif
+
+extension JavaScriptKitTests {
+    /// JavaScript that calls Swift must see the exception that a non-throwing operation runs into.
+    func testExceptionsPassThroughNonThrowingOperations() {
+        let function = JSObject.global.Function.object!
+        let catching = function.new("callback", "try { callback(); return 'nothing thrown' } catch (e) { return e }")
+        func caught(_ body: @escaping () -> Void) -> JSValue {
+            let callback = JSClosure { _ in
+                body()
+                return .undefined
+            }
+            defer { withExtendedLifetime(callback) {} }
+            return catching(callback)
+        }
+        let error = JSObject()
+        let thrower = function.new("throw this.error ?? arguments[0]")
+        XCTAssertEqual(caught { thrower(this: JSObject(), error) }, error.jsValue)
+        XCTAssertEqual(caught { _ = thrower.new(error) }, error.jsValue)
+
+        let object = function.new(
+            "error",
+            "return { error, method() { throw error }, get value() { throw error }, set value(_) { throw error } }"
+        )(error).object!
+        XCTAssertEqual(caught { _ = object.method!() }, error.jsValue)
+        XCTAssertEqual(caught { _ = object.value }, error.jsValue)
+        XCTAssertEqual(caught { object.value = 1 }, error.jsValue)
+        XCTAssertEqual(caught { _ = object[JSString("value")] }, error.jsValue)
+
+        // The exception must not stay pending for a call that checks for one
+        XCTAssertEqual(try JSObject.global.Number.function!.throws("42"), 42)
+    }
+
+    func testBorrowedCallArguments() throws {
+        let function = JSObject.global.Function.object!
+        let identity = function.new("return arguments[arguments.length - 1]")
+        let symbol = JSSymbol("argument")
+        let values: [JSValue] = [
+            .undefined, .null, .boolean(false), .number(-0.0), .string("temporary"),
+            symbol.jsValue, JSBigInt(_slowBridge: Int64(-23)).jsValue, JSObject().jsValue,
+        ]
+        for value in values {
+            let arguments = Array(repeating: value, count: 300)
+            XCTAssertEqual(identity(arguments: arguments), value)
+            XCTAssertEqual(try identity.throws(arguments: arguments), value)
+        }
+        XCTAssertEqual(identity(arguments: [JSValue]()), .undefined)
+        let thrower = function.new("throw arguments[0]")
+        XCTAssertThrowsError(try thrower.throws(this: identity, arguments: [JSValue.number(7)])) {
+            XCTAssertEqual(($0 as? JSException)?.thrownValue, .number(7))
+        }
+    }
+}

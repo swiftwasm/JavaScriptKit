@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_Greeter_init",
+          "abiName" : "bjs_10TestModule_Greeter_init",
           "documentation" : "Create a greeter.\n- Parameter name: The name to greet.",
           "effects" : {
             "isAsync" : false,
@@ -28,7 +28,7 @@
         "documentation" : "A greeter that keeps the target name.",
         "methods" : [
           {
-            "abiName" : "bjs_Greeter_greet",
+            "abiName" : "bjs_10TestModule_Greeter_greet",
             "documentation" : "Returns a greeting for the configured name.\n- Returns: The greeting message.",
             "effects" : {
               "isAsync" : false,
@@ -52,6 +52,7 @@
             "documentation" : "The configured name.",
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "name",
             "type" : {
               "string" : {
@@ -90,7 +91,7 @@
         "name" : "Color",
         "staticMethods" : [
           {
-            "abiName" : "bjs_Color_static_canonical",
+            "abiName" : "bjs_10TestModule_Color_static_canonical",
             "documentation" : "Returns the canonical name for a channel label.\n- Parameter label: The raw label.\n- Returns: The canonical channel name.",
             "effects" : {
               "isAsync" : false,
@@ -126,6 +127,7 @@
             "documentation" : "The default channel.",
             "isReadonly" : true,
             "isStatic" : true,
+            "moduleName" : "TestModule",
             "name" : "fallback",
             "staticContext" : {
               "enumName" : {
@@ -146,7 +148,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_greet",
+        "abiName" : "bjs_10TestModule_greet",
         "documentation" : "Returns a greeting for a user.\n- Parameters:\n  - name: The user's name.\n  - greeting: The greeting word to use.\n- Returns: The composed greeting message.",
         "effects" : {
           "isAsync" : false,
@@ -186,7 +188,7 @@
         }
       },
       {
-        "abiName" : "bjs_add",
+        "abiName" : "bjs_10TestModule_add",
         "documentation" : "Adds two numbers together.\n- Parameter a: The first addend.\n- Parameter b: The second addend.\n- Returns: The sum of the inputs.",
         "effects" : {
           "isAsync" : false,
@@ -230,7 +232,7 @@
         }
       },
       {
-        "abiName" : "bjs_trimmed",
+        "abiName" : "bjs_10TestModule_trimmed",
         "documentation" : "Has blank doc lines around the summary; boundaries should be trimmed.",
         "effects" : {
           "isAsync" : false,
@@ -248,7 +250,7 @@
         }
       },
       {
-        "abiName" : "bjs_hello",
+        "abiName" : "bjs_10TestModule_hello",
         "documentation" : "Says hello to the world.\n\nDemonstrates that block doc comments are supported too.",
         "effects" : {
           "isAsync" : false,
@@ -266,7 +268,7 @@
         }
       },
       {
-        "abiName" : "bjs_parseInt",
+        "abiName" : "bjs_10TestModule_parseInt",
         "documentation" : "Parses an integer from text.\n- Parameter text: The text to parse.\n- Returns: The parsed integer.\n- Throws: A `JSException` when the text is not a valid integer.",
         "effects" : {
           "isAsync" : false,
@@ -295,7 +297,7 @@
         }
       },
       {
-        "abiName" : "bjs_MathUtils_double",
+        "abiName" : "bjs_10TestModule_MathUtils_double",
         "documentation" : "Doubles a value, in a namespace.\n- Parameter value: The value to double.\n- Returns: Twice the input.",
         "effects" : {
           "isAsync" : false,
@@ -330,7 +332,7 @@
         }
       },
       {
-        "abiName" : "bjs_terminator",
+        "abiName" : "bjs_10TestModule_terminator",
         "documentation" : "Returns the JSDoc terminator *\/ embedded mid-sentence.",
         "effects" : {
           "isAsync" : false,
@@ -409,6 +411,7 @@
             "documentation" : "The horizontal position.",
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "x",
             "type" : {
               "double" : {
@@ -420,6 +423,7 @@
             "documentation" : "The vertical position.",
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "y",
             "type" : {
               "double" : {

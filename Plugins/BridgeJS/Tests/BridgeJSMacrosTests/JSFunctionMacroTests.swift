@@ -566,4 +566,83 @@ import BridgeJSMacros
             indentationWidth: indentationWidth
         )
     }
+
+    @Test func onExceptionTrap() {
+        TestSupport.assertMacroExpansion(
+            """
+            @JSFunction(onException: .trap)
+            func greet(name: String) -> String
+            """,
+            expandedSource: """
+                func greet(name: String) -> String {
+                    return _$greet(name)
+                }
+                """,
+            macroSpecs: macroSpecs,
+            indentationWidth: indentationWidth
+        )
+    }
+
+    @Test func onExceptionThrows() {
+        TestSupport.assertMacroExpansion(
+            """
+            @JSFunction(onException: .throws)
+            func greet() throws(JSException)
+            """,
+            expandedSource: """
+                func greet() throws(JSException) {
+                    try _$greet()
+                }
+                """,
+            macroSpecs: macroSpecs,
+            indentationWidth: indentationWidth
+        )
+    }
+
+    @Test func onExceptionUnsafeUnwindInitializer() {
+        TestSupport.assertMacroExpansion(
+            """
+            @JSClass
+            struct MyClass {
+                @JSFunction(onException: .unsafeUnwind)
+                init(name: String)
+            }
+            """,
+            expandedSource: """
+                @JSClass
+                struct MyClass {
+                    init(name: String) {
+                        let jsObject = _$MyClass_init(name)
+                        self.init(unsafelyWrapping: jsObject)
+                    }
+                }
+                """,
+            macroSpecs: macroSpecs,
+            indentationWidth: indentationWidth
+        )
+    }
+
+    @Test func onExceptionTrapMustNotThrow() {
+        TestSupport.assertMacroExpansion(
+            """
+            @JSFunction(onException: .trap)
+            func greet() throws(JSException)
+            """,
+            expandedSource: """
+                func greet() throws(JSException) {
+                    _$greet()
+                }
+                """,
+            diagnostics: [
+                DiagnosticSpec(
+                    message:
+                        "onException: .trap and .unsafeUnwind require a declaration without throws or async.",
+                    line: 2,
+                    column: 14
+                )
+            ],
+            macroSpecs: macroSpecs,
+            indentationWidth: indentationWidth
+        )
+    }
 }

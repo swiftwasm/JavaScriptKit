@@ -6,7 +6,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_JSValueHolder_init",
+          "abiName" : "bjs_10TestModule_JSValueHolder_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -17,8 +17,8 @@
               "label" : "value",
               "name" : "value",
               "type" : {
-                "jsValue" : {
-
+                "jsObject" : {
+                  "_0" : "JSValue"
                 }
               }
             },
@@ -28,8 +28,8 @@
               "type" : {
                 "nullable" : {
                   "_0" : {
-                    "jsValue" : {
-
+                    "jsObject" : {
+                      "_0" : "JSValue"
                     }
                   },
                   "_1" : "null"
@@ -40,7 +40,7 @@
         },
         "methods" : [
           {
-            "abiName" : "bjs_JSValueHolder_update",
+            "abiName" : "bjs_10TestModule_JSValueHolder_update",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -52,8 +52,8 @@
                 "label" : "value",
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               },
@@ -63,8 +63,8 @@
                 "type" : {
                   "nullable" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     },
                     "_1" : "null"
@@ -79,7 +79,7 @@
             }
           },
           {
-            "abiName" : "bjs_JSValueHolder_echo",
+            "abiName" : "bjs_10TestModule_JSValueHolder_echo",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -91,20 +91,20 @@
                 "label" : "value",
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
           {
-            "abiName" : "bjs_JSValueHolder_echoOptional",
+            "abiName" : "bjs_10TestModule_JSValueHolder_echoOptional",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -118,8 +118,8 @@
                 "type" : {
                   "nullable" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     },
                     "_1" : "null"
@@ -130,8 +130,8 @@
             "returnType" : {
               "nullable" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 },
                 "_1" : "null"
@@ -144,22 +144,24 @@
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "value",
             "type" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
           {
             "isReadonly" : false,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "optionalValue",
             "type" : {
               "nullable" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 },
                 "_1" : "null"
@@ -176,7 +178,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_roundTripJSValue",
+        "abiName" : "bjs_10TestModule_roundTripJSValue",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -188,20 +190,20 @@
             "label" : "_",
             "name" : "value",
             "type" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           }
         ],
         "returnType" : {
-          "jsValue" : {
-
+          "jsObject" : {
+            "_0" : "JSValue"
           }
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalJSValue",
+        "abiName" : "bjs_10TestModule_roundTripOptionalJSValue",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -215,8 +217,8 @@
             "type" : {
               "nullable" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 },
                 "_1" : "null"
@@ -227,8 +229,8 @@
         "returnType" : {
           "nullable" : {
             "_0" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             },
             "_1" : "null"
@@ -236,7 +238,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripJSValueArray",
+        "abiName" : "bjs_10TestModule_roundTripJSValueArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -250,8 +252,8 @@
             "type" : {
               "array" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -261,15 +263,15 @@
         "returnType" : {
           "array" : {
             "_0" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           }
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalJSValueArray",
+        "abiName" : "bjs_10TestModule_roundTripOptionalJSValueArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -285,8 +287,8 @@
                 "_0" : {
                   "array" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -301,8 +303,8 @@
             "_0" : {
               "array" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
@@ -316,7 +318,42 @@
 
     ],
     "structs" : [
+      {
+        "methods" : [
 
+        ],
+        "name" : "JSValueFields",
+        "properties" : [
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "TestModule",
+            "name" : "value",
+            "type" : {
+              "jsObject" : {
+                "_0" : "JSValue"
+              }
+            }
+          },
+          {
+            "isReadonly" : true,
+            "isStatic" : false,
+            "moduleName" : "TestModule",
+            "name" : "optionalValue",
+            "type" : {
+              "nullable" : {
+                "_0" : {
+                  "jsObject" : {
+                    "_0" : "JSValue"
+                  }
+                },
+                "_1" : "null"
+              }
+            }
+          }
+        ],
+        "swiftCallName" : "JSValueFields"
+      }
     ]
   },
   "imported" : {
@@ -335,15 +372,15 @@
               {
                 "name" : "value",
                 "type" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }
             ],
             "returnType" : {
-              "jsValue" : {
-
+              "jsObject" : {
+                "_0" : "JSValue"
               }
             }
           },
@@ -361,8 +398,8 @@
                 "type" : {
                   "array" : {
                     "_0" : {
-                      "jsValue" : {
-
+                      "jsObject" : {
+                        "_0" : "JSValue"
                       }
                     }
                   }
@@ -372,8 +409,8 @@
             "returnType" : {
               "array" : {
                 "_0" : {
-                  "jsValue" : {
-
+                  "jsObject" : {
+                    "_0" : "JSValue"
                   }
                 }
               }

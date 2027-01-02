@@ -100,6 +100,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -286,7 +301,7 @@ export async function createInstantiator(options, swift) {
             memory = instance.exports.memory;
 
             setException = (error) => {
-                instance.exports._swift_js_exception.value = swift.memory.retain(error)
+                instance.exports._swift_js_exception.value = swift.memory.retain(error);
             }
             decodeString = (() => {
                 const byteAt = (word0, word1, byteIndex) =>
@@ -441,36 +456,36 @@ export async function createInstantiator(options, swift) {
         createExports: (instance) => {
             const js = swift.memory.heap;
             const exports = {
-                roundTripInt8: function bjs_roundTripInt8(v) {
-                    const ret = instance.exports.bjs_roundTripInt8(v);
+                roundTripInt8: function bjs_10TestModule_roundTripInt8(v) {
+                    const ret = instance.exports.bjs_10TestModule_roundTripInt8(v);
                     return ret;
                 },
-                roundTripUInt8: function bjs_roundTripUInt8(v) {
-                    const ret = instance.exports.bjs_roundTripUInt8(v);
+                roundTripUInt8: function bjs_10TestModule_roundTripUInt8(v) {
+                    const ret = instance.exports.bjs_10TestModule_roundTripUInt8(v);
                     return ret >>> 0;
                 },
-                roundTripInt16: function bjs_roundTripInt16(v) {
-                    const ret = instance.exports.bjs_roundTripInt16(v);
+                roundTripInt16: function bjs_10TestModule_roundTripInt16(v) {
+                    const ret = instance.exports.bjs_10TestModule_roundTripInt16(v);
                     return ret;
                 },
-                roundTripUInt16: function bjs_roundTripUInt16(v) {
-                    const ret = instance.exports.bjs_roundTripUInt16(v);
+                roundTripUInt16: function bjs_10TestModule_roundTripUInt16(v) {
+                    const ret = instance.exports.bjs_10TestModule_roundTripUInt16(v);
                     return ret >>> 0;
                 },
-                roundTripInt32: function bjs_roundTripInt32(v) {
-                    const ret = instance.exports.bjs_roundTripInt32(v);
+                roundTripInt32: function bjs_10TestModule_roundTripInt32(v) {
+                    const ret = instance.exports.bjs_10TestModule_roundTripInt32(v);
                     return ret;
                 },
-                roundTripUInt32: function bjs_roundTripUInt32(v) {
-                    const ret = instance.exports.bjs_roundTripUInt32(v);
+                roundTripUInt32: function bjs_10TestModule_roundTripUInt32(v) {
+                    const ret = instance.exports.bjs_10TestModule_roundTripUInt32(v);
                     return ret >>> 0;
                 },
-                roundTripInt64: function bjs_roundTripInt64(v) {
-                    const ret = instance.exports.bjs_roundTripInt64(v);
+                roundTripInt64: function bjs_10TestModule_roundTripInt64(v) {
+                    const ret = instance.exports.bjs_10TestModule_roundTripInt64(v);
                     return ret;
                 },
-                roundTripUInt64: function bjs_roundTripUInt64(v) {
-                    const ret = instance.exports.bjs_roundTripUInt64(v);
+                roundTripUInt64: function bjs_10TestModule_roundTripUInt64(v) {
+                    const ret = instance.exports.bjs_10TestModule_roundTripUInt64(v);
                     return BigInt.asUintN(64, ret);
                 },
             };

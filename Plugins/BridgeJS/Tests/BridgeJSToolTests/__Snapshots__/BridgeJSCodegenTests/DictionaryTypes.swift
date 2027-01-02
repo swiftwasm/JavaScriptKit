@@ -29,7 +29,7 @@ extension Counters: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Counters")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Counters")
 fileprivate func _bjs_struct_lower_Counters_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Counters_extern(_ objectId: Int32) -> Void {
@@ -41,7 +41,7 @@ fileprivate func _bjs_struct_lower_Counters_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Counters")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Counters")
 fileprivate func _bjs_struct_lift_Counters_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Counters_extern() -> Int32 {
@@ -52,9 +52,9 @@ fileprivate func _bjs_struct_lift_Counters_extern() -> Int32 {
     return _bjs_struct_lift_Counters_extern()
 }
 
-@_expose(wasm, "bjs_mirrorDictionary")
-@_cdecl("bjs_mirrorDictionary")
-public func _bjs_mirrorDictionary() -> Void {
+@_expose(wasm, "bjs_10TestModule_mirrorDictionary")
+@_cdecl("bjs_10TestModule_mirrorDictionary")
+public func _bjs_10TestModule_mirrorDictionary() -> Void {
     #if arch(wasm32)
     let values = [String: Int].bridgeJSLiftParameter()
     let ret = mirrorDictionary(_: values)
@@ -64,9 +64,9 @@ public func _bjs_mirrorDictionary() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_optionalDictionary")
-@_cdecl("bjs_optionalDictionary")
-public func _bjs_optionalDictionary() -> Void {
+@_expose(wasm, "bjs_10TestModule_optionalDictionary")
+@_cdecl("bjs_10TestModule_optionalDictionary")
+public func _bjs_10TestModule_optionalDictionary() -> Void {
     #if arch(wasm32)
     let values = Optional<[String: String]>.bridgeJSLiftParameter()
     let ret = optionalDictionary(_: values)
@@ -76,9 +76,9 @@ public func _bjs_optionalDictionary() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_nestedDictionary")
-@_cdecl("bjs_nestedDictionary")
-public func _bjs_nestedDictionary() -> Void {
+@_expose(wasm, "bjs_10TestModule_nestedDictionary")
+@_cdecl("bjs_10TestModule_nestedDictionary")
+public func _bjs_10TestModule_nestedDictionary() -> Void {
     #if arch(wasm32)
     let values = [String: [Int]].bridgeJSLiftParameter()
     let ret = nestedDictionary(_: values)
@@ -88,9 +88,9 @@ public func _bjs_nestedDictionary() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_boxDictionary")
-@_cdecl("bjs_boxDictionary")
-public func _bjs_boxDictionary() -> Void {
+@_expose(wasm, "bjs_10TestModule_boxDictionary")
+@_cdecl("bjs_10TestModule_boxDictionary")
+public func _bjs_10TestModule_boxDictionary() -> Void {
     #if arch(wasm32)
     let boxes = [String: Box].bridgeJSLiftParameter()
     let ret = boxDictionary(_: boxes)
@@ -100,9 +100,9 @@ public func _bjs_boxDictionary() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_optionalBoxDictionary")
-@_cdecl("bjs_optionalBoxDictionary")
-public func _bjs_optionalBoxDictionary() -> Void {
+@_expose(wasm, "bjs_10TestModule_optionalBoxDictionary")
+@_cdecl("bjs_10TestModule_optionalBoxDictionary")
+public func _bjs_10TestModule_optionalBoxDictionary() -> Void {
     #if arch(wasm32)
     let boxes = [String: Optional<Box>].bridgeJSLiftParameter()
     let ret = optionalBoxDictionary(_: boxes)
@@ -112,9 +112,9 @@ public func _bjs_optionalBoxDictionary() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripCounters")
-@_cdecl("bjs_roundtripCounters")
-public func _bjs_roundtripCounters() -> Void {
+@_expose(wasm, "bjs_10TestModule_roundtripCounters")
+@_cdecl("bjs_10TestModule_roundtripCounters")
+public func _bjs_10TestModule_roundtripCounters() -> Void {
     #if arch(wasm32)
     let counters = Counters.bridgeJSLiftParameter()
     let ret = roundtripCounters(_: counters)
@@ -124,9 +124,9 @@ public func _bjs_roundtripCounters() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Box_deinit")
-@_cdecl("bjs_Box_deinit")
-public func _bjs_Box_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Box_deinit")
+@_cdecl("bjs_10TestModule_Box_deinit")
+public func _bjs_10TestModule_Box_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Box>.fromOpaque(pointer).release()
     #else

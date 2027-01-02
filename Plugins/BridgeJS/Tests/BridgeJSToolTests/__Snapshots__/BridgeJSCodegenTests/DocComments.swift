@@ -87,9 +87,9 @@ extension Color: _BridgedSwiftCaseEnum {
     }
 }
 
-@_expose(wasm, "bjs_Color_static_canonical")
-@_cdecl("bjs_Color_static_canonical")
-public func _bjs_Color_static_canonical(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Color_static_canonical")
+@_cdecl("bjs_10TestModule_Color_static_canonical")
+public func _bjs_10TestModule_Color_static_canonical(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
     #if arch(wasm32)
     let label = String.bridgeJSLiftParameter(labelBytes, labelLength)
     let ret = Color.canonical(label: label)
@@ -99,9 +99,9 @@ public func _bjs_Color_static_canonical(_ labelBytes: Int32, _ labelLength: Int3
     #endif
 }
 
-@_expose(wasm, "bjs_Color_static_fallback_get")
-@_cdecl("bjs_Color_static_fallback_get")
-public func _bjs_Color_static_fallback_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_Color_static_fallback_get")
+@_cdecl("bjs_10TestModule_Color_static_fallback_get")
+public func _bjs_10TestModule_Color_static_fallback_get() -> Void {
     #if arch(wasm32)
     let ret = Color.fallback
     return ret.bridgeJSLowerReturn()
@@ -135,7 +135,7 @@ extension Point: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Point")
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
@@ -147,7 +147,7 @@ fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Point")
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
@@ -158,9 +158,9 @@ fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
     return _bjs_struct_lift_Point_extern()
 }
 
-@_expose(wasm, "bjs_greet")
-@_cdecl("bjs_greet")
-public func _bjs_greet(_ nameBytes: Int32, _ nameLength: Int32, _ greetingBytes: Int32, _ greetingLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_greet")
+@_cdecl("bjs_10TestModule_greet")
+public func _bjs_10TestModule_greet(_ nameBytes: Int32, _ nameLength: Int32, _ greetingBytes: Int32, _ greetingLength: Int32) -> Void {
     #if arch(wasm32)
     let greeting = String.bridgeJSLiftParameter(greetingBytes, greetingLength)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
@@ -171,9 +171,9 @@ public func _bjs_greet(_ nameBytes: Int32, _ nameLength: Int32, _ greetingBytes:
     #endif
 }
 
-@_expose(wasm, "bjs_add")
-@_cdecl("bjs_add")
-public func _bjs_add(_ a: Int32, _ b: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_add")
+@_cdecl("bjs_10TestModule_add")
+public func _bjs_10TestModule_add(_ a: Int32, _ b: Int32) -> Int32 {
     #if arch(wasm32)
     let b = Int.bridgeJSLiftParameter(b)
     let a = Int.bridgeJSLiftParameter(a)
@@ -184,9 +184,9 @@ public func _bjs_add(_ a: Int32, _ b: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_trimmed")
-@_cdecl("bjs_trimmed")
-public func _bjs_trimmed() -> Void {
+@_expose(wasm, "bjs_10TestModule_trimmed")
+@_cdecl("bjs_10TestModule_trimmed")
+public func _bjs_10TestModule_trimmed() -> Void {
     #if arch(wasm32)
     trimmed()
     #else
@@ -194,9 +194,9 @@ public func _bjs_trimmed() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_hello")
-@_cdecl("bjs_hello")
-public func _bjs_hello() -> Void {
+@_expose(wasm, "bjs_10TestModule_hello")
+@_cdecl("bjs_10TestModule_hello")
+public func _bjs_10TestModule_hello() -> Void {
     #if arch(wasm32)
     hello()
     #else
@@ -204,9 +204,9 @@ public func _bjs_hello() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_parseInt")
-@_cdecl("bjs_parseInt")
-public func _bjs_parseInt(_ textBytes: Int32, _ textLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_parseInt")
+@_cdecl("bjs_10TestModule_parseInt")
+public func _bjs_10TestModule_parseInt(_ textBytes: Int32, _ textLength: Int32) -> Int32 {
     #if arch(wasm32)
     let text = String.bridgeJSLiftParameter(textBytes, textLength)
     do {
@@ -230,9 +230,9 @@ public func _bjs_parseInt(_ textBytes: Int32, _ textLength: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_MathUtils_double")
-@_cdecl("bjs_MathUtils_double")
-public func _bjs_MathUtils_double(_ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MathUtils_double")
+@_cdecl("bjs_10TestModule_MathUtils_double")
+public func _bjs_10TestModule_MathUtils_double(_ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = double(value: value)
@@ -242,9 +242,9 @@ public func _bjs_MathUtils_double(_ value: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_terminator")
-@_cdecl("bjs_terminator")
-public func _bjs_terminator() -> Void {
+@_expose(wasm, "bjs_10TestModule_terminator")
+@_cdecl("bjs_10TestModule_terminator")
+public func _bjs_10TestModule_terminator() -> Void {
     #if arch(wasm32)
     let ret = terminator()
     return ret.bridgeJSLowerReturn()
@@ -253,9 +253,9 @@ public func _bjs_terminator() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_init")
-@_cdecl("bjs_Greeter_init")
-public func _bjs_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Greeter_init")
+@_cdecl("bjs_10TestModule_Greeter_init")
+public func _bjs_10TestModule_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Greeter(name: name)
@@ -265,9 +265,9 @@ public func _bjs_Greeter_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsafe
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_greet")
-@_cdecl("bjs_Greeter_greet")
-public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_greet")
+@_cdecl("bjs_10TestModule_Greeter_greet")
+public func _bjs_10TestModule_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.greet()
@@ -277,9 +277,9 @@ public func _bjs_Greeter_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_name_get")
-@_cdecl("bjs_Greeter_name_get")
-public func _bjs_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_name_get")
+@_cdecl("bjs_10TestModule_Greeter_name_get")
+public func _bjs_10TestModule_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Greeter.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -289,9 +289,9 @@ public func _bjs_Greeter_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_name_set")
-@_cdecl("bjs_Greeter_name_set")
-public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_name_set")
+@_cdecl("bjs_10TestModule_Greeter_name_set")
+public func _bjs_10TestModule_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = Greeter.bridgeJSLiftParameter(_self)
@@ -301,9 +301,9 @@ public func _bjs_Greeter_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes
     #endif
 }
 
-@_expose(wasm, "bjs_Greeter_deinit")
-@_cdecl("bjs_Greeter_deinit")
-public func _bjs_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Greeter_deinit")
+@_cdecl("bjs_10TestModule_Greeter_deinit")
+public func _bjs_10TestModule_Greeter_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Greeter>.fromOpaque(pointer).release()
     #else

@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_PrivateAPI_privateFunction")
-@_cdecl("bjs_PrivateAPI_privateFunction")
-public func _bjs_PrivateAPI_privateFunction() -> Void {
+@_expose(wasm, "bjs_10TestModule_PrivateAPI_privateFunction")
+@_cdecl("bjs_10TestModule_PrivateAPI_privateFunction")
+public func _bjs_10TestModule_PrivateAPI_privateFunction() -> Void {
     #if arch(wasm32)
     let ret = privateFunction()
     return ret.bridgeJSLowerReturn()
@@ -9,9 +9,9 @@ public func _bjs_PrivateAPI_privateFunction() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_PrivateAPI_PrivateClass_init")
-@_cdecl("bjs_PrivateAPI_PrivateClass_init")
-public func _bjs_PrivateAPI_PrivateClass_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_PrivateAPI_PrivateClass_init")
+@_cdecl("bjs_10TestModule_PrivateAPI_PrivateClass_init")
+public func _bjs_10TestModule_PrivateAPI_PrivateClass_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = PrivateClass()
     return ret.bridgeJSLowerReturn()
@@ -20,9 +20,9 @@ public func _bjs_PrivateAPI_PrivateClass_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_PrivateAPI_PrivateClass_greet")
-@_cdecl("bjs_PrivateAPI_PrivateClass_greet")
-public func _bjs_PrivateAPI_PrivateClass_greet(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_PrivateAPI_PrivateClass_greet")
+@_cdecl("bjs_10TestModule_PrivateAPI_PrivateClass_greet")
+public func _bjs_10TestModule_PrivateAPI_PrivateClass_greet(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = PrivateClass.bridgeJSLiftParameter(_self)
     let ret = _self.greet()
@@ -32,9 +32,9 @@ public func _bjs_PrivateAPI_PrivateClass_greet(_ _self: UnsafeMutableRawPointer)
     #endif
 }
 
-@_expose(wasm, "bjs_PrivateAPI_PrivateClass_deinit")
-@_cdecl("bjs_PrivateAPI_PrivateClass_deinit")
-public func _bjs_PrivateAPI_PrivateClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_PrivateAPI_PrivateClass_deinit")
+@_cdecl("bjs_10TestModule_PrivateAPI_PrivateClass_deinit")
+public func _bjs_10TestModule_PrivateAPI_PrivateClass_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<PrivateClass>.fromOpaque(pointer).release()
     #else

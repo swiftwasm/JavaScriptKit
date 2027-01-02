@@ -102,7 +102,7 @@ Module-level `declare const` or top-level readonly bindings that reference a bri
 
 ### Classes
 
-A class becomes a Swift struct with `@JSClass`. The constructor becomes `init(...)` with `@JSFunction`. Properties become `@JSGetter`; writable properties also get `@JSSetter` as `set<Name>(_:)`. Methods become `@JSFunction`. Static methods become `static func` on the struct. All thunks throw `JSException` if the underlying JavaScript throws.
+A class becomes a Swift struct with `@JSClass`. The constructor becomes `init(...)` with `@JSFunction`. Properties become `@JSGetter`; writable properties also get `@JSSetter` as `set<Name>(_:)`. Methods become `@JSFunction`. Static methods become `static func` on the struct, and static properties become `static` getters and setters. All thunks throw `JSException` if the underlying JavaScript throws.
 
 @Row {
   @Column {

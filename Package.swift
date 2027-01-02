@@ -59,7 +59,7 @@ let package = Package(
         .target(
             name: "JavaScriptKit",
             dependencies: ["_CJavaScriptKit", "BridgeJSMacros"],
-            exclude: useLegacyResourceBundling ? [] : ["Runtime"],
+            exclude: ["Generated/JavaScript", "JavaScript"] + (useLegacyResourceBundling ? [] : ["Runtime"]),
             resources: useLegacyResourceBundling ? [.copy("Runtime")] : [],
             cSettings: shouldBuildForEmbedded
                 ? [
@@ -97,14 +97,15 @@ let package = Package(
 
         .target(
             name: "JavaScriptBigIntSupport",
-            dependencies: ["_CJavaScriptBigIntSupport", "JavaScriptKit"],
-            swiftSettings: shouldBuildForEmbedded
-                ? [
-                    .enableExperimentalFeature("Embedded"),
-                    .unsafeFlags(["-Xfrontend", "-emit-empty-object-file"]),
-                ] : []
+            dependencies: ["JavaScriptKit"],
+            exclude: ["Generated/JavaScript", "JavaScript"],
+            swiftSettings: [.enableExperimentalFeature("Extern")]
+                + (shouldBuildForEmbedded
+                    ? [
+                        .enableExperimentalFeature("Embedded"),
+                        .unsafeFlags(["-Xfrontend", "-emit-empty-object-file"]),
+                    ] : [])
         ),
-        .target(name: "_CJavaScriptBigIntSupport", dependencies: ["_CJavaScriptKit"]),
         .testTarget(
             name: "JavaScriptBigIntSupportTests",
             dependencies: ["JavaScriptBigIntSupport", "JavaScriptKit"],
@@ -114,11 +115,13 @@ let package = Package(
         .target(
             name: "JavaScriptEventLoop",
             dependencies: ["JavaScriptKit", "_CJavaScriptEventLoop"],
-            swiftSettings: shouldBuildForEmbedded
-                ? [
-                    .enableExperimentalFeature("Embedded"),
-                    .unsafeFlags(["-Xfrontend", "-emit-empty-object-file"]),
-                ] : []
+            exclude: ["Generated/JavaScript", "JavaScript"],
+            swiftSettings: [.enableExperimentalFeature("Extern")]
+                + (shouldBuildForEmbedded
+                    ? [
+                        .enableExperimentalFeature("Embedded"),
+                        .unsafeFlags(["-Xfrontend", "-emit-empty-object-file"]),
+                    ] : [])
         ),
         .target(name: "_CJavaScriptEventLoop"),
         .testTarget(
@@ -205,9 +208,20 @@ let package = Package(
             ],
             exclude: ["TS2Swift/JavaScript", "README.md"]
         ),
+        .target(
+            name: "BridgeJSRuntimeTestSupport",
+            dependencies: ["JavaScriptKit"],
+            path: "Tests/BridgeJSRuntimeTestSupport",
+            exclude: ["Generated/JavaScript"],
+            swiftSettings: [
+                .enableExperimentalFeature("Extern")
+            ]
+        ),
         .testTarget(
             name: "BridgeJSRuntimeTests",
-            dependencies: ["JavaScriptKit", "JavaScriptEventLoop", "JavaScriptEventLoopTestSupport"],
+            dependencies: [
+                "BridgeJSRuntimeTestSupport", "JavaScriptKit", "JavaScriptEventLoop", "JavaScriptEventLoopTestSupport",
+            ],
             exclude: [
                 "bridge-js.config.json",
                 "bridge-js.d.ts",
@@ -217,7 +231,8 @@ let package = Package(
                 "Modules",
             ],
             swiftSettings: [
-                .enableExperimentalFeature("Extern")
+                .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+                .enableExperimentalFeature("Extern"),
             ],
             linkerSettings: testingLinkerFlags
         ),

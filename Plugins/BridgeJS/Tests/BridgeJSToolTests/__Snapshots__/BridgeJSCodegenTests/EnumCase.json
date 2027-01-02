@@ -140,7 +140,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_setDirection",
+        "abiName" : "bjs_10TestModule_setDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -165,7 +165,7 @@
         }
       },
       {
-        "abiName" : "bjs_getDirection",
+        "abiName" : "bjs_10TestModule_getDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -182,7 +182,7 @@
         }
       },
       {
-        "abiName" : "bjs_processDirection",
+        "abiName" : "bjs_10TestModule_processDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -207,7 +207,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalDirection",
+        "abiName" : "bjs_10TestModule_roundTripOptionalDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -242,7 +242,7 @@
         }
       },
       {
-        "abiName" : "bjs_setTSDirection",
+        "abiName" : "bjs_10TestModule_setTSDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -267,7 +267,7 @@
         }
       },
       {
-        "abiName" : "bjs_getTSDirection",
+        "abiName" : "bjs_10TestModule_getTSDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -284,7 +284,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalTSDirection",
+        "abiName" : "bjs_10TestModule_roundTripOptionalTSDirection",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

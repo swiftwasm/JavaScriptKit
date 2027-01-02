@@ -60,6 +60,16 @@ export type SwiftRuntime = {
 
 export type ModuleSource = WebAssembly.Module | ArrayBufferView | ArrayBuffer | Response | PromiseLike<Response>
 
+/* #if HAS_IMPORTS */
+/**
+ * The function to get the imports provided by the embedder. It is only required
+ * if the module has any.
+ */
+export type GetImportsOption<GetImports> = {} extends Imports
+    ? { getImports?: GetImports }
+    : { getImports: GetImports }
+/* #endif */
+
 /**
  * The options for instantiating a WebAssembly module
  */
@@ -73,16 +83,6 @@ export type InstantiateOptions = {
      * The WebAssembly module to instantiate
      */
     module: ModuleSource,
-/* #if HAS_IMPORTS */
-    /**
-     * The function to get the imports provided by the embedder
-     */
-    getImports: (importsContext: {
-        getInstance: () => WebAssembly.Instance | null,
-        getExports: () => Exports | null,
-        _swift: SwiftRuntime,
-    }) => Imports,
-/* #endif */
 /* #if IS_WASI */
     /**
      * The WASI implementation to use
@@ -129,7 +129,11 @@ export type InstantiateOptions = {
             _swift: SwiftRuntime
         }
     ) => WebAssembly.Instance
-}
+}/* #if HAS_IMPORTS */ & GetImportsOption<(importsContext: {
+    getInstance: () => WebAssembly.Instance | null,
+    getExports: () => Exports | null,
+    _swift: SwiftRuntime,
+}) => Imports>/* #endif */
 
 /**
  * Instantiate the given WebAssembly module

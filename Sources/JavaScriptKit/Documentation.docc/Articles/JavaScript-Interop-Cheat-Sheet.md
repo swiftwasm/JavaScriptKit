@@ -264,7 +264,8 @@ let user = try JSValueDecoder().decode(User.self, from: jsValue)
 ## Pass Swift Closures back to JavaScript
 
 ```swift
-public class JSClosure: JSObject, JSClosureProtocol {
+public struct JSClosure: JSClosureProtocol {
+    public let jsObject: JSObject
     public init(_ body: @escaping (sending [JSValue]) -> JSValue)
     public static func async(
         priority: TaskPriority? = nil,
@@ -273,7 +274,8 @@ public class JSClosure: JSObject, JSClosureProtocol {
     public func release()
 }
 
-public class JSOneshotClosure: JSObject, JSClosureProtocol {
+public struct JSOneshotClosure: JSClosureProtocol {
+    public let jsObject: JSObject
     public init(_ body: @escaping (sending [JSValue]) -> JSValue)
     public static func async(
         priority: TaskPriority? = nil,
@@ -319,7 +321,7 @@ button.addEventListener!("async", asyncHandler)
 ## Promises and `async/await`
 
 ```swift
-public final class JSPromise: JSBridgedClass {
+public struct JSPromise: JSBridgedClass {
     public init(unsafelyWrapping object: JSObject)
     public init(resolver: @escaping (@escaping (Result) -> Void) -> Void)
     public static func async(

@@ -54,7 +54,7 @@ export async function createInstantiator(options, swift) {
             const instance1 = {  };
             instance1.marker = function() {
                 structHelpers.M10TestModuleT5OuterT5Inner.lower(this);
-                const ret = instance.exports.bjs_Outer_Inner_marker();
+                const ret = instance.exports.bjs_10TestModule_Outer_Inner_marker();
                 return ret;
             }.bind(instance1);
             return instance1;
@@ -142,6 +142,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -150,38 +165,38 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Library_Shelf"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Library_Shelf"] = function(objectId) {
                 structHelpers.M10TestModuleT7LibraryT5Shelf.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Library_Shelf"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Library_Shelf"] = function() {
                 const value = structHelpers.M10TestModuleT7LibraryT5Shelf.lift();
                 return swift.memory.retain(value);
             }
-            bjs["swift_js_struct_lower_Library_Shelf_Divider"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Library_Shelf_Divider"] = function(objectId) {
                 structHelpers.M10TestModuleT7LibraryT5ShelfT7Divider.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Library_Shelf_Divider"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Library_Shelf_Divider"] = function() {
                 const value = structHelpers.M10TestModuleT7LibraryT5ShelfT7Divider.lift();
                 return swift.memory.retain(value);
             }
-            bjs["swift_js_struct_lower_Outer_Inner"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Outer_Inner"] = function(objectId) {
                 structHelpers.M10TestModuleT5OuterT5Inner.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Outer_Inner"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Outer_Inner"] = function() {
                 const value = structHelpers.M10TestModuleT5OuterT5Inner.lift();
                 return swift.memory.retain(value);
             }
-            bjs["swift_js_struct_lower_Outer_Inner_Outer"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Outer_Inner_Outer"] = function(objectId) {
                 structHelpers.M10TestModuleT5OuterT5InnerT5Outer.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Outer_Inner_Outer"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Outer_Inner_Outer"] = function() {
                 const value = structHelpers.M10TestModuleT5OuterT5InnerT5Outer.lift();
                 return swift.memory.retain(value);
             }
-            bjs["swift_js_struct_lower_Outer_Inner_Outer_Inner"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Outer_Inner_Outer_Inner"] = function(objectId) {
                 structHelpers.M10TestModuleT5OuterT5InnerT5OuterT5Inner.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Outer_Inner_Outer_Inner"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Outer_Inner_Outer_Inner"] = function() {
                 const value = structHelpers.M10TestModuleT5OuterT5InnerT5OuterT5Inner.lift();
                 return swift.memory.retain(value);
             }
@@ -508,27 +523,27 @@ export async function createInstantiator(options, swift) {
             }
             class Library extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Library_deinit, Library.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Library_deinit, Library.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_Library_init();
+                    const ret = instance.exports.bjs_10TestModule_Library_init();
                     return Library.__construct(ret);
                 }
                 divider(value) {
                     structHelpers.M10TestModuleT7LibraryT5ShelfT7Divider.lower(value);
-                    instance.exports.bjs_Library_divider(this.pointer);
+                    instance.exports.bjs_10TestModule_Library_divider(this.pointer);
                     const structValue = structHelpers.M10TestModuleT7LibraryT5ShelfT7Divider.lift();
                     return structValue;
                 }
             }
             class Outer extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Outer_deinit, Outer.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Outer_deinit, Outer.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_Outer_init();
+                    const ret = instance.exports.bjs_10TestModule_Outer_init();
                     return Outer.__construct(ret);
                 }
             }
@@ -552,7 +567,7 @@ export async function createInstantiator(options, swift) {
                     Shelf: {
                         Divider: {
                             init: function(slot) {
-                                instance.exports.bjs_Library_Shelf_Divider_init(slot);
+                                instance.exports.bjs_10TestModule_Library_Shelf_Divider_init(slot);
                                 const structValue = structHelpers.M10TestModuleT7LibraryT5ShelfT7Divider.lift();
                                 return structValue;
                             },
@@ -562,14 +577,14 @@ export async function createInstantiator(options, swift) {
                 Outer: Object.assign(Outer, {
                     Inner: {
                         init: function() {
-                            instance.exports.bjs_Outer_Inner_init();
+                            instance.exports.bjs_10TestModule_Outer_Inner_init();
                             const structValue = structHelpers.M10TestModuleT5OuterT5Inner.lift();
                             return structValue;
                         },
                         Outer: {
                             Inner: {
                                 init: function() {
-                                    instance.exports.bjs_Outer_Inner_Outer_Inner_init();
+                                    instance.exports.bjs_10TestModule_Outer_Inner_Outer_Inner_init();
                                     const structValue = structHelpers.M10TestModuleT5OuterT5InnerT5OuterT5Inner.lift();
                                     return structValue;
                                 },

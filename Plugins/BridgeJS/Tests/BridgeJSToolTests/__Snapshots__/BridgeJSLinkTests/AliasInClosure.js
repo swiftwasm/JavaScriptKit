@@ -124,6 +124,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -295,7 +310,7 @@ export async function createInstantiator(options, swift) {
             memory = instance.exports.memory;
 
             setException = (error) => {
-                instance.exports._swift_js_exception.value = swift.memory.retain(error)
+                instance.exports._swift_js_exception.value = swift.memory.retain(error);
             }
             decodeString = (() => {
                 const byteAt = (word0, word1, byteIndex) =>
@@ -503,21 +518,21 @@ export async function createInstantiator(options, swift) {
             }
             class PolygonReference extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_PolygonReference_deinit, PolygonReference.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_PolygonReference_deinit, PolygonReference.prototype, null);
                 }
 
                 constructor(sides) {
-                    const ret = instance.exports.bjs_PolygonReference_init(sides);
+                    const ret = instance.exports.bjs_10TestModule_PolygonReference_init(sides);
                     return PolygonReference.__construct(ret);
                 }
             }
             const exports = {
-                makePolygonFactory: function bjs_makePolygonFactory() {
-                    const ret = instance.exports.bjs_makePolygonFactory();
+                makePolygonFactory: function bjs_10TestModule_makePolygonFactory() {
+                    const ret = instance.exports.bjs_10TestModule_makePolygonFactory();
                     return swift.memory.getObject(ret);
                 },
-                makePolygonInspector: function bjs_makePolygonInspector() {
-                    const ret = instance.exports.bjs_makePolygonInspector();
+                makePolygonInspector: function bjs_10TestModule_makePolygonInspector() {
+                    const ret = instance.exports.bjs_10TestModule_makePolygonInspector();
                     return swift.memory.getObject(ret);
                 },
                 PolygonReference,

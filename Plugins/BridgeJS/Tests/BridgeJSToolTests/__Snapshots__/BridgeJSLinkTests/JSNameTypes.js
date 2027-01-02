@@ -103,6 +103,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -430,21 +445,21 @@ export async function createInstantiator(options, swift) {
             }
             class PublicBox extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_SwiftBox_deinit, PublicBox.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_SwiftBox_deinit, PublicBox.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_SwiftBox_init();
+                    const ret = instance.exports.bjs_10TestModule_SwiftBox_init();
                     return PublicBox.__construct(ret);
                 }
                 copy() {
-                    const ret = instance.exports.bjs_SwiftBox_copy(this.pointer);
+                    const ret = instance.exports.bjs_10TestModule_SwiftBox_copy(this.pointer);
                     return PublicBox.__construct(ret);
                 }
             }
             const exports = {
-                renamedChoice: function bjs_renamedChoice(value) {
-                    const ret = instance.exports.bjs_renamedChoice(value);
+                renamedChoice: function bjs_10TestModule_renamedChoice(value) {
+                    const ret = instance.exports.bjs_10TestModule_renamedChoice(value);
                     return ret;
                 },
                 PublicChoice: PublicChoiceValues,

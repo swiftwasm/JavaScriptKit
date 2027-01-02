@@ -82,7 +82,7 @@ extension Library.Shelf: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Library_Shelf")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Library_Shelf")
 fileprivate func _bjs_struct_lower_Library_Shelf_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Library_Shelf_extern(_ objectId: Int32) -> Void {
@@ -94,7 +94,7 @@ fileprivate func _bjs_struct_lower_Library_Shelf_extern(_ objectId: Int32) -> Vo
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Library_Shelf")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Library_Shelf")
 fileprivate func _bjs_struct_lift_Library_Shelf_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Library_Shelf_extern() -> Int32 {
@@ -105,9 +105,9 @@ fileprivate func _bjs_struct_lift_Library_Shelf_extern() -> Int32 {
     return _bjs_struct_lift_Library_Shelf_extern()
 }
 
-@_expose(wasm, "bjs_Library_Shelf_init")
-@_cdecl("bjs_Library_Shelf_init")
-public func _bjs_Library_Shelf_init(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_Shelf_init")
+@_cdecl("bjs_10TestModule_Library_Shelf_init")
+public func _bjs_10TestModule_Library_Shelf_init(_ labelBytes: Int32, _ labelLength: Int32) -> Void {
     #if arch(wasm32)
     let label = String.bridgeJSLiftParameter(labelBytes, labelLength)
     let ret = Library.Shelf(label: label)
@@ -117,9 +117,9 @@ public func _bjs_Library_Shelf_init(_ labelBytes: Int32, _ labelLength: Int32) -
     #endif
 }
 
-@_expose(wasm, "bjs_Library_Shelf_static_capacity_get")
-@_cdecl("bjs_Library_Shelf_static_capacity_get")
-public func _bjs_Library_Shelf_static_capacity_get() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Library_Shelf_static_capacity_get")
+@_cdecl("bjs_10TestModule_Library_Shelf_static_capacity_get")
+public func _bjs_10TestModule_Library_Shelf_static_capacity_get() -> Int32 {
     #if arch(wasm32)
     let ret = Library.Shelf.capacity
     return ret.bridgeJSLowerReturn()
@@ -128,9 +128,9 @@ public func _bjs_Library_Shelf_static_capacity_get() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_Library_Shelf_describeShelf")
-@_cdecl("bjs_Library_Shelf_describeShelf")
-public func _bjs_Library_Shelf_describeShelf() -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_Shelf_describeShelf")
+@_cdecl("bjs_10TestModule_Library_Shelf_describeShelf")
+public func _bjs_10TestModule_Library_Shelf_describeShelf() -> Void {
     #if arch(wasm32)
     let _self = Library.Shelf.bridgeJSLiftParameter()
     let ret = _self.describeShelf()
@@ -163,7 +163,7 @@ extension Library.Shelf.Divider: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Library_Shelf_Divider")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Library_Shelf_Divider")
 fileprivate func _bjs_struct_lower_Library_Shelf_Divider_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Library_Shelf_Divider_extern(_ objectId: Int32) -> Void {
@@ -175,7 +175,7 @@ fileprivate func _bjs_struct_lower_Library_Shelf_Divider_extern(_ objectId: Int3
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Library_Shelf_Divider")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Library_Shelf_Divider")
 fileprivate func _bjs_struct_lift_Library_Shelf_Divider_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Library_Shelf_Divider_extern() -> Int32 {
@@ -186,9 +186,9 @@ fileprivate func _bjs_struct_lift_Library_Shelf_Divider_extern() -> Int32 {
     return _bjs_struct_lift_Library_Shelf_Divider_extern()
 }
 
-@_expose(wasm, "bjs_Library_Shelf_Divider_init")
-@_cdecl("bjs_Library_Shelf_Divider_init")
-public func _bjs_Library_Shelf_Divider_init(_ slot: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_Shelf_Divider_init")
+@_cdecl("bjs_10TestModule_Library_Shelf_Divider_init")
+public func _bjs_10TestModule_Library_Shelf_Divider_init(_ slot: Int32) -> Void {
     #if arch(wasm32)
     let slot = Int.bridgeJSLiftParameter(slot)
     let ret = Library.Shelf.Divider(slot: slot)
@@ -198,9 +198,9 @@ public func _bjs_Library_Shelf_Divider_init(_ slot: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripMessage")
-@_cdecl("bjs_roundTripMessage")
-public func _bjs_roundTripMessage(_ message: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripMessage")
+@_cdecl("bjs_10TestModule_roundTripMessage")
+public func _bjs_10TestModule_roundTripMessage(_ message: Int32) -> Void {
     #if arch(wasm32)
     let message = Message.bridgeJSLiftParameter(message)
     let ret = roundTripMessage(_: message)
@@ -210,9 +210,9 @@ public func _bjs_roundTripMessage(_ message: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Library_init")
-@_cdecl("bjs_Library_init")
-public func _bjs_Library_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Library_init")
+@_cdecl("bjs_10TestModule_Library_init")
+public func _bjs_10TestModule_Library_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Library(name: name)
@@ -222,9 +222,9 @@ public func _bjs_Library_init(_ nameBytes: Int32, _ nameLength: Int32) -> Unsafe
     #endif
 }
 
-@_expose(wasm, "bjs_Library_describe")
-@_cdecl("bjs_Library_describe")
-public func _bjs_Library_describe(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_describe")
+@_cdecl("bjs_10TestModule_Library_describe")
+public func _bjs_10TestModule_Library_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Library.bridgeJSLiftParameter(_self)
     let ret = _self.describe()
@@ -234,9 +234,9 @@ public func _bjs_Library_describe(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Library_rename")
-@_cdecl("bjs_Library_rename")
-public func _bjs_Library_rename(_ _self: UnsafeMutableRawPointer, _ titleBytes: Int32, _ titleLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_rename")
+@_cdecl("bjs_10TestModule_Library_rename")
+public func _bjs_10TestModule_Library_rename(_ _self: UnsafeMutableRawPointer, _ titleBytes: Int32, _ titleLength: Int32) -> Void {
     #if arch(wasm32)
     let title = String.bridgeJSLiftParameter(titleBytes, titleLength)
     let _self = Library.bridgeJSLiftParameter(_self)
@@ -247,9 +247,9 @@ public func _bjs_Library_rename(_ _self: UnsafeMutableRawPointer, _ titleBytes: 
     #endif
 }
 
-@_expose(wasm, "bjs_Library_shelf")
-@_cdecl("bjs_Library_shelf")
-public func _bjs_Library_shelf(_ _self: UnsafeMutableRawPointer, _ labelBytes: Int32, _ labelLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_shelf")
+@_cdecl("bjs_10TestModule_Library_shelf")
+public func _bjs_10TestModule_Library_shelf(_ _self: UnsafeMutableRawPointer, _ labelBytes: Int32, _ labelLength: Int32) -> Void {
     #if arch(wasm32)
     let label = String.bridgeJSLiftParameter(labelBytes, labelLength)
     let _self = Library.bridgeJSLiftParameter(_self)
@@ -260,9 +260,9 @@ public func _bjs_Library_shelf(_ _self: UnsafeMutableRawPointer, _ labelBytes: I
     #endif
 }
 
-@_expose(wasm, "bjs_Library_name_get")
-@_cdecl("bjs_Library_name_get")
-public func _bjs_Library_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_name_get")
+@_cdecl("bjs_10TestModule_Library_name_get")
+public func _bjs_10TestModule_Library_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     let _self = Library.bridgeJSLiftParameter(_self)
     let ret = _self.name
@@ -272,9 +272,9 @@ public func _bjs_Library_name_get(_ _self: UnsafeMutableRawPointer) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Library_name_set")
-@_cdecl("bjs_Library_name_set")
-public func _bjs_Library_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_name_set")
+@_cdecl("bjs_10TestModule_Library_name_set")
+public func _bjs_10TestModule_Library_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes: Int32, _ valueLength: Int32) -> Void {
     #if arch(wasm32)
     let value = String.bridgeJSLiftParameter(valueBytes, valueLength)
     let _self = Library.bridgeJSLiftParameter(_self)
@@ -284,9 +284,9 @@ public func _bjs_Library_name_set(_ _self: UnsafeMutableRawPointer, _ valueBytes
     #endif
 }
 
-@_expose(wasm, "bjs_Library_deinit")
-@_cdecl("bjs_Library_deinit")
-public func _bjs_Library_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Library_deinit")
+@_cdecl("bjs_10TestModule_Library_deinit")
+public func _bjs_10TestModule_Library_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Library>.fromOpaque(pointer).release()
     #else

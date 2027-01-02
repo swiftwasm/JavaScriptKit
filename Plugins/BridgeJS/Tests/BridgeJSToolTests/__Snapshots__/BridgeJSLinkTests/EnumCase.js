@@ -122,6 +122,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -388,34 +403,34 @@ export async function createInstantiator(options, swift) {
         createExports: (instance) => {
             const js = swift.memory.heap;
             const exports = {
-                setDirection: function bjs_setDirection(direction) {
-                    instance.exports.bjs_setDirection(direction);
+                setDirection: function bjs_10TestModule_setDirection(direction) {
+                    instance.exports.bjs_10TestModule_setDirection(direction);
                 },
-                getDirection: function bjs_getDirection() {
-                    const ret = instance.exports.bjs_getDirection();
+                getDirection: function bjs_10TestModule_getDirection() {
+                    const ret = instance.exports.bjs_10TestModule_getDirection();
                     return ret;
                 },
-                processDirection: function bjs_processDirection(input) {
-                    const ret = instance.exports.bjs_processDirection(input);
+                processDirection: function bjs_10TestModule_processDirection(input) {
+                    const ret = instance.exports.bjs_10TestModule_processDirection(input);
                     return ret;
                 },
-                roundTripOptionalDirection: function bjs_roundTripOptionalDirection(input) {
+                roundTripOptionalDirection: function bjs_10TestModule_roundTripOptionalDirection(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalDirection(+isSome, isSome ? input : 0);
+                    instance.exports.bjs_10TestModule_roundTripOptionalDirection(+isSome, isSome ? input : 0);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                setTSDirection: function bjs_setTSDirection(direction) {
-                    instance.exports.bjs_setTSDirection(direction);
+                setTSDirection: function bjs_10TestModule_setTSDirection(direction) {
+                    instance.exports.bjs_10TestModule_setTSDirection(direction);
                 },
-                getTSDirection: function bjs_getTSDirection() {
-                    const ret = instance.exports.bjs_getTSDirection();
+                getTSDirection: function bjs_10TestModule_getTSDirection() {
+                    const ret = instance.exports.bjs_10TestModule_getTSDirection();
                     return ret;
                 },
-                roundTripOptionalTSDirection: function bjs_roundTripOptionalTSDirection(input) {
+                roundTripOptionalTSDirection: function bjs_10TestModule_roundTripOptionalTSDirection(input) {
                     const isSome = input != null;
-                    instance.exports.bjs_roundTripOptionalTSDirection(+isSome, isSome ? input : 0);
+                    instance.exports.bjs_10TestModule_roundTripOptionalTSDirection(+isSome, isSome ? input : 0);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;

@@ -36,7 +36,7 @@ import Testing
         let imported = try #require(roundTrip.imported)
         #expect(
             imported.children.flatMap(\.functions).first?.genericParameters == [
-                GenericParameter(name: "T", constraints: ["Node"], swiftConstraints: ["GraphKit.Node"])
+                GenericParameter(name: "T", constraints: ["GraphKit::Node"], swiftConstraints: ["GraphKit.Node"])
             ]
         )
         let glue = try #require(

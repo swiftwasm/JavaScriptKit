@@ -1,35 +1,35 @@
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "invoke_js_callback_TestModule_10TestModules7JSValueV_y")
-fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueV_y_extern(_ callback: Int32, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_TestModule_10TestModules7JSValueC_y")
+fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueC_y_extern(_ callback: Int32, _ param0: Int32) -> Void
 #else
-fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueV_y_extern(_ callback: Int32, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void {
+fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueC_y_extern(_ callback: Int32, _ param0: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueV_y(_ callback: Int32, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void {
-    return invoke_js_callback_TestModule_10TestModules7JSValueV_y_extern(callback, param0Kind, param0Payload1, param0Payload2)
+@inline(never) fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueC_y(_ callback: Int32, _ param0: Int32) -> Void {
+    return invoke_js_callback_TestModule_10TestModules7JSValueC_y_extern(callback, param0)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "make_swift_closure_TestModule_10TestModules7JSValueV_y")
-fileprivate func make_swift_closure_TestModule_10TestModules7JSValueV_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+@_extern(wasm, module: "bjs", name: "make_swift_closure_TestModule_10TestModules7JSValueC_y")
+fileprivate func make_swift_closure_TestModule_10TestModules7JSValueC_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
 #else
-fileprivate func make_swift_closure_TestModule_10TestModules7JSValueV_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+fileprivate func make_swift_closure_TestModule_10TestModules7JSValueC_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func make_swift_closure_TestModule_10TestModules7JSValueV_y(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
-    return make_swift_closure_TestModule_10TestModules7JSValueV_y_extern(boxPtr, file, line)
+@inline(never) fileprivate func make_swift_closure_TestModule_10TestModules7JSValueC_y(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_TestModule_10TestModules7JSValueC_y_extern(boxPtr, file, line)
 }
 
-private enum _BJS_Closure_10TestModules7JSValueV_y {
+private enum _BJS_Closure_10TestModules7JSValueC_y {
     static func bridgeJSLift(_ callbackId: Int32) -> (sending JSValue) -> Void {
         let callback = JSObject.bridgeJSLiftParameter(callbackId)
         return { [callback] param0 in
             #if arch(wasm32)
-            let (param0Kind, param0Payload1, param0Payload2) = param0.bridgeJSLowerParameter()
+            let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
-            invoke_js_callback_TestModule_10TestModules7JSValueV_y(callbackValue, param0Kind, param0Payload1, param0Payload2)
+            invoke_js_callback_TestModule_10TestModules7JSValueC_y(callbackValue, param0Value)
             _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
@@ -41,7 +41,7 @@ private enum _BJS_Closure_10TestModules7JSValueV_y {
 extension JSTypedClosure where Signature == (sending JSValue) -> Void {
     static func sending(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (sending JSValue) -> Void) -> Self {
         Self(
-            makeClosure: make_swift_closure_TestModule_10TestModules7JSValueV_y,
+            makeClosure: make_swift_closure_TestModule_10TestModules7JSValueC_y,
             body: body,
             fileID: fileID,
             line: line
@@ -49,11 +49,11 @@ extension JSTypedClosure where Signature == (sending JSValue) -> Void {
     }
 }
 
-@_expose(wasm, "invoke_swift_closure_TestModule_10TestModules7JSValueV_y")
-@_cdecl("invoke_swift_closure_TestModule_10TestModules7JSValueV_y")
-public func _invoke_swift_closure_TestModule_10TestModules7JSValueV_y(_ boxPtr: UnsafeMutableRawPointer, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void {
+@_expose(wasm, "invoke_swift_closure_TestModule_10TestModules7JSValueC_y")
+@_cdecl("invoke_swift_closure_TestModule_10TestModules7JSValueC_y")
+public func _invoke_swift_closure_TestModule_10TestModules7JSValueC_y(_ boxPtr: UnsafeMutableRawPointer, _ param0: Int32) -> Void {
     #if arch(wasm32)
-    let param0 = JSValue.bridgeJSLiftParameter(param0Kind, param0Payload1, param0Payload2)
+    let param0 = JSValue.bridgeJSLiftParameter(param0)
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(sending JSValue) -> Void>>.fromOpaque(boxPtr).takeUnretainedValue().closure
     closure(param0)
     #else
@@ -125,9 +125,9 @@ public func _invoke_swift_closure_TestModule_10TestModulesSS_y(_ boxPtr: UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_exportNode")
-@_cdecl("bjs_exportNode")
-public func _bjs_exportNode(_ node: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_exportNode")
+@_cdecl("bjs_10TestModule_exportNode")
+public func _bjs_10TestModule_exportNode(_ node: Int32) -> Int32 {
     #if arch(wasm32)
     let node = UniqueNode.bridgeJSLiftParameter(node)
     let ret = exportNode(_: node)
@@ -137,9 +137,9 @@ public func _bjs_exportNode(_ node: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_exportOptionalNode")
-@_cdecl("bjs_exportOptionalNode")
-public func _bjs_exportOptionalNode(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_exportOptionalNode")
+@_cdecl("bjs_10TestModule_exportOptionalNode")
+public func _bjs_10TestModule_exportOptionalNode(_ nodeIsSome: Int32, _ nodeValue: Int32) -> Void {
     #if arch(wasm32)
     let node = Optional<UniqueNode>.bridgeJSLiftParameter(nodeIsSome, nodeValue)
     let ret = exportOptionalNode(_: node)
@@ -149,9 +149,9 @@ public func _bjs_exportOptionalNode(_ nodeIsSome: Int32, _ nodeValue: Int32) -> 
     #endif
 }
 
-@_expose(wasm, "bjs_exportBorrowedNode")
-@_cdecl("bjs_exportBorrowedNode")
-public func _bjs_exportBorrowedNode(_ node: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_exportBorrowedNode")
+@_cdecl("bjs_10TestModule_exportBorrowedNode")
+public func _bjs_10TestModule_exportBorrowedNode(_ node: Int32) -> Void {
     #if arch(wasm32)
     let node = UniqueNode.bridgeJSLiftParameter(node)
     exportBorrowedNode(_: node)

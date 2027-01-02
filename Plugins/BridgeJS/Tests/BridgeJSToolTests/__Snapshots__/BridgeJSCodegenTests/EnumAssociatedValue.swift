@@ -381,7 +381,7 @@ extension Point: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Point")
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
@@ -393,7 +393,7 @@ fileprivate func _bjs_struct_lower_Point_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Point")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Point")
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
@@ -404,9 +404,9 @@ fileprivate func _bjs_struct_lift_Point_extern() -> Int32 {
     return _bjs_struct_lift_Point_extern()
 }
 
-@_expose(wasm, "bjs_handle")
-@_cdecl("bjs_handle")
-public func _bjs_handle(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_handle")
+@_cdecl("bjs_10TestModule_handle")
+public func _bjs_10TestModule_handle(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = APIResult.bridgeJSLiftParameter(result)
     handle(result: result)
@@ -415,9 +415,9 @@ public func _bjs_handle(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getResult")
-@_cdecl("bjs_getResult")
-public func _bjs_getResult() -> Void {
+@_expose(wasm, "bjs_10TestModule_getResult")
+@_cdecl("bjs_10TestModule_getResult")
+public func _bjs_10TestModule_getResult() -> Void {
     #if arch(wasm32)
     let ret = getResult()
     return ret.bridgeJSLowerReturn()
@@ -426,9 +426,9 @@ public func _bjs_getResult() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripAPIResult")
-@_cdecl("bjs_roundtripAPIResult")
-public func _bjs_roundtripAPIResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundtripAPIResult")
+@_cdecl("bjs_10TestModule_roundtripAPIResult")
+public func _bjs_10TestModule_roundtripAPIResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = APIResult.bridgeJSLiftParameter(result)
     let ret = roundtripAPIResult(result: result)
@@ -438,9 +438,9 @@ public func _bjs_roundtripAPIResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalAPIResult")
-@_cdecl("bjs_roundTripOptionalAPIResult")
-public func _bjs_roundTripOptionalAPIResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalAPIResult")
+@_cdecl("bjs_10TestModule_roundTripOptionalAPIResult")
+public func _bjs_10TestModule_roundTripOptionalAPIResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let result = Optional<APIResult>.bridgeJSLiftParameter(resultIsSome, resultCaseId)
     let ret = roundTripOptionalAPIResult(result: result)
@@ -450,9 +450,9 @@ public func _bjs_roundTripOptionalAPIResult(_ resultIsSome: Int32, _ resultCaseI
     #endif
 }
 
-@_expose(wasm, "bjs_handleComplex")
-@_cdecl("bjs_handleComplex")
-public func _bjs_handleComplex(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_handleComplex")
+@_cdecl("bjs_10TestModule_handleComplex")
+public func _bjs_10TestModule_handleComplex(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = ComplexResult.bridgeJSLiftParameter(result)
     handleComplex(result: result)
@@ -461,9 +461,9 @@ public func _bjs_handleComplex(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_getComplexResult")
-@_cdecl("bjs_getComplexResult")
-public func _bjs_getComplexResult() -> Void {
+@_expose(wasm, "bjs_10TestModule_getComplexResult")
+@_cdecl("bjs_10TestModule_getComplexResult")
+public func _bjs_10TestModule_getComplexResult() -> Void {
     #if arch(wasm32)
     let ret = getComplexResult()
     return ret.bridgeJSLowerReturn()
@@ -472,9 +472,9 @@ public func _bjs_getComplexResult() -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripComplexResult")
-@_cdecl("bjs_roundtripComplexResult")
-public func _bjs_roundtripComplexResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundtripComplexResult")
+@_cdecl("bjs_10TestModule_roundtripComplexResult")
+public func _bjs_10TestModule_roundtripComplexResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = ComplexResult.bridgeJSLiftParameter(result)
     let ret = roundtripComplexResult(_: result)
@@ -484,9 +484,9 @@ public func _bjs_roundtripComplexResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalComplexResult")
-@_cdecl("bjs_roundTripOptionalComplexResult")
-public func _bjs_roundTripOptionalComplexResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalComplexResult")
+@_cdecl("bjs_10TestModule_roundTripOptionalComplexResult")
+public func _bjs_10TestModule_roundTripOptionalComplexResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let result = Optional<ComplexResult>.bridgeJSLiftParameter(resultIsSome, resultCaseId)
     let ret = roundTripOptionalComplexResult(result: result)
@@ -496,9 +496,9 @@ public func _bjs_roundTripOptionalComplexResult(_ resultIsSome: Int32, _ resultC
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalUtilitiesResult")
-@_cdecl("bjs_roundTripOptionalUtilitiesResult")
-public func _bjs_roundTripOptionalUtilitiesResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalUtilitiesResult")
+@_cdecl("bjs_10TestModule_roundTripOptionalUtilitiesResult")
+public func _bjs_10TestModule_roundTripOptionalUtilitiesResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let result = Optional<Utilities.Result>.bridgeJSLiftParameter(resultIsSome, resultCaseId)
     let ret = roundTripOptionalUtilitiesResult(result: result)
@@ -508,9 +508,9 @@ public func _bjs_roundTripOptionalUtilitiesResult(_ resultIsSome: Int32, _ resul
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalNetworkingResult")
-@_cdecl("bjs_roundTripOptionalNetworkingResult")
-public func _bjs_roundTripOptionalNetworkingResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalNetworkingResult")
+@_cdecl("bjs_10TestModule_roundTripOptionalNetworkingResult")
+public func _bjs_10TestModule_roundTripOptionalNetworkingResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let result = Optional<NetworkingResult>.bridgeJSLiftParameter(resultIsSome, resultCaseId)
     let ret = roundTripOptionalNetworkingResult(result: result)
@@ -520,9 +520,9 @@ public func _bjs_roundTripOptionalNetworkingResult(_ resultIsSome: Int32, _ resu
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalAPIOptionalResult")
-@_cdecl("bjs_roundTripOptionalAPIOptionalResult")
-public func _bjs_roundTripOptionalAPIOptionalResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalAPIOptionalResult")
+@_cdecl("bjs_10TestModule_roundTripOptionalAPIOptionalResult")
+public func _bjs_10TestModule_roundTripOptionalAPIOptionalResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let result = Optional<APIOptionalResult>.bridgeJSLiftParameter(resultIsSome, resultCaseId)
     let ret = roundTripOptionalAPIOptionalResult(result: result)
@@ -532,9 +532,9 @@ public func _bjs_roundTripOptionalAPIOptionalResult(_ resultIsSome: Int32, _ res
     #endif
 }
 
-@_expose(wasm, "bjs_compareAPIResults")
-@_cdecl("bjs_compareAPIResults")
-public func _bjs_compareAPIResults(_ result1IsSome: Int32, _ result1CaseId: Int32, _ result2IsSome: Int32, _ result2CaseId: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_compareAPIResults")
+@_cdecl("bjs_10TestModule_compareAPIResults")
+public func _bjs_10TestModule_compareAPIResults(_ result1IsSome: Int32, _ result1CaseId: Int32, _ result2IsSome: Int32, _ result2CaseId: Int32) -> Void {
     #if arch(wasm32)
     let result2 = Optional<APIOptionalResult>.bridgeJSLiftParameter(result2IsSome, result2CaseId)
     let result1 = Optional<APIOptionalResult>.bridgeJSLiftParameter(result1IsSome, result1CaseId)
@@ -545,9 +545,9 @@ public func _bjs_compareAPIResults(_ result1IsSome: Int32, _ result1CaseId: Int3
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripTypedPayloadResult")
-@_cdecl("bjs_roundTripTypedPayloadResult")
-public func _bjs_roundTripTypedPayloadResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripTypedPayloadResult")
+@_cdecl("bjs_10TestModule_roundTripTypedPayloadResult")
+public func _bjs_10TestModule_roundTripTypedPayloadResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = TypedPayloadResult.bridgeJSLiftParameter(result)
     let ret = roundTripTypedPayloadResult(_: result)
@@ -557,9 +557,9 @@ public func _bjs_roundTripTypedPayloadResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalTypedPayloadResult")
-@_cdecl("bjs_roundTripOptionalTypedPayloadResult")
-public func _bjs_roundTripOptionalTypedPayloadResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalTypedPayloadResult")
+@_cdecl("bjs_10TestModule_roundTripOptionalTypedPayloadResult")
+public func _bjs_10TestModule_roundTripOptionalTypedPayloadResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let result = Optional<TypedPayloadResult>.bridgeJSLiftParameter(resultIsSome, resultCaseId)
     let ret = roundTripOptionalTypedPayloadResult(_: result)
@@ -569,9 +569,9 @@ public func _bjs_roundTripOptionalTypedPayloadResult(_ resultIsSome: Int32, _ re
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripAllTypesResult")
-@_cdecl("bjs_roundTripAllTypesResult")
-public func _bjs_roundTripAllTypesResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripAllTypesResult")
+@_cdecl("bjs_10TestModule_roundTripAllTypesResult")
+public func _bjs_10TestModule_roundTripAllTypesResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = AllTypesResult.bridgeJSLiftParameter(result)
     let ret = roundTripAllTypesResult(_: result)
@@ -581,9 +581,9 @@ public func _bjs_roundTripAllTypesResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalAllTypesResult")
-@_cdecl("bjs_roundTripOptionalAllTypesResult")
-public func _bjs_roundTripOptionalAllTypesResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalAllTypesResult")
+@_cdecl("bjs_10TestModule_roundTripOptionalAllTypesResult")
+public func _bjs_10TestModule_roundTripOptionalAllTypesResult(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let result = Optional<AllTypesResult>.bridgeJSLiftParameter(resultIsSome, resultCaseId)
     let ret = roundTripOptionalAllTypesResult(_: result)
@@ -593,9 +593,9 @@ public func _bjs_roundTripOptionalAllTypesResult(_ resultIsSome: Int32, _ result
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalPayloadResult")
-@_cdecl("bjs_roundTripOptionalPayloadResult")
-public func _bjs_roundTripOptionalPayloadResult(_ result: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalPayloadResult")
+@_cdecl("bjs_10TestModule_roundTripOptionalPayloadResult")
+public func _bjs_10TestModule_roundTripOptionalPayloadResult(_ result: Int32) -> Void {
     #if arch(wasm32)
     let result = OptionalAllTypesResult.bridgeJSLiftParameter(result)
     let ret = roundTripOptionalPayloadResult(_: result)
@@ -605,9 +605,9 @@ public func _bjs_roundTripOptionalPayloadResult(_ result: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundTripOptionalPayloadResultOpt")
-@_cdecl("bjs_roundTripOptionalPayloadResultOpt")
-public func _bjs_roundTripOptionalPayloadResultOpt(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundTripOptionalPayloadResultOpt")
+@_cdecl("bjs_10TestModule_roundTripOptionalPayloadResultOpt")
+public func _bjs_10TestModule_roundTripOptionalPayloadResultOpt(_ resultIsSome: Int32, _ resultCaseId: Int32) -> Void {
     #if arch(wasm32)
     let result = Optional<OptionalAllTypesResult>.bridgeJSLiftParameter(resultIsSome, resultCaseId)
     let ret = roundTripOptionalPayloadResultOpt(_: result)
@@ -617,9 +617,9 @@ public func _bjs_roundTripOptionalPayloadResultOpt(_ resultIsSome: Int32, _ resu
     #endif
 }
 
-@_expose(wasm, "bjs_User_deinit")
-@_cdecl("bjs_User_deinit")
-public func _bjs_User_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_User_deinit")
+@_cdecl("bjs_10TestModule_User_deinit")
+public func _bjs_10TestModule_User_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<User>.fromOpaque(pointer).release()
     #else

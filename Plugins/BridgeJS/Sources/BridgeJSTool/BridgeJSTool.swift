@@ -1,11 +1,6 @@
 @preconcurrency import func Foundation.exit
 @preconcurrency import func Foundation.fputs
-@preconcurrency import func Foundation.open
 @preconcurrency import func Foundation.strerror
-@preconcurrency import var Foundation.errno
-@preconcurrency import var Foundation.O_WRONLY
-@preconcurrency import var Foundation.O_CREAT
-@preconcurrency import var Foundation.O_TRUNC
 @preconcurrency import struct Foundation.URL
 @preconcurrency import struct Foundation.Data
 @preconcurrency import struct Foundation.ObjCBool
@@ -18,6 +13,21 @@
 import Dispatch
 #endif
 
+// Foundation does not re-export these on Android, and WASI does not have all of them.
+#if canImport(Android)
+@preconcurrency import func Android.open
+@preconcurrency import var Android.errno
+@preconcurrency import var Android.O_WRONLY
+@preconcurrency import var Android.O_CREAT
+@preconcurrency import var Android.O_TRUNC
+#elseif !os(WASI)
+@preconcurrency import func Foundation.open
+@preconcurrency import var Foundation.errno
+@preconcurrency import var Foundation.O_WRONLY
+@preconcurrency import var Foundation.O_CREAT
+@preconcurrency import var Foundation.O_TRUNC
+#endif
+
 #if canImport(Darwin)
 @preconcurrency import var Darwin.stderr
 #elseif canImport(Glibc)
@@ -26,6 +36,8 @@ import Dispatch
 @preconcurrency import var Musl.stderr
 #elseif canImport(Android)
 @preconcurrency import var Android.stderr
+#elseif canImport(WASILibc)
+@preconcurrency import var WASILibc.stderr
 #elseif os(Windows)
 @preconcurrency import var Foundation.stderr
 #endif
@@ -295,6 +307,7 @@ import BridgeJSUtilities
                 .compactMap { $0 }
             let outputSwift = combineGeneratedSwift(
                 combinedSwift,
+                moduleName: moduleName,
                 importingExternalModules: skeleton.usedExternalModules
             )
             let shouldWrite = doubleDashOptions["always-write"] == "true" || !outputSwift.isEmpty
@@ -410,6 +423,7 @@ private func loadDependencySkeletons(
 
 private func combineGeneratedSwift(
     _ pieces: [String],
+    moduleName: String,
     importingExternalModules externalModules: [String] = []
 ) -> String {
     let trimmedPieces =
@@ -418,8 +432,12 @@ private func combineGeneratedSwift(
         .filter { !$0.isEmpty }
     guard !trimmedPieces.isEmpty else { return "" }
 
-    let imports = BridgeJSGeneratedFile.swiftImports(["JavaScriptKit"] + externalModules)
-    return ([BridgeJSGeneratedFile.swiftHeader, imports] + trimmedPieces).joined(separator: "\n\n")
+    // JavaScriptKit generates its own bindings with this tool, and a module cannot import itself.
+    let imports = BridgeJSGeneratedFile.swiftImports(
+        (["JavaScriptKit"] + externalModules).filter { $0 != moduleName }
+    )
+    return ([BridgeJSGeneratedFile.swiftHeader, imports].filter { !$0.isEmpty } + trimmedPieces)
+        .joined(separator: "\n\n")
 }
 
 private func recursivelyCollectSwiftFiles(from directory: URL) -> [URL] {
@@ -457,6 +475,9 @@ private func inputSwiftFiles(targetDirectory: URL, positionalArguments: [String]
 
 extension Profiling {
     static func make() -> Profiling? {
+        #if os(WASI)
+        return nil
+        #else
         guard let outputPath = ProcessInfo.processInfo.environment["BRIDGEJS_PROFILING"] else {
             return nil
         }
@@ -467,6 +488,7 @@ extension Profiling {
         }
         let output = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
         return Profiling.traceEvent(output: { output.write($0.data(using: .utf8) ?? Data()) })
+        #endif
     }
 }
 

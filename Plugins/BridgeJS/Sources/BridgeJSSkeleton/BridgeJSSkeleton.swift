@@ -37,6 +37,32 @@ extension NamespacedExportedType {
 public struct ABINameGenerator {
     static let prefixComponent = "bjs"
 
+    /// The length keeps module `A_B` with type `C` apart from module `A` with type `B_C`.
+    public static func moduleComponent(_ moduleName: String) -> String {
+        "\(moduleName.count)\(moduleName)"
+    }
+
+    /// ABI name for an operation on an exported type that has no declaration of its own.
+    public static func exportedTypeABIName(
+        moduleName: String,
+        type: some NamespacedExportedType,
+        operation: String
+    ) -> String {
+        [prefixComponent, moduleComponent(moduleName), type.abiName, operation].joined(separator: "_")
+    }
+
+    public static func structLowerName(moduleName: String, type: ExportedStruct) -> String {
+        "swift_js_struct_lower_\(moduleComponent(moduleName))_\(type.abiName)"
+    }
+
+    public static func structLiftName(moduleName: String, type: ExportedStruct) -> String {
+        "swift_js_struct_lift_\(moduleComponent(moduleName))_\(type.abiName)"
+    }
+
+    public static func promiseResolveName(moduleName: String, type: BridgeType) -> String {
+        "promise_resolve_\(moduleComponent(moduleName))_\(type.mangleTypeName)"
+    }
+
     public static func genericTypeIdParameterName(index: Int) -> String { "_generic\(index)TypeId" }
 
     public static func typeRegistrationFunctionName(moduleName: String) -> String {
@@ -46,7 +72,11 @@ public struct ABINameGenerator {
     public static let coreTypeRegistrationFunctionName = "bjs_core_register_type_handles"
 
     /// Generates ABI name using standardized namespace + context pattern
+    ///
+    /// Wasm exports share one namespace across the linked modules, so they need a `moduleName`.
+    /// Imports are already separated by their Wasm import module.
     public static func generateABIName(
+        moduleName: String? = nil,
         baseName: String,
         namespace: [String]? = nil,
         staticContext: StaticContext? = nil,
@@ -76,6 +106,9 @@ public struct ABINameGenerator {
         }
 
         var components = [ABINameGenerator.prefixComponent]
+        if let moduleName {
+            components.append(moduleComponent(moduleName))
+        }
         if let context = contextPart {
             components.append(context)
         }
@@ -145,8 +178,8 @@ public enum BridgeJSAccessLevel: String, Codable, Equatable, Hashable, Sendable,
 }
 
 public struct ClosureSignature: Codable, Equatable, Hashable, Sendable {
-    public let parameters: [BridgeType]
-    public let returnType: BridgeType
+    public internal(set) var parameters: [BridgeType]
+    public internal(set) var returnType: BridgeType
     /// Simplified Swift ABI-style mangling with module prefix
     // <moduleLength><module> + params + _ + return
     // Examples:
@@ -348,7 +381,7 @@ public struct BridgeIntegerType: Codable, Equatable, Hashable, Sendable {
 }
 
 public enum BridgeType: Codable, Equatable, Hashable, Sendable {
-    case integer(BridgeIntegerType), float, double, string, bool, jsObject(String?), jsValue, swiftHeapObject(String),
+    case integer(BridgeIntegerType), float, double, string, bool, jsObject(String?), swiftHeapObject(String),
         void
     /// A `~Copyable` `@JSClass` struct, or `JSUniqueRef` when the name is `nil`.
     /// JavaScript sees the same thing as for `jsObject`.
@@ -380,6 +413,9 @@ extension BridgeType {
         default: return nil
         }
     }
+
+    /// `JSValue` is bridged like any `@JSClass` type.
+    public static var jsValue: BridgeType { .jsObject("JSValue") }
 
     public static let genericBridgeablePrimitives: [(token: String, type: BridgeType)] = [
         ("Bool", .bool),
@@ -811,10 +847,10 @@ public struct BridgeSkeletonWalker<Visitor: BridgeSkeletonVisitor> {
                     if let constructor = type.constructor {
                         $0.withAccessLevel(constructor.accessLevel) { $0.walk(constructor.parameters) }
                     }
-                    for getter in type.getters {
+                    for getter in type.getters + type.staticGetters {
                         $0.withAccessLevel(getter.accessLevel) { $0.walk(getter.type) }
                     }
-                    for setter in type.setters {
+                    for setter in type.setters + type.staticSetters {
                         $0.withAccessLevel(setter.accessLevel) { $0.walk(setter.type) }
                     }
                     for method in type.methods + type.staticMethods {
@@ -1017,12 +1053,21 @@ public struct ExportedEnum: Codable, Equatable, Sendable, NamespacedExportedType
         }
     }
 
+    /// Set by the linker when `resolvedJSName` cannot be the base of the flat declaration names.
+    public var declarationNameOverride: String?
+
     public var valuesName: String {
         emitStyle == .tsEnum ? resolvedJSName : "\(resolvedJSName)\(Self.valuesSuffix)"
     }
 
+    /// The name of the module-level JavaScript constant, which namespaces do not separate.
+    public var valuesDeclarationName: String {
+        guard let declarationNameOverride else { return valuesName }
+        return emitStyle == .tsEnum ? declarationNameOverride : "\(declarationNameOverride)\(Self.valuesSuffix)"
+    }
+
     public var objectTypeName: String {
-        "\(resolvedJSName)\(Self.objectSuffix)"
+        "\(declarationNameOverride ?? resolvedJSName)\(Self.objectSuffix)"
     }
 
     public init(
@@ -1156,6 +1201,8 @@ public struct ExportedFunction: Codable, Equatable, Sendable {
 public struct ExportedClass: Codable, NamespacedExportedType {
     public var name: String
     public var jsName: String?
+    /// Set by the linker when `resolvedJSName` cannot be the name of a flat declaration.
+    public var declarationNameOverride: String?
     public var swiftCallName: String
     public var explicitAccessControl: String?
     public var constructor: ExportedConstructor?
@@ -1196,6 +1243,11 @@ public struct ExportedClass: Codable, NamespacedExportedType {
     }
 }
 
+extension ExportedClass {
+    /// The name of the JavaScript class and the TypeScript interface, which namespaces do not separate.
+    public var declarationName: String { declarationNameOverride ?? resolvedJSName }
+}
+
 public struct ExportedConstructor: Codable, Equatable, Sendable {
     public var abiName: String
     public var parameters: [Parameter]
@@ -1219,6 +1271,7 @@ public struct ExportedConstructor: Codable, Equatable, Sendable {
 }
 
 public struct ExportedProperty: Codable, Equatable, Sendable {
+    public var moduleName: String
     public var name: String
     public var jsName: String?
     public var type: BridgeType
@@ -1231,6 +1284,7 @@ public struct ExportedProperty: Codable, Equatable, Sendable {
     public var resolvedJSName: String { jsName ?? name }
 
     public init(
+        moduleName: String,
         name: String,
         jsName: String? = nil,
         type: BridgeType,
@@ -1240,6 +1294,7 @@ public struct ExportedProperty: Codable, Equatable, Sendable {
         staticContext: StaticContext? = nil,
         documentation: String? = nil
     ) {
+        self.moduleName = moduleName
         self.name = name
         self.jsName = jsName
         self.type = type
@@ -1266,6 +1321,7 @@ public struct ExportedProperty: Codable, Equatable, Sendable {
 
     public func getterAbiName(className: String = "") -> String {
         return ABINameGenerator.generateABIName(
+            moduleName: moduleName,
             baseName: name,
             namespace: namespace,
             staticContext: isStatic ? staticContext : nil,
@@ -1276,6 +1332,7 @@ public struct ExportedProperty: Codable, Equatable, Sendable {
 
     public func setterAbiName(className: String = "") -> String {
         return ABINameGenerator.generateABIName(
+            moduleName: moduleName,
             baseName: name,
             namespace: namespace,
             staticContext: isStatic ? staticContext : nil,
@@ -1460,6 +1517,14 @@ public enum JSImportFrom: Codable, Equatable, Sendable {
     }
 }
 
+/// What an import that does not throw does if JavaScript throws.
+public enum ImportedExceptionBehavior: String, Codable, Equatable, Sendable {
+    /// Stop with the description of the exception.
+    case trap
+    /// Let the exception unwind the Swift frames without running their cleanup.
+    case unsafeUnwind
+}
+
 public struct ImportedFunctionSkeleton: Codable {
     public let name: String
     /// The JavaScript function/method name to call, if different from `name`.
@@ -1475,6 +1540,8 @@ public struct ImportedFunctionSkeleton: Codable {
     /// closure inits) that surface through this function's signature.
     public let accessLevel: BridgeJSAccessLevel
     public let genericParameters: [GenericParameter]?
+    /// What happens if JavaScript throws, or `nil` to throw a `JSException`.
+    public let onException: ImportedExceptionBehavior?
     public var genericParameterNames: [String] { (genericParameters ?? []).map(\.name) }
     public var isGeneric: Bool { !genericParameterNames.isEmpty }
 
@@ -1489,7 +1556,8 @@ public struct ImportedFunctionSkeleton: Codable {
         effects: Effects = Effects(isAsync: false, isThrows: true),
         documentation: String? = nil,
         accessLevel: BridgeJSAccessLevel = .internal,
-        genericParameters: [GenericParameter]? = nil
+        genericParameters: [GenericParameter]? = nil,
+        onException: ImportedExceptionBehavior?
     ) {
         self.name = name
         self.jsName = jsName
@@ -1500,10 +1568,12 @@ public struct ImportedFunctionSkeleton: Codable {
         self.documentation = documentation
         self.accessLevel = accessLevel
         self.genericParameters = genericParameters
+        self.onException = onException
     }
 
     private enum CodingKeys: String, CodingKey {
-        case name, jsName, from, parameters, returnType, effects, documentation, accessLevel, genericParameters
+        case name, jsName, from, parameters, returnType, effects, documentation, accessLevel, genericParameters,
+            onException
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1517,6 +1587,7 @@ public struct ImportedFunctionSkeleton: Codable {
         self.documentation = try container.decodeIfPresent(String.self, forKey: .documentation)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
         self.genericParameters = try container.decodeIfPresent([GenericParameter].self, forKey: .genericParameters)
+        self.onException = try container.decodeIfPresent(ImportedExceptionBehavior.self, forKey: .onException)
     }
 
     public func abiName(context: ImportedTypeSkeleton?) -> String {
@@ -1538,21 +1609,25 @@ public struct ImportedConstructorSkeleton: Codable {
     /// enclosing `@JSClass` type when not annotated explicitly.
     public let accessLevel: BridgeJSAccessLevel
     public let genericParameters: [GenericParameter]?
+    /// What happens if JavaScript throws, or `nil` to throw a `JSException`.
+    public let onException: ImportedExceptionBehavior?
     public var genericParameterNames: [String] { (genericParameters ?? []).map(\.name) }
     public var isGeneric: Bool { !genericParameterNames.isEmpty }
 
     public init(
         parameters: [Parameter],
         accessLevel: BridgeJSAccessLevel = .internal,
-        genericParameters: [GenericParameter]? = nil
+        genericParameters: [GenericParameter]? = nil,
+        onException: ImportedExceptionBehavior?
     ) {
         self.parameters = parameters
         self.accessLevel = accessLevel
         self.genericParameters = genericParameters
+        self.onException = onException
     }
 
     private enum CodingKeys: String, CodingKey {
-        case parameters, accessLevel, genericParameters
+        case parameters, accessLevel, genericParameters, onException
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1560,6 +1635,7 @@ public struct ImportedConstructorSkeleton: Codable {
         self.parameters = try container.decode([Parameter].self, forKey: .parameters)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
         self.genericParameters = try container.decodeIfPresent([GenericParameter].self, forKey: .genericParameters)
+        self.onException = try container.decodeIfPresent(ImportedExceptionBehavior.self, forKey: .onException)
     }
 
     public func abiName(context: ImportedTypeSkeleton) -> String {
@@ -1582,6 +1658,8 @@ public struct ImportedGetterSkeleton: Codable {
     public let functionName: String?
     /// Source access level of the originating Swift declaration.
     public let accessLevel: BridgeJSAccessLevel
+    /// What happens if JavaScript throws, or `nil` to throw a `JSException`.
+    public let onException: ImportedExceptionBehavior?
 
     public var resolvedJSName: String { jsName ?? name }
 
@@ -1592,7 +1670,8 @@ public struct ImportedGetterSkeleton: Codable {
         type: BridgeType,
         documentation: String? = nil,
         functionName: String? = nil,
-        accessLevel: BridgeJSAccessLevel = .internal
+        accessLevel: BridgeJSAccessLevel = .internal,
+        onException: ImportedExceptionBehavior?
     ) {
         self.name = name
         self.jsName = jsName
@@ -1601,10 +1680,11 @@ public struct ImportedGetterSkeleton: Codable {
         self.documentation = documentation
         self.functionName = functionName
         self.accessLevel = accessLevel
+        self.onException = onException
     }
 
     private enum CodingKeys: String, CodingKey {
-        case name, jsName, from, type, documentation, functionName, accessLevel
+        case name, jsName, from, type, documentation, functionName, accessLevel, onException
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1616,20 +1696,16 @@ public struct ImportedGetterSkeleton: Codable {
         self.documentation = try container.decodeIfPresent(String.self, forKey: .documentation)
         self.functionName = try container.decodeIfPresent(String.self, forKey: .functionName)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
+        self.onException = try container.decodeIfPresent(ImportedExceptionBehavior.self, forKey: .onException)
     }
 
-    public func abiName(context: ImportedTypeSkeleton?) -> String {
-        if let functionName = functionName {
-            return ABINameGenerator.generateImportedABIName(
-                baseName: functionName,
-                context: context,
-                operation: nil
-            )
-        }
-        return ABINameGenerator.generateImportedABIName(
-            baseName: name,
+    /// - Parameter isStatic: Whether this is a property of the JavaScript class itself, which can have the
+    ///   same name as a property of its instances.
+    public func abiName(context: ImportedTypeSkeleton?, isStatic: Bool) -> String {
+        ABINameGenerator.generateImportedABIName(
+            baseName: functionName ?? "\(name)_get",
             context: context,
-            operation: "get"
+            operation: isStatic ? "static" : nil
         )
     }
 }
@@ -1644,6 +1720,8 @@ public struct ImportedSetterSkeleton: Codable {
     public let functionName: String?
     /// Source access level of the originating Swift declaration.
     public let accessLevel: BridgeJSAccessLevel
+    /// What happens if JavaScript throws, or `nil` to throw a `JSException`.
+    public let onException: ImportedExceptionBehavior?
 
     public var resolvedJSName: String { jsName ?? name }
 
@@ -1653,7 +1731,8 @@ public struct ImportedSetterSkeleton: Codable {
         type: BridgeType,
         documentation: String? = nil,
         functionName: String? = nil,
-        accessLevel: BridgeJSAccessLevel = .internal
+        accessLevel: BridgeJSAccessLevel = .internal,
+        onException: ImportedExceptionBehavior?
     ) {
         self.name = name
         self.jsName = jsName
@@ -1661,10 +1740,11 @@ public struct ImportedSetterSkeleton: Codable {
         self.documentation = documentation
         self.functionName = functionName
         self.accessLevel = accessLevel
+        self.onException = onException
     }
 
     private enum CodingKeys: String, CodingKey {
-        case name, jsName, type, documentation, functionName, accessLevel
+        case name, jsName, type, documentation, functionName, accessLevel, onException
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1675,20 +1755,16 @@ public struct ImportedSetterSkeleton: Codable {
         self.documentation = try container.decodeIfPresent(String.self, forKey: .documentation)
         self.functionName = try container.decodeIfPresent(String.self, forKey: .functionName)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
+        self.onException = try container.decodeIfPresent(ImportedExceptionBehavior.self, forKey: .onException)
     }
 
-    public func abiName(context: ImportedTypeSkeleton?) -> String {
-        if let functionName = functionName {
-            return ABINameGenerator.generateImportedABIName(
-                baseName: functionName,
-                context: context,
-                operation: nil
-            )
-        }
-        return ABINameGenerator.generateImportedABIName(
-            baseName: name,
+    /// - Parameter isStatic: Whether this is a property of the JavaScript class itself, which can have the
+    ///   same name as a property of its instances.
+    public func abiName(context: ImportedTypeSkeleton?, isStatic: Bool) -> String {
+        ABINameGenerator.generateImportedABIName(
+            baseName: functionName ?? "\(name)_set",
             context: context,
-            operation: "set"
+            operation: isStatic ? "static" : nil
         )
     }
 }
@@ -1705,6 +1781,10 @@ public struct ImportedTypeSkeleton: Codable {
     public var staticMethods: [ImportedFunctionSkeleton]
     public let getters: [ImportedGetterSkeleton]
     public let setters: [ImportedSetterSkeleton]
+    /// Reads of properties of the JavaScript constructor.
+    public let staticGetters: [ImportedGetterSkeleton]
+    /// Writes to properties of the JavaScript constructor.
+    public let staticSetters: [ImportedSetterSkeleton]
     public let documentation: String?
     /// Source access level of the originating Swift `@JSClass` declaration.
     public let accessLevel: BridgeJSAccessLevel
@@ -1712,6 +1792,11 @@ public struct ImportedTypeSkeleton: Codable {
     public let isNoncopyable: Bool?
 
     public var resolvedJSName: String { jsName ?? name }
+
+    /// Whether any member looks up the JavaScript constructor.
+    public var usesJSConstructor: Bool {
+        constructor != nil || !staticMethods.isEmpty || !staticGetters.isEmpty || !staticSetters.isEmpty
+    }
 
     public init(
         name: String,
@@ -1723,6 +1808,8 @@ public struct ImportedTypeSkeleton: Codable {
         staticMethods: [ImportedFunctionSkeleton] = [],
         getters: [ImportedGetterSkeleton] = [],
         setters: [ImportedSetterSkeleton] = [],
+        staticGetters: [ImportedGetterSkeleton],
+        staticSetters: [ImportedSetterSkeleton],
         documentation: String? = nil,
         accessLevel: BridgeJSAccessLevel = .internal
     ) {
@@ -1734,14 +1821,16 @@ public struct ImportedTypeSkeleton: Codable {
         self.staticMethods = staticMethods
         self.getters = getters
         self.setters = setters
+        self.staticGetters = staticGetters
+        self.staticSetters = staticSetters
         self.documentation = documentation
         self.accessLevel = accessLevel
         self.isNoncopyable = isNoncopyable ? true : nil
     }
 
     private enum CodingKeys: String, CodingKey {
-        case name, jsName, from, constructor, methods, staticMethods, getters, setters, documentation, accessLevel,
-            isNoncopyable
+        case name, jsName, from, constructor, methods, staticMethods, getters, setters, staticGetters, staticSetters,
+            documentation, accessLevel, isNoncopyable
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1754,6 +1843,10 @@ public struct ImportedTypeSkeleton: Codable {
         self.staticMethods = try container.decode([ImportedFunctionSkeleton].self, forKey: .staticMethods)
         self.getters = try container.decode([ImportedGetterSkeleton].self, forKey: .getters)
         self.setters = try container.decode([ImportedSetterSkeleton].self, forKey: .setters)
+        self.staticGetters =
+            try container.decodeIfPresent([ImportedGetterSkeleton].self, forKey: .staticGetters) ?? []
+        self.staticSetters =
+            try container.decodeIfPresent([ImportedSetterSkeleton].self, forKey: .staticSetters) ?? []
         self.documentation = try container.decodeIfPresent(String.self, forKey: .documentation)
         self.accessLevel = try container.decodeIfPresent(BridgeJSAccessLevel.self, forKey: .accessLevel) ?? .internal
         self.isNoncopyable = try container.decodeIfPresent(Bool.self, forKey: .isNoncopyable)
@@ -1953,20 +2046,24 @@ public struct ClosureSignatureCollectorVisitor: BridgeSkeletonVisitor {
 /// Unified skeleton containing both exported and imported API definitions
 public struct BridgeJSSkeleton: Codable {
     public let moduleName: String
-    public let exported: ExportedSkeleton?
+    public var exported: ExportedSkeleton?
     public let imported: ImportedModuleSkeleton?
     public let usedExternalModules: [String]
+    /// The modules of the external types that are stored by their bare name.
+    public let externalTypeModules: [String: String]?
 
     public init(
         moduleName: String,
         exported: ExportedSkeleton? = nil,
         imported: ImportedModuleSkeleton? = nil,
-        usedExternalModules: [String] = []
+        usedExternalModules: [String] = [],
+        externalTypeModules: [String: String] = [:]
     ) {
         self.moduleName = moduleName
         self.exported = exported
         self.imported = imported
         self.usedExternalModules = usedExternalModules
+        self.externalTypeModules = externalTypeModules.isEmpty ? nil : externalTypeModules
     }
 
     /// Distinct `async` return types needing a `Promise_resolve_<mangled>` helper, deduplicated
@@ -2022,6 +2119,59 @@ private struct AsyncClosureReturnTypeCollector: BridgeSkeletonVisitor {
     }
 }
 
+// MARK: - Type names
+
+/// The names that a skeleton uses for types of other modules.
+///
+/// A type is stored by its bare Swift name when that name is unambiguous, together with an entry in
+/// `BridgeJSSkeleton.externalTypeModules`. Otherwise it is stored as `Module::Name`, which cannot be
+/// confused with a nested type that generated Swift code also spells `Module.Name`.
+public enum ExternalTypeName {
+    static let separator = "::"
+
+    public static func qualified(_ name: String, in moduleName: String) -> String {
+        "\(moduleName)\(separator)\(name)"
+    }
+
+    static func split(_ name: String) -> (moduleName: String, name: String)? {
+        guard let colon = name.firstIndex(of: ":") else { return nil }
+        return (String(name[..<colon]), String(name[colon...].dropFirst(separator.count)))
+    }
+
+    /// The name as Swift source code spells it.
+    public static func swiftSpelling(_ name: String) -> String {
+        split(name).map { "\($0.moduleName).\($0.name)" } ?? name
+    }
+}
+
+/// Finds the module that declares a type which a skeleton refers to by name.
+public struct ExportedTypeResolver {
+    private let typeNames: [String: Set<String>]
+    private let externalTypeModules: [String: [String: String]]
+
+    public init(skeletons: [(moduleName: String, skeleton: BridgeJSSkeleton)]) {
+        typeNames = skeletons.reduce(into: [:]) { result, module in
+            result[module.moduleName, default: []].formUnion(module.skeleton.exported?.typeNames ?? [])
+        }
+        externalTypeModules = skeletons.reduce(into: [:]) { result, module in
+            result[module.moduleName, default: [:]].merge(module.skeleton.externalTypeModules ?? [:]) { $1 }
+        }
+    }
+
+    public func resolve(_ name: String, in moduleName: String) -> (moduleName: String, name: String)? {
+        if let qualified = ExternalTypeName.split(name) { return qualified }
+        if typeNames[moduleName]?.contains(name) == true { return (moduleName, name) }
+        return externalTypeModules[moduleName]?[name].map { ($0, name) }
+    }
+}
+
+extension ExportedSkeleton {
+    fileprivate var typeNames: [String] {
+        classes.map(\.swiftCallName) + structs.map(\.swiftCallName) + enums.map(\.swiftCallName)
+            + protocols.map(\.name) + aliases.map(\.swiftCallName)
+    }
+}
+
 // MARK: - BridgeType extension
 
 extension BridgeType {
@@ -2071,10 +2221,37 @@ extension BridgeType {
         case .nullable(let wrapped, let kind): return .nullable(wrapped.unaliased, kind)
         case .array(let element): return .array(element.unaliased)
         case .dictionary(let value): return .dictionary(value.unaliased)
-        case .bool, .integer, .float, .double, .string, .jsValue, .jsObject, .jsUniqueRef,
+        case .bool, .integer, .float, .double, .string, .jsObject, .jsUniqueRef,
             .swiftHeapObject, .unsafePointer, .span, .swiftProtocol, .void,
             .caseEnum, .rawValueEnum, .associatedValueEnum, .swiftStruct,
             .namespaceEnum, .closure, .generic:
+            return self
+        }
+    }
+
+    /// Renames the exported types this type refers to. Closures keep their mangled name, which is
+    /// part of the ABI.
+    public func mapTypeNames(_ rename: (String) -> String) -> BridgeType {
+        switch self {
+        case .swiftHeapObject(let name): return .swiftHeapObject(rename(name))
+        case .swiftStruct(let name): return .swiftStruct(rename(name))
+        case .swiftProtocol(let name): return .swiftProtocol(rename(name))
+        case .caseEnum(let name): return .caseEnum(rename(name))
+        case .rawValueEnum(let name, let rawType): return .rawValueEnum(rename(name), rawType)
+        case .associatedValueEnum(let name): return .associatedValueEnum(rename(name))
+        case .namespaceEnum(let name): return .namespaceEnum(rename(name))
+        case .nullable(let wrapped, let kind): return .nullable(wrapped.mapTypeNames(rename), kind)
+        case .array(let element): return .array(element.mapTypeNames(rename))
+        case .dictionary(let value): return .dictionary(value.mapTypeNames(rename))
+        case .alias(let name, let underlying):
+            return .alias(name: rename(name), underlying: underlying.mapTypeNames(rename))
+        case .closure(let signature, let useJSTypedClosure):
+            var renamed = signature
+            renamed.parameters = signature.parameters.map { $0.mapTypeNames(rename) }
+            renamed.returnType = signature.returnType.mapTypeNames(rename)
+            return .closure(renamed, useJSTypedClosure: useJSTypedClosure)
+        case .integer, .float, .double, .string, .bool, .void, .jsObject, .jsUniqueRef, .unsafePointer,
+            .span, .generic:
             return self
         }
     }
@@ -2088,7 +2265,6 @@ extension BridgeType {
         case .double: return .f64
         case .string: return nil
         case .jsObject, .jsUniqueRef: return .i32
-        case .jsValue: return nil
         case .swiftHeapObject:
             // UnsafeMutableRawPointer is returned as an i32 pointer
             return .pointer
@@ -2178,8 +2354,6 @@ extension BridgeType {
             return "\(Self.mangleQualifiedName(typeName))C"
         case .jsUniqueRef(let name):
             return "\(Self.mangleQualifiedName(name ?? "JSUniqueRef"))V"
-        case .jsValue:
-            return "7JSValueV"
         case .swiftHeapObject(let name):
             return "\(Self.mangleQualifiedName(name))C"
         case .unsafePointer(let ptr):
@@ -2242,7 +2416,10 @@ extension BridgeType {
     /// Transforms a namespace-qualified name into a valid identifier by removing
     /// each dot and prefixing each component with length (e.g. `Workshop.Bench` -> `8Workshop5Bench`).
     private static func mangleQualifiedName(_ name: String) -> String {
-        name.split(separator: ".").map { "\($0.count)\($0)" }.joined()
+        if let external = ExternalTypeName.split(name) {
+            return "M\(ABINameGenerator.moduleComponent(external.moduleName))\(mangleQualifiedName(external.name))"
+        }
+        return name.split(separator: ".").map { "\($0.count)\($0)" }.joined()
     }
 
     /// Determines if an optional type requires side-channel communication for protocol property returns
@@ -2258,8 +2435,10 @@ extension BridgeType {
 
     private var requiresSideChannelForOptionalReturnIfWrapped: Bool {
         switch self {
-        case .string, .integer, .float, .double, .swiftProtocol:
+        case .string, .float, .double, .swiftProtocol:
             return true
+        case .integer(let integerType):
+            return !integerType.is64Bit
         case .rawValueEnum(_, let rawType):
             switch rawType {
             case .string, .float, .double:

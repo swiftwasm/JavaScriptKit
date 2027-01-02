@@ -14,7 +14,7 @@ final class JSGlueVariableScope {
     static let reservedInstance = "instance"
     static let reservedMemory = "memory"
 
-    private let intrinsicRegistry: JSIntrinsicRegistry
+    let intrinsicRegistry: JSIntrinsicRegistry
 
     private var variables: Set<String> = Set(
         [reservedSwift, reservedInstance, reservedMemory] + JSSymbol.reservedRuntimeNames
@@ -54,16 +54,8 @@ final class JSGlueVariableScope {
         try intrinsicRegistry.registerNamedCodec(name: name, build: build)
     }
 
-    func moduleName(declaringType typeName: String) -> String? {
-        intrinsicRegistry.typeOwnerModules[typeName]
-    }
-
-    func exportedClassPath(forSwiftName name: String) -> [String]? {
-        intrinsicRegistry.classPaths[name]
-    }
-
-    func renamedEnumNames(forSwiftName name: String) -> (value: String, type: String)? {
-        intrinsicRegistry.renamedEnumNames[name]
+    func exportedType(named name: String) -> ExportedType? {
+        intrinsicRegistry.exportedType(named: name)
     }
 
     func makeChildScope() -> JSGlueVariableScope {
@@ -74,10 +66,7 @@ final class JSGlueVariableScope {
 
 extension JSGlueVariableScope {
     func helperKey(forTypeNamed fullName: String) -> String {
-        HelperNaming.type(
-            module: moduleName(declaringType: fullName),
-            swiftName: fullName
-        )
+        intrinsicRegistry.helperKey(forTypeNamed: fullName)
     }
 }
 
@@ -513,11 +502,12 @@ struct IntrinsicJSFragment: Sendable {
         }
 
         func classReference(forQualifiedName qualifiedName: String) -> String {
-            if let path = scope.exportedClassPath(forSwiftName: qualifiedName), let name = path.last {
+            if case .class(let klass) = scope.exportedType(named: qualifiedName) {
                 if hasDirectAccessToSwiftClass {
-                    return name
+                    return klass.declarationName
                 }
-                return path.count == 1 ? "_exports['\(name)']" : "_exports.\(path.joined(separator: "."))"
+                return klass.resolvedJSNamespace == nil
+                    ? "_exports['\(klass.resolvedJSName)']" : "_exports.\(klass.tsFullPath)"
             }
             if hasDirectAccessToSwiftClass {
                 return unqualifiedClassName(for: qualifiedName)
@@ -528,11 +518,11 @@ struct IntrinsicJSFragment: Sendable {
         func defaultValueTypeName(_ type: BridgeType, _ format: DefaultValueUtils.OutputFormat) -> String? {
             switch type {
             case .swiftHeapObject(let name):
-                guard let jsName = scope.exportedClassPath(forSwiftName: name)?.last else { return nil }
-                return format == .javascript ? classReference(forQualifiedName: name) : jsName
+                guard case .class(let klass) = scope.exportedType(named: name) else { return nil }
+                return format == .javascript ? classReference(forQualifiedName: name) : klass.declarationName
             case .caseEnum(let name):
-                guard let renamed = scope.renamedEnumNames(forSwiftName: name) else { return nil }
-                return format == .javascript ? renamed.value : renamed.type
+                guard case .enum(let enumDef) = scope.exportedType(named: name) else { return nil }
+                return format == .javascript ? enumDef.valuesDeclarationName : enumDef.resolvedJSName
             default:
                 return nil
             }
@@ -708,244 +698,6 @@ struct IntrinsicJSFragment: Sendable {
         parameters: ["value"],
         printCode: { arguments, _ in
             return ["\(JSGlueVariableScope.reservedSwift).memory.retain(\(arguments[0]))"]
-        }
-    )
-
-    // MARK: - JSValue Fragments
-
-    private static let jsValueLowerHelperName = "__bjs_jsValueLower"
-    private static let jsValueLiftHelperName = "__bjs_jsValueLift"
-    private static let jsValueTakeHelperName = "__bjs_jsValueTake"
-
-    /// Mirrors `JavaScriptValueKind` in `_CJavaScriptKit.h`.
-    private enum JSValueKind: Int, CaseIterable {
-        case boolean = 0
-        case string = 1
-        case number = 2
-        case object = 3
-        case null = 4
-        case undefined = 5
-        case symbol = 7
-        case bigInt = 8
-
-        /// Whether `payload1` is a reference in `swift.memory`.
-        var holdsReference: Bool {
-            switch self {
-            case .string, .object, .symbol, .bigInt: return true
-            case .boolean, .number, .null, .undefined: return false
-            }
-        }
-    }
-
-    private static func registerJSValueHelpers(scope: JSGlueVariableScope) {
-        scope.registerIntrinsic("jsValueHelpers") { helperPrinter in
-            helperPrinter.write("function \(jsValueLowerHelperName)(value) {")
-            helperPrinter.indent {
-                emitJSValueLowerBody(
-                    value: "value",
-                    kindVar: "kind",
-                    payload1Var: "payload1",
-                    payload2Var: "payload2",
-                    printer: helperPrinter
-                )
-                helperPrinter.write("return [kind, payload1, payload2];")
-            }
-            helperPrinter.write("}")
-            helperPrinter.write("function \(jsValueLiftHelperName)(kind, payload1, payload2) {")
-            helperPrinter.indent {
-                let helperScope = scope.makeChildScope()
-                let resultVar = emitJSValueConstruction(
-                    kind: "kind",
-                    payload1: "payload1",
-                    payload2: "payload2",
-                    scope: helperScope,
-                    printer: helperPrinter
-                )
-                helperPrinter.write("return \(resultVar);")
-            }
-            helperPrinter.write("}")
-            helperPrinter.write("function \(jsValueTakeHelperName)(kind, payload1, payload2) {")
-            helperPrinter.indent {
-                helperPrinter.write("const value = \(jsValueLiftHelperName)(kind, payload1, payload2);")
-                let holdsReference = JSValueKind.allCases.filter(\.holdsReference)
-                    .map { "kind === \($0.rawValue)" }
-                    .joined(separator: " || ")
-                helperPrinter.write("if (\(holdsReference)) {")
-                helperPrinter.indent {
-                    helperPrinter.write("\(JSGlueVariableScope.reservedSwift).memory.release(payload1);")
-                }
-                helperPrinter.write("}")
-                helperPrinter.write("return value;")
-            }
-            helperPrinter.write("}")
-        }
-    }
-
-    private static func emitJSValueLowerBody(
-        value: String,
-        kindVar: String,
-        payload1Var: String,
-        payload2Var: String,
-        printer: CodeFragmentPrinter
-    ) {
-        printer.write("let \(kindVar);")
-        printer.write("let \(payload1Var);")
-        printer.write("let \(payload2Var);")
-        printer.write("if (\(value) === null) {")
-        printer.indent {
-            printer.write("\(kindVar) = \(JSValueKind.null.rawValue);")
-            printer.write("\(payload1Var) = 0;")
-            printer.write("\(payload2Var) = 0;")
-        }
-        printer.write("} else {")
-        printer.indent {
-            printer.write("switch (typeof \(value)) {")
-            printer.indent {
-                printer.write("case \"boolean\":")
-                printer.indent {
-                    printer.write("\(kindVar) = \(JSValueKind.boolean.rawValue);")
-                    printer.write("\(payload1Var) = \(value) ? 1 : 0;")
-                    printer.write("\(payload2Var) = 0;")
-                    printer.write("break;")
-                }
-                printer.write("case \"number\":")
-                printer.indent {
-                    printer.write("\(kindVar) = \(JSValueKind.number.rawValue);")
-                    printer.write("\(payload1Var) = 0;")
-                    printer.write("\(payload2Var) = \(value);")
-                    printer.write("break;")
-                }
-                func emitRetainCase(_ caseName: String, kind: JSValueKind) {
-                    printer.write("case \"\(caseName)\":")
-                    printer.indent {
-                        printer.write("\(kindVar) = \(kind.rawValue);")
-                        printer.write(
-                            "\(payload1Var) = \(JSGlueVariableScope.reservedSwift).memory.retain(\(value));"
-                        )
-                        printer.write("\(payload2Var) = 0;")
-                        printer.write("break;")
-                    }
-                }
-                emitRetainCase("string", kind: .string)
-                printer.write("case \"undefined\":")
-                printer.indent {
-                    printer.write("\(kindVar) = \(JSValueKind.undefined.rawValue);")
-                    printer.write("\(payload1Var) = 0;")
-                    printer.write("\(payload2Var) = 0;")
-                    printer.write("break;")
-                }
-                emitRetainCase("object", kind: .object)
-                emitRetainCase("function", kind: .object)
-                emitRetainCase("symbol", kind: .symbol)
-                emitRetainCase("bigint", kind: .bigInt)
-                printer.write("default:")
-                printer.indent {
-                    printer.write("throw new TypeError(\"Unsupported JSValue type\");")
-                }
-            }
-            printer.write("}")
-        }
-        printer.write("}")
-    }
-
-    static let jsValueLower = IntrinsicJSFragment(
-        parameters: ["value"],
-        printCode: { arguments, context in
-            let (scope, printer) = (context.scope, context.printer)
-            let value = arguments[0]
-            let kindVar = scope.variable("\(value)Kind")
-            let payload1Var = scope.variable("\(value)Payload1")
-            let payload2Var = scope.variable("\(value)Payload2")
-            registerJSValueHelpers(scope: scope)
-            printer.write(
-                "const [\(kindVar), \(payload1Var), \(payload2Var)] = \(jsValueLowerHelperName)(\(value));"
-            )
-            return [kindVar, payload1Var, payload2Var]
-        }
-    )
-
-    private static func emitJSValueConstruction(
-        kind: String,
-        payload1: String,
-        payload2: String,
-        scope: JSGlueVariableScope,
-        printer: CodeFragmentPrinter
-    ) -> String {
-        let resultVar = scope.variable("jsValue")
-        printer.write("let \(resultVar);")
-        printer.write("switch (\(kind)) {")
-        printer.indent {
-            for valueKind in JSValueKind.allCases {
-                let value: String
-                switch valueKind {
-                case .boolean: value = "\(payload1) !== 0"
-                case .number: value = payload2
-                case .null: value = "null"
-                case .undefined: value = "undefined"
-                case .string, .object, .symbol, .bigInt:
-                    value = "\(JSGlueVariableScope.reservedSwift).memory.getObject(\(payload1))"
-                }
-                printer.write("case \(valueKind.rawValue):")
-                printer.indent {
-                    printer.write("\(resultVar) = \(value);")
-                    printer.write("break;")
-                }
-            }
-            printer.write("default:")
-            printer.indent {
-                printer.write("throw new TypeError(\"Unsupported JSValue kind \" + \(kind));")
-            }
-        }
-        printer.write("}")
-        return resultVar
-    }
-
-    static func jsValueLowerReturn(context: BridgeContext) -> IntrinsicJSFragment {
-        return IntrinsicJSFragment(
-            parameters: ["value"],
-            printCode: { arguments, context in
-                let (scope, printer) = (context.scope, context.printer)
-                let lowered = try jsValueLower.printCode(arguments, context)
-                let kindVar = lowered[0]
-                let payload1Var = lowered[1]
-                let payload2Var = lowered[2]
-                scope.emitPushI32Parameter(kindVar, printer: printer)
-                scope.emitPushI32Parameter(payload1Var, printer: printer)
-                scope.emitPushF64Parameter(payload2Var, printer: printer)
-                return []
-            }
-        )
-    }
-
-    static let jsValueLift = IntrinsicJSFragment(
-        parameters: [],
-        printCode: { _, context in
-            let (scope, printer) = (context.scope, context.printer)
-            let payload2 = scope.variable("jsValuePayload2")
-            let payload1 = scope.variable("jsValuePayload1")
-            let kind = scope.variable("jsValueKind")
-            printer.write("const \(payload2) = \(scope.popF64());")
-            printer.write("const \(payload1) = \(scope.popI32());")
-            printer.write("const \(kind) = \(scope.popI32());")
-            let resultVar = scope.variable("jsValue")
-            registerJSValueHelpers(scope: scope)
-            printer.write(
-                "const \(resultVar) = \(jsValueTakeHelperName)(\(kind), \(payload1), \(payload2));"
-            )
-            return [resultVar]
-        }
-    )
-    /// Swift lends the payload reference for the duration of the call, so it is not released here.
-    static let jsValueLiftParameter = IntrinsicJSFragment(
-        parameters: ["kind", "payload1", "payload2"],
-        printCode: { arguments, context in
-            let (scope, printer) = (context.scope, context.printer)
-            let resultVar = scope.variable("jsValue")
-            registerJSValueHelpers(scope: scope)
-            printer.write(
-                "const \(resultVar) = \(jsValueLiftHelperName)(\(arguments[0]), \(arguments[1]), \(arguments[2]));"
-            )
-            return [resultVar]
         }
     )
 
@@ -1625,7 +1377,6 @@ struct IntrinsicJSFragment: Sendable {
             return .identity
         case .string: return .stringLowerParameter
         case .jsObject, .jsUniqueRef: return .jsObjectLowerParameter
-        case .jsValue: return .jsValueLower
         case .swiftHeapObject: return .swiftHeapObjectLowerParameter
         case .swiftProtocol: return .jsObjectLowerParameter
         case .void: return .void
@@ -1683,7 +1434,6 @@ struct IntrinsicJSFragment: Sendable {
             return .identity
         case .string: return .stringLiftReturn
         case .jsObject, .jsUniqueRef: return .jsObjectLiftReturn
-        case .jsValue: return .jsValueLift
         case .swiftHeapObject(let name): return .swiftHeapObjectLiftReturn(name)
         case .swiftProtocol: return .jsObjectLiftReturn
         case .void: return .void
@@ -1741,7 +1491,6 @@ struct IntrinsicJSFragment: Sendable {
         case .string: return .stringLiftParameter
         case .jsObject, .jsUniqueRef: return .jsObjectLiftParameter
         case .span(let element, _): return .spanLiftParameter(element: element)
-        case .jsValue: return .jsValueLiftParameter
         case .swiftHeapObject(let name):
             return .swiftHeapObjectLiftParameter(name)
         case .swiftProtocol: return .jsObjectLiftParameter
@@ -1812,7 +1561,6 @@ struct IntrinsicJSFragment: Sendable {
             return .identity
         case .string: return .stringLowerReturn
         case .jsObject, .jsUniqueRef: return .jsObjectLowerReturn
-        case .jsValue: return .jsValueLowerReturn(context: context)
         case .swiftHeapObject: return .swiftHeapObjectLowerReturn
         case .swiftProtocol: return .jsObjectLowerReturn
         case .void: return .void
@@ -2213,25 +1961,6 @@ struct IntrinsicJSFragment: Sendable {
             )
         }
         switch elementType {
-        case .jsValue:
-            return IntrinsicJSFragment(
-                parameters: [],
-                printCode: { _, context in
-                    let (scope, printer) = (context.scope, context.printer)
-                    let payload2Var = scope.variable("jsValuePayload2")
-                    let payload1Var = scope.variable("jsValuePayload1")
-                    let kindVar = scope.variable("jsValueKind")
-                    printer.write("const \(payload2Var) = \(scope.popF64());")
-                    printer.write("const \(payload1Var) = \(scope.popI32());")
-                    printer.write("const \(kindVar) = \(scope.popI32());")
-                    let resultVar = scope.variable("jsValue")
-                    registerJSValueHelpers(scope: scope)
-                    printer.write(
-                        "const \(resultVar) = \(jsValueTakeHelperName)(\(kindVar), \(payload1Var), \(payload2Var));"
-                    )
-                    return [resultVar]
-                }
-            )
         case .string:
             return IntrinsicJSFragment(
                 parameters: [],
@@ -2339,22 +2068,6 @@ struct IntrinsicJSFragment: Sendable {
             )
         }
         switch elementType {
-        case .jsValue:
-            return IntrinsicJSFragment(
-                parameters: ["value"],
-                printCode: { arguments, context in
-                    let (scope, printer) = (context.scope, context.printer)
-                    registerJSValueHelpers(scope: scope)
-                    let lowered = try jsValueLower.printCode([arguments[0]], context)
-                    let kindVar = lowered[0]
-                    let payload1Var = lowered[1]
-                    let payload2Var = lowered[2]
-                    scope.emitPushI32Parameter(kindVar, printer: printer)
-                    scope.emitPushI32Parameter(payload1Var, printer: printer)
-                    scope.emitPushF64Parameter(payload2Var, printer: printer)
-                    return []
-                }
-            )
         case .string, .rawValueEnum(_, .string):
             return IntrinsicJSFragment(
                 parameters: ["value"],
@@ -2614,31 +2327,6 @@ struct IntrinsicJSFragment: Sendable {
     ) throws -> IntrinsicJSFragment {
         let type = type.unaliased
         switch type {
-        case .jsValue:
-            preconditionFailure("Struct field of JSValue is not supported yet")
-        case .jsObject:
-            return IntrinsicJSFragment(
-                parameters: ["value"],
-                printCode: { arguments, context in
-                    let (scope, printer) = (context.scope, context.printer)
-                    let value = arguments[0]
-                    let idVar = scope.variable("id")
-                    printer.write("let \(idVar);")
-                    printer.write("if (\(value) != null) {")
-                    printer.indent {
-                        printer.write(
-                            "\(idVar) = \(JSGlueVariableScope.reservedSwift).memory.retain(\(value));"
-                        )
-                    }
-                    printer.write("} else {")
-                    printer.indent {
-                        printer.write("\(idVar) = undefined;")
-                    }
-                    printer.write("}")
-                    scope.emitPushI32Parameter("\(idVar) !== undefined ? \(idVar) : 0", printer: printer)
-                    return [idVar]
-                }
-            )
         case .nullable(let wrappedType, let kind):
             return try optionalElementLowerFragment(wrappedType: wrappedType, kind: kind)
         case .swiftStruct(let nestedName):
@@ -2677,8 +2365,6 @@ struct IntrinsicJSFragment: Sendable {
     ) throws -> IntrinsicJSFragment {
         let fieldType = field.type.unaliased
         switch fieldType {
-        case .jsValue:
-            preconditionFailure("Struct field of JSValue is not supported yet")
         case .nullable(let wrappedType, let kind):
             return try optionalElementRaiseFragment(wrappedType: wrappedType, kind: kind)
         case .swiftStruct(let nestedName):
@@ -2692,30 +2378,6 @@ struct IntrinsicJSFragment: Sendable {
                         "const \(structVar) = \(scope.ref(.structHelper(nestedBase))).lift();"
                     )
                     return [structVar]
-                }
-            )
-        case .jsObject:
-            return IntrinsicJSFragment(
-                parameters: [],
-                printCode: { arguments, context in
-                    let (scope, printer) = (context.scope, context.printer)
-                    let objectIdVar = scope.variable("objectId")
-                    let varName = scope.variable("value")
-                    printer.write("const \(objectIdVar) = \(scope.popI32());")
-                    printer.write("let \(varName);")
-                    printer.write("if (\(objectIdVar) !== 0) {")
-                    printer.indent {
-                        printer.write(
-                            "\(varName) = \(JSGlueVariableScope.reservedSwift).memory.getObject(\(objectIdVar));"
-                        )
-                        printer.write("\(JSGlueVariableScope.reservedSwift).memory.release(\(objectIdVar));")
-                    }
-                    printer.write("} else {")
-                    printer.indent {
-                        printer.write("\(varName) = null;")
-                    }
-                    printer.write("}")
-                    return [varName]
                 }
             )
         case .void, .swiftProtocol, .namespaceEnum, .closure:
@@ -2801,8 +2463,6 @@ private extension BridgeType {
             return .sideChannelReturn(.storage)
         case .jsObject, .jsUniqueRef:
             return .stackABI
-        case .jsValue:
-            return .inlineFlag
         case .swiftHeapObject:
             return .inlineFlag
         case .unsafePointer:
@@ -2899,8 +2559,6 @@ private extension BridgeType {
             return [("bytes", .i32), ("length", .i32)]
         case .jsObject, .jsUniqueRef:
             return [("value", .i32)]
-        case .jsValue:
-            return [("kind", .i32), ("payload1", .i32), ("payload2", .f64)]
         case .swiftHeapObject:
             return [("pointer", .pointer)]
         case .unsafePointer:

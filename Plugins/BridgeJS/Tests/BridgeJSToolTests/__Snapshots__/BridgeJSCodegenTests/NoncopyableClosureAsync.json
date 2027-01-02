@@ -12,7 +12,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_exportAsync",
+        "abiName" : "bjs_10TestModule_exportAsync",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -46,7 +46,7 @@
         }
       },
       {
-        "abiName" : "bjs_exportOptionalAsync",
+        "abiName" : "bjs_10TestModule_exportOptionalAsync",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -81,7 +81,7 @@
         }
       },
       {
-        "abiName" : "bjs_exportVoidAsync",
+        "abiName" : "bjs_10TestModule_exportVoidAsync",
         "effects" : {
           "isAsync" : true,
           "isStatic" : false,
@@ -106,7 +106,7 @@
         }
       },
       {
-        "abiName" : "bjs_exportClosure",
+        "abiName" : "bjs_10TestModule_exportClosure",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -150,7 +150,7 @@
         }
       },
       {
-        "abiName" : "bjs_exportAsyncClosure",
+        "abiName" : "bjs_10TestModule_exportAsyncClosure",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -464,7 +464,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }

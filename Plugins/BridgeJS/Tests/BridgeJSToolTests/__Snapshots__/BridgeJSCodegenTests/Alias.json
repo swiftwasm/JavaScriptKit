@@ -56,7 +56,7 @@
     "classes" : [
       {
         "constructor" : {
-          "abiName" : "bjs_PolygonReference_init",
+          "abiName" : "bjs_10TestModule_PolygonReference_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -82,7 +82,7 @@
         "isFinal" : true,
         "methods" : [
           {
-            "abiName" : "bjs_PolygonReference_snapshot",
+            "abiName" : "bjs_10TestModule_PolygonReference_snapshot",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -104,7 +104,7 @@
             }
           },
           {
-            "abiName" : "bjs_PolygonReference_merge",
+            "abiName" : "bjs_10TestModule_PolygonReference_merge",
             "effects" : {
               "isAsync" : false,
               "isStatic" : false,
@@ -139,7 +139,7 @@
             }
           },
           {
-            "abiName" : "bjs_PolygonReference_static_origin",
+            "abiName" : "bjs_10TestModule_PolygonReference_static_origin",
             "effects" : {
               "isAsync" : false,
               "isStatic" : true,
@@ -174,7 +174,7 @@
       },
       {
         "constructor" : {
-          "abiName" : "bjs_TagReference_init",
+          "abiName" : "bjs_10TestModule_TagReference_init",
           "effects" : {
             "isAsync" : false,
             "isStatic" : false,
@@ -248,7 +248,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_roundtripPolygon",
+        "abiName" : "bjs_10TestModule_roundtripPolygon",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -283,7 +283,7 @@
         }
       },
       {
-        "abiName" : "bjs_optionalPolygon",
+        "abiName" : "bjs_10TestModule_optionalPolygon",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -328,7 +328,7 @@
         }
       },
       {
-        "abiName" : "bjs_polygonArray",
+        "abiName" : "bjs_10TestModule_polygonArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -371,7 +371,7 @@
         }
       },
       {
-        "abiName" : "bjs_validatePolygon",
+        "abiName" : "bjs_10TestModule_validatePolygon",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -406,7 +406,7 @@
         }
       },
       {
-        "abiName" : "bjs_makeTag",
+        "abiName" : "bjs_10TestModule_makeTag",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -436,7 +436,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripTags",
+        "abiName" : "bjs_10TestModule_roundtripTags",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -489,7 +489,7 @@
         }
       },
       {
-        "abiName" : "bjs_describeUser",
+        "abiName" : "bjs_10TestModule_describeUser",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -706,7 +706,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }

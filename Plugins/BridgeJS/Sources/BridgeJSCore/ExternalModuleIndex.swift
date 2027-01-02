@@ -21,6 +21,7 @@ public struct ExternalModuleIndex {
 
     private let byModuleAndPath: [String: [String: ExternalType]]
     private let byPath: [String: [ExternalType]]
+    let typeResolver: ExportedTypeResolver
 
     public var moduleNames: Set<String> { Set(byModuleAndPath.keys) }
 
@@ -84,6 +85,7 @@ public struct ExternalModuleIndex {
 
         self.byModuleAndPath = entriesByModule
         self.byPath = entriesByDotPath
+        self.typeResolver = ExportedTypeResolver(skeletons: dependencies)
     }
 
     public var isEmpty: Bool { byModuleAndPath.isEmpty }

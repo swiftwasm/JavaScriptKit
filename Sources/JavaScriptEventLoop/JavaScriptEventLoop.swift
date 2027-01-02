@@ -1,5 +1,5 @@
 import JavaScriptKit
-#if compiler(>=6.4) || (swift(>=6.3) && arch(wasm32))
+#if compiler(>=6.3) && arch(wasm32)
 @_spi(ExperimentalCustomExecutors) import _Concurrency
 #else
 import _Concurrency
@@ -60,13 +60,14 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     /// ```
     public var yieldInterval: Duration?
 
-    /// Continues a drain that stopped at ``yieldInterval``. Created lazily.
-    var hostTaskScheduler: ((@escaping () -> Void) -> Void)?
+    // Keep one callback pair per event loop, independent of the number of scheduled jobs.
+    lazy var scheduler = try! makeScheduler(
+        JSTypedClosure<() -> Void> { JavaScriptEventLoop.shared.runMicrotask() },
+        JSTypedClosure<() -> Void> { JavaScriptEventLoop.shared.runAllJobs() }
+    )
 
-    #if hasFeature(Embedded)
-    /// Cached `performance.now` used by ``yieldInterval`` in Embedded Swift.
-    var performanceNow: (performance: JSObject, now: JSFunction)?
-    #endif
+    // Retain each callback until its own host microtask fires.
+    private var microtasks = EventLoopFIFO<() -> Void>()
 
     /// A mutable state to manage internal job queue
     /// Note that this should be guarded atomically when supporting multi-threaded environment.
@@ -103,30 +104,28 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     #endif
 
     private static func create() -> JavaScriptEventLoop {
-        let promise = JSPromise(resolver: { resolver -> Void in
-            resolver(.success(.undefined))
-        })
-        let setTimeout = JSObject.global.setTimeout.object!
-        let eventLoop = JavaScriptEventLoop(
-            queueTask: { job in
-                // TODO(katei): Should prefer `queueMicrotask` if available?
-                // We should measure if there is performance advantage.
-                promise.then { _ in
-                    job()
-                    return JSValue.undefined
-                }
-            },
+        JavaScriptEventLoop(
+            queueTask: scheduleMicrotask,
             setTimeout: { delay, job in
-                setTimeout(
-                    JSOneshotClosure { _ in
-                        job()
-                        return JSValue.undefined
-                    },
-                    delay
-                )
+                let callback = JSOneshotClosure { _ in
+                    job()
+                    return .undefined
+                }
+                try! scheduleTimeout(callback.jsObject, delay)
             }
         )
-        return eventLoop
+    }
+
+    static func scheduleMicrotask(_ body: @escaping () -> Void) {
+        shared.microtasks.append(body)
+        // One notification per callback preserves ordering with unrelated JS microtasks.
+        try! shared.scheduler.enqueueMicrotask()
+    }
+
+    fileprivate func runMicrotask() {
+        // End the mutable access before invoking a potentially reentrant callback.
+        let callback = microtasks.popFirst()!
+        callback()
     }
 
     private nonisolated(unsafe) static var didInstallGlobalExecutor = false
@@ -143,9 +142,9 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     private static func installGlobalExecutorIsolated() {
         guard !didInstallGlobalExecutor else { return }
         didInstallGlobalExecutor = true
-        #if (compiler(>=6.4) || (swift(>=6.3) && arch(wasm32))) && !hasFeature(Embedded)
+        #if compiler(>=6.3) && arch(wasm32) && !hasFeature(Embedded)
         if #available(macOS 9999, iOS 9999, watchOS 9999, tvOS 9999, visionOS 9999, *) {
-            // For Swift 6.4 and above, we can use the new `ExecutorFactory` API
+            // For Swift 6.3 and above on Wasm, we can use the new `ExecutorFactory` API
             _Concurrency._createExecutors(factory: JavaScriptEventLoop.self)
         }
         #else
@@ -158,16 +157,25 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
     }
 
     internal func enqueue(_ job: UnownedJob, withDelay milliseconds: Double) {
-        setTimeout(
-            milliseconds,
-            {
-                #if compiler(>=5.9)
-                job.runSynchronously(on: self.asUnownedSerialExecutor())
-                #else
-                job._runSynchronously(on: self.asUnownedSerialExecutor())
-                #endif
+        schedule(afterMilliseconds: milliseconds) {
+            #if compiler(>=5.9)
+            job.runSynchronously(on: self.asUnownedSerialExecutor())
+            #else
+            job._runSynchronously(on: self.asUnownedSerialExecutor())
+            #endif
+        }
+    }
+
+    internal func schedule(afterMilliseconds delay: Double, _ action: @escaping () -> Void) {
+        // Browsers and Node.js use signed 32-bit millisecond delays for setTimeout.
+        let maximumDelay = Double(Int32.max)
+        if delay > maximumDelay {
+            setTimeout(maximumDelay) {
+                self.schedule(afterMilliseconds: delay - maximumDelay, action)
             }
-        )
+        } else {
+            setTimeout(delay, action)
+        }
     }
 
     internal func unsafeEnqueue(_ job: UnownedJob) {
@@ -206,21 +214,33 @@ public final class JavaScriptEventLoop: SerialExecutor, @unchecked Sendable {
 
 @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
 extension JSPromise {
+    // A Promise settles once, so its success and failure reactions can share a
+    // registration. Neither path has to wait for GC to release the other body.
+    private func observe(_ body: @escaping (sending JSPromise.Result) -> Void) {
+        let callback = JSOneshotClosure { arguments in
+            if arguments[0].boolean! {
+                body(.success(arguments[1]))
+            } else {
+                body(.failure(arguments[1]))
+            }
+            return .undefined
+        }
+        try! observePromise(jsObject, callback.jsObject)
+    }
+
+    private func resumeOnSettlement(_ continuation: UnsafeContinuation<Swift.Result<JSValue, JSException>, Never>) {
+        observe { result in
+            switch result {
+            case .success(let value): continuation.resume(returning: .success(value))
+            case .failure(let error): continuation.resume(returning: .failure(JSException(error)))
+            }
+        }
+    }
+
     /// Wait for the promise to complete, returning (or throwing) its result.
     public var value: JSValue {
         get async throws(JSException) {
-            try await withUnsafeContinuation { [self] continuation in
-                self.then(
-                    success: {
-                        continuation.resume(returning: Swift.Result<JSValue, JSException>.success($0))
-                        return JSValue.undefined
-                    },
-                    failure: {
-                        continuation.resume(returning: Swift.Result<JSValue, JSException>.failure(.init($0)))
-                        return JSValue.undefined
-                    }
-                )
-            }.get()
+            try await withUnsafeContinuation { resumeOnSettlement($0) }.get()
         }
     }
 
@@ -228,34 +248,14 @@ extension JSPromise {
     ///
     /// - Note: Calling this function does not switch from the caller's isolation domain.
     public func value(isolation: isolated (any Actor)? = #isolation) async throws(JSException) -> JSValue {
-        try await withUnsafeContinuation(isolation: isolation) { [self] continuation in
-            self.then(
-                success: {
-                    continuation.resume(returning: Swift.Result<JSValue, JSException>.success($0))
-                    return JSValue.undefined
-                },
-                failure: {
-                    continuation.resume(returning: Swift.Result<JSValue, JSException>.failure(.init($0)))
-                    return JSValue.undefined
-                }
-            )
-        }.get()
+        try await withUnsafeContinuation(isolation: isolation) { resumeOnSettlement($0) }.get()
     }
 
     /// Wait for the promise to complete, returning its result or exception as a Result.
     public var result: JSPromise.Result {
         get async {
-            await withUnsafeContinuation { [self] continuation in
-                self.then(
-                    success: {
-                        continuation.resume(returning: .success($0))
-                        return JSValue.undefined
-                    },
-                    failure: {
-                        continuation.resume(returning: .failure($0))
-                        return JSValue.undefined
-                    }
-                )
+            await withUnsafeContinuation { continuation in
+                observe { continuation.resume(returning: $0) }
             }
         }
     }

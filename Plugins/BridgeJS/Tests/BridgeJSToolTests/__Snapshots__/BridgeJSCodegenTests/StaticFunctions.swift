@@ -33,9 +33,9 @@ extension Calculator: _BridgedSwiftCaseEnum {
     }
 }
 
-@_expose(wasm, "bjs_Calculator_static_square")
-@_cdecl("bjs_Calculator_static_square")
-public func _bjs_Calculator_static_square(_ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Calculator_static_square")
+@_cdecl("bjs_10TestModule_Calculator_static_square")
+public func _bjs_10TestModule_Calculator_static_square(_ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = Calculator.square(value: value)
@@ -45,9 +45,9 @@ public func _bjs_Calculator_static_square(_ value: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_Calculator_static_cube")
-@_cdecl("bjs_Calculator_static_cube")
-public func _bjs_Calculator_static_cube(_ value: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_Calculator_static_cube")
+@_cdecl("bjs_10TestModule_Calculator_static_cube")
+public func _bjs_10TestModule_Calculator_static_cube(_ value: Int32) -> Int32 {
     #if arch(wasm32)
     let value = Int.bridgeJSLiftParameter(value)
     let ret = Calculator.cube(value: value)
@@ -57,9 +57,9 @@ public func _bjs_Calculator_static_cube(_ value: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_Calculator_static_version_get")
-@_cdecl("bjs_Calculator_static_version_get")
-public func _bjs_Calculator_static_version_get() -> Void {
+@_expose(wasm, "bjs_10TestModule_Calculator_static_version_get")
+@_cdecl("bjs_10TestModule_Calculator_static_version_get")
+public func _bjs_10TestModule_Calculator_static_version_get() -> Void {
     #if arch(wasm32)
     let ret = Calculator.version
     return ret.bridgeJSLowerReturn()
@@ -92,9 +92,9 @@ extension APIResult: _BridgedSwiftAssociatedValueEnum {
     }
 }
 
-@_expose(wasm, "bjs_APIResult_static_roundtrip")
-@_cdecl("bjs_APIResult_static_roundtrip")
-public func _bjs_APIResult_static_roundtrip(_ value: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_APIResult_static_roundtrip")
+@_cdecl("bjs_10TestModule_APIResult_static_roundtrip")
+public func _bjs_10TestModule_APIResult_static_roundtrip(_ value: Int32) -> Void {
     #if arch(wasm32)
     let value = APIResult.bridgeJSLiftParameter(value)
     let ret = APIResult.roundtrip(value: value)
@@ -104,9 +104,9 @@ public func _bjs_APIResult_static_roundtrip(_ value: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_Utils_String_static_uppercase")
-@_cdecl("bjs_Utils_String_static_uppercase")
-public func _bjs_Utils_String_static_uppercase(_ textBytes: Int32, _ textLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Utils_String_static_uppercase")
+@_cdecl("bjs_10TestModule_Utils_String_static_uppercase")
+public func _bjs_10TestModule_Utils_String_static_uppercase(_ textBytes: Int32, _ textLength: Int32) -> Void {
     #if arch(wasm32)
     let text = String.bridgeJSLiftParameter(textBytes, textLength)
     let ret = Utils.String.uppercase(_: text)
@@ -116,9 +116,9 @@ public func _bjs_Utils_String_static_uppercase(_ textBytes: Int32, _ textLength:
     #endif
 }
 
-@_expose(wasm, "bjs_MathUtils_init")
-@_cdecl("bjs_MathUtils_init")
-public func _bjs_MathUtils_init() -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_MathUtils_init")
+@_cdecl("bjs_10TestModule_MathUtils_init")
+public func _bjs_10TestModule_MathUtils_init() -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let ret = MathUtils()
     return ret.bridgeJSLowerReturn()
@@ -127,9 +127,9 @@ public func _bjs_MathUtils_init() -> UnsafeMutableRawPointer {
     #endif
 }
 
-@_expose(wasm, "bjs_MathUtils_static_subtract")
-@_cdecl("bjs_MathUtils_static_subtract")
-public func _bjs_MathUtils_static_subtract(_ a: Int32, _ b: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MathUtils_static_subtract")
+@_cdecl("bjs_10TestModule_MathUtils_static_subtract")
+public func _bjs_10TestModule_MathUtils_static_subtract(_ a: Int32, _ b: Int32) -> Int32 {
     #if arch(wasm32)
     let b = Int.bridgeJSLiftParameter(b)
     let a = Int.bridgeJSLiftParameter(a)
@@ -140,9 +140,9 @@ public func _bjs_MathUtils_static_subtract(_ a: Int32, _ b: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_MathUtils_static_add")
-@_cdecl("bjs_MathUtils_static_add")
-public func _bjs_MathUtils_static_add(_ a: Int32, _ b: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MathUtils_static_add")
+@_cdecl("bjs_10TestModule_MathUtils_static_add")
+public func _bjs_10TestModule_MathUtils_static_add(_ a: Int32, _ b: Int32) -> Int32 {
     #if arch(wasm32)
     let b = Int.bridgeJSLiftParameter(b)
     let a = Int.bridgeJSLiftParameter(a)
@@ -153,9 +153,9 @@ public func _bjs_MathUtils_static_add(_ a: Int32, _ b: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_MathUtils_multiply")
-@_cdecl("bjs_MathUtils_multiply")
-public func _bjs_MathUtils_multiply(_ _self: UnsafeMutableRawPointer, _ x: Int32, _ y: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MathUtils_multiply")
+@_cdecl("bjs_10TestModule_MathUtils_multiply")
+public func _bjs_10TestModule_MathUtils_multiply(_ _self: UnsafeMutableRawPointer, _ x: Int32, _ y: Int32) -> Int32 {
     #if arch(wasm32)
     let y = Int.bridgeJSLiftParameter(y)
     let x = Int.bridgeJSLiftParameter(x)
@@ -167,9 +167,9 @@ public func _bjs_MathUtils_multiply(_ _self: UnsafeMutableRawPointer, _ x: Int32
     #endif
 }
 
-@_expose(wasm, "bjs_MathUtils_static_divide")
-@_cdecl("bjs_MathUtils_static_divide")
-public func _bjs_MathUtils_static_divide(_ a: Int32, _ b: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_MathUtils_static_divide")
+@_cdecl("bjs_10TestModule_MathUtils_static_divide")
+public func _bjs_10TestModule_MathUtils_static_divide(_ a: Int32, _ b: Int32) -> Int32 {
     #if arch(wasm32)
     let b = Int.bridgeJSLiftParameter(b)
     let a = Int.bridgeJSLiftParameter(a)
@@ -180,9 +180,9 @@ public func _bjs_MathUtils_static_divide(_ a: Int32, _ b: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_MathUtils_static_pi_get")
-@_cdecl("bjs_MathUtils_static_pi_get")
-public func _bjs_MathUtils_static_pi_get() -> Float64 {
+@_expose(wasm, "bjs_10TestModule_MathUtils_static_pi_get")
+@_cdecl("bjs_10TestModule_MathUtils_static_pi_get")
+public func _bjs_10TestModule_MathUtils_static_pi_get() -> Float64 {
     #if arch(wasm32)
     let ret = MathUtils.pi
     return ret.bridgeJSLowerReturn()
@@ -191,9 +191,9 @@ public func _bjs_MathUtils_static_pi_get() -> Float64 {
     #endif
 }
 
-@_expose(wasm, "bjs_MathUtils_deinit")
-@_cdecl("bjs_MathUtils_deinit")
-public func _bjs_MathUtils_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_MathUtils_deinit")
+@_cdecl("bjs_10TestModule_MathUtils_deinit")
+public func _bjs_10TestModule_MathUtils_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<MathUtils>.fromOpaque(pointer).release()
     #else

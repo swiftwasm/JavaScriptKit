@@ -1,0 +1,175 @@
+{
+  "imported" : {
+    "children" : [
+      {
+        "functions" : [
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/bigint.js"
+            },
+            "jsName" : "identity",
+            "name" : "makeBigInt",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "w64"
+                    }
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsObject" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/bigint.js"
+            },
+            "jsName" : "identity",
+            "name" : "makeUnsignedBigInt",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : false,
+                      "width" : "w64"
+                    }
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "jsObject" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/bigint.js"
+            },
+            "jsName" : "identity",
+            "name" : "makeInt64",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "integer" : {
+                "_0" : {
+                  "isSigned" : true,
+                  "width" : "w64"
+                }
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "effects" : {
+              "isAsync" : false,
+              "isStatic" : false,
+              "isThrows" : false
+            },
+            "from" : {
+              "kind" : "snippet",
+              "path" : "\/JavaScript\/bigint.js"
+            },
+            "jsName" : "toUnsigned",
+            "name" : "makeUInt64",
+            "onException" : "unsafeUnwind",
+            "parameters" : [
+              {
+                "name" : "value",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "returnType" : {
+              "integer" : {
+                "_0" : {
+                  "isSigned" : false,
+                  "width" : "w64"
+                }
+              }
+            }
+          }
+        ],
+        "globalGetters" : [
+          {
+            "accessLevel" : "internal",
+            "from" : "global",
+            "jsName" : "BigInt64Array",
+            "name" : "bigInt64ArrayConstructor",
+            "onException" : "unsafeUnwind",
+            "type" : {
+              "jsObject" : {
+
+              }
+            }
+          },
+          {
+            "accessLevel" : "internal",
+            "from" : "global",
+            "jsName" : "BigUint64Array",
+            "name" : "bigUint64ArrayConstructor",
+            "onException" : "unsafeUnwind",
+            "type" : {
+              "jsObject" : {
+
+              }
+            }
+          }
+        ],
+        "types" : [
+
+        ]
+      }
+    ]
+  },
+  "moduleName" : "JavaScriptBigIntSupport",
+  "usedExternalModules" : [
+
+  ]
+}

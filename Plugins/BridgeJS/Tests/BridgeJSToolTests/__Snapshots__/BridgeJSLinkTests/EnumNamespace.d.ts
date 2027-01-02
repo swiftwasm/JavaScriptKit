@@ -4,6 +4,8 @@
 // To update this file, just rebuild your project or run
 // `swift package bridge-js`.
 
+export {};
+
 export type MethodObject = typeof Networking.API.MethodValues;
 
 export type LogLevelObject = typeof Configuration.LogLevelValues;
@@ -54,9 +56,12 @@ export interface SwiftHeapObject {
     /// Note: Calling this method will release the heap object and it will no longer be accessible.
     release(): void;
 }
-export interface Converter extends SwiftHeapObject {
+interface M10TestModuleT5UtilsT9Converter extends SwiftHeapObject {
     toString(value: number): string;
     precision: number;
+}
+export namespace Utils {
+    export type Converter = M10TestModuleT5UtilsT9Converter;
 }
 export interface HTTPServer extends SwiftHeapObject {
     call(method: Networking.API.MethodTag): void;
@@ -64,8 +69,11 @@ export interface HTTPServer extends SwiftHeapObject {
 export interface TestServer extends SwiftHeapObject {
     call(method: Networking.APIV2.Internal.SupportedMethodTag): void;
 }
-export interface Converter extends SwiftHeapObject {
+interface M10TestModuleT10FormattingT9Converter extends SwiftHeapObject {
     format(value: number): string;
+}
+export namespace Formatting {
+    export type Converter = M10TestModuleT10FormattingT9Converter;
 }
 export type Exports = {
     Configuration: {
@@ -74,7 +82,7 @@ export type Exports = {
     },
     Formatting: {
         Converter: {
-            new(): Converter;
+            new(): M10TestModuleT10FormattingT9Converter;
         },
     },
     Networking: {
@@ -104,7 +112,7 @@ export type Exports = {
     },
     Utils: {
         Converter: {
-            new(): Converter;
+            new(): M10TestModuleT5UtilsT9Converter;
         },
     },
 }

@@ -251,116 +251,17 @@ export async function createInstantiator(options, swift) {
         String: __bjs_stringCodec,
         JSValue: {
             lower: (v) => {
-                const [vKind, vPayload1, vPayload2] = __bjs_jsValueLower(v);
-                i32Stack.push(vKind);
-                i32Stack.push(vPayload1);
-                f64Stack.push(vPayload2);
+                const objId = swift.memory.retain(v);
+                i32Stack.push(objId);
             },
             lift: () => {
-                const jsValuePayload2 = f64Stack.pop();
-                const jsValuePayload1 = i32Stack.pop();
-                const jsValueKind = i32Stack.pop();
-                const jsValue = __bjs_jsValueTake(jsValueKind, jsValuePayload1, jsValuePayload2);
-                return jsValue;
+                const objId = i32Stack.pop();
+                const obj = swift.memory.getObject(objId);
+                swift.memory.release(objId);
+                return obj;
             },
         },
     };
-
-    function __bjs_jsValueLower(value) {
-        let kind;
-        let payload1;
-        let payload2;
-        if (value === null) {
-            kind = 4;
-            payload1 = 0;
-            payload2 = 0;
-        } else {
-            switch (typeof value) {
-                case "boolean":
-                    kind = 0;
-                    payload1 = value ? 1 : 0;
-                    payload2 = 0;
-                    break;
-                case "number":
-                    kind = 2;
-                    payload1 = 0;
-                    payload2 = value;
-                    break;
-                case "string":
-                    kind = 1;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "undefined":
-                    kind = 5;
-                    payload1 = 0;
-                    payload2 = 0;
-                    break;
-                case "object":
-                    kind = 3;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "function":
-                    kind = 3;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "symbol":
-                    kind = 7;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "bigint":
-                    kind = 8;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                default:
-                    throw new TypeError("Unsupported JSValue type");
-            }
-        }
-        return [kind, payload1, payload2];
-    }
-    function __bjs_jsValueLift(kind, payload1, payload2) {
-        let jsValue;
-        switch (kind) {
-            case 0:
-                jsValue = payload1 !== 0;
-                break;
-            case 1:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 2:
-                jsValue = payload2;
-                break;
-            case 3:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 4:
-                jsValue = null;
-                break;
-            case 5:
-                jsValue = undefined;
-                break;
-            case 7:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 8:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            default:
-                throw new TypeError("Unsupported JSValue kind " + kind);
-        }
-        return jsValue;
-    }
-    function __bjs_jsValueTake(kind, payload1, payload2) {
-        const value = __bjs_jsValueLift(kind, payload1, payload2);
-        if (kind === 1 || kind === 3 || kind === 7 || kind === 8) {
-            swift.memory.release(payload1);
-        }
-        return value;
-    }
 
     const __bjs_codec_Foo = {
         lower: (v) => {
@@ -380,26 +281,16 @@ export async function createInstantiator(options, swift) {
 
     const __bjs_createStructHelpers_M10TestModuleT12FooContainer = () => ({
         lower: (value) => {
-            let id;
-            if (value.foo != null) {
-                id = swift.memory.retain(value.foo);
-            } else {
-                id = undefined;
-            }
-            i32Stack.push(id !== undefined ? id : 0);
+            const objId = swift.memory.retain(value.foo);
+            i32Stack.push(objId);
             __bjs_codec_Optional_Foo.lower(value.optionalFoo);
         },
         lift: () => {
             const optValue = __bjs_codec_Optional_Foo.lift();
-            const objectId = i32Stack.pop();
-            let value;
-            if (objectId !== 0) {
-                value = swift.memory.getObject(objectId);
-                swift.memory.release(objectId);
-            } else {
-                value = null;
-            }
-            return { foo: value, optionalFoo: optValue };
+            const objId = i32Stack.pop();
+            const obj = swift.memory.getObject(objId);
+            swift.memory.release(objId);
+            return { foo: obj, optionalFoo: optValue };
         }
     });
 
@@ -471,6 +362,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -479,10 +385,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_FooContainer"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_FooContainer"] = function(objectId) {
                 structHelpers.M10TestModuleT12FooContainer.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_FooContainer"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_FooContainer"] = function() {
                 const value = structHelpers.M10TestModuleT12FooContainer.lift();
                 return swift.memory.retain(value);
             }
@@ -601,7 +507,7 @@ export async function createInstantiator(options, swift) {
             memory = instance.exports.memory;
 
             setException = (error) => {
-                instance.exports._swift_js_exception.value = swift.memory.retain(error)
+                instance.exports._swift_js_exception.value = swift.memory.retain(error);
             }
             decodeString = (() => {
                 const byteAt = (word0, word1, byteIndex) =>
@@ -759,8 +665,8 @@ export async function createInstantiator(options, swift) {
             structHelpers.M10TestModuleT12FooContainer = __bjs_helpers_M10TestModuleT12FooContainer;
 
             const exports = {
-                makeFoo: function bjs_makeFoo() {
-                    const ret = instance.exports.bjs_makeFoo();
+                makeFoo: function bjs_10TestModule_makeFoo() {
+                    const ret = instance.exports.bjs_10TestModule_makeFoo();
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
@@ -771,21 +677,21 @@ export async function createInstantiator(options, swift) {
                     swift.memory.release(ret);
                     return ret1;
                 },
-                processFooArray: function bjs_processFooArray(foos) {
+                processFooArray: function bjs_10TestModule_processFooArray(foos) {
                     __bjs_codec_Array_Foo.lower(foos);
-                    instance.exports.bjs_processFooArray();
+                    instance.exports.bjs_10TestModule_processFooArray();
                     const arrayResult = __bjs_codec_Array_Foo.lift();
                     return arrayResult;
                 },
-                processOptionalFooArray: function bjs_processOptionalFooArray(foos) {
+                processOptionalFooArray: function bjs_10TestModule_processOptionalFooArray(foos) {
                     __bjs_codec_Array_Optional_Foo.lower(foos);
-                    instance.exports.bjs_processOptionalFooArray();
+                    instance.exports.bjs_10TestModule_processOptionalFooArray();
                     const arrayResult = __bjs_codec_Array_Optional_Foo.lift();
                     return arrayResult;
                 },
-                roundtripFooContainer: function bjs_roundtripFooContainer(container) {
+                roundtripFooContainer: function bjs_10TestModule_roundtripFooContainer(container) {
                     structHelpers.M10TestModuleT12FooContainer.lower(container);
-                    instance.exports.bjs_roundtripFooContainer();
+                    instance.exports.bjs_10TestModule_roundtripFooContainer();
                     const structValue = structHelpers.M10TestModuleT12FooContainer.lift();
                     return structValue;
                 },

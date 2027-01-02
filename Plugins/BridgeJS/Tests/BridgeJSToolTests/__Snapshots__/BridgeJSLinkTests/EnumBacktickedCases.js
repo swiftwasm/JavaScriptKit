@@ -152,6 +152,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -286,7 +301,7 @@ export async function createInstantiator(options, swift) {
             memory = instance.exports.memory;
 
             setException = (error) => {
-                instance.exports._swift_js_exception.value = swift.memory.retain(error)
+                instance.exports._swift_js_exception.value = swift.memory.retain(error);
             }
             decodeString = (() => {
                 const byteAt = (word0, word1, byteIndex) =>
@@ -444,21 +459,21 @@ export async function createInstantiator(options, swift) {
             enumHelpers.M10TestModuleT14KeywordPayload = __bjs_helpers_M10TestModuleT14KeywordPayload;
 
             const exports = {
-                roundTripKeywordMode: function bjs_roundTripKeywordMode(value = KeywordModeValues.Default) {
-                    const ret = instance.exports.bjs_roundTripKeywordMode(value);
+                roundTripKeywordMode: function bjs_10TestModule_roundTripKeywordMode(value = KeywordModeValues.Default) {
+                    const ret = instance.exports.bjs_10TestModule_roundTripKeywordMode(value);
                     return ret;
                 },
-                roundTripKeywordTheme: function bjs_roundTripKeywordTheme(value = KeywordThemeValues.Default) {
+                roundTripKeywordTheme: function bjs_10TestModule_roundTripKeywordTheme(value = KeywordThemeValues.Default) {
                     const valueBytes = textEncoder.encode(value);
                     const valueId = swift.memory.retain(valueBytes);
-                    instance.exports.bjs_roundTripKeywordTheme(valueId, valueBytes.length);
+                    instance.exports.bjs_10TestModule_roundTripKeywordTheme(valueId, valueBytes.length);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 },
-                roundTripKeywordPayload: function bjs_roundTripKeywordPayload(value) {
+                roundTripKeywordPayload: function bjs_10TestModule_roundTripKeywordPayload(value) {
                     const valueCaseId = enumHelpers.M10TestModuleT14KeywordPayload.lower(value);
-                    instance.exports.bjs_roundTripKeywordPayload(valueCaseId);
+                    instance.exports.bjs_10TestModule_roundTripKeywordPayload(valueCaseId);
                     const ret = enumHelpers.M10TestModuleT14KeywordPayload.lift(i32Stack.pop());
                     return ret;
                 },

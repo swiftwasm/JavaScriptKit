@@ -61,7 +61,7 @@ extension AsyncPoint: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_AsyncPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_AsyncPoint")
 fileprivate func _bjs_struct_lower_AsyncPoint_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_AsyncPoint_extern(_ objectId: Int32) -> Void {
@@ -73,7 +73,7 @@ fileprivate func _bjs_struct_lower_AsyncPoint_extern(_ objectId: Int32) -> Void 
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_AsyncPoint")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_AsyncPoint")
 fileprivate func _bjs_struct_lift_AsyncPoint_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_AsyncPoint_extern() -> Int32 {
@@ -84,9 +84,9 @@ fileprivate func _bjs_struct_lift_AsyncPoint_extern() -> Int32 {
     return _bjs_struct_lift_AsyncPoint_extern()
 }
 
-@_expose(wasm, "bjs_asyncReturnVoid")
-@_cdecl("bjs_asyncReturnVoid")
-public func _bjs_asyncReturnVoid() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncReturnVoid")
+@_cdecl("bjs_10TestModule_asyncReturnVoid")
+public func _bjs_10TestModule_asyncReturnVoid() -> Int32 {
     #if arch(wasm32)
     return _bjs_makePromise(resolve: Promise_resolve_y, reject: Promise_reject) {
         await asyncReturnVoid()
@@ -96,9 +96,9 @@ public func _bjs_asyncReturnVoid() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripInt")
-@_cdecl("bjs_asyncRoundTripInt")
-public func _bjs_asyncRoundTripInt(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripInt")
+@_cdecl("bjs_10TestModule_asyncRoundTripInt")
+public func _bjs_10TestModule_asyncRoundTripInt(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Int.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_Si, reject: Promise_reject) {
@@ -109,9 +109,9 @@ public func _bjs_asyncRoundTripInt(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripString")
-@_cdecl("bjs_asyncRoundTripString")
-public func _bjs_asyncRoundTripString(_ vBytes: Int32, _ vLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripString")
+@_cdecl("bjs_10TestModule_asyncRoundTripString")
+public func _bjs_10TestModule_asyncRoundTripString(_ vBytes: Int32, _ vLength: Int32) -> Int32 {
     #if arch(wasm32)
     let v = String.bridgeJSLiftParameter(vBytes, vLength)
     return _bjs_makePromise(resolve: Promise_resolve_SS, reject: Promise_reject) {
@@ -122,9 +122,9 @@ public func _bjs_asyncRoundTripString(_ vBytes: Int32, _ vLength: Int32) -> Int3
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripBool")
-@_cdecl("bjs_asyncRoundTripBool")
-public func _bjs_asyncRoundTripBool(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripBool")
+@_cdecl("bjs_10TestModule_asyncRoundTripBool")
+public func _bjs_10TestModule_asyncRoundTripBool(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Bool.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_Sb, reject: Promise_reject) {
@@ -135,9 +135,9 @@ public func _bjs_asyncRoundTripBool(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripFloat")
-@_cdecl("bjs_asyncRoundTripFloat")
-public func _bjs_asyncRoundTripFloat(_ v: Float32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripFloat")
+@_cdecl("bjs_10TestModule_asyncRoundTripFloat")
+public func _bjs_10TestModule_asyncRoundTripFloat(_ v: Float32) -> Int32 {
     #if arch(wasm32)
     let v = Float.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_Sf, reject: Promise_reject) {
@@ -148,9 +148,9 @@ public func _bjs_asyncRoundTripFloat(_ v: Float32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripDouble")
-@_cdecl("bjs_asyncRoundTripDouble")
-public func _bjs_asyncRoundTripDouble(_ v: Float64) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripDouble")
+@_cdecl("bjs_10TestModule_asyncRoundTripDouble")
+public func _bjs_10TestModule_asyncRoundTripDouble(_ v: Float64) -> Int32 {
     #if arch(wasm32)
     let v = Double.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_Sd, reject: Promise_reject) {
@@ -161,9 +161,9 @@ public func _bjs_asyncRoundTripDouble(_ v: Float64) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripJSObject")
-@_cdecl("bjs_asyncRoundTripJSObject")
-public func _bjs_asyncRoundTripJSObject(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripJSObject")
+@_cdecl("bjs_10TestModule_asyncRoundTripJSObject")
+public func _bjs_10TestModule_asyncRoundTripJSObject(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = JSObject.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_8JSObjectC, reject: Promise_reject) {
@@ -174,9 +174,9 @@ public func _bjs_asyncRoundTripJSObject(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripStruct")
-@_cdecl("bjs_asyncRoundTripStruct")
-public func _bjs_asyncRoundTripStruct() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripStruct")
+@_cdecl("bjs_10TestModule_asyncRoundTripStruct")
+public func _bjs_10TestModule_asyncRoundTripStruct() -> Int32 {
     #if arch(wasm32)
     let v = AsyncPoint.bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_10AsyncPointV, reject: Promise_reject) {
@@ -187,9 +187,9 @@ public func _bjs_asyncRoundTripStruct() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripStructThrows")
-@_cdecl("bjs_asyncRoundTripStructThrows")
-public func _bjs_asyncRoundTripStructThrows() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripStructThrows")
+@_cdecl("bjs_10TestModule_asyncRoundTripStructThrows")
+public func _bjs_10TestModule_asyncRoundTripStructThrows() -> Int32 {
     #if arch(wasm32)
     let v = AsyncPoint.bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_10AsyncPointV, reject: Promise_reject) { () async throws(JSException) -> AsyncPoint in
@@ -200,9 +200,9 @@ public func _bjs_asyncRoundTripStructThrows() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncThrowsZeroArg")
-@_cdecl("bjs_asyncThrowsZeroArg")
-public func _bjs_asyncThrowsZeroArg() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncThrowsZeroArg")
+@_cdecl("bjs_10TestModule_asyncThrowsZeroArg")
+public func _bjs_10TestModule_asyncThrowsZeroArg() -> Int32 {
     #if arch(wasm32)
     let __bjs_capture = 0
     return _bjs_makePromise(resolve: Promise_resolve_SS, reject: Promise_reject) { [__bjs_capture] () async throws(JSException) -> String in
@@ -214,9 +214,9 @@ public func _bjs_asyncThrowsZeroArg() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncCombineStructs")
-@_cdecl("bjs_asyncCombineStructs")
-public func _bjs_asyncCombineStructs() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncCombineStructs")
+@_cdecl("bjs_10TestModule_asyncCombineStructs")
+public func _bjs_10TestModule_asyncCombineStructs() -> Int32 {
     #if arch(wasm32)
     let b = AsyncPoint.bridgeJSLiftParameter()
     let a = AsyncPoint.bridgeJSLiftParameter()
@@ -228,9 +228,9 @@ public func _bjs_asyncCombineStructs() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripEnum")
-@_cdecl("bjs_asyncRoundTripEnum")
-public func _bjs_asyncRoundTripEnum(_ v: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripEnum")
+@_cdecl("bjs_10TestModule_asyncRoundTripEnum")
+public func _bjs_10TestModule_asyncRoundTripEnum(_ v: Int32) -> Int32 {
     #if arch(wasm32)
     let v = AsyncDirection.bridgeJSLiftParameter(v)
     return _bjs_makePromise(resolve: Promise_resolve_14AsyncDirectionO, reject: Promise_reject) {
@@ -241,9 +241,9 @@ public func _bjs_asyncRoundTripEnum(_ v: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripRawEnum")
-@_cdecl("bjs_asyncRoundTripRawEnum")
-public func _bjs_asyncRoundTripRawEnum(_ vBytes: Int32, _ vLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripRawEnum")
+@_cdecl("bjs_10TestModule_asyncRoundTripRawEnum")
+public func _bjs_10TestModule_asyncRoundTripRawEnum(_ vBytes: Int32, _ vLength: Int32) -> Int32 {
     #if arch(wasm32)
     let v = AsyncTheme.bridgeJSLiftParameter(vBytes, vLength)
     return _bjs_makePromise(resolve: Promise_resolve_10AsyncThemeO, reject: Promise_reject) {
@@ -254,9 +254,9 @@ public func _bjs_asyncRoundTripRawEnum(_ vBytes: Int32, _ vLength: Int32) -> Int
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripOptionalEnum")
-@_cdecl("bjs_asyncRoundTripOptionalEnum")
-public func _bjs_asyncRoundTripOptionalEnum(_ vIsSome: Int32, _ vValue: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripOptionalEnum")
+@_cdecl("bjs_10TestModule_asyncRoundTripOptionalEnum")
+public func _bjs_10TestModule_asyncRoundTripOptionalEnum(_ vIsSome: Int32, _ vValue: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Optional<AsyncDirection>.bridgeJSLiftParameter(vIsSome, vValue)
     return _bjs_makePromise(resolve: Promise_resolve_Sq14AsyncDirectionO, reject: Promise_reject) {
@@ -267,9 +267,9 @@ public func _bjs_asyncRoundTripOptionalEnum(_ vIsSome: Int32, _ vValue: Int32) -
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripOptionalRawEnum")
-@_cdecl("bjs_asyncRoundTripOptionalRawEnum")
-public func _bjs_asyncRoundTripOptionalRawEnum(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripOptionalRawEnum")
+@_cdecl("bjs_10TestModule_asyncRoundTripOptionalRawEnum")
+public func _bjs_10TestModule_asyncRoundTripOptionalRawEnum(_ vIsSome: Int32, _ vBytes: Int32, _ vLength: Int32) -> Int32 {
     #if arch(wasm32)
     let v = Optional<AsyncTheme>.bridgeJSLiftParameter(vIsSome, vBytes, vLength)
     return _bjs_makePromise(resolve: Promise_resolve_Sq10AsyncThemeO, reject: Promise_reject) {
@@ -280,9 +280,9 @@ public func _bjs_asyncRoundTripOptionalRawEnum(_ vIsSome: Int32, _ vBytes: Int32
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripOptionalStruct")
-@_cdecl("bjs_asyncRoundTripOptionalStruct")
-public func _bjs_asyncRoundTripOptionalStruct() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripOptionalStruct")
+@_cdecl("bjs_10TestModule_asyncRoundTripOptionalStruct")
+public func _bjs_10TestModule_asyncRoundTripOptionalStruct() -> Int32 {
     #if arch(wasm32)
     let v = Optional<AsyncPoint>.bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_Sq10AsyncPointV, reject: Promise_reject) {
@@ -293,9 +293,9 @@ public func _bjs_asyncRoundTripOptionalStruct() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripStructArray")
-@_cdecl("bjs_asyncRoundTripStructArray")
-public func _bjs_asyncRoundTripStructArray() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripStructArray")
+@_cdecl("bjs_10TestModule_asyncRoundTripStructArray")
+public func _bjs_10TestModule_asyncRoundTripStructArray() -> Int32 {
     #if arch(wasm32)
     let v = [AsyncPoint].bridgeJSStackPop()
     return _bjs_makePromise(resolve: Promise_resolve_Sa10AsyncPointV, reject: Promise_reject) {
@@ -306,9 +306,9 @@ public func _bjs_asyncRoundTripStructArray() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripEnumArray")
-@_cdecl("bjs_asyncRoundTripEnumArray")
-public func _bjs_asyncRoundTripEnumArray() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripEnumArray")
+@_cdecl("bjs_10TestModule_asyncRoundTripEnumArray")
+public func _bjs_10TestModule_asyncRoundTripEnumArray() -> Int32 {
     #if arch(wasm32)
     let v = [AsyncDirection].bridgeJSStackPop()
     return _bjs_makePromise(resolve: Promise_resolve_Sa14AsyncDirectionO, reject: Promise_reject) {
@@ -319,9 +319,9 @@ public func _bjs_asyncRoundTripEnumArray() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripStructDictionary")
-@_cdecl("bjs_asyncRoundTripStructDictionary")
-public func _bjs_asyncRoundTripStructDictionary() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripStructDictionary")
+@_cdecl("bjs_10TestModule_asyncRoundTripStructDictionary")
+public func _bjs_10TestModule_asyncRoundTripStructDictionary() -> Int32 {
     #if arch(wasm32)
     let v = [String: AsyncPoint].bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_SD10AsyncPointV, reject: Promise_reject) {
@@ -332,9 +332,9 @@ public func _bjs_asyncRoundTripStructDictionary() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_asyncRoundTripEnumDictionary")
-@_cdecl("bjs_asyncRoundTripEnumDictionary")
-public func _bjs_asyncRoundTripEnumDictionary() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_asyncRoundTripEnumDictionary")
+@_cdecl("bjs_10TestModule_asyncRoundTripEnumDictionary")
+public func _bjs_10TestModule_asyncRoundTripEnumDictionary() -> Int32 {
     #if arch(wasm32)
     let v = [String: AsyncDirection].bridgeJSLiftParameter()
     return _bjs_makePromise(resolve: Promise_resolve_SD14AsyncDirectionO, reject: Promise_reject) {
@@ -361,82 +361,82 @@ extension AsyncTheme: BridgedSwiftGenericBridgeable {
 
 #if arch(wasm32)
 @_extern(wasm, module: "bjs", name: "promise_reject_TestModule")
-fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_reject_TestModule(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
-    return promise_reject_TestModule_extern(promise, valueKind, valuePayload1, valuePayload2)
+@inline(never) fileprivate func promise_reject_TestModule(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_reject_TestModule_extern(promise, value)
 }
 
 func _$Promise_reject(_ promise: JSObject, _ value: JSValue) throws(JSException) -> Void {
-    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+    let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_reject_TestModule(promiseValue, valueKind, valuePayload1, valuePayload2)
+    promise_reject_TestModule(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_y(_ promise: JSObject) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_y")
-fileprivate func promise_resolve_TestModule_y_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_y")
+fileprivate func promise_resolve_10TestModule_y_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_y_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_y_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_y(_ promise: Int32) -> Void {
-    return promise_resolve_TestModule_y_extern(promise)
+@inline(never) fileprivate func promise_resolve_10TestModule_y(_ promise: Int32) -> Void {
+    return promise_resolve_10TestModule_y_extern(promise)
 }
 
 func _$Promise_resolve_y(_ promise: JSObject) throws(JSException) -> Void {
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_y(promiseValue)
+    promise_resolve_10TestModule_y(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Si(_ promise: JSObject, _ value: Int) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_Si")
-fileprivate func promise_resolve_TestModule_Si_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_Si")
+fileprivate func promise_resolve_10TestModule_Si_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_Si_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_Si_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_Si(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_TestModule_Si_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_10TestModule_Si(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_10TestModule_Si_extern(promise, value)
 }
 
 func _$Promise_resolve_Si(_ promise: JSObject, _ value: Int) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_Si(promiseValue, valueValue)
+    promise_resolve_10TestModule_Si(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_SS")
-fileprivate func promise_resolve_TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_SS")
+fileprivate func promise_resolve_10TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_SS(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
-    return promise_resolve_TestModule_SS_extern(promise, valueWord0, valueWord1, valueWord2)
+@inline(never) fileprivate func promise_resolve_10TestModule_SS(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+    return promise_resolve_10TestModule_SS_extern(promise, valueWord0, valueWord1, valueWord2)
 }
 
 func _$Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSException) -> Void {
     value.bridgeJSWithLoweredParameter { (valueWord0, valueWord1, valueWord2) in
         let promiseValue = promise.bridgeJSLowerParameter()
-        promise_resolve_TestModule_SS(promiseValue, valueWord0, valueWord1, valueWord2)
+        promise_resolve_10TestModule_SS(promiseValue, valueWord0, valueWord1, valueWord2)
     }
     if let error = _swift_js_take_exception() { throw error }
 }
@@ -444,147 +444,147 @@ func _$Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSExcepti
 @JSFunction func Promise_resolve_Sb(_ promise: JSObject, _ value: Bool) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_Sb")
-fileprivate func promise_resolve_TestModule_Sb_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_Sb")
+fileprivate func promise_resolve_10TestModule_Sb_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_Sb_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_Sb_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_Sb(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_TestModule_Sb_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_10TestModule_Sb(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_10TestModule_Sb_extern(promise, value)
 }
 
 func _$Promise_resolve_Sb(_ promise: JSObject, _ value: Bool) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_Sb(promiseValue, valueValue)
+    promise_resolve_10TestModule_Sb(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sf(_ promise: JSObject, _ value: Float) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_Sf")
-fileprivate func promise_resolve_TestModule_Sf_extern(_ promise: Int32, _ value: Float32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_Sf")
+fileprivate func promise_resolve_10TestModule_Sf_extern(_ promise: Int32, _ value: Float32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_Sf_extern(_ promise: Int32, _ value: Float32) -> Void {
+fileprivate func promise_resolve_10TestModule_Sf_extern(_ promise: Int32, _ value: Float32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_Sf(_ promise: Int32, _ value: Float32) -> Void {
-    return promise_resolve_TestModule_Sf_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_10TestModule_Sf(_ promise: Int32, _ value: Float32) -> Void {
+    return promise_resolve_10TestModule_Sf_extern(promise, value)
 }
 
 func _$Promise_resolve_Sf(_ promise: JSObject, _ value: Float) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_Sf(promiseValue, valueValue)
+    promise_resolve_10TestModule_Sf(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sd(_ promise: JSObject, _ value: Double) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_Sd")
-fileprivate func promise_resolve_TestModule_Sd_extern(_ promise: Int32, _ value: Float64) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_Sd")
+fileprivate func promise_resolve_10TestModule_Sd_extern(_ promise: Int32, _ value: Float64) -> Void
 #else
-fileprivate func promise_resolve_TestModule_Sd_extern(_ promise: Int32, _ value: Float64) -> Void {
+fileprivate func promise_resolve_10TestModule_Sd_extern(_ promise: Int32, _ value: Float64) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_Sd(_ promise: Int32, _ value: Float64) -> Void {
-    return promise_resolve_TestModule_Sd_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_10TestModule_Sd(_ promise: Int32, _ value: Float64) -> Void {
+    return promise_resolve_10TestModule_Sd_extern(promise, value)
 }
 
 func _$Promise_resolve_Sd(_ promise: JSObject, _ value: Double) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_Sd(promiseValue, valueValue)
+    promise_resolve_10TestModule_Sd(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_8JSObjectC(_ promise: JSObject, _ value: JSObject) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_8JSObjectC")
-fileprivate func promise_resolve_TestModule_8JSObjectC_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_8JSObjectC")
+fileprivate func promise_resolve_10TestModule_8JSObjectC_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_8JSObjectC_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_8JSObjectC_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_8JSObjectC(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_TestModule_8JSObjectC_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_10TestModule_8JSObjectC(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_10TestModule_8JSObjectC_extern(promise, value)
 }
 
 func _$Promise_resolve_8JSObjectC(_ promise: JSObject, _ value: JSObject) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_8JSObjectC(promiseValue, valueValue)
+    promise_resolve_10TestModule_8JSObjectC(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_10AsyncPointV(_ promise: JSObject, _ value: AsyncPoint) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_10AsyncPointV")
-fileprivate func promise_resolve_TestModule_10AsyncPointV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_10AsyncPointV")
+fileprivate func promise_resolve_10TestModule_10AsyncPointV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_10AsyncPointV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_10AsyncPointV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_10AsyncPointV(_ promise: Int32) -> Void {
-    return promise_resolve_TestModule_10AsyncPointV_extern(promise)
+@inline(never) fileprivate func promise_resolve_10TestModule_10AsyncPointV(_ promise: Int32) -> Void {
+    return promise_resolve_10TestModule_10AsyncPointV_extern(promise)
 }
 
 func _$Promise_resolve_10AsyncPointV(_ promise: JSObject, _ value: AsyncPoint) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_10AsyncPointV(promiseValue)
+    promise_resolve_10TestModule_10AsyncPointV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_14AsyncDirectionO(_ promise: JSObject, _ value: AsyncDirection) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_14AsyncDirectionO")
-fileprivate func promise_resolve_TestModule_14AsyncDirectionO_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_14AsyncDirectionO")
+fileprivate func promise_resolve_10TestModule_14AsyncDirectionO_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_14AsyncDirectionO_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_14AsyncDirectionO_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_14AsyncDirectionO(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_TestModule_14AsyncDirectionO_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_10TestModule_14AsyncDirectionO(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_10TestModule_14AsyncDirectionO_extern(promise, value)
 }
 
 func _$Promise_resolve_14AsyncDirectionO(_ promise: JSObject, _ value: AsyncDirection) throws(JSException) -> Void {
     let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_14AsyncDirectionO(promiseValue, valueValue)
+    promise_resolve_10TestModule_14AsyncDirectionO(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_10AsyncThemeO(_ promise: JSObject, _ value: AsyncTheme) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_10AsyncThemeO")
-fileprivate func promise_resolve_TestModule_10AsyncThemeO_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_10AsyncThemeO")
+fileprivate func promise_resolve_10TestModule_10AsyncThemeO_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_10AsyncThemeO_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_10AsyncThemeO_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_10AsyncThemeO(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
-    return promise_resolve_TestModule_10AsyncThemeO_extern(promise, valueWord0, valueWord1, valueWord2)
+@inline(never) fileprivate func promise_resolve_10TestModule_10AsyncThemeO(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+    return promise_resolve_10TestModule_10AsyncThemeO_extern(promise, valueWord0, valueWord1, valueWord2)
 }
 
 func _$Promise_resolve_10AsyncThemeO(_ promise: JSObject, _ value: AsyncTheme) throws(JSException) -> Void {
     value.bridgeJSWithLoweredParameter { (valueWord0, valueWord1, valueWord2) in
         let promiseValue = promise.bridgeJSLowerParameter()
-        promise_resolve_TestModule_10AsyncThemeO(promiseValue, valueWord0, valueWord1, valueWord2)
+        promise_resolve_10TestModule_10AsyncThemeO(promiseValue, valueWord0, valueWord1, valueWord2)
     }
     if let error = _swift_js_take_exception() { throw error }
 }
@@ -592,42 +592,42 @@ func _$Promise_resolve_10AsyncThemeO(_ promise: JSObject, _ value: AsyncTheme) t
 @JSFunction func Promise_resolve_Sq14AsyncDirectionO(_ promise: JSObject, _ value: Optional<AsyncDirection>) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_Sq14AsyncDirectionO")
-fileprivate func promise_resolve_TestModule_Sq14AsyncDirectionO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_Sq14AsyncDirectionO")
+fileprivate func promise_resolve_10TestModule_Sq14AsyncDirectionO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_Sq14AsyncDirectionO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_Sq14AsyncDirectionO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_Sq14AsyncDirectionO(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
-    return promise_resolve_TestModule_Sq14AsyncDirectionO_extern(promise, valueIsSome, valueValue)
+@inline(never) fileprivate func promise_resolve_10TestModule_Sq14AsyncDirectionO(_ promise: Int32, _ valueIsSome: Int32, _ valueValue: Int32) -> Void {
+    return promise_resolve_10TestModule_Sq14AsyncDirectionO_extern(promise, valueIsSome, valueValue)
 }
 
 func _$Promise_resolve_Sq14AsyncDirectionO(_ promise: JSObject, _ value: Optional<AsyncDirection>) throws(JSException) -> Void {
     let (valueIsSome, valueValue) = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_Sq14AsyncDirectionO(promiseValue, valueIsSome, valueValue)
+    promise_resolve_10TestModule_Sq14AsyncDirectionO(promiseValue, valueIsSome, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sq10AsyncThemeO(_ promise: JSObject, _ value: Optional<AsyncTheme>) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_Sq10AsyncThemeO")
-fileprivate func promise_resolve_TestModule_Sq10AsyncThemeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_Sq10AsyncThemeO")
+fileprivate func promise_resolve_10TestModule_Sq10AsyncThemeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_Sq10AsyncThemeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_Sq10AsyncThemeO_extern(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_Sq10AsyncThemeO(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
-    return promise_resolve_TestModule_Sq10AsyncThemeO_extern(promise, valueIsSome, valueWord0, valueWord1, valueWord2)
+@inline(never) fileprivate func promise_resolve_10TestModule_Sq10AsyncThemeO(_ promise: Int32, _ valueIsSome: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+    return promise_resolve_10TestModule_Sq10AsyncThemeO_extern(promise, valueIsSome, valueWord0, valueWord1, valueWord2)
 }
 
 func _$Promise_resolve_Sq10AsyncThemeO(_ promise: JSObject, _ value: Optional<AsyncTheme>) throws(JSException) -> Void {
     value.bridgeJSWithLoweredParameter { (valueIsSome, valueWord0, valueWord1, valueWord2) in
         let promiseValue = promise.bridgeJSLowerParameter()
-        promise_resolve_TestModule_Sq10AsyncThemeO(promiseValue, valueIsSome, valueWord0, valueWord1, valueWord2)
+        promise_resolve_10TestModule_Sq10AsyncThemeO(promiseValue, valueIsSome, valueWord0, valueWord1, valueWord2)
     }
     if let error = _swift_js_take_exception() { throw error }
 }
@@ -635,105 +635,105 @@ func _$Promise_resolve_Sq10AsyncThemeO(_ promise: JSObject, _ value: Optional<As
 @JSFunction func Promise_resolve_Sq10AsyncPointV(_ promise: JSObject, _ value: Optional<AsyncPoint>) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_Sq10AsyncPointV")
-fileprivate func promise_resolve_TestModule_Sq10AsyncPointV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_Sq10AsyncPointV")
+fileprivate func promise_resolve_10TestModule_Sq10AsyncPointV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_Sq10AsyncPointV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_Sq10AsyncPointV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_Sq10AsyncPointV(_ promise: Int32) -> Void {
-    return promise_resolve_TestModule_Sq10AsyncPointV_extern(promise)
+@inline(never) fileprivate func promise_resolve_10TestModule_Sq10AsyncPointV(_ promise: Int32) -> Void {
+    return promise_resolve_10TestModule_Sq10AsyncPointV_extern(promise)
 }
 
 func _$Promise_resolve_Sq10AsyncPointV(_ promise: JSObject, _ value: Optional<AsyncPoint>) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_Sq10AsyncPointV(promiseValue)
+    promise_resolve_10TestModule_Sq10AsyncPointV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sa10AsyncPointV(_ promise: JSObject, _ value: [AsyncPoint]) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_Sa10AsyncPointV")
-fileprivate func promise_resolve_TestModule_Sa10AsyncPointV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_Sa10AsyncPointV")
+fileprivate func promise_resolve_10TestModule_Sa10AsyncPointV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_Sa10AsyncPointV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_Sa10AsyncPointV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_Sa10AsyncPointV(_ promise: Int32) -> Void {
-    return promise_resolve_TestModule_Sa10AsyncPointV_extern(promise)
+@inline(never) fileprivate func promise_resolve_10TestModule_Sa10AsyncPointV(_ promise: Int32) -> Void {
+    return promise_resolve_10TestModule_Sa10AsyncPointV_extern(promise)
 }
 
 func _$Promise_resolve_Sa10AsyncPointV(_ promise: JSObject, _ value: [AsyncPoint]) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_Sa10AsyncPointV(promiseValue)
+    promise_resolve_10TestModule_Sa10AsyncPointV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_Sa14AsyncDirectionO(_ promise: JSObject, _ value: [AsyncDirection]) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_Sa14AsyncDirectionO")
-fileprivate func promise_resolve_TestModule_Sa14AsyncDirectionO_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_Sa14AsyncDirectionO")
+fileprivate func promise_resolve_10TestModule_Sa14AsyncDirectionO_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_Sa14AsyncDirectionO_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_Sa14AsyncDirectionO_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_Sa14AsyncDirectionO(_ promise: Int32) -> Void {
-    return promise_resolve_TestModule_Sa14AsyncDirectionO_extern(promise)
+@inline(never) fileprivate func promise_resolve_10TestModule_Sa14AsyncDirectionO(_ promise: Int32) -> Void {
+    return promise_resolve_10TestModule_Sa14AsyncDirectionO_extern(promise)
 }
 
 func _$Promise_resolve_Sa14AsyncDirectionO(_ promise: JSObject, _ value: [AsyncDirection]) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_Sa14AsyncDirectionO(promiseValue)
+    promise_resolve_10TestModule_Sa14AsyncDirectionO(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_SD10AsyncPointV(_ promise: JSObject, _ value: [String: AsyncPoint]) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_SD10AsyncPointV")
-fileprivate func promise_resolve_TestModule_SD10AsyncPointV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_SD10AsyncPointV")
+fileprivate func promise_resolve_10TestModule_SD10AsyncPointV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_SD10AsyncPointV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_SD10AsyncPointV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_SD10AsyncPointV(_ promise: Int32) -> Void {
-    return promise_resolve_TestModule_SD10AsyncPointV_extern(promise)
+@inline(never) fileprivate func promise_resolve_10TestModule_SD10AsyncPointV(_ promise: Int32) -> Void {
+    return promise_resolve_10TestModule_SD10AsyncPointV_extern(promise)
 }
 
 func _$Promise_resolve_SD10AsyncPointV(_ promise: JSObject, _ value: [String: AsyncPoint]) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_SD10AsyncPointV(promiseValue)
+    promise_resolve_10TestModule_SD10AsyncPointV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_SD14AsyncDirectionO(_ promise: JSObject, _ value: [String: AsyncDirection]) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_SD14AsyncDirectionO")
-fileprivate func promise_resolve_TestModule_SD14AsyncDirectionO_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_SD14AsyncDirectionO")
+fileprivate func promise_resolve_10TestModule_SD14AsyncDirectionO_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_SD14AsyncDirectionO_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_SD14AsyncDirectionO_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_SD14AsyncDirectionO(_ promise: Int32) -> Void {
-    return promise_resolve_TestModule_SD14AsyncDirectionO_extern(promise)
+@inline(never) fileprivate func promise_resolve_10TestModule_SD14AsyncDirectionO(_ promise: Int32) -> Void {
+    return promise_resolve_10TestModule_SD14AsyncDirectionO_extern(promise)
 }
 
 func _$Promise_resolve_SD14AsyncDirectionO(_ promise: JSObject, _ value: [String: AsyncDirection]) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_SD14AsyncDirectionO(promiseValue)
+    promise_resolve_10TestModule_SD14AsyncDirectionO(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 

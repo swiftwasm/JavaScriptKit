@@ -1955,37 +1955,37 @@ public func _invoke_swift_closure_TestModule_10TestModules6AnimalV_y(_ boxPtr: U
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "invoke_js_callback_TestModule_10TestModules7JSValueV_y")
-fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueV_y_extern(_ callback: Int32, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void
+@_extern(wasm, module: "bjs", name: "invoke_js_callback_TestModule_10TestModules7JSValueC_y")
+fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueC_y_extern(_ callback: Int32, _ param0: Int32) -> Void
 #else
-fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueV_y_extern(_ callback: Int32, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void {
+fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueC_y_extern(_ callback: Int32, _ param0: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueV_y(_ callback: Int32, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void {
-    return invoke_js_callback_TestModule_10TestModules7JSValueV_y_extern(callback, param0Kind, param0Payload1, param0Payload2)
+@inline(never) fileprivate func invoke_js_callback_TestModule_10TestModules7JSValueC_y(_ callback: Int32, _ param0: Int32) -> Void {
+    return invoke_js_callback_TestModule_10TestModules7JSValueC_y_extern(callback, param0)
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "make_swift_closure_TestModule_10TestModules7JSValueV_y")
-fileprivate func make_swift_closure_TestModule_10TestModules7JSValueV_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
+@_extern(wasm, module: "bjs", name: "make_swift_closure_TestModule_10TestModules7JSValueC_y")
+fileprivate func make_swift_closure_TestModule_10TestModules7JSValueC_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32
 #else
-fileprivate func make_swift_closure_TestModule_10TestModules7JSValueV_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+fileprivate func make_swift_closure_TestModule_10TestModules7JSValueC_y_extern(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func make_swift_closure_TestModule_10TestModules7JSValueV_y(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
-    return make_swift_closure_TestModule_10TestModules7JSValueV_y_extern(boxPtr, file, line)
+@inline(never) fileprivate func make_swift_closure_TestModule_10TestModules7JSValueC_y(_ boxPtr: UnsafeMutableRawPointer, _ file: UnsafePointer<UInt8>, _ line: UInt32) -> Int32 {
+    return make_swift_closure_TestModule_10TestModules7JSValueC_y_extern(boxPtr, file, line)
 }
 
-private enum _BJS_Closure_10TestModules7JSValueV_y {
+private enum _BJS_Closure_10TestModules7JSValueC_y {
     static func bridgeJSLift(_ callbackId: Int32) -> (sending JSValue) -> Void {
         let callback = JSObject.bridgeJSLiftParameter(callbackId)
         return { [callback] param0 in
             #if arch(wasm32)
-            let (param0Kind, param0Payload1, param0Payload2) = param0.bridgeJSLowerParameter()
+            let param0Value = param0.bridgeJSLowerParameter()
             let callbackValue = callback.bridgeJSLowerParameter()
-            invoke_js_callback_TestModule_10TestModules7JSValueV_y(callbackValue, param0Kind, param0Payload1, param0Payload2)
+            invoke_js_callback_TestModule_10TestModules7JSValueC_y(callbackValue, param0Value)
             _swift_js_trap_on_exception()
             #else
             fatalError("Only available on WebAssembly")
@@ -1997,7 +1997,7 @@ private enum _BJS_Closure_10TestModules7JSValueV_y {
 extension JSTypedClosure where Signature == (sending JSValue) -> Void {
     static func sending(fileID: StaticString = #fileID, line: UInt32 = #line, _ body: @escaping (sending JSValue) -> Void) -> Self {
         Self(
-            makeClosure: make_swift_closure_TestModule_10TestModules7JSValueV_y,
+            makeClosure: make_swift_closure_TestModule_10TestModules7JSValueC_y,
             body: body,
             fileID: fileID,
             line: line
@@ -2005,11 +2005,11 @@ extension JSTypedClosure where Signature == (sending JSValue) -> Void {
     }
 }
 
-@_expose(wasm, "invoke_swift_closure_TestModule_10TestModules7JSValueV_y")
-@_cdecl("invoke_swift_closure_TestModule_10TestModules7JSValueV_y")
-public func _invoke_swift_closure_TestModule_10TestModules7JSValueV_y(_ boxPtr: UnsafeMutableRawPointer, _ param0Kind: Int32, _ param0Payload1: Int32, _ param0Payload2: Float64) -> Void {
+@_expose(wasm, "invoke_swift_closure_TestModule_10TestModules7JSValueC_y")
+@_cdecl("invoke_swift_closure_TestModule_10TestModules7JSValueC_y")
+public func _invoke_swift_closure_TestModule_10TestModules7JSValueC_y(_ boxPtr: UnsafeMutableRawPointer, _ param0: Int32) -> Void {
     #if arch(wasm32)
-    let param0 = JSValue.bridgeJSLiftParameter(param0Kind, param0Payload1, param0Payload2)
+    let param0 = JSValue.bridgeJSLiftParameter(param0)
     let closure = Unmanaged<_BridgeJSTypedClosureBox<(sending JSValue) -> Void>>.fromOpaque(boxPtr).takeUnretainedValue().closure
     closure(param0)
     #else
@@ -2259,7 +2259,7 @@ extension Animal: _BridgedSwiftStruct {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_Animal")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lower_10TestModule_Animal")
 fileprivate func _bjs_struct_lower_Animal_extern(_ objectId: Int32) -> Void
 #else
 fileprivate func _bjs_struct_lower_Animal_extern(_ objectId: Int32) -> Void {
@@ -2271,7 +2271,7 @@ fileprivate func _bjs_struct_lower_Animal_extern(_ objectId: Int32) -> Void {
 }
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_Animal")
+@_extern(wasm, module: "bjs", name: "swift_js_struct_lift_10TestModule_Animal")
 fileprivate func _bjs_struct_lift_Animal_extern() -> Int32
 #else
 fileprivate func _bjs_struct_lift_Animal_extern() -> Int32 {
@@ -2282,9 +2282,9 @@ fileprivate func _bjs_struct_lift_Animal_extern() -> Int32 {
     return _bjs_struct_lift_Animal_extern()
 }
 
-@_expose(wasm, "bjs_Animal_init")
-@_cdecl("bjs_Animal_init")
-public func _bjs_Animal_init(_ typeBytes: Int32, _ typeLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_Animal_init")
+@_cdecl("bjs_10TestModule_Animal_init")
+public func _bjs_10TestModule_Animal_init(_ typeBytes: Int32, _ typeLength: Int32) -> Void {
     #if arch(wasm32)
     let type = String.bridgeJSLiftParameter(typeBytes, typeLength)
     let ret = Animal(type: type)
@@ -2294,9 +2294,9 @@ public func _bjs_Animal_init(_ typeBytes: Int32, _ typeLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripAnimal")
-@_cdecl("bjs_roundtripAnimal")
-public func _bjs_roundtripAnimal(_ animalClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripAnimal")
+@_cdecl("bjs_10TestModule_roundtripAnimal")
+public func _bjs_10TestModule_roundtripAnimal(_ animalClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let animalClosure = _BJS_Closure_10TestModule6AnimalV_6AnimalV.bridgeJSLift(animalClosure)
     let ret = roundtripAnimal(_: animalClosure)
@@ -2306,9 +2306,9 @@ public func _bjs_roundtripAnimal(_ animalClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalAnimal")
-@_cdecl("bjs_roundtripOptionalAnimal")
-public func _bjs_roundtripOptionalAnimal(_ animalClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalAnimal")
+@_cdecl("bjs_10TestModule_roundtripOptionalAnimal")
+public func _bjs_10TestModule_roundtripOptionalAnimal(_ animalClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let animalClosure = _BJS_Closure_10TestModuleSq6AnimalV_Sq6AnimalV.bridgeJSLift(animalClosure)
     let ret = roundtripOptionalAnimal(_: animalClosure)
@@ -2318,9 +2318,9 @@ public func _bjs_roundtripOptionalAnimal(_ animalClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripString")
-@_cdecl("bjs_roundtripString")
-public func _bjs_roundtripString(_ stringClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripString")
+@_cdecl("bjs_10TestModule_roundtripString")
+public func _bjs_10TestModule_roundtripString(_ stringClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let stringClosure = _BJS_Closure_10TestModuleSS_SS.bridgeJSLift(stringClosure)
     let ret = roundtripString(_: stringClosure)
@@ -2330,9 +2330,9 @@ public func _bjs_roundtripString(_ stringClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripInt")
-@_cdecl("bjs_roundtripInt")
-public func _bjs_roundtripInt(_ intClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripInt")
+@_cdecl("bjs_10TestModule_roundtripInt")
+public func _bjs_10TestModule_roundtripInt(_ intClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let intClosure = _BJS_Closure_10TestModuleSi_Si.bridgeJSLift(intClosure)
     let ret = roundtripInt(_: intClosure)
@@ -2342,9 +2342,9 @@ public func _bjs_roundtripInt(_ intClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripBool")
-@_cdecl("bjs_roundtripBool")
-public func _bjs_roundtripBool(_ boolClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripBool")
+@_cdecl("bjs_10TestModule_roundtripBool")
+public func _bjs_10TestModule_roundtripBool(_ boolClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let boolClosure = _BJS_Closure_10TestModuleSb_Sb.bridgeJSLift(boolClosure)
     let ret = roundtripBool(_: boolClosure)
@@ -2354,9 +2354,9 @@ public func _bjs_roundtripBool(_ boolClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripFloat")
-@_cdecl("bjs_roundtripFloat")
-public func _bjs_roundtripFloat(_ floatClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripFloat")
+@_cdecl("bjs_10TestModule_roundtripFloat")
+public func _bjs_10TestModule_roundtripFloat(_ floatClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let floatClosure = _BJS_Closure_10TestModuleSf_Sf.bridgeJSLift(floatClosure)
     let ret = roundtripFloat(_: floatClosure)
@@ -2366,9 +2366,9 @@ public func _bjs_roundtripFloat(_ floatClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripDouble")
-@_cdecl("bjs_roundtripDouble")
-public func _bjs_roundtripDouble(_ doubleClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripDouble")
+@_cdecl("bjs_10TestModule_roundtripDouble")
+public func _bjs_10TestModule_roundtripDouble(_ doubleClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let doubleClosure = _BJS_Closure_10TestModuleSd_Sd.bridgeJSLift(doubleClosure)
     let ret = roundtripDouble(_: doubleClosure)
@@ -2378,9 +2378,9 @@ public func _bjs_roundtripDouble(_ doubleClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalString")
-@_cdecl("bjs_roundtripOptionalString")
-public func _bjs_roundtripOptionalString(_ stringClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalString")
+@_cdecl("bjs_10TestModule_roundtripOptionalString")
+public func _bjs_10TestModule_roundtripOptionalString(_ stringClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let stringClosure = _BJS_Closure_10TestModuleSqSS_SqSS.bridgeJSLift(stringClosure)
     let ret = roundtripOptionalString(_: stringClosure)
@@ -2390,9 +2390,9 @@ public func _bjs_roundtripOptionalString(_ stringClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalInt")
-@_cdecl("bjs_roundtripOptionalInt")
-public func _bjs_roundtripOptionalInt(_ intClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalInt")
+@_cdecl("bjs_10TestModule_roundtripOptionalInt")
+public func _bjs_10TestModule_roundtripOptionalInt(_ intClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let intClosure = _BJS_Closure_10TestModuleSqSi_SqSi.bridgeJSLift(intClosure)
     let ret = roundtripOptionalInt(_: intClosure)
@@ -2402,9 +2402,9 @@ public func _bjs_roundtripOptionalInt(_ intClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalBool")
-@_cdecl("bjs_roundtripOptionalBool")
-public func _bjs_roundtripOptionalBool(_ boolClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalBool")
+@_cdecl("bjs_10TestModule_roundtripOptionalBool")
+public func _bjs_10TestModule_roundtripOptionalBool(_ boolClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let boolClosure = _BJS_Closure_10TestModuleSqSb_SqSb.bridgeJSLift(boolClosure)
     let ret = roundtripOptionalBool(_: boolClosure)
@@ -2414,9 +2414,9 @@ public func _bjs_roundtripOptionalBool(_ boolClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalFloat")
-@_cdecl("bjs_roundtripOptionalFloat")
-public func _bjs_roundtripOptionalFloat(_ floatClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalFloat")
+@_cdecl("bjs_10TestModule_roundtripOptionalFloat")
+public func _bjs_10TestModule_roundtripOptionalFloat(_ floatClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let floatClosure = _BJS_Closure_10TestModuleSqSf_SqSf.bridgeJSLift(floatClosure)
     let ret = roundtripOptionalFloat(_: floatClosure)
@@ -2426,9 +2426,9 @@ public func _bjs_roundtripOptionalFloat(_ floatClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalDouble")
-@_cdecl("bjs_roundtripOptionalDouble")
-public func _bjs_roundtripOptionalDouble(_ doubleClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalDouble")
+@_cdecl("bjs_10TestModule_roundtripOptionalDouble")
+public func _bjs_10TestModule_roundtripOptionalDouble(_ doubleClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let doubleClosure = _BJS_Closure_10TestModuleSqSd_SqSd.bridgeJSLift(doubleClosure)
     let ret = roundtripOptionalDouble(_: doubleClosure)
@@ -2438,9 +2438,9 @@ public func _bjs_roundtripOptionalDouble(_ doubleClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripPerson")
-@_cdecl("bjs_roundtripPerson")
-public func _bjs_roundtripPerson(_ personClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripPerson")
+@_cdecl("bjs_10TestModule_roundtripPerson")
+public func _bjs_10TestModule_roundtripPerson(_ personClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let personClosure = _BJS_Closure_10TestModule6PersonC_6PersonC.bridgeJSLift(personClosure)
     let ret = roundtripPerson(_: personClosure)
@@ -2450,9 +2450,9 @@ public func _bjs_roundtripPerson(_ personClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalPerson")
-@_cdecl("bjs_roundtripOptionalPerson")
-public func _bjs_roundtripOptionalPerson(_ personClosure: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalPerson")
+@_cdecl("bjs_10TestModule_roundtripOptionalPerson")
+public func _bjs_10TestModule_roundtripOptionalPerson(_ personClosure: Int32) -> Int32 {
     #if arch(wasm32)
     let personClosure = _BJS_Closure_10TestModuleSq6PersonC_Sq6PersonC.bridgeJSLift(personClosure)
     let ret = roundtripOptionalPerson(_: personClosure)
@@ -2462,9 +2462,9 @@ public func _bjs_roundtripOptionalPerson(_ personClosure: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeThrowingParser")
-@_cdecl("bjs_makeThrowingParser")
-public func _bjs_makeThrowingParser() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_makeThrowingParser")
+@_cdecl("bjs_10TestModule_makeThrowingParser")
+public func _bjs_10TestModule_makeThrowingParser() -> Int32 {
     #if arch(wasm32)
     let ret = makeThrowingParser()
     return ret.bridgeJSLowerReturn()
@@ -2473,9 +2473,9 @@ public func _bjs_makeThrowingParser() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_validateWith")
-@_cdecl("bjs_validateWith")
-public func _bjs_validateWith(_ validate: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_validateWith")
+@_cdecl("bjs_10TestModule_validateWith")
+public func _bjs_10TestModule_validateWith(_ validate: Int32) -> Void {
     #if arch(wasm32)
     let validate = _BJS_Closure_10TestModuleKSS_Sb.bridgeJSLift(validate)
     validateWith(_: validate)
@@ -2484,9 +2484,9 @@ public func _bjs_validateWith(_ validate: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_makeFetcher")
-@_cdecl("bjs_makeFetcher")
-public func _bjs_makeFetcher() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_makeFetcher")
+@_cdecl("bjs_10TestModule_makeFetcher")
+public func _bjs_10TestModule_makeFetcher() -> Int32 {
     #if arch(wasm32)
     let ret = makeFetcher()
     return ret.bridgeJSLowerReturn()
@@ -2495,9 +2495,9 @@ public func _bjs_makeFetcher() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAsyncEcho")
-@_cdecl("bjs_makeAsyncEcho")
-public func _bjs_makeAsyncEcho() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_makeAsyncEcho")
+@_cdecl("bjs_10TestModule_makeAsyncEcho")
+public func _bjs_10TestModule_makeAsyncEcho() -> Int32 {
     #if arch(wasm32)
     let ret = makeAsyncEcho()
     return ret.bridgeJSLowerReturn()
@@ -2506,9 +2506,9 @@ public func _bjs_makeAsyncEcho() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeAnimalLoader")
-@_cdecl("bjs_makeAnimalLoader")
-public func _bjs_makeAnimalLoader() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_makeAnimalLoader")
+@_cdecl("bjs_10TestModule_makeAnimalLoader")
+public func _bjs_10TestModule_makeAnimalLoader() -> Int32 {
     #if arch(wasm32)
     let ret = makeAnimalLoader()
     return ret.bridgeJSLowerReturn()
@@ -2517,9 +2517,9 @@ public func _bjs_makeAnimalLoader() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_makeResultLoader")
-@_cdecl("bjs_makeResultLoader")
-public func _bjs_makeResultLoader() -> Int32 {
+@_expose(wasm, "bjs_10TestModule_makeResultLoader")
+@_cdecl("bjs_10TestModule_makeResultLoader")
+public func _bjs_10TestModule_makeResultLoader() -> Int32 {
     #if arch(wasm32)
     let ret = makeResultLoader()
     return ret.bridgeJSLowerReturn()
@@ -2528,9 +2528,9 @@ public func _bjs_makeResultLoader() -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripDirection")
-@_cdecl("bjs_roundtripDirection")
-public func _bjs_roundtripDirection(_ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripDirection")
+@_cdecl("bjs_10TestModule_roundtripDirection")
+public func _bjs_10TestModule_roundtripDirection(_ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModule9DirectionO_9DirectionO.bridgeJSLift(callback)
     let ret = roundtripDirection(_: callback)
@@ -2540,9 +2540,9 @@ public func _bjs_roundtripDirection(_ callback: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripTheme")
-@_cdecl("bjs_roundtripTheme")
-public func _bjs_roundtripTheme(_ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripTheme")
+@_cdecl("bjs_10TestModule_roundtripTheme")
+public func _bjs_10TestModule_roundtripTheme(_ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModule5ThemeO_5ThemeO.bridgeJSLift(callback)
     let ret = roundtripTheme(_: callback)
@@ -2552,9 +2552,9 @@ public func _bjs_roundtripTheme(_ callback: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripHttpStatus")
-@_cdecl("bjs_roundtripHttpStatus")
-public func _bjs_roundtripHttpStatus(_ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripHttpStatus")
+@_cdecl("bjs_10TestModule_roundtripHttpStatus")
+public func _bjs_10TestModule_roundtripHttpStatus(_ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModule10HttpStatusO_10HttpStatusO.bridgeJSLift(callback)
     let ret = roundtripHttpStatus(_: callback)
@@ -2564,9 +2564,9 @@ public func _bjs_roundtripHttpStatus(_ callback: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripAPIResult")
-@_cdecl("bjs_roundtripAPIResult")
-public func _bjs_roundtripAPIResult(_ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripAPIResult")
+@_cdecl("bjs_10TestModule_roundtripAPIResult")
+public func _bjs_10TestModule_roundtripAPIResult(_ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModule9APIResultO_9APIResultO.bridgeJSLift(callback)
     let ret = roundtripAPIResult(_: callback)
@@ -2576,9 +2576,9 @@ public func _bjs_roundtripAPIResult(_ callback: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalDirection")
-@_cdecl("bjs_roundtripOptionalDirection")
-public func _bjs_roundtripOptionalDirection(_ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalDirection")
+@_cdecl("bjs_10TestModule_roundtripOptionalDirection")
+public func _bjs_10TestModule_roundtripOptionalDirection(_ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModuleSq9DirectionO_Sq9DirectionO.bridgeJSLift(callback)
     let ret = roundtripOptionalDirection(_: callback)
@@ -2588,9 +2588,9 @@ public func _bjs_roundtripOptionalDirection(_ callback: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalTheme")
-@_cdecl("bjs_roundtripOptionalTheme")
-public func _bjs_roundtripOptionalTheme(_ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalTheme")
+@_cdecl("bjs_10TestModule_roundtripOptionalTheme")
+public func _bjs_10TestModule_roundtripOptionalTheme(_ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModuleSq5ThemeO_Sq5ThemeO.bridgeJSLift(callback)
     let ret = roundtripOptionalTheme(_: callback)
@@ -2600,9 +2600,9 @@ public func _bjs_roundtripOptionalTheme(_ callback: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalHttpStatus")
-@_cdecl("bjs_roundtripOptionalHttpStatus")
-public func _bjs_roundtripOptionalHttpStatus(_ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalHttpStatus")
+@_cdecl("bjs_10TestModule_roundtripOptionalHttpStatus")
+public func _bjs_10TestModule_roundtripOptionalHttpStatus(_ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModuleSq10HttpStatusO_Sq10HttpStatusO.bridgeJSLift(callback)
     let ret = roundtripOptionalHttpStatus(_: callback)
@@ -2612,9 +2612,9 @@ public func _bjs_roundtripOptionalHttpStatus(_ callback: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalAPIResult")
-@_cdecl("bjs_roundtripOptionalAPIResult")
-public func _bjs_roundtripOptionalAPIResult(_ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalAPIResult")
+@_cdecl("bjs_10TestModule_roundtripOptionalAPIResult")
+public func _bjs_10TestModule_roundtripOptionalAPIResult(_ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModuleSq9APIResultO_Sq9APIResultO.bridgeJSLift(callback)
     let ret = roundtripOptionalAPIResult(_: callback)
@@ -2624,9 +2624,9 @@ public func _bjs_roundtripOptionalAPIResult(_ callback: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripOptionalDirection")
-@_cdecl("bjs_roundtripOptionalDirection")
-public func _bjs_roundtripOptionalDirection(_ callback: Int32) -> Int32 {
+@_expose(wasm, "bjs_10TestModule_roundtripOptionalDirection")
+@_cdecl("bjs_10TestModule_roundtripOptionalDirection")
+public func _bjs_10TestModule_roundtripOptionalDirection(_ callback: Int32) -> Int32 {
     #if arch(wasm32)
     let callback = _BJS_Closure_10TestModuleSq9DirectionO_Sq9DirectionO.bridgeJSLift(callback)
     let ret = roundtripOptionalDirection(_: callback)
@@ -2636,9 +2636,9 @@ public func _bjs_roundtripOptionalDirection(_ callback: Int32) -> Int32 {
     #endif
 }
 
-@_expose(wasm, "bjs_Person_init")
-@_cdecl("bjs_Person_init")
-public func _bjs_Person_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_Person_init")
+@_cdecl("bjs_10TestModule_Person_init")
+public func _bjs_10TestModule_Person_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let name = String.bridgeJSLiftParameter(nameBytes, nameLength)
     let ret = Person(name: name)
@@ -2648,9 +2648,9 @@ public func _bjs_Person_init(_ nameBytes: Int32, _ nameLength: Int32) -> UnsafeM
     #endif
 }
 
-@_expose(wasm, "bjs_Person_deinit")
-@_cdecl("bjs_Person_deinit")
-public func _bjs_Person_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_Person_deinit")
+@_cdecl("bjs_10TestModule_Person_deinit")
+public func _bjs_10TestModule_Person_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<Person>.fromOpaque(pointer).release()
     #else
@@ -2679,9 +2679,9 @@ fileprivate func _bjs_Person_wrap_extern(_ pointer: UnsafeMutableRawPointer) -> 
     return _bjs_Person_wrap_extern(pointer)
 }
 
-@_expose(wasm, "bjs_TestProcessor_init")
-@_cdecl("bjs_TestProcessor_init")
-public func _bjs_TestProcessor_init(_ transform: Int32) -> UnsafeMutableRawPointer {
+@_expose(wasm, "bjs_10TestModule_TestProcessor_init")
+@_cdecl("bjs_10TestModule_TestProcessor_init")
+public func _bjs_10TestModule_TestProcessor_init(_ transform: Int32) -> UnsafeMutableRawPointer {
     #if arch(wasm32)
     let transform = _BJS_Closure_10TestModuleSS_SS.bridgeJSLift(transform)
     let ret = TestProcessor(transform: transform)
@@ -2691,9 +2691,9 @@ public func _bjs_TestProcessor_init(_ transform: Int32) -> UnsafeMutableRawPoint
     #endif
 }
 
-@_expose(wasm, "bjs_TestProcessor_deinit")
-@_cdecl("bjs_TestProcessor_deinit")
-public func _bjs_TestProcessor_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
+@_expose(wasm, "bjs_10TestModule_TestProcessor_deinit")
+@_cdecl("bjs_10TestModule_TestProcessor_deinit")
+public func _bjs_10TestModule_TestProcessor_deinit(_ pointer: UnsafeMutableRawPointer) -> Void {
     #if arch(wasm32)
     Unmanaged<TestProcessor>.fromOpaque(pointer).release()
     #else
@@ -2746,41 +2746,41 @@ extension APIResult: BridgedSwiftGenericBridgeable {
 
 #if arch(wasm32)
 @_extern(wasm, module: "bjs", name: "promise_reject_TestModule")
-fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void
+fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
+fileprivate func promise_reject_TestModule_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_reject_TestModule(_ promise: Int32, _ valueKind: Int32, _ valuePayload1: Int32, _ valuePayload2: Float64) -> Void {
-    return promise_reject_TestModule_extern(promise, valueKind, valuePayload1, valuePayload2)
+@inline(never) fileprivate func promise_reject_TestModule(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_reject_TestModule_extern(promise, value)
 }
 
 func _$Promise_reject(_ promise: JSObject, _ value: JSValue) throws(JSException) -> Void {
-    let (valueKind, valuePayload1, valuePayload2) = value.bridgeJSLowerParameter()
+    let valueValue = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_reject_TestModule(promiseValue, valueKind, valuePayload1, valuePayload2)
+    promise_reject_TestModule(promiseValue, valueValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_SS")
-fileprivate func promise_resolve_TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_SS")
+fileprivate func promise_resolve_10TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_SS_extern(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_SS(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
-    return promise_resolve_TestModule_SS_extern(promise, valueWord0, valueWord1, valueWord2)
+@inline(never) fileprivate func promise_resolve_10TestModule_SS(_ promise: Int32, _ valueWord0: Int32, _ valueWord1: Int32, _ valueWord2: Int32) -> Void {
+    return promise_resolve_10TestModule_SS_extern(promise, valueWord0, valueWord1, valueWord2)
 }
 
 func _$Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSException) -> Void {
     value.bridgeJSWithLoweredParameter { (valueWord0, valueWord1, valueWord2) in
         let promiseValue = promise.bridgeJSLowerParameter()
-        promise_resolve_TestModule_SS(promiseValue, valueWord0, valueWord1, valueWord2)
+        promise_resolve_10TestModule_SS(promiseValue, valueWord0, valueWord1, valueWord2)
     }
     if let error = _swift_js_take_exception() { throw error }
 }
@@ -2788,42 +2788,42 @@ func _$Promise_resolve_SS(_ promise: JSObject, _ value: String) throws(JSExcepti
 @JSFunction func Promise_resolve_6AnimalV(_ promise: JSObject, _ value: Animal) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_6AnimalV")
-fileprivate func promise_resolve_TestModule_6AnimalV_extern(_ promise: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_6AnimalV")
+fileprivate func promise_resolve_10TestModule_6AnimalV_extern(_ promise: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_6AnimalV_extern(_ promise: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_6AnimalV_extern(_ promise: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_6AnimalV(_ promise: Int32) -> Void {
-    return promise_resolve_TestModule_6AnimalV_extern(promise)
+@inline(never) fileprivate func promise_resolve_10TestModule_6AnimalV(_ promise: Int32) -> Void {
+    return promise_resolve_10TestModule_6AnimalV_extern(promise)
 }
 
 func _$Promise_resolve_6AnimalV(_ promise: JSObject, _ value: Animal) throws(JSException) -> Void {
     let _ = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_6AnimalV(promiseValue)
+    promise_resolve_10TestModule_6AnimalV(promiseValue)
     if let error = _swift_js_take_exception() { throw error }
 }
 
 @JSFunction func Promise_resolve_9APIResultO(_ promise: JSObject, _ value: APIResult) throws(JSException)
 
 #if arch(wasm32)
-@_extern(wasm, module: "bjs", name: "promise_resolve_TestModule_9APIResultO")
-fileprivate func promise_resolve_TestModule_9APIResultO_extern(_ promise: Int32, _ value: Int32) -> Void
+@_extern(wasm, module: "bjs", name: "promise_resolve_10TestModule_9APIResultO")
+fileprivate func promise_resolve_10TestModule_9APIResultO_extern(_ promise: Int32, _ value: Int32) -> Void
 #else
-fileprivate func promise_resolve_TestModule_9APIResultO_extern(_ promise: Int32, _ value: Int32) -> Void {
+fileprivate func promise_resolve_10TestModule_9APIResultO_extern(_ promise: Int32, _ value: Int32) -> Void {
     fatalError("Only available on WebAssembly")
 }
 #endif
-@inline(never) fileprivate func promise_resolve_TestModule_9APIResultO(_ promise: Int32, _ value: Int32) -> Void {
-    return promise_resolve_TestModule_9APIResultO_extern(promise, value)
+@inline(never) fileprivate func promise_resolve_10TestModule_9APIResultO(_ promise: Int32, _ value: Int32) -> Void {
+    return promise_resolve_10TestModule_9APIResultO_extern(promise, value)
 }
 
 func _$Promise_resolve_9APIResultO(_ promise: JSObject, _ value: APIResult) throws(JSException) -> Void {
     let valueCaseId = value.bridgeJSLowerParameter()
     let promiseValue = promise.bridgeJSLowerParameter()
-    promise_resolve_TestModule_9APIResultO(promiseValue, valueCaseId)
+    promise_resolve_10TestModule_9APIResultO(promiseValue, valueCaseId)
     if let error = _swift_js_take_exception() { throw error }
 }
 

@@ -1,6 +1,6 @@
-@_expose(wasm, "bjs_checkString")
-@_cdecl("bjs_checkString")
-public func _bjs_checkString(_ aBytes: Int32, _ aLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_checkString")
+@_cdecl("bjs_10TestModule_checkString")
+public func _bjs_10TestModule_checkString(_ aBytes: Int32, _ aLength: Int32) -> Void {
     #if arch(wasm32)
     let a = String.bridgeJSLiftParameter(aBytes, aLength)
     checkString(a: a)
@@ -9,9 +9,9 @@ public func _bjs_checkString(_ aBytes: Int32, _ aLength: Int32) -> Void {
     #endif
 }
 
-@_expose(wasm, "bjs_roundtripString")
-@_cdecl("bjs_roundtripString")
-public func _bjs_roundtripString(_ aBytes: Int32, _ aLength: Int32) -> Void {
+@_expose(wasm, "bjs_10TestModule_roundtripString")
+@_cdecl("bjs_10TestModule_roundtripString")
+public func _bjs_10TestModule_roundtripString(_ aBytes: Int32, _ aLength: Int32) -> Void {
     #if arch(wasm32)
     let a = String.bridgeJSLiftParameter(aBytes, aLength)
     let ret = roundtripString(a: a)

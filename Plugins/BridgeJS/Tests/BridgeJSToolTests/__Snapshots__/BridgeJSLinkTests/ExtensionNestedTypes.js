@@ -60,7 +60,7 @@ export async function createInstantiator(options, swift) {
             const instance1 = { label: string };
             instance1.describeShelf = function() {
                 structHelpers.M10TestModuleT7LibraryT5Shelf.lower(this);
-                instance.exports.bjs_Library_Shelf_describeShelf();
+                instance.exports.bjs_10TestModule_Library_Shelf_describeShelf();
                 const ret = tmpRetString;
                 tmpRetString = undefined;
                 return ret;
@@ -171,6 +171,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -179,17 +194,17 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Library_Shelf"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Library_Shelf"] = function(objectId) {
                 structHelpers.M10TestModuleT7LibraryT5Shelf.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Library_Shelf"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Library_Shelf"] = function() {
                 const value = structHelpers.M10TestModuleT7LibraryT5Shelf.lift();
                 return swift.memory.retain(value);
             }
-            bjs["swift_js_struct_lower_Library_Shelf_Divider"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Library_Shelf_Divider"] = function(objectId) {
                 structHelpers.M10TestModuleT7LibraryT5ShelfT7Divider.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Library_Shelf_Divider"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Library_Shelf_Divider"] = function() {
                 const value = structHelpers.M10TestModuleT7LibraryT5ShelfT7Divider.lift();
                 return swift.memory.retain(value);
             }
@@ -512,17 +527,17 @@ export async function createInstantiator(options, swift) {
             }
             class Library extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Library_deinit, Library.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Library_deinit, Library.prototype, null);
                 }
 
                 constructor(name) {
                     const nameBytes = textEncoder.encode(name);
                     const nameId = swift.memory.retain(nameBytes);
-                    const ret = instance.exports.bjs_Library_init(nameId, nameBytes.length);
+                    const ret = instance.exports.bjs_10TestModule_Library_init(nameId, nameBytes.length);
                     return Library.__construct(ret);
                 }
                 describe() {
-                    instance.exports.bjs_Library_describe(this.pointer);
+                    instance.exports.bjs_10TestModule_Library_describe(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -530,7 +545,7 @@ export async function createInstantiator(options, swift) {
                 rename(title) {
                     const titleBytes = textEncoder.encode(title);
                     const titleId = swift.memory.retain(titleBytes);
-                    instance.exports.bjs_Library_rename(this.pointer, titleId, titleBytes.length);
+                    instance.exports.bjs_10TestModule_Library_rename(this.pointer, titleId, titleBytes.length);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -538,12 +553,12 @@ export async function createInstantiator(options, swift) {
                 shelf(label) {
                     const labelBytes = textEncoder.encode(label);
                     const labelId = swift.memory.retain(labelBytes);
-                    instance.exports.bjs_Library_shelf(this.pointer, labelId, labelBytes.length);
+                    instance.exports.bjs_10TestModule_Library_shelf(this.pointer, labelId, labelBytes.length);
                     const structValue = structHelpers.M10TestModuleT7LibraryT5Shelf.lift();
                     return structValue;
                 }
                 get name() {
-                    instance.exports.bjs_Library_name_get(this.pointer);
+                    instance.exports.bjs_10TestModule_Library_name_get(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -551,7 +566,7 @@ export async function createInstantiator(options, swift) {
                 set name(value) {
                     const valueBytes = textEncoder.encode(value);
                     const valueId = swift.memory.retain(valueBytes);
-                    instance.exports.bjs_Library_name_set(this.pointer, valueId, valueBytes.length);
+                    instance.exports.bjs_10TestModule_Library_name_set(this.pointer, valueId, valueBytes.length);
                 }
             }
             const __bjs_helpers_M10TestModuleT7LibraryT5Shelf = __bjs_createStructHelpers_M10TestModuleT7LibraryT5Shelf();
@@ -564,9 +579,9 @@ export async function createInstantiator(options, swift) {
             enumHelpers.M10TestModuleT7Message = __bjs_helpers_M10TestModuleT7Message;
 
             const exports = {
-                roundTripMessage: function bjs_roundTripMessage(message) {
+                roundTripMessage: function bjs_10TestModule_roundTripMessage(message) {
                     const messageCaseId = enumHelpers.M10TestModuleT7Message.lower(message);
-                    instance.exports.bjs_roundTripMessage(messageCaseId);
+                    instance.exports.bjs_10TestModule_roundTripMessage(messageCaseId);
                     const ret = enumHelpers.M10TestModuleT7Message.lift(i32Stack.pop());
                     return ret;
                 },
@@ -578,17 +593,17 @@ export async function createInstantiator(options, swift) {
                         init: function(label) {
                             const labelBytes = textEncoder.encode(label);
                             const labelId = swift.memory.retain(labelBytes);
-                            instance.exports.bjs_Library_Shelf_init(labelId, labelBytes.length);
+                            instance.exports.bjs_10TestModule_Library_Shelf_init(labelId, labelBytes.length);
                             const structValue = structHelpers.M10TestModuleT7LibraryT5Shelf.lift();
                             return structValue;
                         },
                         get capacity() {
-                            const ret = instance.exports.bjs_Library_Shelf_static_capacity_get();
+                            const ret = instance.exports.bjs_10TestModule_Library_Shelf_static_capacity_get();
                             return ret;
                         },
                         Divider: {
                             init: function(slot) {
-                                instance.exports.bjs_Library_Shelf_Divider_init(slot);
+                                instance.exports.bjs_10TestModule_Library_Shelf_Divider_init(slot);
                                 const structValue = structHelpers.M10TestModuleT7LibraryT5ShelfT7Divider.lift();
                                 return structValue;
                             },

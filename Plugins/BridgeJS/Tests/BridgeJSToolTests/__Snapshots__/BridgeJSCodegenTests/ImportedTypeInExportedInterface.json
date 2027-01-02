@@ -12,7 +12,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_makeFoo",
+        "abiName" : "bjs_10TestModule_makeFoo",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -29,7 +29,7 @@
         }
       },
       {
-        "abiName" : "bjs_processFooArray",
+        "abiName" : "bjs_10TestModule_processFooArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -62,7 +62,7 @@
         }
       },
       {
-        "abiName" : "bjs_processOptionalFooArray",
+        "abiName" : "bjs_10TestModule_processOptionalFooArray",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -105,7 +105,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundtripFooContainer",
+        "abiName" : "bjs_10TestModule_roundtripFooContainer",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -143,6 +143,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "foo",
             "type" : {
               "jsObject" : {
@@ -153,6 +154,7 @@
           {
             "isReadonly" : true,
             "isStatic" : false,
+            "moduleName" : "TestModule",
             "name" : "optionalFoo",
             "type" : {
               "nullable" : {
@@ -195,7 +197,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }

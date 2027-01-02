@@ -493,7 +493,7 @@
     "exposeToGlobal" : false,
     "functions" : [
       {
-        "abiName" : "bjs_setTheme",
+        "abiName" : "bjs_10TestModule_setTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -519,7 +519,7 @@
         }
       },
       {
-        "abiName" : "bjs_getTheme",
+        "abiName" : "bjs_10TestModule_getTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -537,7 +537,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalTheme",
+        "abiName" : "bjs_10TestModule_roundTripOptionalTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -574,7 +574,7 @@
         }
       },
       {
-        "abiName" : "bjs_setTSTheme",
+        "abiName" : "bjs_10TestModule_setTSTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -600,7 +600,7 @@
         }
       },
       {
-        "abiName" : "bjs_getTSTheme",
+        "abiName" : "bjs_10TestModule_getTSTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -618,7 +618,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalTSTheme",
+        "abiName" : "bjs_10TestModule_roundTripOptionalTSTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -655,7 +655,7 @@
         }
       },
       {
-        "abiName" : "bjs_setFeatureFlag",
+        "abiName" : "bjs_10TestModule_setFeatureFlag",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -681,7 +681,7 @@
         }
       },
       {
-        "abiName" : "bjs_getFeatureFlag",
+        "abiName" : "bjs_10TestModule_getFeatureFlag",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -699,7 +699,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalFeatureFlag",
+        "abiName" : "bjs_10TestModule_roundTripOptionalFeatureFlag",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -736,7 +736,7 @@
         }
       },
       {
-        "abiName" : "bjs_setHttpStatus",
+        "abiName" : "bjs_10TestModule_setHttpStatus",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -762,7 +762,7 @@
         }
       },
       {
-        "abiName" : "bjs_getHttpStatus",
+        "abiName" : "bjs_10TestModule_getHttpStatus",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -780,7 +780,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalHttpStatus",
+        "abiName" : "bjs_10TestModule_roundTripOptionalHttpStatus",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -817,7 +817,7 @@
         }
       },
       {
-        "abiName" : "bjs_setTSHttpStatus",
+        "abiName" : "bjs_10TestModule_setTSHttpStatus",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -843,7 +843,7 @@
         }
       },
       {
-        "abiName" : "bjs_getTSHttpStatus",
+        "abiName" : "bjs_10TestModule_getTSHttpStatus",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -861,7 +861,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalHttpStatus",
+        "abiName" : "bjs_10TestModule_roundTripOptionalHttpStatus",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -898,7 +898,7 @@
         }
       },
       {
-        "abiName" : "bjs_setPriority",
+        "abiName" : "bjs_10TestModule_setPriority",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -924,7 +924,7 @@
         }
       },
       {
-        "abiName" : "bjs_getPriority",
+        "abiName" : "bjs_10TestModule_getPriority",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -942,7 +942,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalPriority",
+        "abiName" : "bjs_10TestModule_roundTripOptionalPriority",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -979,7 +979,7 @@
         }
       },
       {
-        "abiName" : "bjs_setFileSize",
+        "abiName" : "bjs_10TestModule_setFileSize",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1005,7 +1005,7 @@
         }
       },
       {
-        "abiName" : "bjs_getFileSize",
+        "abiName" : "bjs_10TestModule_getFileSize",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1023,7 +1023,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalFileSize",
+        "abiName" : "bjs_10TestModule_roundTripOptionalFileSize",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1060,7 +1060,7 @@
         }
       },
       {
-        "abiName" : "bjs_setUserId",
+        "abiName" : "bjs_10TestModule_setUserId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1086,7 +1086,7 @@
         }
       },
       {
-        "abiName" : "bjs_getUserId",
+        "abiName" : "bjs_10TestModule_getUserId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1104,7 +1104,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalUserId",
+        "abiName" : "bjs_10TestModule_roundTripOptionalUserId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1141,7 +1141,7 @@
         }
       },
       {
-        "abiName" : "bjs_setTokenId",
+        "abiName" : "bjs_10TestModule_setTokenId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1167,7 +1167,7 @@
         }
       },
       {
-        "abiName" : "bjs_getTokenId",
+        "abiName" : "bjs_10TestModule_getTokenId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1185,7 +1185,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalTokenId",
+        "abiName" : "bjs_10TestModule_roundTripOptionalTokenId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1222,7 +1222,7 @@
         }
       },
       {
-        "abiName" : "bjs_setSessionId",
+        "abiName" : "bjs_10TestModule_setSessionId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1248,7 +1248,7 @@
         }
       },
       {
-        "abiName" : "bjs_getSessionId",
+        "abiName" : "bjs_10TestModule_getSessionId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1266,7 +1266,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalSessionId",
+        "abiName" : "bjs_10TestModule_roundTripOptionalSessionId",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1303,7 +1303,7 @@
         }
       },
       {
-        "abiName" : "bjs_setPrecision",
+        "abiName" : "bjs_10TestModule_setPrecision",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1329,7 +1329,7 @@
         }
       },
       {
-        "abiName" : "bjs_getPrecision",
+        "abiName" : "bjs_10TestModule_getPrecision",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1347,7 +1347,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalPrecision",
+        "abiName" : "bjs_10TestModule_roundTripOptionalPrecision",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1384,7 +1384,7 @@
         }
       },
       {
-        "abiName" : "bjs_setRatio",
+        "abiName" : "bjs_10TestModule_setRatio",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1410,7 +1410,7 @@
         }
       },
       {
-        "abiName" : "bjs_getRatio",
+        "abiName" : "bjs_10TestModule_getRatio",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1428,7 +1428,7 @@
         }
       },
       {
-        "abiName" : "bjs_roundTripOptionalRatio",
+        "abiName" : "bjs_10TestModule_roundTripOptionalRatio",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1465,7 +1465,7 @@
         }
       },
       {
-        "abiName" : "bjs_processTheme",
+        "abiName" : "bjs_10TestModule_processTheme",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1492,7 +1492,7 @@
         }
       },
       {
-        "abiName" : "bjs_convertPriority",
+        "abiName" : "bjs_10TestModule_convertPriority",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,
@@ -1519,7 +1519,7 @@
         }
       },
       {
-        "abiName" : "bjs_validateSession",
+        "abiName" : "bjs_10TestModule_validateSession",
         "effects" : {
           "isAsync" : false,
           "isStatic" : false,

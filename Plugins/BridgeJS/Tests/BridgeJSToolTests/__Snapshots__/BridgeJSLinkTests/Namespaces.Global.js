@@ -249,116 +249,17 @@ export async function createInstantiator(options, swift) {
         String: __bjs_stringCodec,
         JSValue: {
             lower: (v) => {
-                const [vKind, vPayload1, vPayload2] = __bjs_jsValueLower(v);
-                i32Stack.push(vKind);
-                i32Stack.push(vPayload1);
-                f64Stack.push(vPayload2);
+                const objId = swift.memory.retain(v);
+                i32Stack.push(objId);
             },
             lift: () => {
-                const jsValuePayload2 = f64Stack.pop();
-                const jsValuePayload1 = i32Stack.pop();
-                const jsValueKind = i32Stack.pop();
-                const jsValue = __bjs_jsValueTake(jsValueKind, jsValuePayload1, jsValuePayload2);
-                return jsValue;
+                const objId = i32Stack.pop();
+                const obj = swift.memory.getObject(objId);
+                swift.memory.release(objId);
+                return obj;
             },
         },
     };
-
-    function __bjs_jsValueLower(value) {
-        let kind;
-        let payload1;
-        let payload2;
-        if (value === null) {
-            kind = 4;
-            payload1 = 0;
-            payload2 = 0;
-        } else {
-            switch (typeof value) {
-                case "boolean":
-                    kind = 0;
-                    payload1 = value ? 1 : 0;
-                    payload2 = 0;
-                    break;
-                case "number":
-                    kind = 2;
-                    payload1 = 0;
-                    payload2 = value;
-                    break;
-                case "string":
-                    kind = 1;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "undefined":
-                    kind = 5;
-                    payload1 = 0;
-                    payload2 = 0;
-                    break;
-                case "object":
-                    kind = 3;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "function":
-                    kind = 3;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "symbol":
-                    kind = 7;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "bigint":
-                    kind = 8;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                default:
-                    throw new TypeError("Unsupported JSValue type");
-            }
-        }
-        return [kind, payload1, payload2];
-    }
-    function __bjs_jsValueLift(kind, payload1, payload2) {
-        let jsValue;
-        switch (kind) {
-            case 0:
-                jsValue = payload1 !== 0;
-                break;
-            case 1:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 2:
-                jsValue = payload2;
-                break;
-            case 3:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 4:
-                jsValue = null;
-                break;
-            case 5:
-                jsValue = undefined;
-                break;
-            case 7:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 8:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            default:
-                throw new TypeError("Unsupported JSValue kind " + kind);
-        }
-        return jsValue;
-    }
-    function __bjs_jsValueTake(kind, payload1, payload2) {
-        const value = __bjs_jsValueLift(kind, payload1, payload2);
-        if (kind === 1 || kind === 3 || kind === 7 || kind === 8) {
-            swift.memory.release(payload1);
-        }
-        return value;
-    }
 
     const __bjs_codec_M10TestModuleT7Greeter = {
         lower: (v) => {
@@ -439,6 +340,21 @@ export async function createInstantiator(options, swift) {
             }
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
+            }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
             }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
@@ -778,27 +694,27 @@ export async function createInstantiator(options, swift) {
             }
             class Greeter extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs___Swift_Foundation_Greeter_deinit, Greeter.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule___Swift_Foundation_Greeter_deinit, Greeter.prototype, null);
                 }
 
                 constructor(name) {
                     const nameBytes = textEncoder.encode(name);
                     const nameId = swift.memory.retain(nameBytes);
-                    const ret = instance.exports.bjs___Swift_Foundation_Greeter_init(nameId, nameBytes.length);
+                    const ret = instance.exports.bjs_10TestModule___Swift_Foundation_Greeter_init(nameId, nameBytes.length);
                     return Greeter.__construct(ret);
                 }
                 greet() {
-                    instance.exports.bjs___Swift_Foundation_Greeter_greet(this.pointer);
+                    instance.exports.bjs_10TestModule___Swift_Foundation_Greeter_greet(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
                 }
                 static makeDefault() {
-                    const ret = instance.exports.bjs___Swift_Foundation_Greeter_static_makeDefault();
+                    const ret = instance.exports.bjs_10TestModule___Swift_Foundation_Greeter_static_makeDefault();
                     return Greeter.__construct(ret);
                 }
                 static get defaultGreeting() {
-                    instance.exports.bjs___Swift_Foundation_Greeter_static_defaultGreeting_get();
+                    instance.exports.bjs_10TestModule___Swift_Foundation_Greeter_static_defaultGreeting_get();
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -806,15 +722,15 @@ export async function createInstantiator(options, swift) {
             }
             class Converter extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Utils_Converters_Converter_deinit, Converter.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Utils_Converters_Converter_deinit, Converter.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_Utils_Converters_Converter_init();
+                    const ret = instance.exports.bjs_10TestModule_Utils_Converters_Converter_init();
                     return Converter.__construct(ret);
                 }
                 toString(value) {
-                    instance.exports.bjs_Utils_Converters_Converter_toString(this.pointer, value);
+                    instance.exports.bjs_10TestModule_Utils_Converters_Converter_toString(this.pointer, value);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -822,11 +738,11 @@ export async function createInstantiator(options, swift) {
             }
             class UUID extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs___Swift_Foundation_UUID_deinit, UUID.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule___Swift_Foundation_UUID_deinit, UUID.prototype, null);
                 }
 
                 uuidString() {
-                    instance.exports.bjs___Swift_Foundation_UUID_uuidString(this.pointer);
+                    instance.exports.bjs_10TestModule___Swift_Foundation_UUID_uuidString(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -834,20 +750,20 @@ export async function createInstantiator(options, swift) {
             }
             class Container extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Collections_Container_deinit, Container.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Collections_Container_deinit, Container.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_Collections_Container_init();
+                    const ret = instance.exports.bjs_10TestModule_Collections_Container_init();
                     return Container.__construct(ret);
                 }
                 getItems() {
-                    instance.exports.bjs_Collections_Container_getItems(this.pointer);
+                    instance.exports.bjs_10TestModule_Collections_Container_getItems(this.pointer);
                     const arrayResult = __bjs_codec_Array_M10TestModuleT7Greeter.lift();
                     return arrayResult;
                 }
                 addItem(item) {
-                    instance.exports.bjs_Collections_Container_addItem(this.pointer, item.pointer);
+                    instance.exports.bjs_10TestModule_Collections_Container_addItem(this.pointer, item.pointer);
                 }
             }
             if (typeof globalThis.Collections === 'undefined') {
@@ -872,8 +788,8 @@ export async function createInstantiator(options, swift) {
                 globalThis.__Swift.Foundation = {};
             }
             const exports = {
-                plainFunction: function bjs_plainFunction() {
-                    instance.exports.bjs_plainFunction();
+                plainFunction: function bjs_10TestModule_plainFunction() {
+                    instance.exports.bjs_10TestModule_plainFunction();
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -883,8 +799,8 @@ export async function createInstantiator(options, swift) {
                 },
                 MyModule: {
                     Utils: {
-                        namespacedFunction: function bjs_MyModule_Utils_namespacedFunction() {
-                            instance.exports.bjs_MyModule_Utils_namespacedFunction();
+                        namespacedFunction: function bjs_10TestModule_MyModule_Utils_namespacedFunction() {
+                            instance.exports.bjs_10TestModule_MyModule_Utils_namespacedFunction();
                             const ret = tmpRetString;
                             tmpRetString = undefined;
                             return ret;

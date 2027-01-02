@@ -1,3 +1,4 @@
+import JavaScriptEventLoop
 import XCTest
 
 @testable import JavaScriptKit
@@ -64,7 +65,7 @@ final class JSPromiseTests: XCTestCase {
     }
 
     func testPromiseAndTimer() async throws {
-        let start = JSDate().valueOf()
+        let start = try JSDate.now()
         let timeoutMilliseconds = 5.0
         var timer: JSTimer?
 
@@ -80,7 +81,8 @@ final class JSPromiseTests: XCTestCase {
 
         await withCheckedContinuation { continuation in
             p3?.then { _ in
-                XCTAssertEqual(start + timeoutMilliseconds <= JSDate().valueOf(), true)
+                // `Date` drops fractions of a millisecond, so a timer can seem to fire up to 1 ms early
+                XCTAssertGreaterThan(try! JSDate.now(), start + timeoutMilliseconds - 1.5)
                 continuation.resume()
                 return JSValue.undefined
             }
@@ -94,5 +96,20 @@ final class JSPromiseTests: XCTestCase {
             }
         }
         withExtendedLifetime(timer) {}
+    }
+}
+
+extension JSPromiseTests {
+    @MainActor
+    func testIsolatedPromiseSettlement() async throws {
+        let object = JSObject()
+        let value = try await JSPromise.resolve(object).value(isolation: MainActor.shared)
+        XCTAssertEqual(value.object, object)
+        do {
+            _ = try await JSPromise.reject(JSValue.undefined).value(isolation: MainActor.shared)
+            XCTFail("Expected rejection")
+        } catch {
+            XCTAssertEqual(error.thrownValue, .undefined)
+        }
     }
 }

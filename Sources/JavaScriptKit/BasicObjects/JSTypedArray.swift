@@ -68,7 +68,12 @@ public final class JSTypedArray<Traits>: JSBridgedClass, ExpressibleByArrayLiter
     private static func createTypedArray(from buffer: UnsafeBufferPointer<Element>) -> JSObject {
         // Retain the constructor function to avoid it being released before calling `swjs_create_typed_array`
         let jsArrayRef = withExtendedLifetime(Self.constructor!) { ctor in
-            swjs_create_typed_array(ctor.id, buffer.baseAddress, Int32(buffer.count))
+            swjs_create_typed_array(
+                ctor.id,
+                buffer.baseAddress,
+                Int32(buffer.count),
+                Int32(MemoryLayout<Element>.stride)
+            )
         }
         return JSObject(id: jsArrayRef)
     }
@@ -77,12 +82,12 @@ public final class JSTypedArray<Traits>: JSBridgedClass, ExpressibleByArrayLiter
     /// The value is established when a TypedArray is constructed and cannot be changed.
     /// If the TypedArray is not specifying a `byteOffset` or a `length`, the `length` of the referenced `ArrayBuffer` will be returned.
     public var lengthInBytes: Int {
-        Int(jsObject["byteLength"].number!)
+        Int(try! _JSTypedArray(unsafelyWrapping: jsObject).byteLength)
     }
 
     /// Length (in elements) of the typed array.
     public var length: Int {
-        Int(jsObject["length"].number!)
+        Int(try! _JSTypedArray(unsafelyWrapping: jsObject).length)
     }
 
     /// Calls the given closure with a pointer to a copy of the underlying bytes of the
@@ -145,9 +150,9 @@ public final class JSTypedArray<Traits>: JSBridgedClass, ExpressibleByArrayLiter
 extension Int: TypedArrayElement {
     public static var typedArrayClass: JSObject {
         #if _pointerBitWidth(_32)
-        return JSObject.global.Int32Array.object!
+        return try! int32ArrayConstructor
         #elseif _pointerBitWidth(_64)
-        return JSObject.global.Int64Array.object!
+        fatalError("64-bit hosts have no matching typed array")
         #else
         #error("Unsupported pointer width")
         #endif
@@ -157,9 +162,9 @@ extension Int: TypedArrayElement {
 extension UInt: TypedArrayElement {
     public static var typedArrayClass: JSObject {
         #if _pointerBitWidth(_32)
-        return JSObject.global.Uint32Array.object!
+        return try! uint32ArrayConstructor
         #elseif _pointerBitWidth(_64)
-        return JSObject.global.Uint64Array.object!
+        fatalError("64-bit hosts have no matching typed array")
         #else
         #error("Unsupported pointer width")
         #endif
@@ -167,40 +172,40 @@ extension UInt: TypedArrayElement {
 }
 
 extension Int8: TypedArrayElement {
-    public static var typedArrayClass: JSObject { JSObject.global.Int8Array.object! }
+    public static var typedArrayClass: JSObject { try! int8ArrayConstructor }
 }
 
 extension UInt8: TypedArrayElement {
-    public static var typedArrayClass: JSObject { JSObject.global.Uint8Array.object! }
+    public static var typedArrayClass: JSObject { try! uint8ArrayConstructor }
 }
 
 extension Int16: TypedArrayElement {
-    public static var typedArrayClass: JSObject { JSObject.global.Int16Array.object! }
+    public static var typedArrayClass: JSObject { try! int16ArrayConstructor }
 }
 
 extension UInt16: TypedArrayElement {
-    public static var typedArrayClass: JSObject { JSObject.global.Uint16Array.object! }
+    public static var typedArrayClass: JSObject { try! uint16ArrayConstructor }
 }
 
 extension Int32: TypedArrayElement {
-    public static var typedArrayClass: JSObject { JSObject.global.Int32Array.object! }
+    public static var typedArrayClass: JSObject { try! int32ArrayConstructor }
 }
 
 extension UInt32: TypedArrayElement {
-    public static var typedArrayClass: JSObject { JSObject.global.Uint32Array.object! }
+    public static var typedArrayClass: JSObject { try! uint32ArrayConstructor }
 }
 
 extension Float32: TypedArrayElement {
-    public static var typedArrayClass: JSObject { JSObject.global.Float32Array.object! }
+    public static var typedArrayClass: JSObject { try! float32ArrayConstructor }
 }
 
 extension Float64: TypedArrayElement {
-    public static var typedArrayClass: JSObject { JSObject.global.Float64Array.object! }
+    public static var typedArrayClass: JSObject { try! float64ArrayConstructor }
 }
 
 public enum JSUInt8Clamped: TypedArrayElement {
     public typealias Element = UInt8
-    public static var typedArrayClass: JSObject { JSObject.global.Uint8ClampedArray.object! }
+    public static var typedArrayClass: JSObject { try! uint8ClampedArrayConstructor }
 }
 
 public typealias JSUInt8ClampedArray = JSTypedArray<JSUInt8Clamped>

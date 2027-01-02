@@ -275,116 +275,17 @@ export async function createInstantiator(options, swift) {
         String: __bjs_stringCodec,
         JSValue: {
             lower: (v) => {
-                const [vKind, vPayload1, vPayload2] = __bjs_jsValueLower(v);
-                i32Stack.push(vKind);
-                i32Stack.push(vPayload1);
-                f64Stack.push(vPayload2);
+                const objId = swift.memory.retain(v);
+                i32Stack.push(objId);
             },
             lift: () => {
-                const jsValuePayload2 = f64Stack.pop();
-                const jsValuePayload1 = i32Stack.pop();
-                const jsValueKind = i32Stack.pop();
-                const jsValue = __bjs_jsValueTake(jsValueKind, jsValuePayload1, jsValuePayload2);
-                return jsValue;
+                const objId = i32Stack.pop();
+                const obj = swift.memory.getObject(objId);
+                swift.memory.release(objId);
+                return obj;
             },
         },
     };
-
-    function __bjs_jsValueLower(value) {
-        let kind;
-        let payload1;
-        let payload2;
-        if (value === null) {
-            kind = 4;
-            payload1 = 0;
-            payload2 = 0;
-        } else {
-            switch (typeof value) {
-                case "boolean":
-                    kind = 0;
-                    payload1 = value ? 1 : 0;
-                    payload2 = 0;
-                    break;
-                case "number":
-                    kind = 2;
-                    payload1 = 0;
-                    payload2 = value;
-                    break;
-                case "string":
-                    kind = 1;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "undefined":
-                    kind = 5;
-                    payload1 = 0;
-                    payload2 = 0;
-                    break;
-                case "object":
-                    kind = 3;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "function":
-                    kind = 3;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "symbol":
-                    kind = 7;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "bigint":
-                    kind = 8;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                default:
-                    throw new TypeError("Unsupported JSValue type");
-            }
-        }
-        return [kind, payload1, payload2];
-    }
-    function __bjs_jsValueLift(kind, payload1, payload2) {
-        let jsValue;
-        switch (kind) {
-            case 0:
-                jsValue = payload1 !== 0;
-                break;
-            case 1:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 2:
-                jsValue = payload2;
-                break;
-            case 3:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 4:
-                jsValue = null;
-                break;
-            case 5:
-                jsValue = undefined;
-                break;
-            case 7:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 8:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            default:
-                throw new TypeError("Unsupported JSValue kind " + kind);
-        }
-        return jsValue;
-    }
-    function __bjs_jsValueTake(kind, payload1, payload2) {
-        const value = __bjs_jsValueLift(kind, payload1, payload2);
-        if (kind === 1 || kind === 3 || kind === 7 || kind === 8) {
-            swift.memory.release(payload1);
-        }
-        return value;
-    }
 
     const swiftClosureRegistry = (typeof FinalizationRegistry === "undefined") ? { register: () => {}, unregister: () => {} } : new FinalizationRegistry((state) => {
         if (state.unregistered) { return; }
@@ -527,6 +428,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -544,7 +460,7 @@ export async function createInstantiator(options, swift) {
                 promise[__bjs_promiseSettlers] = { resolve, reject };
                 return swift.memory.retain(promise);
             }
-            bjs["promise_resolve_TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
+            bjs["promise_resolve_10TestModule_SS"] = function(promise, valueWord0, valueWord1, valueWord2) {
                 try {
                     const string = decodeString(valueWord0, valueWord1, valueWord2);
                     swift.memory.getObject(promise)[__bjs_promiseSettlers].resolve(string);
@@ -552,10 +468,9 @@ export async function createInstantiator(options, swift) {
                     setException(error);
                 }
             }
-            bjs["promise_reject_TestModule"] = function(promise, valueKind, valuePayload1, valuePayload2) {
+            bjs["promise_reject_TestModule"] = function(promise, value) {
                 try {
-                    const jsValue = __bjs_jsValueLift(valueKind, valuePayload1, valuePayload2);
-                    swift.memory.getObject(promise)[__bjs_promiseSettlers].reject(jsValue);
+                    swift.memory.getObject(promise)[__bjs_promiseSettlers].reject(swift.memory.getObject(value));
                 } catch (error) {
                     setException(error);
                 }
@@ -653,19 +568,17 @@ export async function createInstantiator(options, swift) {
                 const func = swift.memory.getObject(funcRef);
                 func.__unregister();
             }
-            bjs["invoke_js_callback_TestModule_10TestModules7JSValueV_y"] = function(callbackId, param0Kind, param0Payload1, param0Payload2) {
+            bjs["invoke_js_callback_TestModule_10TestModules7JSValueC_y"] = function(callbackId, param0) {
                 try {
                     const callback = swift.memory.getObject(callbackId);
-                    const jsValue = __bjs_jsValueLift(param0Kind, param0Payload1, param0Payload2);
-                    callback(jsValue);
+                    callback(swift.memory.getObject(param0));
                 } catch (error) {
                     setException(error);
                 }
             }
-            bjs["make_swift_closure_TestModule_10TestModules7JSValueV_y"] = function(boxPtr, file, line) {
-                const lower_closure_TestModule_10TestModules7JSValueV_y = function(param0) {
-                    const [param0Kind, param0Payload1, param0Payload2] = __bjs_jsValueLower(param0);
-                    instance.exports.invoke_swift_closure_TestModule_10TestModules7JSValueV_y(boxPtr, param0Kind, param0Payload1, param0Payload2);
+            bjs["make_swift_closure_TestModule_10TestModules7JSValueC_y"] = function(boxPtr, file, line) {
+                const lower_closure_TestModule_10TestModules7JSValueC_y = function(param0) {
+                    instance.exports.invoke_swift_closure_TestModule_10TestModules7JSValueC_y(boxPtr, swift.memory.retain(param0));
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
@@ -673,7 +586,7 @@ export async function createInstantiator(options, swift) {
                         throw error;
                     }
                 };
-                return makeClosure(boxPtr, file, line, lower_closure_TestModule_10TestModules7JSValueV_y);
+                return makeClosure(boxPtr, file, line, lower_closure_TestModule_10TestModules7JSValueC_y);
             }
             bjs["invoke_js_callback_TestModule_10TestModulesSS_y"] = function(callbackId, param0Word0, param0Word1, param0Word2) {
                 try {
@@ -1093,7 +1006,7 @@ export async function createInstantiator(options, swift) {
             memory = instance.exports.memory;
 
             setException = (error) => {
-                instance.exports._swift_js_exception.value = swift.memory.retain(error)
+                instance.exports._swift_js_exception.value = swift.memory.retain(error);
             }
             decodeString = (() => {
                 const byteAt = (word0, word1, byteIndex) =>
@@ -1301,43 +1214,43 @@ export async function createInstantiator(options, swift) {
             }
             class Helper extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Helper_deinit, Helper.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Helper_deinit, Helper.prototype, null);
                 }
 
                 constructor(value) {
-                    const ret = instance.exports.bjs_Helper_init(value);
+                    const ret = instance.exports.bjs_10TestModule_Helper_init(value);
                     return Helper.__construct(ret);
                 }
                 increment() {
-                    instance.exports.bjs_Helper_increment(this.pointer);
+                    instance.exports.bjs_10TestModule_Helper_increment(this.pointer);
                 }
                 get value() {
-                    const ret = instance.exports.bjs_Helper_value_get(this.pointer);
+                    const ret = instance.exports.bjs_10TestModule_Helper_value_get(this.pointer);
                     return ret;
                 }
                 set value(value) {
-                    instance.exports.bjs_Helper_value_set(this.pointer, value);
+                    instance.exports.bjs_10TestModule_Helper_value_set(this.pointer, value);
                 }
             }
             class MyViewController extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_MyViewController_deinit, MyViewController.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_MyViewController_deinit, MyViewController.prototype, null);
                 }
 
                 constructor(delegate) {
-                    const ret = instance.exports.bjs_MyViewController_init(swift.memory.retain(delegate));
+                    const ret = instance.exports.bjs_10TestModule_MyViewController_init(swift.memory.retain(delegate));
                     return MyViewController.__construct(ret);
                 }
                 triggerEvent() {
-                    instance.exports.bjs_MyViewController_triggerEvent(this.pointer);
+                    instance.exports.bjs_10TestModule_MyViewController_triggerEvent(this.pointer);
                 }
                 updateValue(value) {
                     const valueBytes = textEncoder.encode(value);
                     const valueId = swift.memory.retain(valueBytes);
-                    instance.exports.bjs_MyViewController_updateValue(this.pointer, valueId, valueBytes.length);
+                    instance.exports.bjs_10TestModule_MyViewController_updateValue(this.pointer, valueId, valueBytes.length);
                 }
                 updateCount(count) {
-                    const ret = instance.exports.bjs_MyViewController_updateCount(this.pointer, count);
+                    const ret = instance.exports.bjs_10TestModule_MyViewController_updateCount(this.pointer, count);
                     return ret !== 0;
                 }
                 updateLabel(prefix, suffix) {
@@ -1345,17 +1258,17 @@ export async function createInstantiator(options, swift) {
                     const prefixId = swift.memory.retain(prefixBytes);
                     const suffixBytes = textEncoder.encode(suffix);
                     const suffixId = swift.memory.retain(suffixBytes);
-                    instance.exports.bjs_MyViewController_updateLabel(this.pointer, prefixId, prefixBytes.length, suffixId, suffixBytes.length);
+                    instance.exports.bjs_10TestModule_MyViewController_updateLabel(this.pointer, prefixId, prefixBytes.length, suffixId, suffixBytes.length);
                 }
                 checkEvenCount() {
-                    const ret = instance.exports.bjs_MyViewController_checkEvenCount(this.pointer);
+                    const ret = instance.exports.bjs_10TestModule_MyViewController_checkEvenCount(this.pointer);
                     return ret !== 0;
                 }
                 sendHelper(helper) {
-                    instance.exports.bjs_MyViewController_sendHelper(this.pointer, helper.pointer);
+                    instance.exports.bjs_10TestModule_MyViewController_sendHelper(this.pointer, helper.pointer);
                 }
                 validateValue(value) {
-                    const ret = instance.exports.bjs_MyViewController_validateValue(this.pointer, value);
+                    const ret = instance.exports.bjs_10TestModule_MyViewController_validateValue(this.pointer, value);
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
@@ -1367,7 +1280,7 @@ export async function createInstantiator(options, swift) {
                 loadLabel(key) {
                     const keyBytes = textEncoder.encode(key);
                     const keyId = swift.memory.retain(keyBytes);
-                    const ret = instance.exports.bjs_MyViewController_loadLabel(this.pointer, keyId, keyBytes.length);
+                    const ret = instance.exports.bjs_10TestModule_MyViewController_loadLabel(this.pointer, keyId, keyBytes.length);
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
@@ -1379,7 +1292,7 @@ export async function createInstantiator(options, swift) {
                     return ret1;
                 }
                 validatedDelegate() {
-                    const ret = instance.exports.bjs_MyViewController_validatedDelegate(this.pointer);
+                    const ret = instance.exports.bjs_10TestModule_MyViewController_validatedDelegate(this.pointer);
                     if (tmpRetException) {
                         const error = swift.memory.getObject(tmpRetException);
                         swift.memory.release(tmpRetException);
@@ -1391,16 +1304,16 @@ export async function createInstantiator(options, swift) {
                     return ret1;
                 }
                 get delegate() {
-                    const ret = instance.exports.bjs_MyViewController_delegate_get(this.pointer);
+                    const ret = instance.exports.bjs_10TestModule_MyViewController_delegate_get(this.pointer);
                     const ret1 = swift.memory.getObject(ret);
                     swift.memory.release(ret);
                     return ret1;
                 }
                 set delegate(value) {
-                    instance.exports.bjs_MyViewController_delegate_set(this.pointer, swift.memory.retain(value));
+                    instance.exports.bjs_10TestModule_MyViewController_delegate_set(this.pointer, swift.memory.retain(value));
                 }
                 get secondDelegate() {
-                    instance.exports.bjs_MyViewController_secondDelegate_get(this.pointer);
+                    instance.exports.bjs_10TestModule_MyViewController_secondDelegate_get(this.pointer);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
@@ -1413,54 +1326,54 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    instance.exports.bjs_MyViewController_secondDelegate_set(this.pointer, +isSome, result);
+                    instance.exports.bjs_10TestModule_MyViewController_secondDelegate_set(this.pointer, +isSome, result);
                 }
             }
             class DelegateManager extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_DelegateManager_deinit, DelegateManager.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_DelegateManager_deinit, DelegateManager.prototype, null);
                 }
 
                 constructor(delegates) {
                     __bjs_codec_Array_M10TestModuleT24MyViewControllerDelegate.lower(delegates);
-                    const ret = instance.exports.bjs_DelegateManager_init();
+                    const ret = instance.exports.bjs_10TestModule_DelegateManager_init();
                     return DelegateManager.__construct(ret);
                 }
                 notifyAll() {
-                    instance.exports.bjs_DelegateManager_notifyAll(this.pointer);
+                    instance.exports.bjs_10TestModule_DelegateManager_notifyAll(this.pointer);
                 }
                 get delegates() {
-                    instance.exports.bjs_DelegateManager_delegates_get(this.pointer);
+                    instance.exports.bjs_10TestModule_DelegateManager_delegates_get(this.pointer);
                     const arrayResult = __bjs_codec_Array_M10TestModuleT24MyViewControllerDelegate.lift();
                     return arrayResult;
                 }
                 set delegates(value) {
                     __bjs_codec_Array_M10TestModuleT24MyViewControllerDelegate.lower(value);
-                    instance.exports.bjs_DelegateManager_delegates_set(this.pointer);
+                    instance.exports.bjs_10TestModule_DelegateManager_delegates_set(this.pointer);
                 }
                 get delegatesByName() {
-                    instance.exports.bjs_DelegateManager_delegatesByName_get(this.pointer);
+                    instance.exports.bjs_10TestModule_DelegateManager_delegatesByName_get(this.pointer);
                     const dictResult = __bjs_codec_Dict_M10TestModuleT24MyViewControllerDelegate.lift();
                     return dictResult;
                 }
                 set delegatesByName(value) {
                     __bjs_codec_Dict_M10TestModuleT24MyViewControllerDelegate.lower(value);
-                    instance.exports.bjs_DelegateManager_delegatesByName_set(this.pointer);
+                    instance.exports.bjs_10TestModule_DelegateManager_delegatesByName_set(this.pointer);
                 }
             }
             const __bjs_helpers_M10TestModuleT6Result = __bjs_createEnumHelpers_M10TestModuleT6Result();
             enumHelpers.M10TestModuleT6Result = __bjs_helpers_M10TestModuleT6Result;
 
             const exports = {
-                processDelegates: function bjs_processDelegates(delegates) {
+                processDelegates: function bjs_10TestModule_processDelegates(delegates) {
                     __bjs_codec_Array_M10TestModuleT24MyViewControllerDelegate.lower(delegates);
-                    instance.exports.bjs_processDelegates();
+                    instance.exports.bjs_10TestModule_processDelegates();
                     const arrayResult = __bjs_codec_Array_M10TestModuleT24MyViewControllerDelegate.lift();
                     return arrayResult;
                 },
-                processDelegatesByName: function bjs_processDelegatesByName(delegates) {
+                processDelegatesByName: function bjs_10TestModule_processDelegatesByName(delegates) {
                     __bjs_codec_Dict_M10TestModuleT24MyViewControllerDelegate.lower(delegates);
-                    instance.exports.bjs_processDelegatesByName();
+                    instance.exports.bjs_10TestModule_processDelegatesByName();
                     const dictResult = __bjs_codec_Dict_M10TestModuleT24MyViewControllerDelegate.lift();
                     return dictResult;
                 },

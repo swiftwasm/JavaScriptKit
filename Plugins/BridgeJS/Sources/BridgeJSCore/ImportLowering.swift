@@ -117,8 +117,9 @@ final class ImportLowering {
         var constructor: ImportedConstructorSkeleton?
         for initializer in context.sourceOrdered(type.initializers) {
             guard let initNode = initializer.swiftDecl.as(InitializerDeclSyntax.self),
-                initNode.attributes.hasAttribute(name: "JSFunction")
+                let jsFunction = initNode.attributes.firstAttribute(named: "JSFunction")
             else { continue }
+            diagnoseMemberImportFrom(in: jsFunction, file: initializer.sourceFilePath ?? file)
             if constructor != nil {
                 diagnose(
                     node: initNode,
@@ -127,16 +128,24 @@ final class ImportLowering {
                 )
                 continue
             }
-            constructor = parseConstructor(initializer, node: initNode, file: file, parentAccessLevel: accessLevel)
+            constructor = parseConstructor(
+                initializer,
+                node: initNode,
+                attribute: jsFunction,
+                file: file,
+                parentAccessLevel: accessLevel
+            )
         }
 
         var methods: [ImportedFunctionSkeleton] = []
         var staticMethods: [ImportedFunctionSkeleton] = []
         var setters: [ImportedSetterSkeleton] = []
+        var staticSetters: [ImportedSetterSkeleton] = []
         for method in context.sourceOrdered(type.methods) {
             guard let methodNode = method.swiftDecl.as(FunctionDeclSyntax.self) else { continue }
             let isStaticMember = methodNode.modifiers.containsStaticOrClass
             if let jsFunction = methodNode.attributes.firstAttribute(named: "JSFunction") {
+                diagnoseMemberImportFrom(in: jsFunction, file: method.sourceFilePath ?? file)
                 if let imported = parseFunction(
                     method,
                     node: methodNode,
@@ -151,39 +160,36 @@ final class ImportLowering {
                     }
                 }
             } else if let jsSetter = methodNode.attributes.firstAttribute(named: "JSSetter") {
-                if isStaticMember {
-                    diagnose(
-                        node: methodNode,
-                        file: file,
-                        message:
-                            "@JSSetter is not supported for static members. Use it only for instance members in @JSClass types."
-                    )
-                } else if let setter = parseSetter(method, node: methodNode, attribute: jsSetter, file: file) {
-                    setters.append(setter)
+                diagnoseMemberImportFrom(in: jsSetter, file: method.sourceFilePath ?? file)
+                if let setter = parseSetter(method, node: methodNode, attribute: jsSetter, file: file) {
+                    if isStaticMember {
+                        staticSetters.append(setter)
+                    } else {
+                        setters.append(setter)
+                    }
                 }
             }
         }
 
         var getters: [ImportedGetterSkeleton] = []
+        var staticGetters: [ImportedGetterSkeleton] = []
         for variable in context.sourceOrdered(type.variables) where variable.apiKind == .getter {
             guard let varNode = variable.swiftDecl.as(VariableDeclSyntax.self),
                 let jsGetter = varNode.attributes.firstAttribute(named: "JSGetter")
             else { continue }
-            if varNode.modifiers.containsStaticOrClass {
-                diagnose(
-                    node: varNode,
-                    file: file,
-                    message:
-                        "@JSGetter is not supported for static members. Use it only for instance members in @JSClass types."
-                )
-            } else if let getter = parseGetter(
+            diagnoseMemberImportFrom(in: jsGetter, file: variable.sourceFilePath ?? file)
+            if let getter = parseGetter(
                 variable,
                 node: varNode,
                 attribute: jsGetter,
                 file: file,
                 inClassBody: true
             ) {
-                getters.append(getter)
+                if varNode.modifiers.containsStaticOrClass {
+                    staticGetters.append(getter)
+                } else {
+                    getters.append(getter)
+                }
             }
         }
 
@@ -197,6 +203,8 @@ final class ImportLowering {
             staticMethods: staticMethods,
             getters: getters,
             setters: setters,
+            staticGetters: staticGetters,
+            staticSetters: staticSetters,
             documentation: nil,
             accessLevel: accessLevel
         )
@@ -211,9 +219,11 @@ final class ImportLowering {
         file: String,
         inClassBody: Bool = false
     ) -> ImportedFunctionSkeleton? {
+        let onException = extractOnException(from: jsFunction, file: file)
         guard
             let effects = validateEffects(
                 node.signature.effectSpecifiers,
+                onException: onException,
                 node: node,
                 file: file,
                 attributeName: "JSFunction"
@@ -236,7 +246,7 @@ final class ImportLowering {
 
         let baseName = SwiftToSkeleton.normalizeIdentifier(node.name.text)
         let extractedJSName = extractJSName(from: jsFunction, file: file)
-        let from = extractJSImportFrom(from: jsFunction, file: file)
+        let from = inClassBody ? nil : extractJSImportFrom(from: jsFunction, file: file)
         validateDefaultExportUsage(extractedJSName, from: from, node: node, file: file, inClassBody: inClassBody)
         let jsName = extractedJSName?.memberName
 
@@ -308,19 +318,23 @@ final class ImportLowering {
             effects: effects,
             documentation: nil,
             accessLevel: accessLevel,
-            genericParameters: genericParameters.isEmpty ? nil : genericParameters
+            genericParameters: genericParameters.isEmpty ? nil : genericParameters,
+            onException: onException
         )
     }
 
     private func parseConstructor(
         _ initializer: ExtractedFunc,
         node: InitializerDeclSyntax,
+        attribute jsFunction: AttributeSyntax,
         file: String,
         parentAccessLevel: BridgeJSAccessLevel
     ) -> ImportedConstructorSkeleton? {
+        let onException = extractOnException(from: jsFunction, file: file)
         guard
             let effects = validateEffects(
                 node.signature.effectSpecifiers,
+                onException: onException,
                 node: node,
                 file: file,
                 attributeName: "JSFunction"
@@ -372,7 +386,8 @@ final class ImportLowering {
         return ImportedConstructorSkeleton(
             parameters: parameters,
             accessLevel: accessLevel,
-            genericParameters: genericParameters.isEmpty ? nil : genericParameters
+            genericParameters: genericParameters.isEmpty ? nil : genericParameters,
+            onException: onException
         )
     }
 
@@ -408,7 +423,7 @@ final class ImportLowering {
         }
         let propertyName = SwiftToSkeleton.normalizeIdentifier(identifier.identifier.text)
         let extractedJSName = extractJSName(from: jsGetter, file: file)
-        let from = extractJSImportFrom(from: jsGetter, file: file)
+        let from = inClassBody ? nil : extractJSImportFrom(from: jsGetter, file: file)
         validateDefaultExportUsage(extractedJSName, from: from, node: node, file: file, inClassBody: inClassBody)
         let accessLevel = Self.bridgeAccessLevel(from: node.modifiers)
         return ImportedGetterSkeleton(
@@ -418,7 +433,8 @@ final class ImportLowering {
             type: propertyType,
             documentation: nil,
             functionName: nil,
-            accessLevel: accessLevel
+            accessLevel: accessLevel,
+            onException: extractOnException(from: jsGetter, file: file)
         )
     }
 
@@ -428,9 +444,11 @@ final class ImportLowering {
         attribute jsSetter: AttributeSyntax,
         file: String
     ) -> ImportedSetterSkeleton? {
+        let onException = extractOnException(from: jsSetter, file: file)
         guard
             let effects = validateEffects(
                 node.signature.effectSpecifiers,
+                onException: onException,
                 node: node,
                 file: file,
                 attributeName: "JSSetter"
@@ -493,7 +511,8 @@ final class ImportLowering {
             type: valueType,
             documentation: nil,
             functionName: "\(functionBaseName)_set",
-            accessLevel: accessLevel
+            accessLevel: accessLevel,
+            onException: onException
         )
     }
 
@@ -663,15 +682,28 @@ final class ImportLowering {
 
     // MARK: Effects
 
-    /// Validates effects (throws required, async only supported for @JSFunction)
+    /// Validates effects (throws required unless `onException` replaces it, async only supported for @JSFunction)
     private func validateEffects(
         _ effects: FunctionEffectSpecifiersSyntax?,
+        onException: ImportedExceptionBehavior?,
         node: some SyntaxProtocol,
         file: String,
         attributeName: String
     ) -> Effects? {
         let isThrows = effects?.throwsClause != nil
         let isAsync = effects?.asyncSpecifier != nil
+        if let onException {
+            guard !isThrows, !isAsync else {
+                diagnose(
+                    node: node,
+                    file: file,
+                    message:
+                        "@\(attributeName)(onException: .\(onException.rawValue)) declarations must not be throws or async."
+                )
+                return nil
+            }
+            return Effects(isAsync: false, isThrows: false)
+        }
         guard isThrows else {
             diagnose(
                 node: node,
@@ -690,6 +722,28 @@ final class ImportLowering {
             return nil
         }
         return Effects(isAsync: isAsync, isThrows: isThrows)
+    }
+
+    // MARK: onException argument
+
+    /// Reads the `onException:` argument of an attribute. Returns `nil` for the default, `.throws`.
+    private func extractOnException(from attribute: AttributeSyntax, file: String) -> ImportedExceptionBehavior? {
+        guard let arguments = attribute.arguments?.as(LabeledExprListSyntax.self),
+            let argument = arguments.first(where: { $0.label?.text == "onException" })
+        else { return nil }
+        let name = argument.expression.as(MemberAccessExprSyntax.self)?.declName.baseName.text
+        switch name.map(SwiftToSkeleton.normalizeIdentifier) {
+        case "throws": return nil
+        case "trap": return .trap
+        case "unsafeUnwind": return .unsafeUnwind
+        default:
+            diagnose(
+                node: argument.expression,
+                file: file,
+                message: "onException must be '.throws', '.trap' or '.unsafeUnwind'."
+            )
+            return nil
+        }
     }
 
     // MARK: jsName / from arguments
@@ -809,10 +863,24 @@ final class ImportLowering {
         }
     }
 
+    private func importFromArgument(of attribute: AttributeSyntax) -> LabeledExprSyntax? {
+        attribute.arguments?.as(LabeledExprListSyntax.self)?.first(where: { $0.label?.text == "from" })
+    }
+
+    private func diagnoseMemberImportFrom(in attribute: AttributeSyntax, file: String) {
+        guard let argument = importFromArgument(of: attribute),
+            !argument.expression.is(NilLiteralExprSyntax.self)
+        else { return }
+        diagnose(
+            node: argument,
+            file: file,
+            message: "'from:' is not supported on members of @JSClass types.",
+            hint: "Remove it, or specify 'from:' on the enclosing @JSClass."
+        )
+    }
+
     private func extractJSImportFrom(from attribute: AttributeSyntax, file: String) -> JSImportFrom? {
-        guard let arguments = attribute.arguments?.as(LabeledExprListSyntax.self),
-            let argument = arguments.first(where: { $0.label?.text == "from" })
-        else {
+        guard let argument = importFromArgument(of: attribute) else {
             return nil
         }
 

@@ -332,116 +332,17 @@ export async function createInstantiator(options, swift) {
         String: __bjs_stringCodec,
         JSValue: {
             lower: (v) => {
-                const [vKind, vPayload1, vPayload2] = __bjs_jsValueLower(v);
-                i32Stack.push(vKind);
-                i32Stack.push(vPayload1);
-                f64Stack.push(vPayload2);
+                const objId = swift.memory.retain(v);
+                i32Stack.push(objId);
             },
             lift: () => {
-                const jsValuePayload2 = f64Stack.pop();
-                const jsValuePayload1 = i32Stack.pop();
-                const jsValueKind = i32Stack.pop();
-                const jsValue = __bjs_jsValueTake(jsValueKind, jsValuePayload1, jsValuePayload2);
-                return jsValue;
+                const objId = i32Stack.pop();
+                const obj = swift.memory.getObject(objId);
+                swift.memory.release(objId);
+                return obj;
             },
         },
     };
-
-    function __bjs_jsValueLower(value) {
-        let kind;
-        let payload1;
-        let payload2;
-        if (value === null) {
-            kind = 4;
-            payload1 = 0;
-            payload2 = 0;
-        } else {
-            switch (typeof value) {
-                case "boolean":
-                    kind = 0;
-                    payload1 = value ? 1 : 0;
-                    payload2 = 0;
-                    break;
-                case "number":
-                    kind = 2;
-                    payload1 = 0;
-                    payload2 = value;
-                    break;
-                case "string":
-                    kind = 1;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "undefined":
-                    kind = 5;
-                    payload1 = 0;
-                    payload2 = 0;
-                    break;
-                case "object":
-                    kind = 3;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "function":
-                    kind = 3;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "symbol":
-                    kind = 7;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "bigint":
-                    kind = 8;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                default:
-                    throw new TypeError("Unsupported JSValue type");
-            }
-        }
-        return [kind, payload1, payload2];
-    }
-    function __bjs_jsValueLift(kind, payload1, payload2) {
-        let jsValue;
-        switch (kind) {
-            case 0:
-                jsValue = payload1 !== 0;
-                break;
-            case 1:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 2:
-                jsValue = payload2;
-                break;
-            case 3:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 4:
-                jsValue = null;
-                break;
-            case 5:
-                jsValue = undefined;
-                break;
-            case 7:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 8:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            default:
-                throw new TypeError("Unsupported JSValue kind " + kind);
-        }
-        return jsValue;
-    }
-    function __bjs_jsValueTake(kind, payload1, payload2) {
-        const value = __bjs_jsValueLift(kind, payload1, payload2);
-        if (kind === 1 || kind === 3 || kind === 7 || kind === 8) {
-            swift.memory.release(payload1);
-        }
-        return value;
-    }
 
     const __bjs_codec_Optional_String = __bjs_optionalCodec(__bjs_stringCodec);
     const __bjs_codec_Optional_Bool = __bjs_optionalCodec(__bjs_primitiveCodecs.Bool);
@@ -1062,6 +963,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -1070,10 +986,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Point"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Point"] = function(objectId) {
                 structHelpers.M10TestModuleT5Point.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Point"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Point"] = function() {
                 const value = structHelpers.M10TestModuleT5Point.lift();
                 return swift.memory.retain(value);
             }
@@ -1396,7 +1312,7 @@ export async function createInstantiator(options, swift) {
             }
             class User extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_User_deinit, User.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_User_deinit, User.prototype, null);
                 }
 
             }
@@ -1428,22 +1344,22 @@ export async function createInstantiator(options, swift) {
             enumHelpers.M10TestModuleT22OptionalAllTypesResult = __bjs_helpers_M10TestModuleT22OptionalAllTypesResult;
 
             const exports = {
-                handle: function bjs_handle(result) {
+                handle: function bjs_10TestModule_handle(result) {
                     const resultCaseId = enumHelpers.M10TestModuleT9APIResult.lower(result);
-                    instance.exports.bjs_handle(resultCaseId);
+                    instance.exports.bjs_10TestModule_handle(resultCaseId);
                 },
-                getResult: function bjs_getResult() {
-                    instance.exports.bjs_getResult();
+                getResult: function bjs_10TestModule_getResult() {
+                    instance.exports.bjs_10TestModule_getResult();
                     const ret = enumHelpers.M10TestModuleT9APIResult.lift(i32Stack.pop());
                     return ret;
                 },
-                roundtripAPIResult: function bjs_roundtripAPIResult(result) {
+                roundtripAPIResult: function bjs_10TestModule_roundtripAPIResult(result) {
                     const resultCaseId = enumHelpers.M10TestModuleT9APIResult.lower(result);
-                    instance.exports.bjs_roundtripAPIResult(resultCaseId);
+                    instance.exports.bjs_10TestModule_roundtripAPIResult(resultCaseId);
                     const ret = enumHelpers.M10TestModuleT9APIResult.lift(i32Stack.pop());
                     return ret;
                 },
-                roundTripOptionalAPIResult: function bjs_roundTripOptionalAPIResult(result) {
+                roundTripOptionalAPIResult: function bjs_10TestModule_roundTripOptionalAPIResult(result) {
                     const isSome = result != null;
                     let result1;
                     if (isSome) {
@@ -1452,27 +1368,27 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalAPIResult(+isSome, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalAPIResult(+isSome, result1);
                     const tag = i32Stack.pop();
                     const optResult = tag === -1 ? null : enumHelpers.M10TestModuleT9APIResult.lift(tag);
                     return optResult;
                 },
-                handleComplex: function bjs_handleComplex(result) {
+                handleComplex: function bjs_10TestModule_handleComplex(result) {
                     const resultCaseId = enumHelpers.M10TestModuleT13ComplexResult.lower(result);
-                    instance.exports.bjs_handleComplex(resultCaseId);
+                    instance.exports.bjs_10TestModule_handleComplex(resultCaseId);
                 },
-                getComplexResult: function bjs_getComplexResult() {
-                    instance.exports.bjs_getComplexResult();
+                getComplexResult: function bjs_10TestModule_getComplexResult() {
+                    instance.exports.bjs_10TestModule_getComplexResult();
                     const ret = enumHelpers.M10TestModuleT13ComplexResult.lift(i32Stack.pop());
                     return ret;
                 },
-                roundtripComplexResult: function bjs_roundtripComplexResult(result) {
+                roundtripComplexResult: function bjs_10TestModule_roundtripComplexResult(result) {
                     const resultCaseId = enumHelpers.M10TestModuleT13ComplexResult.lower(result);
-                    instance.exports.bjs_roundtripComplexResult(resultCaseId);
+                    instance.exports.bjs_10TestModule_roundtripComplexResult(resultCaseId);
                     const ret = enumHelpers.M10TestModuleT13ComplexResult.lift(i32Stack.pop());
                     return ret;
                 },
-                roundTripOptionalComplexResult: function bjs_roundTripOptionalComplexResult(result) {
+                roundTripOptionalComplexResult: function bjs_10TestModule_roundTripOptionalComplexResult(result) {
                     const isSome = result != null;
                     let result1;
                     if (isSome) {
@@ -1481,12 +1397,12 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalComplexResult(+isSome, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalComplexResult(+isSome, result1);
                     const tag = i32Stack.pop();
                     const optResult = tag === -1 ? null : enumHelpers.M10TestModuleT13ComplexResult.lift(tag);
                     return optResult;
                 },
-                roundTripOptionalUtilitiesResult: function bjs_roundTripOptionalUtilitiesResult(result) {
+                roundTripOptionalUtilitiesResult: function bjs_10TestModule_roundTripOptionalUtilitiesResult(result) {
                     const isSome = result != null;
                     let result1;
                     if (isSome) {
@@ -1495,12 +1411,12 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalUtilitiesResult(+isSome, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalUtilitiesResult(+isSome, result1);
                     const tag = i32Stack.pop();
                     const optResult = tag === -1 ? null : enumHelpers.M10TestModuleT9UtilitiesT6Result.lift(tag);
                     return optResult;
                 },
-                roundTripOptionalNetworkingResult: function bjs_roundTripOptionalNetworkingResult(result) {
+                roundTripOptionalNetworkingResult: function bjs_10TestModule_roundTripOptionalNetworkingResult(result) {
                     const isSome = result != null;
                     let result1;
                     if (isSome) {
@@ -1509,12 +1425,12 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalNetworkingResult(+isSome, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalNetworkingResult(+isSome, result1);
                     const tag = i32Stack.pop();
                     const optResult = tag === -1 ? null : enumHelpers.M10TestModuleT16NetworkingResult.lift(tag);
                     return optResult;
                 },
-                roundTripOptionalAPIOptionalResult: function bjs_roundTripOptionalAPIOptionalResult(result) {
+                roundTripOptionalAPIOptionalResult: function bjs_10TestModule_roundTripOptionalAPIOptionalResult(result) {
                     const isSome = result != null;
                     let result1;
                     if (isSome) {
@@ -1523,12 +1439,12 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalAPIOptionalResult(+isSome, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalAPIOptionalResult(+isSome, result1);
                     const tag = i32Stack.pop();
                     const optResult = tag === -1 ? null : enumHelpers.M10TestModuleT17APIOptionalResult.lift(tag);
                     return optResult;
                 },
-                compareAPIResults: function bjs_compareAPIResults(result1, result2) {
+                compareAPIResults: function bjs_10TestModule_compareAPIResults(result1, result2) {
                     const isSome = result1 != null;
                     let result;
                     if (isSome) {
@@ -1545,18 +1461,18 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result3 = 0;
                     }
-                    instance.exports.bjs_compareAPIResults(+isSome, result, +isSome1, result3);
+                    instance.exports.bjs_10TestModule_compareAPIResults(+isSome, result, +isSome1, result3);
                     const tag = i32Stack.pop();
                     const optResult = tag === -1 ? null : enumHelpers.M10TestModuleT17APIOptionalResult.lift(tag);
                     return optResult;
                 },
-                roundTripTypedPayloadResult: function bjs_roundTripTypedPayloadResult(result) {
+                roundTripTypedPayloadResult: function bjs_10TestModule_roundTripTypedPayloadResult(result) {
                     const resultCaseId = enumHelpers.M10TestModuleT18TypedPayloadResult.lower(result);
-                    instance.exports.bjs_roundTripTypedPayloadResult(resultCaseId);
+                    instance.exports.bjs_10TestModule_roundTripTypedPayloadResult(resultCaseId);
                     const ret = enumHelpers.M10TestModuleT18TypedPayloadResult.lift(i32Stack.pop());
                     return ret;
                 },
-                roundTripOptionalTypedPayloadResult: function bjs_roundTripOptionalTypedPayloadResult(result) {
+                roundTripOptionalTypedPayloadResult: function bjs_10TestModule_roundTripOptionalTypedPayloadResult(result) {
                     const isSome = result != null;
                     let result1;
                     if (isSome) {
@@ -1565,18 +1481,18 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalTypedPayloadResult(+isSome, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalTypedPayloadResult(+isSome, result1);
                     const tag = i32Stack.pop();
                     const optResult = tag === -1 ? null : enumHelpers.M10TestModuleT18TypedPayloadResult.lift(tag);
                     return optResult;
                 },
-                roundTripAllTypesResult: function bjs_roundTripAllTypesResult(result) {
+                roundTripAllTypesResult: function bjs_10TestModule_roundTripAllTypesResult(result) {
                     const resultCaseId = enumHelpers.M10TestModuleT14AllTypesResult.lower(result);
-                    instance.exports.bjs_roundTripAllTypesResult(resultCaseId);
+                    instance.exports.bjs_10TestModule_roundTripAllTypesResult(resultCaseId);
                     const ret = enumHelpers.M10TestModuleT14AllTypesResult.lift(i32Stack.pop());
                     return ret;
                 },
-                roundTripOptionalAllTypesResult: function bjs_roundTripOptionalAllTypesResult(result) {
+                roundTripOptionalAllTypesResult: function bjs_10TestModule_roundTripOptionalAllTypesResult(result) {
                     const isSome = result != null;
                     let result1;
                     if (isSome) {
@@ -1585,18 +1501,18 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalAllTypesResult(+isSome, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalAllTypesResult(+isSome, result1);
                     const tag = i32Stack.pop();
                     const optResult = tag === -1 ? null : enumHelpers.M10TestModuleT14AllTypesResult.lift(tag);
                     return optResult;
                 },
-                roundTripOptionalPayloadResult: function bjs_roundTripOptionalPayloadResult(result) {
+                roundTripOptionalPayloadResult: function bjs_10TestModule_roundTripOptionalPayloadResult(result) {
                     const resultCaseId = enumHelpers.M10TestModuleT22OptionalAllTypesResult.lower(result);
-                    instance.exports.bjs_roundTripOptionalPayloadResult(resultCaseId);
+                    instance.exports.bjs_10TestModule_roundTripOptionalPayloadResult(resultCaseId);
                     const ret = enumHelpers.M10TestModuleT22OptionalAllTypesResult.lift(i32Stack.pop());
                     return ret;
                 },
-                roundTripOptionalPayloadResultOpt: function bjs_roundTripOptionalPayloadResultOpt(result) {
+                roundTripOptionalPayloadResultOpt: function bjs_10TestModule_roundTripOptionalPayloadResultOpt(result) {
                     const isSome = result != null;
                     let result1;
                     if (isSome) {
@@ -1605,7 +1521,7 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalPayloadResultOpt(+isSome, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalPayloadResultOpt(+isSome, result1);
                     const tag = i32Stack.pop();
                     const optResult = tag === -1 ? null : enumHelpers.M10TestModuleT22OptionalAllTypesResult.lift(tag);
                     return optResult;

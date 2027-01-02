@@ -27,12 +27,12 @@ class JSClosureTests: XCTestCase {
 
         do {
             let c1 = JSClosure { _ in .undefined }
-            XCTAssertEqual(c1(), .undefined)
+            XCTAssertEqual(c1.jsObject(), .undefined)
         }
 
         do {
             let c1 = JSClosure { _ in .number(4) }
-            XCTAssertEqual(c1(), .number(4))
+            XCTAssertEqual(c1.jsObject(), .number(4))
         }
     }
 
@@ -135,5 +135,76 @@ class JSClosureTests: XCTestCase {
         for i in 0..<numberOfSourceClosures {
             XCTAssertEqual(obj["c\(i)"].function!(), .number(Double(i)))
         }
+    }
+
+    func testArgumentsAndResult() {
+        let echo = JSClosure { .object($0.jsValue.object!) }
+        defer { withExtendedLifetime(echo) {} }
+        let symbol = JSSymbol("argument")
+        let object = JSObject()
+        let arguments: [JSValue] = [
+            .undefined, .null, .boolean(true), .number(1.5), "text", symbol.jsValue, object.jsValue,
+        ]
+        XCTAssertEqual([JSValue].construct(from: echo.jsObject(arguments: arguments)), arguments)
+        XCTAssertEqual([JSValue].construct(from: echo.jsObject()), [])
+        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+        echo.release()
+        #endif
+    }
+
+    func testClosureCanCallItself() {
+        var closure: JSClosure!
+        closure = JSClosure { arguments in
+            let n = arguments[0].number!
+            return n == 0 ? 0 : .number(n + closure.jsObject(n - 1).number!)
+        }
+        XCTAssertEqual(closure.jsObject(10), 55)
+        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+        closure.release()
+        #endif
+        closure = nil
+    }
+
+    func testClosureAsValue() {
+        let closure = JSClosure { _ in 1 }
+        let other = JSClosure { _ in 1 }
+        XCTAssertEqual(JSValue.object(closure), closure.jsValue)
+        XCTAssertEqual(closure.jsValue.object, closure.jsObject)
+        XCTAssertEqual(closure, closure)
+        XCTAssertNotEqual(closure, other)
+        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+        closure.release()
+        other.release()
+        #endif
+    }
+
+    func testCopiesOfOneshotClosureShareTheBody() {
+        let closure = JSOneshotClosure { _ in 1 }
+        let copy = closure
+        XCTAssertEqual(copy, closure)
+        XCTAssertEqual(copy.jsObject(), 1)
+        XCTAssertThrowsError(try closure.jsObject.throws())
+    }
+
+    func testCallingReleasedClosureThrows() {
+        func assertThrows(_ function: JSObject, line: Int, file: StaticString = #filePath, testLine: UInt = #line) {
+            XCTAssertThrowsError(try function.throws(), file: file, line: testLine) {
+                let description = ($0 as? JSException)?.description ?? ""
+                let location = "Released.swift:\(line)"
+                XCTAssertTrue(description.contains(location), description, file: file, line: testLine)
+            }
+        }
+        let called = JSOneshotClosure(file: "Released.swift", line: 1) { _ in 1 }
+        XCTAssertEqual(called.jsObject(), 1)
+        assertThrows(called.jsObject, line: 1)
+
+        let released = JSOneshotClosure(file: "Released.swift", line: 2) { _ in 1 }
+        released.release()
+        released.release()
+        assertThrows(released.jsObject, line: 2)
+
+        // The error must not reach a call that has nothing to do with it
+        let other = JSOneshotClosure { _ in 2 }
+        XCTAssertEqual(other.jsObject(), 2)
     }
 }

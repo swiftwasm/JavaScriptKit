@@ -11,3 +11,29 @@ export function moduleThrow() {
 }
 
 export const version = "module-v1";
+
+export function moduleThrowValue(value) {
+    throw value;
+}
+
+/** Returns what `callback` throws. */
+export function moduleCatch(callback) {
+    try {
+        callback();
+    } catch (error) {
+        return error;
+    }
+    return "nothing thrown";
+}
+
+export class ModuleThrower {
+    get value() {
+        throw "getter";
+    }
+    set value(value) {
+        throw value;
+    }
+    method() {
+        throw "method";
+    }
+}

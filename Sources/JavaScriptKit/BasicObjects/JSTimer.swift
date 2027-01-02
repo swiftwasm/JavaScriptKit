@@ -14,10 +14,10 @@ public final class JSTimer {
         case oneshot(JSOneshotClosure)
         case repeating(JSClosure)
 
-        var jsValue: JSValue {
+        var jsObject: JSObject {
             switch self {
-            case .oneshot(let closure): return closure.jsValue
-            case .repeating(let closure): return closure.jsValue
+            case .oneshot(let closure): return closure.jsObject
+            case .repeating(let closure): return closure.jsObject
             }
         }
 
@@ -46,7 +46,6 @@ public final class JSTimer {
      cases uniformly.
      */
     private let value: JSValue
-    private let global = JSObject.global
 
     /**
      Creates a new timer instance that calls `setInterval` or `setTimeout` JavaScript functions for you
@@ -75,9 +74,9 @@ public final class JSTimer {
         }
         self.isRepeating = isRepeating
         if isRepeating {
-            value = global.setInterval.object!(arguments: [closure.jsValue, millisecondsDelay.jsValue])
+            value = try! setInterval(closure.jsObject, millisecondsDelay)
         } else {
-            value = global.setTimeout.object!(arguments: [closure.jsValue, millisecondsDelay.jsValue])
+            value = try! setTimeout(closure.jsObject, millisecondsDelay)
         }
     }
 
@@ -87,9 +86,9 @@ public final class JSTimer {
      */
     deinit {
         if isRepeating {
-            global.clearInterval.object!(value)
+            try! clearInterval(value)
         } else {
-            global.clearTimeout.object!(value)
+            try! clearTimeout(value)
         }
         closure.release()
     }

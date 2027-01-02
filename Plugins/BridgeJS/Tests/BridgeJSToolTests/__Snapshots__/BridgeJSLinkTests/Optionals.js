@@ -250,116 +250,17 @@ export async function createInstantiator(options, swift) {
         String: __bjs_stringCodec,
         JSValue: {
             lower: (v) => {
-                const [vKind, vPayload1, vPayload2] = __bjs_jsValueLower(v);
-                i32Stack.push(vKind);
-                i32Stack.push(vPayload1);
-                f64Stack.push(vPayload2);
+                const objId = swift.memory.retain(v);
+                i32Stack.push(objId);
             },
             lift: () => {
-                const jsValuePayload2 = f64Stack.pop();
-                const jsValuePayload1 = i32Stack.pop();
-                const jsValueKind = i32Stack.pop();
-                const jsValue = __bjs_jsValueTake(jsValueKind, jsValuePayload1, jsValuePayload2);
-                return jsValue;
+                const objId = i32Stack.pop();
+                const obj = swift.memory.getObject(objId);
+                swift.memory.release(objId);
+                return obj;
             },
         },
     };
-
-    function __bjs_jsValueLower(value) {
-        let kind;
-        let payload1;
-        let payload2;
-        if (value === null) {
-            kind = 4;
-            payload1 = 0;
-            payload2 = 0;
-        } else {
-            switch (typeof value) {
-                case "boolean":
-                    kind = 0;
-                    payload1 = value ? 1 : 0;
-                    payload2 = 0;
-                    break;
-                case "number":
-                    kind = 2;
-                    payload1 = 0;
-                    payload2 = value;
-                    break;
-                case "string":
-                    kind = 1;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "undefined":
-                    kind = 5;
-                    payload1 = 0;
-                    payload2 = 0;
-                    break;
-                case "object":
-                    kind = 3;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "function":
-                    kind = 3;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "symbol":
-                    kind = 7;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                case "bigint":
-                    kind = 8;
-                    payload1 = swift.memory.retain(value);
-                    payload2 = 0;
-                    break;
-                default:
-                    throw new TypeError("Unsupported JSValue type");
-            }
-        }
-        return [kind, payload1, payload2];
-    }
-    function __bjs_jsValueLift(kind, payload1, payload2) {
-        let jsValue;
-        switch (kind) {
-            case 0:
-                jsValue = payload1 !== 0;
-                break;
-            case 1:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 2:
-                jsValue = payload2;
-                break;
-            case 3:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 4:
-                jsValue = null;
-                break;
-            case 5:
-                jsValue = undefined;
-                break;
-            case 7:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            case 8:
-                jsValue = swift.memory.getObject(payload1);
-                break;
-            default:
-                throw new TypeError("Unsupported JSValue kind " + kind);
-        }
-        return jsValue;
-    }
-    function __bjs_jsValueTake(kind, payload1, payload2) {
-        const value = __bjs_jsValueLift(kind, payload1, payload2);
-        if (kind === 1 || kind === 3 || kind === 7 || kind === 8) {
-            swift.memory.release(payload1);
-        }
-        return value;
-    }
 
     const __bjs_codec_JSObject = {
         lower: (v) => {
@@ -456,6 +357,21 @@ export async function createInstantiator(options, swift) {
             }
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
+            }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
             }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
@@ -856,7 +772,7 @@ export async function createInstantiator(options, swift) {
             memory = instance.exports.memory;
 
             setException = (error) => {
-                instance.exports._swift_js_exception.value = swift.memory.retain(error)
+                instance.exports._swift_js_exception.value = swift.memory.retain(error);
             }
             decodeString = (() => {
                 const byteAt = (word0, word1, byteIndex) =>
@@ -1064,7 +980,7 @@ export async function createInstantiator(options, swift) {
             }
             class Greeter extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Greeter_deinit, Greeter.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Greeter_deinit, Greeter.prototype, null);
                 }
 
                 constructor(name) {
@@ -1079,11 +995,11 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    const ret = instance.exports.bjs_Greeter_init(+isSome, result, result1);
+                    const ret = instance.exports.bjs_10TestModule_Greeter_init(+isSome, result, result1);
                     return Greeter.__construct(ret);
                 }
                 greet() {
-                    instance.exports.bjs_Greeter_greet(this.pointer);
+                    instance.exports.bjs_10TestModule_Greeter_greet(this.pointer);
                     const ret = tmpRetString;
                     tmpRetString = undefined;
                     return ret;
@@ -1100,10 +1016,10 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_Greeter_changeName(this.pointer, +isSome, result, result1);
+                    instance.exports.bjs_10TestModule_Greeter_changeName(this.pointer, +isSome, result, result1);
                 }
                 get name() {
-                    instance.exports.bjs_Greeter_name_get(this.pointer);
+                    instance.exports.bjs_10TestModule_Greeter_name_get(this.pointer);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
@@ -1120,20 +1036,20 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_Greeter_name_set(this.pointer, +isSome, result, result1);
+                    instance.exports.bjs_10TestModule_Greeter_name_set(this.pointer, +isSome, result, result1);
                 }
             }
             class OptionalPropertyHolder extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_OptionalPropertyHolder_deinit, OptionalPropertyHolder.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_OptionalPropertyHolder_deinit, OptionalPropertyHolder.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_OptionalPropertyHolder_init();
+                    const ret = instance.exports.bjs_10TestModule_OptionalPropertyHolder_init();
                     return OptionalPropertyHolder.__construct(ret);
                 }
                 get optionalName() {
-                    instance.exports.bjs_OptionalPropertyHolder_optionalName_get(this.pointer);
+                    instance.exports.bjs_10TestModule_OptionalPropertyHolder_optionalName_get(this.pointer);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
@@ -1150,20 +1066,20 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_OptionalPropertyHolder_optionalName_set(this.pointer, +isSome, result, result1);
+                    instance.exports.bjs_10TestModule_OptionalPropertyHolder_optionalName_set(this.pointer, +isSome, result, result1);
                 }
                 get optionalAge() {
-                    instance.exports.bjs_OptionalPropertyHolder_optionalAge_get(this.pointer);
+                    instance.exports.bjs_10TestModule_OptionalPropertyHolder_optionalAge_get(this.pointer);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 }
                 set optionalAge(value) {
                     const isSome = value != null;
-                    instance.exports.bjs_OptionalPropertyHolder_optionalAge_set(this.pointer, +isSome, isSome ? value : 0);
+                    instance.exports.bjs_10TestModule_OptionalPropertyHolder_optionalAge_set(this.pointer, +isSome, isSome ? value : 0);
                 }
                 get optionalGreeter() {
-                    instance.exports.bjs_OptionalPropertyHolder_optionalGreeter_get(this.pointer);
+                    instance.exports.bjs_10TestModule_OptionalPropertyHolder_optionalGreeter_get(this.pointer);
                     const pointer = tmpRetOptionalHeapObject;
                     tmpRetOptionalHeapObject = undefined;
                     const optResult = pointer === null ? null : Greeter.__construct(pointer);
@@ -1177,11 +1093,11 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    instance.exports.bjs_OptionalPropertyHolder_optionalGreeter_set(this.pointer, +isSome, result);
+                    instance.exports.bjs_10TestModule_OptionalPropertyHolder_optionalGreeter_set(this.pointer, +isSome, result);
                 }
             }
             const exports = {
-                roundTripOptionalClass: function bjs_roundTripOptionalClass(value) {
+                roundTripOptionalClass: function bjs_10TestModule_roundTripOptionalClass(value) {
                     const isSome = value != null;
                     let result;
                     if (isSome) {
@@ -1189,13 +1105,13 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalClass(+isSome, result);
+                    instance.exports.bjs_10TestModule_roundTripOptionalClass(+isSome, result);
                     const pointer = tmpRetOptionalHeapObject;
                     tmpRetOptionalHeapObject = undefined;
                     const optResult = pointer === null ? null : Greeter.__construct(pointer);
                     return optResult;
                 },
-                testOptionalPropertyRoundtrip: function bjs_testOptionalPropertyRoundtrip(holder) {
+                testOptionalPropertyRoundtrip: function bjs_10TestModule_testOptionalPropertyRoundtrip(holder) {
                     const isSome = holder != null;
                     let result;
                     if (isSome) {
@@ -1203,13 +1119,13 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    instance.exports.bjs_testOptionalPropertyRoundtrip(+isSome, result);
+                    instance.exports.bjs_10TestModule_testOptionalPropertyRoundtrip(+isSome, result);
                     const pointer = tmpRetOptionalHeapObject;
                     tmpRetOptionalHeapObject = undefined;
                     const optResult = pointer === null ? null : OptionalPropertyHolder.__construct(pointer);
                     return optResult;
                 },
-                roundTripExportedOptionalJSObject: function bjs_roundTripExportedOptionalJSObject(value) {
+                roundTripExportedOptionalJSObject: function bjs_10TestModule_roundTripExportedOptionalJSObject(value) {
                     const isSome = value != null;
                     let result;
                     if (isSome) {
@@ -1217,11 +1133,11 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    instance.exports.bjs_roundTripExportedOptionalJSObject(+isSome, result);
+                    instance.exports.bjs_10TestModule_roundTripExportedOptionalJSObject(+isSome, result);
                     const optValue = __bjs_codec_Optional_JSObject.lift();
                     return optValue;
                 },
-                roundTripExportedOptionalJSClass: function bjs_roundTripExportedOptionalJSClass(value) {
+                roundTripExportedOptionalJSClass: function bjs_10TestModule_roundTripExportedOptionalJSClass(value) {
                     const isSome = value != null;
                     let result;
                     if (isSome) {
@@ -1229,11 +1145,11 @@ export async function createInstantiator(options, swift) {
                     } else {
                         result = 0;
                     }
-                    instance.exports.bjs_roundTripExportedOptionalJSClass(+isSome, result);
+                    instance.exports.bjs_10TestModule_roundTripExportedOptionalJSClass(+isSome, result);
                     const optValue = __bjs_codec_Optional_WithOptionalJSClass.lift();
                     return optValue;
                 },
-                roundTripString: function bjs_roundTripString(name) {
+                roundTripString: function bjs_10TestModule_roundTripString(name) {
                     const isSome = name != null;
                     let result, result1;
                     if (isSome) {
@@ -1245,82 +1161,82 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripString(+isSome, result, result1);
+                    instance.exports.bjs_10TestModule_roundTripString(+isSome, result, result1);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
                 },
-                roundTripInt: function bjs_roundTripInt(value) {
+                roundTripInt: function bjs_10TestModule_roundTripInt(value) {
                     const isSome = value != null;
-                    instance.exports.bjs_roundTripInt(+isSome, isSome ? value : 0);
+                    instance.exports.bjs_10TestModule_roundTripInt(+isSome, isSome ? value : 0);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                roundTripInt8: function bjs_roundTripInt8(value) {
+                roundTripInt8: function bjs_10TestModule_roundTripInt8(value) {
                     const isSome = value != null;
-                    instance.exports.bjs_roundTripInt8(+isSome, isSome ? value : 0);
+                    instance.exports.bjs_10TestModule_roundTripInt8(+isSome, isSome ? value : 0);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                roundTripUInt8: function bjs_roundTripUInt8(value) {
+                roundTripUInt8: function bjs_10TestModule_roundTripUInt8(value) {
                     const isSome = value != null;
-                    instance.exports.bjs_roundTripUInt8(+isSome, isSome ? value : 0);
+                    instance.exports.bjs_10TestModule_roundTripUInt8(+isSome, isSome ? value : 0);
                     const optResult = tmpRetOptionalInt == null ? tmpRetOptionalInt : tmpRetOptionalInt >>> 0;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                roundTripInt16: function bjs_roundTripInt16(value) {
+                roundTripInt16: function bjs_10TestModule_roundTripInt16(value) {
                     const isSome = value != null;
-                    instance.exports.bjs_roundTripInt16(+isSome, isSome ? value : 0);
+                    instance.exports.bjs_10TestModule_roundTripInt16(+isSome, isSome ? value : 0);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                roundTripUInt16: function bjs_roundTripUInt16(value) {
+                roundTripUInt16: function bjs_10TestModule_roundTripUInt16(value) {
                     const isSome = value != null;
-                    instance.exports.bjs_roundTripUInt16(+isSome, isSome ? value : 0);
+                    instance.exports.bjs_10TestModule_roundTripUInt16(+isSome, isSome ? value : 0);
                     const optResult = tmpRetOptionalInt == null ? tmpRetOptionalInt : tmpRetOptionalInt >>> 0;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                roundTripInt32: function bjs_roundTripInt32(value) {
+                roundTripInt32: function bjs_10TestModule_roundTripInt32(value) {
                     const isSome = value != null;
-                    instance.exports.bjs_roundTripInt32(+isSome, isSome ? value : 0);
+                    instance.exports.bjs_10TestModule_roundTripInt32(+isSome, isSome ? value : 0);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                roundTripUInt32: function bjs_roundTripUInt32(value) {
+                roundTripUInt32: function bjs_10TestModule_roundTripUInt32(value) {
                     const isSome = value != null;
-                    instance.exports.bjs_roundTripUInt32(+isSome, isSome ? value : 0);
+                    instance.exports.bjs_10TestModule_roundTripUInt32(+isSome, isSome ? value : 0);
                     const optResult = tmpRetOptionalInt == null ? tmpRetOptionalInt : tmpRetOptionalInt >>> 0;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                roundTripBool: function bjs_roundTripBool(flag) {
+                roundTripBool: function bjs_10TestModule_roundTripBool(flag) {
                     const isSome = flag != null;
-                    instance.exports.bjs_roundTripBool(+isSome, isSome ? flag ? 1 : 0 : 0);
+                    instance.exports.bjs_10TestModule_roundTripBool(+isSome, isSome ? flag ? 1 : 0 : 0);
                     const optResult = tmpRetOptionalBool;
                     tmpRetOptionalBool = undefined;
                     return optResult;
                 },
-                roundTripFloat: function bjs_roundTripFloat(number) {
+                roundTripFloat: function bjs_10TestModule_roundTripFloat(number) {
                     const isSome = number != null;
-                    instance.exports.bjs_roundTripFloat(+isSome, isSome ? number : 0.0);
+                    instance.exports.bjs_10TestModule_roundTripFloat(+isSome, isSome ? number : 0.0);
                     const optResult = tmpRetOptionalFloat;
                     tmpRetOptionalFloat = undefined;
                     return optResult;
                 },
-                roundTripDouble: function bjs_roundTripDouble(precision) {
+                roundTripDouble: function bjs_10TestModule_roundTripDouble(precision) {
                     const isSome = precision != null;
-                    instance.exports.bjs_roundTripDouble(+isSome, isSome ? precision : 0.0);
+                    instance.exports.bjs_10TestModule_roundTripDouble(+isSome, isSome ? precision : 0.0);
                     const optResult = tmpRetOptionalDouble;
                     tmpRetOptionalDouble = undefined;
                     return optResult;
                 },
-                roundTripSyntax: function bjs_roundTripSyntax(name) {
+                roundTripSyntax: function bjs_10TestModule_roundTripSyntax(name) {
                     const isSome = name != null;
                     let result, result1;
                     if (isSome) {
@@ -1332,12 +1248,12 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripSyntax(+isSome, result, result1);
+                    instance.exports.bjs_10TestModule_roundTripSyntax(+isSome, result, result1);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
                 },
-                roundTripMixSyntax: function bjs_roundTripMixSyntax(name) {
+                roundTripMixSyntax: function bjs_10TestModule_roundTripMixSyntax(name) {
                     const isSome = name != null;
                     let result, result1;
                     if (isSome) {
@@ -1349,12 +1265,12 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripMixSyntax(+isSome, result, result1);
+                    instance.exports.bjs_10TestModule_roundTripMixSyntax(+isSome, result, result1);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
                 },
-                roundTripSwiftSyntax: function bjs_roundTripSwiftSyntax(name) {
+                roundTripSwiftSyntax: function bjs_10TestModule_roundTripSwiftSyntax(name) {
                     const isSome = name != null;
                     let result, result1;
                     if (isSome) {
@@ -1366,12 +1282,12 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripSwiftSyntax(+isSome, result, result1);
+                    instance.exports.bjs_10TestModule_roundTripSwiftSyntax(+isSome, result, result1);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
                 },
-                roundTripMixedSwiftSyntax: function bjs_roundTripMixedSwiftSyntax(name) {
+                roundTripMixedSwiftSyntax: function bjs_10TestModule_roundTripMixedSwiftSyntax(name) {
                     const isSome = name != null;
                     let result, result1;
                     if (isSome) {
@@ -1383,26 +1299,26 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripMixedSwiftSyntax(+isSome, result, result1);
+                    instance.exports.bjs_10TestModule_roundTripMixedSwiftSyntax(+isSome, result, result1);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
                 },
-                roundTripWithSpaces: function bjs_roundTripWithSpaces(value) {
+                roundTripWithSpaces: function bjs_10TestModule_roundTripWithSpaces(value) {
                     const isSome = value != null;
-                    instance.exports.bjs_roundTripWithSpaces(+isSome, isSome ? value : 0.0);
+                    instance.exports.bjs_10TestModule_roundTripWithSpaces(+isSome, isSome ? value : 0.0);
                     const optResult = tmpRetOptionalDouble;
                     tmpRetOptionalDouble = undefined;
                     return optResult;
                 },
-                roundTripAlias: function bjs_roundTripAlias(age) {
+                roundTripAlias: function bjs_10TestModule_roundTripAlias(age) {
                     const isSome = age != null;
-                    instance.exports.bjs_roundTripAlias(+isSome, isSome ? age : 0);
+                    instance.exports.bjs_10TestModule_roundTripAlias(+isSome, isSome ? age : 0);
                     const optResult = tmpRetOptionalInt;
                     tmpRetOptionalInt = undefined;
                     return optResult;
                 },
-                roundTripOptionalAlias: function bjs_roundTripOptionalAlias(name) {
+                roundTripOptionalAlias: function bjs_10TestModule_roundTripOptionalAlias(name) {
                     const isSome = name != null;
                     let result, result1;
                     if (isSome) {
@@ -1414,12 +1330,12 @@ export async function createInstantiator(options, swift) {
                         result = 0;
                         result1 = 0;
                     }
-                    instance.exports.bjs_roundTripOptionalAlias(+isSome, result, result1);
+                    instance.exports.bjs_10TestModule_roundTripOptionalAlias(+isSome, result, result1);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;
                 },
-                testMixedOptionals: function bjs_testMixedOptionals(firstName, lastName, age, active) {
+                testMixedOptionals: function bjs_10TestModule_testMixedOptionals(firstName, lastName, age, active) {
                     const isSome = firstName != null;
                     let result, result1;
                     if (isSome) {
@@ -1443,7 +1359,7 @@ export async function createInstantiator(options, swift) {
                         result3 = 0;
                     }
                     const isSome2 = age != null;
-                    instance.exports.bjs_testMixedOptionals(+isSome, result, result1, +isSome1, result2, result3, +isSome2, isSome2 ? age : 0, active);
+                    instance.exports.bjs_10TestModule_testMixedOptionals(+isSome, result, result1, +isSome1, result2, result3, +isSome2, isSome2 ? age : 0, active);
                     const optResult = tmpRetString;
                     tmpRetString = undefined;
                     return optResult;

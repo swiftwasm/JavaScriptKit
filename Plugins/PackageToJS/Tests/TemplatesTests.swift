@@ -49,33 +49,20 @@ import Foundation
                 "USE_UWASI_FILESYSTEM": runtime == "uwasi" && filesystem,
                 "HAS_BRIDGE": false,
                 "HAS_IMPORTS": false,
+                "HAS_INSTANTIATE_HOOKS": true,
                 "TARGET_DEFAULT_PLATFORM_NODE": platform == "node",
                 "TARGET_DEFAULT_PLATFORM_BROWSER": platform == "browser",
             ]
-            let preprocessOptions = PreprocessOptions(conditions: conditions, substitutions: [:])
+            try Self.preprocessTemplates(at: destination, conditions: conditions)
 
-            // Preprocess all JS and TS files in-place
-            let enumerator = FileManager.default.enumerator(at: destination, includingPropertiesForKeys: nil)
-            while let fileURL = enumerator?.nextObject() as? URL {
-                guard !fileURL.hasDirectoryPath,
-                    fileURL.pathExtension == "js" || fileURL.pathExtension == "ts"
-                        || fileURL.pathExtension == "json"
-                else {
-                    continue
-                }
-
-                let content = try String(contentsOf: fileURL, encoding: .utf8)
-                let preprocessed = try preprocess(source: content, file: fileURL.path, options: preprocessOptions)
-                try preprocessed.write(to: fileURL, atomically: true, encoding: .utf8)
-            }
+            try InstantiateHooksInput.aggregateModule([]).write(
+                to: destination.appending(path: "instantiate-hooks.js"),
+                atomically: true,
+                encoding: .utf8
+            )
 
             // Run TypeScript on the preprocessed files
-            let tsc = Process()
-            tsc.executableURL = try which("npx")
-            tsc.arguments = ["tsc", "-p", destination.appending(path: "tsconfig.json").path]
-            try tsc.run()
-            tsc.waitUntilExit()
-            #expect(tsc.terminationStatus == 0)
+            #expect(try Self.runTsc(at: destination) == 0)
 
             let platformSource = try String(
                 contentsOf: destination.appending(path: "platforms/")
@@ -102,6 +89,96 @@ import Foundation
                 "uwasi": ["uwasi"], "browser-wasi-shim": ["@bjorn3/browser_wasi_shim"],
             ][runtime ?? "", default: []]
             #expect(dependencies.keys.sorted() == expectedDependencies)
+        }
+    }
+
+    private static func preprocessTemplates(at destination: URL, conditions: [String: Bool]) throws {
+        let preprocessOptions = PreprocessOptions(conditions: conditions, substitutions: [:])
+
+        // Preprocess all JS and TS files in-place
+        let enumerator = FileManager.default.enumerator(at: destination, includingPropertiesForKeys: nil)
+        while let fileURL = enumerator?.nextObject() as? URL {
+            guard !fileURL.hasDirectoryPath,
+                fileURL.pathExtension == "js" || fileURL.pathExtension == "ts"
+                    || fileURL.pathExtension == "json"
+            else {
+                continue
+            }
+
+            let content = try String(contentsOf: fileURL, encoding: .utf8)
+            let preprocessed = try preprocess(source: content, file: fileURL.path, options: preprocessOptions)
+            try preprocessed.write(to: fileURL, atomically: true, encoding: .utf8)
+        }
+    }
+
+    private static func runTsc(at destination: URL) throws -> Int32 {
+        let tsc = Process()
+        tsc.executableURL = try which("npx")
+        tsc.arguments = ["tsc", "-p", destination.appending(path: "tsconfig.json").path]
+        try tsc.run()
+        tsc.waitUntilExit()
+        return tsc.terminationStatus
+    }
+
+    /// Every app links JavaScriptKit's own bindings, so having a bridge does not imply that the
+    /// embedder has something to inject. `getImports` must only be required when it does.
+    @Test(arguments: [
+        (imports: "", missingGetImports: ""),
+        (imports: "hostFunction(): void;", missingGetImports: "// @ts-expect-error"),
+    ])
+    func getImportsIsRequiredOnlyForInjectedImports(imports: String, missingGetImports: String) throws {
+        try FileManager.default.createDirectory(
+            at: Self.localTemporaryDirectory,
+            withIntermediateDirectories: true,
+            attributes: nil
+        )
+        try withTemporaryDirectory(prefixDirectory: Self.localTemporaryDirectory) { tempDir, _ in
+            let destination = tempDir.appending(path: Self.templatesPath.lastPathComponent)
+            try FileManager.default.copyItem(at: Self.templatesPath, to: destination)
+            try Self.preprocessTemplates(
+                at: destination,
+                conditions: [
+                    "USE_SHARED_MEMORY": false,
+                    "IS_WASI": false,
+                    "USE_WASI_CDN": false,
+                    "USE_UWASI": false,
+                    "USE_UWASI_FILESYSTEM": false,
+                    "HAS_BRIDGE": true,
+                    "HAS_IMPORTS": true,
+                    "HAS_INSTANTIATE_HOOKS": false,
+                    "TARGET_DEFAULT_PLATFORM_NODE": false,
+                    "TARGET_DEFAULT_PLATFORM_BROWSER": true,
+                ]
+            )
+            try """
+            export type Exports = {}
+            export type Imports = { \(imports) }
+            export function createInstantiator(options: any, swift: any): Promise<any>;
+            """.write(to: destination.appending(path: "bridge-js.d.ts"), atomically: true, encoding: .utf8)
+            try """
+            // @ts-check
+            import { init } from "./index.js";
+            import { instantiate } from "./instantiate.js";
+            import { defaultBrowserSetup } from "./platforms/browser.js";
+            const module = new Uint8Array();
+            const getImports = () => ({ hostFunction() {} });
+            init();
+            init({ module, getImports });
+            instantiate({ module, getImports });
+            defaultBrowserSetup({ module, getImports });
+            \(missingGetImports)
+            init({ module });
+            \(missingGetImports)
+            instantiate({ module });
+            \(missingGetImports)
+            defaultBrowserSetup({ module });
+            """.write(to: destination.appending(path: "usage.js"), atomically: true, encoding: .utf8)
+            // Check what a consumer sees. The implementations expect bridge-js.js to be missing.
+            let tsconfig = destination.appending(path: "tsconfig.json")
+            try String(contentsOf: tsconfig, encoding: .utf8)
+                .replacingOccurrences(of: #"["**/*.d.ts", "**/*.js"]"#, with: #"["usage.js"]"#)
+                .write(to: tsconfig, atomically: true, encoding: .utf8)
+            #expect(try Self.runTsc(at: destination) == 0)
         }
     }
 

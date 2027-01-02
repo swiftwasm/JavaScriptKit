@@ -43,7 +43,7 @@ export async function createInstantiator(options, swift) {
             const instance1 = { label: string };
             instance1.describeCrate = function() {
                 structHelpers.M10TestModuleT5DepotT5Crate.lower(this);
-                instance.exports.bjs_Depot_Crate_describeCrate();
+                instance.exports.bjs_10TestModule_Depot_Crate_describeCrate();
                 const ret = tmpRetString;
                 tmpRetString = undefined;
                 return ret;
@@ -119,6 +119,21 @@ export async function createInstantiator(options, swift) {
             bjs["swift_js_pop_i64"] = function() {
                 return i64Stack.pop();
             }
+            bjs["swift_js_push_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                const values = new Array(count);
+                for (let i = 0, base = ptr >>> 0; i < count; i++, base += 4) {
+                    values[i] = swift.memory.getObject(view.getInt32(base, true));
+                }
+                taStack.push(values);
+                i32Stack.push(-1);
+            }
+            bjs["swift_js_pop_objects"] = function(ptr, count) {
+                const view = swift.getDataView();
+                for (let i = count - 1, base = (ptr >>> 0) + 4 * i; i >= 0; i--, base -= 4) {
+                    view.setInt32(base, i32Stack.pop(), true);
+                }
+            }
             const taCtors = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array];
             bjs["swift_js_push_typed_array"] = function(kind, ptr, count) {
                 const Ctor = taCtors[kind];
@@ -127,10 +142,10 @@ export async function createInstantiator(options, swift) {
                 const copy = memory.buffer.slice(start, start + byteLen);
                 taStack.push(Array.from(new Ctor(copy)));
             }
-            bjs["swift_js_struct_lower_Depot_Crate"] = function(objectId) {
+            bjs["swift_js_struct_lower_10TestModule_Depot_Crate"] = function(objectId) {
                 structHelpers.M10TestModuleT5DepotT5Crate.lower(swift.memory.getObject(objectId));
             }
-            bjs["swift_js_struct_lift_Depot_Crate"] = function() {
+            bjs["swift_js_struct_lift_10TestModule_Depot_Crate"] = function() {
                 const value = structHelpers.M10TestModuleT5DepotT5Crate.lift();
                 return swift.memory.retain(value);
             }
@@ -453,11 +468,11 @@ export async function createInstantiator(options, swift) {
             }
             class Depot extends SwiftHeapObject {
                 static __construct(ptr) {
-                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_Depot_deinit, Depot.prototype, null);
+                    return SwiftHeapObject.__wrap(ptr, instance.exports.bjs_10TestModule_Depot_deinit, Depot.prototype, null);
                 }
 
                 constructor() {
-                    const ret = instance.exports.bjs_Depot_init();
+                    const ret = instance.exports.bjs_10TestModule_Depot_init();
                     return Depot.__construct(ret);
                 }
             }
@@ -470,7 +485,7 @@ export async function createInstantiator(options, swift) {
                         init: function(label) {
                             const labelBytes = textEncoder.encode(label);
                             const labelId = swift.memory.retain(labelBytes);
-                            instance.exports.bjs_Depot_Crate_init(labelId, labelBytes.length);
+                            instance.exports.bjs_10TestModule_Depot_Crate_init(labelId, labelBytes.length);
                             const structValue = structHelpers.M10TestModuleT5DepotT5Crate.lift();
                             return structValue;
                         },

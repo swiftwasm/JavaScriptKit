@@ -36,8 +36,7 @@ private struct _Decoder: Decoder {
 
 private enum Object {
     static func keys(_ object: JSObject) -> [String] {
-        let keys = JSObject.constructor.keys!(object).array!
-        return keys.map { $0.string! }
+        try! _JSObject.keys(object)
     }
 }
 

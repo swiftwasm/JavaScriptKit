@@ -6,36 +6,106 @@ import _Concurrency
 /// `JSClosureProtocol` wraps Swift closure objects for use in JavaScript. Conforming types
 /// are responsible for managing the lifetime of the closure they wrap, but can delegate that
 /// task to the user by requiring an explicit `release()` call.
-public protocol JSClosureProtocol: JSValueCompatible {
+public protocol JSClosureProtocol: ConvertibleToJSValue {
+
+    /// The JavaScript function that calls the Swift closure.
+    var jsObject: JSObject { get }
 
     /// Release this function resource.
     /// After calling `release`, calling this function from JavaScript will fail.
     func release()
 }
 
-/// `JSOneshotClosure` is a JavaScript function that can be called only once. This class can be used
+extension JSClosureProtocol {
+    public var jsValue: JSValue { .object(jsObject) }
+}
+
+/// The function type that BridgeJS bridges for ``JSClosure`` and ``JSOneshotClosure``. JavaScript passes
+/// the arguments as one array, see `variadic` in `support.js`.
+private typealias JSClosureFunction = JSTypedClosure<([JSValue]) -> JSValue>
+
+private func callJSClosureBody(
+    _ body: (sending [JSValue]) -> JSValue,
+    _ arguments: [JSValue],
+    file: StaticString,
+    line: UInt32
+) -> JSValue {
+    #if Tracing
+    let traceEnd = JSTracingHooks.beginJSClosureCall(
+        JSTracing.JSClosureCallInfo(fileID: file.description, line: UInt(line))
+    )
+    defer { traceEnd?() }
+    #endif
+    // The array was made for this call, so nothing else refers to it.
+    nonisolated(unsafe) let arguments = arguments
+    return body(arguments)
+}
+
+/// The body of a closure that Swift can release before JavaScript drops the function.
+private final class ReleasableJSClosureBody {
+    private var body: ((sending [JSValue]) -> JSValue)?
+    private let isOneshot: Bool
+    private let file: StaticString
+    private let line: UInt32
+    #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+    /// There may be no finalizer, so `release()` has to free the function too.
+    private var function: JSClosureFunction?
+    #endif
+
+    init(_ body: @escaping (sending [JSValue]) -> JSValue, isOneshot: Bool, file: StaticString, line: UInt32) {
+        self.body = body
+        self.isOneshot = isOneshot
+        self.file = file
+        self.line = line
+    }
+
+    /// Creates the JavaScript function, which owns this body.
+    func makeFunction() -> JSClosureFunction {
+        let function = JSClosureFunction(fileID: file, line: line) { self.call($0) }
+        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+        self.function = function
+        #endif
+        return function
+    }
+
+    private func call(_ arguments: [JSValue]) -> JSValue {
+        guard let body else {
+            reportReleasedClosure(file.description, Double(line))
+            return .undefined
+        }
+        defer { if isOneshot { release() } }
+        return callJSClosureBody(body, arguments, file: file, line: line)
+    }
+
+    func release() {
+        // Destroying the body can run a `deinit` that creates or releases other closures, so finish
+        // the changes first.
+        let released = body
+        body = nil
+        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
+        function?.release()
+        function = nil
+        #endif
+        withExtendedLifetime(released) {}
+    }
+}
+
+/// `JSOneshotClosure` is a JavaScript function that can be called only once. This type can be used
 /// for optimized memory management when compared to the common `JSClosure`.
-public class JSOneshotClosure: JSObject, JSClosureProtocol {
-    private let hostFuncRef: JavaScriptHostFuncRef
+public struct JSOneshotClosure: JSClosureProtocol, Equatable {
+    public let jsObject: JSObject
+
+    public static func == (lhs: Self, rhs: Self) -> Bool { lhs.jsObject == rhs.jsObject }
+
+    private let body: ReleasableJSClosureBody
 
     public init(
-        file: String = #fileID,
+        file: StaticString = #fileID,
         line: UInt32 = #line,
         _ body: @escaping (sending [JSValue]) -> JSValue
     ) {
-        let hostFuncRef = JSClosure.sharedClosures.wrappedValue.register(
-            .init(body: body, isOneshot: true, fileID: file, line: line)
-        )
-        self.hostFuncRef = hostFuncRef
-        let id = withExtendedLifetime(JSString(file)) { file in
-            swjs_create_oneshot_function(hostFuncRef, line, file.asInternalJSRef())
-        }
-        super.init(JSUniqueRef(adopting: id))
-    }
-
-    @available(*, unavailable, message: "JSOneshotClosure does not support dictionary literal initialization")
-    public required init(dictionaryLiteral elements: (String, JSValue)...) {
-        fatalError("JSOneshotClosure does not support dictionary literal initialization")
+        self.body = ReleasableJSClosureBody(body, isOneshot: true, file: file, line: line)
+        jsObject = variadic(self.body.makeFunction())
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
@@ -49,7 +119,7 @@ public class JSOneshotClosure: JSObject, JSClosureProtocol {
     @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
     public static func async(
         priority: TaskPriority? = nil,
-        file: String = #fileID,
+        file: StaticString = #fileID,
         line: UInt32 = #line,
         _ body: @escaping (sending [JSValue]) async throws(JSException) -> JSValue
     ) -> JSOneshotClosure {
@@ -68,7 +138,7 @@ public class JSOneshotClosure: JSObject, JSClosureProtocol {
     public static func async(
         executorPreference taskExecutor: (any TaskExecutor)? = nil,
         priority: TaskPriority? = nil,
-        file: String = #fileID,
+        file: StaticString = #fileID,
         line: UInt32 = #line,
         _ body: @escaping (sending [JSValue]) async throws(JSException) -> JSValue
     ) -> JSOneshotClosure {
@@ -84,11 +154,10 @@ public class JSOneshotClosure: JSObject, JSClosureProtocol {
     /// After calling `release`, calling this function from JavaScript will fail.
     public func release() {
         #if _runtime(_multithreaded)
-        // Each thread numbers its own closures, so `hostFuncRef` may name an unrelated
-        // closure on this thread.
-        guard ownerTid == swjs_get_worker_thread_id_cached() else { return }
+        // JavaScript may be calling the closure on its own thread.
+        guard jsObject.ownerTid == swjs_get_worker_thread_id_cached() else { return }
         #endif
-        JSClosure.sharedClosures.wrappedValue.remove(hostFuncRef)
+        body.release()
     }
 }
 
@@ -102,9 +171,9 @@ public class JSOneshotClosure: JSObject, JSClosureProtocol {
 ///     return JSValue.undefined
 /// }
 ///
-/// button.addEventListener!("click", JSValue.function(eventListener))
+/// button.addEventListener!("click", eventListener)
 /// ...
-/// button.removeEventListener!("click", JSValue.function(eventListener))
+/// button.removeEventListener!("click", eventListener)
 /// ```
 ///
 /// ## Lifetime
@@ -129,82 +198,13 @@ public class JSOneshotClosure: JSObject, JSClosureProtocol {
 /// button.onclick = .null
 /// ```
 ///
-public class JSClosure: JSObject, JSClosureProtocol {
+public struct JSClosure: JSClosureProtocol, Equatable {
+    public let jsObject: JSObject
 
-    /// The Swift closures that JavaScript functions created on this thread can call.
-    ///
-    /// An entry must not own the `JSClosure` or `JSOneshotClosure` it was created for. See
-    /// "Ownership" in the mechanism note below.
-    class SharedJSClosure {
-        // Note: 6.0 compilers built with assertions enabled crash when calling
-        // `removeValue(forKey:)` on a dictionary with value type containing
-        // `sending`. Wrap the value type with a struct to avoid the crash.
-        struct Entry {
-            let body: (sending [JSValue]) -> JSValue
-            /// Whether the first call releases the entry.
-            let isOneshot: Bool
-            #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
-            /// Keeps the closure object alive until `release()`, which is the only way to
-            /// free it in this mode.
-            var object: JSObject?
-            #endif
-            #if Tracing
-            let fileID: String
-            let line: UInt32
-            #endif
-
-            init(
-                body: @escaping (sending [JSValue]) -> JSValue,
-                isOneshot: Bool,
-                fileID: String,
-                line: UInt32
-            ) {
-                self.body = body
-                self.isOneshot = isOneshot
-                #if Tracing
-                self.fileID = fileID
-                self.line = line
-                #endif
-            }
-        }
-        private var storage: [JavaScriptHostFuncRef: Entry] = [:]
-        private var lastRef: JavaScriptHostFuncRef = 0
-        init() {}
-
-        subscript(_ key: JavaScriptHostFuncRef) -> Entry? {
-            get { storage[key] }
-            set { storage[key] = newValue }
-        }
-
-        /// Stores `entry` under a reference that no other entry uses.
-        ///
-        /// References come from a counter rather than an object address: a JavaScript function
-        /// can outlive the Swift object, whose address may then be reused by another closure.
-        func register(_ entry: Entry) -> JavaScriptHostFuncRef {
-            repeat {
-                lastRef &+= 1
-            } while storage[lastRef] != nil
-            storage[lastRef] = entry
-            return lastRef
-        }
-
-        func remove(_ key: JavaScriptHostFuncRef) {
-            // Destroying the body can run a `deinit` that creates or releases other closures,
-            // so do it after the access to `storage` ends.
-            let removed = storage[key]
-            storage[key] = nil
-            withExtendedLifetime(removed) {}
-        }
-    }
-
-    fileprivate static let sharedClosures = LazyThreadLocal {
-        SharedJSClosure()
-    }
-
-    private let hostFuncRef: JavaScriptHostFuncRef
+    public static func == (lhs: Self, rhs: Self) -> Bool { lhs.jsObject == rhs.jsObject }
 
     #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
-    private var isReleased: Bool = false
+    private let body: ReleasableJSClosureBody
     #endif
 
     @available(
@@ -214,7 +214,7 @@ public class JSClosure: JSObject, JSClosureProtocol {
             "This initializer will be removed in the next minor version update. Please use `init(_ body: @escaping ([JSValue]) -> JSValue)` and add `return .undefined` to the end of your closure"
     )
     @_disfavoredOverload
-    public convenience init(_ body: @escaping ([JSValue]) -> Void) {
+    public init(_ body: @escaping ([JSValue]) -> Void) {
         self.init({
             body($0)
             return .undefined
@@ -222,26 +222,19 @@ public class JSClosure: JSObject, JSClosureProtocol {
     }
 
     public init(
-        file: String = #fileID,
+        file: StaticString = #fileID,
         line: UInt32 = #line,
         _ body: @escaping (sending [JSValue]) -> JSValue
     ) {
-        let hostFuncRef = Self.sharedClosures.wrappedValue.register(
-            .init(body: body, isOneshot: false, fileID: file, line: line)
-        )
-        self.hostFuncRef = hostFuncRef
-        let id = withExtendedLifetime(JSString(file)) { file in
-            swjs_create_function(hostFuncRef, line, file.asInternalJSRef())
-        }
-        super.init(JSUniqueRef(adopting: id))
         #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
-        Self.sharedClosures.wrappedValue[hostFuncRef]?.object = self
+        self.body = ReleasableJSClosureBody(body, isOneshot: false, file: file, line: line)
+        jsObject = variadic(self.body.makeFunction())
+        #else
+        let function = JSClosureFunction(fileID: file, line: line) { arguments in
+            callJSClosureBody(body, arguments, file: file, line: line)
+        }
+        jsObject = variadic(function)
         #endif
-    }
-
-    @available(*, unavailable, message: "JSClosure does not support dictionary literal initialization")
-    public required init(dictionaryLiteral elements: (String, JSValue)...) {
-        fatalError("JSClosure does not support dictionary literal initialization")
     }
 
     #if compiler(>=5.5) && (!hasFeature(Embedded) || os(WASI))
@@ -255,7 +248,7 @@ public class JSClosure: JSObject, JSClosureProtocol {
     @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
     public static func async(
         priority: TaskPriority? = nil,
-        file: String = #fileID,
+        file: StaticString = #fileID,
         line: UInt32 = #line,
         _ body: @escaping @isolated(any) (sending [JSValue]) async throws(JSException) -> JSValue
     ) -> JSClosure {
@@ -274,19 +267,11 @@ public class JSClosure: JSObject, JSClosureProtocol {
     public static func async(
         executorPreference taskExecutor: (any TaskExecutor)? = nil,
         priority: TaskPriority? = nil,
-        file: String = #fileID,
+        file: StaticString = #fileID,
         line: UInt32 = #line,
         _ body: @escaping (sending [JSValue]) async throws(JSException) -> JSValue
     ) -> JSClosure {
         JSClosure(file: file, line: line, makeAsyncClosure(executorPreference: taskExecutor, priority: priority, body))
-    }
-    #endif
-
-    #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
-    deinit {
-        guard isReleased else {
-            fatalError("release() must be called on JSClosure objects manually before they are deallocated")
-        }
     }
     #endif
 }
@@ -449,84 +434,20 @@ private func makeAsyncClosure(
 
 // MARK: - `JSClosure` mechanism note
 //
-// 1. Create a thunk in the JavaScript world, which has a reference
-//    to a Swift closure.
-// ┌─────────────────────┬──────────────────────────┐
-// │     Swift side      │   JavaScript side        │
-// │                     │                          │
-// │                     │                          │
-// │                     │   ┌──────[Thunk]───────┐ │
-// │          ┌ ─ ─ ─ ─ ─│─ ─│─ ─ ─ ─ ─ ┐         │ │
-// │          ↓          │   │          │         │ │
-// │  [Swift Closure]    │   │  Host Function ID  │ │
-// │                     │   │                    │ │
-// │                     │   └────────────────────┘ │
-// └─────────────────────┴──────────────────────────┘
-//
-// 2. When the thunk function is invoked, it calls the Swift closure via
-//    `_call_host_function` and receives the result through a callback.
-// ┌─────────────────────┬──────────────────────────┐
-// │     Swift side      │   JavaScript side        │
-// │                     │                          │
-// │                     │                          │
-// │                   Apply ┌──────[Thunk]───────┐ │
-// │          ┌ ─ ─ ─ ─ ─│─ ─│─ ─ ─ ─ ─ ┐         │ │
-// │          ↓          │   │          │         │ │
-// │  [Swift Closure]    │   │  Host Function ID  │ │
-// │          │          │   │                    │ │
-// │          │          │   └────────────────────┘ │
-// │          │          │                    ↑     │
-// │          │        Apply                  │     │
-// │          └─[Result]─┼───>[Callback func]─┘     │
-// │                     │                          │
-// └─────────────────────┴──────────────────────────┘
-//
 // Ownership
 //
-//   JSClosure ──owns──> [Thunk] ──finalizer frees──> registry entry ──owns──> Swift closure
+//   JSClosure ──owns──> [variadic function] ──owns──> [BridgeJS function] ──finalizer frees──> Swift closure
 //
-// The thunk lives while Swift holds the `JSClosure` or JavaScript holds the function. Once it
-// is garbage collected, the `FinalizationRegistry` removes the entry. The entry must therefore
-// never own the `JSClosure`: that would keep the thunk reachable forever, and its finalizer
-// would never run.
+// BridgeJS creates a JavaScript function that calls the Swift closure. `variadic` wraps it in one that
+// passes its arguments as an array. Both live while Swift holds the `JSClosure` or JavaScript holds the
+// function. Once they are garbage collected, the finalizer that BridgeJS registered frees the Swift
+// closure. The Swift closure must therefore never own the `JSClosure`: that would keep the functions
+// reachable forever, and the finalizer would never run.
 //
-// A `JSOneshotClosure` works the same way, and also removes its entry when it is called.
+// A `JSOneshotClosure` works the same way, and also frees its body when it is called.
 //
-// With `JAVASCRIPTKIT_WITHOUT_WEAKREFS` there is no finalizer. Entries are removed only by
+// With `JAVASCRIPTKIT_WITHOUT_WEAKREFS` nothing relies on the finalizer. Closures are freed only by
 // `release()` or by calling a `JSOneshotClosure`.
-
-/// Returns true if the host function has been already released, otherwise false.
-@_cdecl("_call_host_function_impl")
-func _call_host_function_impl(
-    _ hostFuncRef: JavaScriptHostFuncRef,
-    _ argv: UnsafePointer<RawJSValue>,
-    _ argc: Int32,
-    _ callbackFuncRef: JavaScriptObjectRef
-) -> Bool {
-    let closures = JSClosure.sharedClosures.wrappedValue
-    guard let entry = closures[hostFuncRef] else {
-        return true
-    }
-    #if Tracing
-    let traceEnd = JSTracingHooks.beginJSClosureCall(
-        JSTracing.JSClosureCallInfo(fileID: entry.fileID, line: UInt(entry.line))
-    )
-    #endif
-    var arguments: [JSValue] = []
-    for i in 0..<Int(argc) {
-        arguments.append(argv[i].jsValue)
-    }
-    #if Tracing
-    defer { traceEnd?() }
-    #endif
-    defer {
-        if entry.isOneshot { closures.remove(hostFuncRef) }
-    }
-    let result = entry.body(arguments)
-    let callbackFuncRef = JSObject(id: callbackFuncRef)
-    _ = callbackFuncRef(result)
-    return false
-}
 
 /// [WeakRefs](https://github.com/tc39/proposal-weakrefs) are already Stage 4,
 /// but was added recently enough that older browser versions don’t support it.
@@ -537,16 +458,12 @@ func _call_host_function_impl(
 
 extension JSClosure {
     public func release() {
-        isReleased = true
         #if _runtime(_multithreaded)
-        guard ownerTid == swjs_get_worker_thread_id_cached() else { return }
+        guard jsObject.ownerTid == swjs_get_worker_thread_id_cached() else { return }
         #endif
-        Self.sharedClosures.wrappedValue.remove(hostFuncRef)
+        body.release()
     }
 }
-
-@_cdecl("_free_host_function_impl")
-func _free_host_function_impl(_ hostFuncRef: JavaScriptHostFuncRef) {}
 
 #else
 
@@ -555,29 +472,5 @@ extension JSClosure {
     @available(*, deprecated, message: "JSClosure.release() is no longer necessary")
     public func release() {}
 
-}
-
-@_cdecl("_free_host_function_impl")
-func _free_host_function_impl(_ hostFuncRef: JavaScriptHostFuncRef) {
-    JSClosure.sharedClosures.wrappedValue.remove(hostFuncRef)
-}
-#endif
-
-#if hasFeature(Embedded)
-// cdecls currently don't work in embedded
-@_expose(wasm, "swjs_call_host_function")
-public func _swjs_call_host_function(
-    _ hostFuncRef: JavaScriptHostFuncRef,
-    _ argv: UnsafePointer<RawJSValue>,
-    _ argc: Int32,
-    _ callbackFuncRef: JavaScriptObjectRef
-) -> Bool {
-
-    _call_host_function_impl(hostFuncRef, argv, argc, callbackFuncRef)
-}
-
-@_expose(wasm, "swjs_free_host_function")
-public func _swjs_free_host_function(_ hostFuncRef: JavaScriptHostFuncRef) {
-    _free_host_function_impl(hostFuncRef)
 }
 #endif
