@@ -311,7 +311,13 @@
             "setters" : [
 
             ],
+            "staticGetters" : [
+
+            ],
             "staticMethods" : [
+
+            ],
+            "staticSetters" : [
 
             ]
           }

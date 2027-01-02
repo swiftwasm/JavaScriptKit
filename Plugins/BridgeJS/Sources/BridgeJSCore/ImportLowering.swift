@@ -140,6 +140,7 @@ final class ImportLowering {
         var methods: [ImportedFunctionSkeleton] = []
         var staticMethods: [ImportedFunctionSkeleton] = []
         var setters: [ImportedSetterSkeleton] = []
+        var staticSetters: [ImportedSetterSkeleton] = []
         for method in context.sourceOrdered(type.methods) {
             guard let methodNode = method.swiftDecl.as(FunctionDeclSyntax.self) else { continue }
             let isStaticMember = methodNode.modifiers.containsStaticOrClass
@@ -160,40 +161,35 @@ final class ImportLowering {
                 }
             } else if let jsSetter = methodNode.attributes.firstAttribute(named: "JSSetter") {
                 diagnoseMemberImportFrom(in: jsSetter, file: method.sourceFilePath ?? file)
-                if isStaticMember {
-                    diagnose(
-                        node: methodNode,
-                        file: file,
-                        message:
-                            "@JSSetter is not supported for static members. Use it only for instance members in @JSClass types."
-                    )
-                } else if let setter = parseSetter(method, node: methodNode, attribute: jsSetter, file: file) {
-                    setters.append(setter)
+                if let setter = parseSetter(method, node: methodNode, attribute: jsSetter, file: file) {
+                    if isStaticMember {
+                        staticSetters.append(setter)
+                    } else {
+                        setters.append(setter)
+                    }
                 }
             }
         }
 
         var getters: [ImportedGetterSkeleton] = []
+        var staticGetters: [ImportedGetterSkeleton] = []
         for variable in context.sourceOrdered(type.variables) where variable.apiKind == .getter {
             guard let varNode = variable.swiftDecl.as(VariableDeclSyntax.self),
                 let jsGetter = varNode.attributes.firstAttribute(named: "JSGetter")
             else { continue }
             diagnoseMemberImportFrom(in: jsGetter, file: variable.sourceFilePath ?? file)
-            if varNode.modifiers.containsStaticOrClass {
-                diagnose(
-                    node: varNode,
-                    file: file,
-                    message:
-                        "@JSGetter is not supported for static members. Use it only for instance members in @JSClass types."
-                )
-            } else if let getter = parseGetter(
+            if let getter = parseGetter(
                 variable,
                 node: varNode,
                 attribute: jsGetter,
                 file: file,
                 inClassBody: true
             ) {
-                getters.append(getter)
+                if varNode.modifiers.containsStaticOrClass {
+                    staticGetters.append(getter)
+                } else {
+                    getters.append(getter)
+                }
             }
         }
 
@@ -207,6 +203,8 @@ final class ImportLowering {
             staticMethods: staticMethods,
             getters: getters,
             setters: setters,
+            staticGetters: staticGetters,
+            staticSetters: staticSetters,
             documentation: nil,
             accessLevel: accessLevel
         )

@@ -1,0 +1,178 @@
+{
+  "imported" : {
+    "children" : [
+      {
+        "functions" : [
+
+        ],
+        "types" : [
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+              {
+                "accessLevel" : "internal",
+                "name" : "version",
+                "type" : {
+                  "double" : {
+
+                  }
+                }
+              }
+            ],
+            "methods" : [
+
+            ],
+            "name" : "ImportStaticProperties",
+            "setters" : [
+              {
+                "accessLevel" : "internal",
+                "functionName" : "version_set",
+                "name" : "version",
+                "type" : {
+                  "double" : {
+
+                  }
+                }
+              }
+            ],
+            "staticGetters" : [
+              {
+                "accessLevel" : "internal",
+                "name" : "version",
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "name" : "shared",
+                "type" : {
+                  "nullable" : {
+                    "_0" : {
+                      "jsObject" : {
+                        "_0" : "ImportStaticProperties"
+                      }
+                    },
+                    "_1" : "null"
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "jsName" : "max-count",
+                "name" : "maxCount",
+                "onException" : "trap",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ],
+            "staticMethods" : [
+
+            ],
+            "staticSetters" : [
+              {
+                "accessLevel" : "internal",
+                "functionName" : "version_set",
+                "name" : "version",
+                "type" : {
+                  "string" : {
+
+                  }
+                }
+              },
+              {
+                "accessLevel" : "internal",
+                "functionName" : "logLevel_set",
+                "jsName" : "log-level",
+                "name" : "logLevel",
+                "type" : {
+                  "jsObject" : {
+                    "_0" : "JSValue"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "from" : "global",
+            "getters" : [
+
+            ],
+            "jsName" : "Symbol",
+            "methods" : [
+
+            ],
+            "name" : "WellKnownSymbols",
+            "setters" : [
+
+            ],
+            "staticGetters" : [
+              {
+                "accessLevel" : "internal",
+                "name" : "iterator",
+                "type" : {
+                  "jsObject" : {
+
+                  }
+                }
+              }
+            ],
+            "staticMethods" : [
+
+            ],
+            "staticSetters" : [
+
+            ]
+          },
+          {
+            "accessLevel" : "internal",
+            "getters" : [
+
+            ],
+            "isNoncopyable" : true,
+            "methods" : [
+
+            ],
+            "name" : "StaticUniqueRef",
+            "setters" : [
+
+            ],
+            "staticGetters" : [
+              {
+                "accessLevel" : "internal",
+                "name" : "count",
+                "type" : {
+                  "integer" : {
+                    "_0" : {
+                      "isSigned" : true,
+                      "width" : "word"
+                    }
+                  }
+                }
+              }
+            ],
+            "staticMethods" : [
+
+            ],
+            "staticSetters" : [
+
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "moduleName" : "TestModule",
+  "usedExternalModules" : [
+
+  ]
+}

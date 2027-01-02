@@ -3246,8 +3246,10 @@ extension BridgeJSLink {
             return try call(calleeExpr: calleeExpr)
         }
 
-        func callPropertyGetter(name: String) throws {
-            let objectExpr = "\(JSGlueVariableScope.reservedSwift).memory.getObject(self)"
+        /// The JavaScript object that `liftSelf()` takes.
+        var selfExpr: String { "\(JSGlueVariableScope.reservedSwift).memory.getObject(self)" }
+
+        func callPropertyGetter(on objectExpr: String, name: String) throws {
             let accessExpr = Self.propertyAccessExpr(objectExpr: objectExpr, propertyName: name)
             if context == .exportSwift, returnType.usesSideChannelForOptionalReturn() {
                 guard case .nullable(let wrappedType, _) = returnType else {
@@ -3269,8 +3271,7 @@ extension BridgeJSLink {
             return try call(callExpr: accessExpr)
         }
 
-        func callPropertySetter(name: String) {
-            let objectExpr = "\(JSGlueVariableScope.reservedSwift).memory.getObject(self)"
+        func callPropertySetter(on objectExpr: String, name: String) {
             let accessExpr = Self.propertyAccessExpr(objectExpr: objectExpr, propertyName: name)
             let call = "\(accessExpr) = \(parameterForwardings.joined(separator: ", "))"
             body.write("\(call);")
@@ -4262,7 +4263,7 @@ extension BridgeJSLink {
         getter: ImportedGetterSkeleton
     ) throws {
         let jsName = getter.resolvedJSName
-        let abiName = getter.abiName(context: nil)
+        let abiName = getter.abiName(context: nil, isStatic: false)
         if getter.from == nil {
             let type = resolveTypeScriptType(getter.type)
             importObjectBuilder.appendDts(forImports: [abiName]) { optional in
@@ -4300,32 +4301,54 @@ extension BridgeJSLink {
                 constructor: constructor
             )
         }
-        for getter in type.getters {
-            let getterAbiName = getter.abiName(context: type)
-            try importObjectBuilder.define(name: getterAbiName) {
-                try renderImportedGetter(
-                    getter: getter,
-                    abiName: getterAbiName,
-                    emitCall: { thunkBuilder in
-                        return try thunkBuilder.callPropertyGetter(name: getter.resolvedJSName)
-                    }
-                ).js
+        for getter in type.staticGetters {
+            let abiName = getter.abiName(context: type, isStatic: true)
+            try importObjectBuilder.define(name: abiName) {
+                try renderImportedGetter(getter: getter, abiName: abiName) { thunkBuilder in
+                    let constructorExpr = try importedModuleRegistry.memberExpression(
+                        swiftModuleName: importObjectBuilder.moduleName,
+                        from: type.from,
+                        memberName: type.resolvedJSName
+                    )
+                    try thunkBuilder.callPropertyGetter(on: constructorExpr, name: getter.resolvedJSName)
+                }.js
             }
         }
-
+        for setter in type.staticSetters {
+            let abiName = setter.abiName(context: type, isStatic: true)
+            try importObjectBuilder.define(name: abiName) {
+                try renderImportedSetter(setter: setter, abiName: abiName) { thunkBuilder in
+                    let constructorExpr = try importedModuleRegistry.memberExpression(
+                        swiftModuleName: importObjectBuilder.moduleName,
+                        from: type.from,
+                        memberName: type.resolvedJSName
+                    )
+                    try thunkBuilder.liftParameter(
+                        param: Parameter(label: nil, name: "newValue", type: setter.type)
+                    )
+                    thunkBuilder.callPropertySetter(on: constructorExpr, name: setter.resolvedJSName)
+                }.js
+            }
+        }
+        for getter in type.getters {
+            let abiName = getter.abiName(context: type, isStatic: false)
+            try importObjectBuilder.define(name: abiName) {
+                try renderImportedGetter(getter: getter, abiName: abiName) { thunkBuilder in
+                    thunkBuilder.liftSelf()
+                    try thunkBuilder.callPropertyGetter(on: thunkBuilder.selfExpr, name: getter.resolvedJSName)
+                }.js
+            }
+        }
         for setter in type.setters {
-            let setterAbiName = setter.abiName(context: type)
-            try importObjectBuilder.define(name: setterAbiName) {
-                try renderImportedSetter(
-                    setter: setter,
-                    abiName: setterAbiName,
-                    emitCall: { thunkBuilder in
-                        try thunkBuilder.liftParameter(
-                            param: Parameter(label: nil, name: "newValue", type: setter.type)
-                        )
-                        thunkBuilder.callPropertySetter(name: setter.resolvedJSName)
-                    }
-                ).js
+            let abiName = setter.abiName(context: type, isStatic: false)
+            try importObjectBuilder.define(name: abiName) {
+                try renderImportedSetter(setter: setter, abiName: abiName) { thunkBuilder in
+                    thunkBuilder.liftSelf()
+                    try thunkBuilder.liftParameter(
+                        param: Parameter(label: nil, name: "newValue", type: setter.type)
+                    )
+                    thunkBuilder.callPropertySetter(on: thunkBuilder.selfExpr, name: setter.resolvedJSName)
+                }.js
             }
         }
         for method in type.staticMethods {
@@ -4338,7 +4361,7 @@ extension BridgeJSLink {
                 ).js
             }
         }
-        if type.from == nil, type.constructor != nil || !type.staticMethods.isEmpty {
+        if type.from == nil, type.usesJSConstructor {
             let constructorLine = type.constructor.map { constructor in
                 let returnType = BridgeType.jsObject(type.name)
                 let genericClause = renderGenericClause(constructor.genericParameters ?? [])
@@ -4359,8 +4382,11 @@ extension BridgeJSLink {
                     }
                 )
             }
-            let abiNames = type.constructor.map { [$0.abiName(context: type)] } ?? []
-            importObjectBuilder.appendDts(forImports: abiNames + staticMethods.map(\.abiName)) { optional in
+            let staticProperties = staticPropertyDts(of: type)
+            let abiNames =
+                (type.constructor.map { [$0.abiName(context: type)] } ?? []) + staticMethods.map(\.abiName)
+                + staticProperties.flatMap(\.abiNames)
+            importObjectBuilder.appendDts(forImports: abiNames) { optional in
                 let dtsPrinter = CodeFragmentPrinter()
                 dtsPrinter.write("\(type.name)\(optional): {")
                 dtsPrinter.indent {
@@ -4370,6 +4396,11 @@ extension BridgeJSLink {
                     for method in staticMethods {
                         dtsPrinter.write(
                             lines: importObjectBuilder.dtsLines(forImports: [method.abiName]) { [method.render($0)] }
+                        )
+                    }
+                    for property in staticProperties {
+                        dtsPrinter.write(
+                            lines: importObjectBuilder.dtsLines(forImports: property.abiNames) { [property.render($0)] }
                         )
                     }
                 }
@@ -4382,6 +4413,29 @@ extension BridgeJSLink {
             try importObjectBuilder.define(name: abiName) {
                 try renderImportedMethod(context: type, method: method).js
             }
+        }
+    }
+
+    /// The static properties of an imported class, as members of its type in `Imports`.
+    private func staticPropertyDts(
+        of type: ImportedTypeSkeleton
+    ) -> [(abiNames: [String], render: (_ optional: String) -> String)] {
+        var names: [String] = []
+        for name in type.staticGetters.map(\.resolvedJSName) + type.staticSetters.map(\.resolvedJSName)
+        where !names.contains(name) {
+            names.append(name)
+        }
+        return names.map { name in
+            let getter = type.staticGetters.first { $0.resolvedJSName == name }
+            let setter = type.staticSetters.first { $0.resolvedJSName == name }
+            let tsType = resolveTypeScriptType((getter?.type ?? setter?.type)!)
+            let readonly = setter == nil ? "readonly " : ""
+            return (
+                abiNames: [
+                    getter?.abiName(context: type, isStatic: true), setter?.abiName(context: type, isStatic: true),
+                ].compactMap { $0 },
+                render: { "\(readonly)\(self.renderTSPropertyName(name))\($0): \(tsType);" }
+            )
         }
     }
 
@@ -4426,7 +4480,6 @@ extension BridgeJSLink {
             onException: getter.onException,
             intrinsicRegistry: intrinsicRegistry
         )
-        thunkBuilder.liftSelf()
         try emitCall(thunkBuilder)
         let funcLines = thunkBuilder.renderFunction(name: abiName)
         return (funcLines, [])
@@ -4443,7 +4496,6 @@ extension BridgeJSLink {
             onException: setter.onException,
             intrinsicRegistry: intrinsicRegistry
         )
-        thunkBuilder.liftSelf()
         try emitCall(thunkBuilder)
         let funcLines = thunkBuilder.renderFunction(name: abiName)
         return (funcLines, [])
@@ -4519,7 +4571,7 @@ extension BridgeJSLink {
                 intrinsicRegistry: intrinsicRegistry
             )
             getterThunkBuilder.liftSelf()
-            try getterThunkBuilder.callPropertyGetter(name: property.name)
+            try getterThunkBuilder.callPropertyGetter(on: getterThunkBuilder.selfExpr, name: property.name)
             return getterThunkBuilder.renderFunction(name: getterAbiName)
         }
 
@@ -4543,7 +4595,7 @@ extension BridgeJSLink {
                 try setterThunkBuilder.liftParameter(
                     param: Parameter(label: nil, name: "value", type: property.type)
                 )
-                setterThunkBuilder.callPropertySetter(name: property.name)
+                setterThunkBuilder.callPropertySetter(on: setterThunkBuilder.selfExpr, name: property.name)
                 return setterThunkBuilder.renderFunction(name: setterAbiName)
             }
         }

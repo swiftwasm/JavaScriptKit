@@ -19,6 +19,18 @@ export class JSClassWithArrayMembers {
     }
 };
 
+export class JSClassWithStaticProperties {
+    static version = "1.0";
+    static shared = new JSClassWithStaticProperties();
+    static get failing() {
+        throw new Error("get");
+    }
+    static set failing(value) {
+        throw new Error("set");
+    }
+    version = 1;
+}
+
 /**
  * @returns {import('../../../.build/plugins/PackageToJS/outputs/PackageTests/bridge-js.d.ts').Imports["JSClassSupportImports"]}
  */
